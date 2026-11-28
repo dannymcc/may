@@ -8,6 +8,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.47.0] - 2026-11-28
+
+### Added
+
+- Email can be sent through [Resend](https://resend.com) as an alternative to
+  an SMTP server. Administrators choose the provider under Settings →
+  Notifications → Notification Services and enter a Resend API key and a
+  sender address on a domain verified in Resend. Reminder emails, password
+  resets and test emails all use the chosen provider. SMTP remains the
+  default, so existing installations are unchanged.
+- **Send test email** for Resend tries the settings on the form without
+  saving them and shows Resend's own error if delivery is refused, such as an
+  unverified sending domain. A saved API key is never shown again; leaving the
+  field blank keeps it.
+
+### Changed
+
+- Figures use equal-width digits, so prices, odometer readings and totals line
+  up in tables and lists. ([#381](https://github.com/dannymcc/may/issues/381))
+- Keyboard focus is shown with a clear ring, and links and red actions are
+  easier to read in dark mode.
+- **More** in the navigation is highlighted on every page it contains, the
+  mobile menu marks the current page, menus can be closed with Escape, and the
+  menu and icon buttons are labelled for screen readers.
+- Dashboard summary cards sit four to a row on wide screens and two to a row
+  on phones, which halves the scrolling on a phone.
+- Charts and transitions no longer animate when the system asks for reduced
+  motion.
+- The README screenshots are new and use made-up demo data.
+- New interface text is translated in all 19 locales, and the German, Spanish
+  and Dutch strings added recently use those catalogues' formal register.
+
 ## [0.46.3] - 2026-11-28
 
 ### Added
