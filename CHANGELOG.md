@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.47.2] - 2026-11-29
+
+### Added
+
+- A **Tires** expense category for tyre purchases, fitting and seasonal
+  changeovers. Logging an expense from a Tire Change reminder now selects it.
+  ([#446](https://github.com/dannymcc/may/issues/446))
+- A single tyre fitting can be edited from a set's **Fitting history** on the
+  Tires page: its axle, the date and reading it went on and, once it has come
+  off, the date and reading it was taken off. The usual checks apply, and an
+  edit cannot leave two sets fitted to the same axle.
+  ([#448](https://github.com/dannymcc/may/issues/448))
+
+### Changed
+
+- New interface text is translated in all 19 locales.
+
 ## [0.47.1] - 2026-11-29
 
 ### Added
