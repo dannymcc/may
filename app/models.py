@@ -1115,8 +1115,8 @@ class FuelLog(db.Model):
     sales_tax = db.Column(db.Float)  # sales tax paid, included in total_cost (issue #225)
 
     fuel_type = db.Column(db.String(20), nullable=True)  # overrides vehicle primary; set when vehicle has secondary fuel type
-    # Petrol grade for this fill-up: 'e10' or 'e5' (#268). Only meaningful
-    # when the fill-up's fuel is petrol; consumption ignores it entirely.
+    # Fuel grade for this fill-up: 'e10' or 'e5' for petrol (#268),
+    # 'standard' or 'premium' for diesel (#445). Consumption ignores it.
     fuel_grade = db.Column(db.String(10), nullable=True)
     # Distance run on this fuel since the previous fill-up of the same fuel,
     # in the vehicle's odometer unit. Only bi-fuel vehicles need it (#221).
@@ -1147,8 +1147,13 @@ class FuelLog(db.Model):
 
     @property
     def grade_label(self):
-        """The petrol grade's display label, or None when none is recorded."""
+        """The fuel grade's display label, or None when none is recorded."""
         return dict(FUEL_GRADES).get(self.fuel_grade) if self.fuel_grade else None
+
+    @property
+    def grade_short_label(self):
+        """A compact grade name for lists ('E5', 'Premium'), or None."""
+        return FUEL_GRADE_SHORT_LABELS.get(self.fuel_grade) if self.fuel_grade else None
 
     @property
     def price_fuel_type(self):
@@ -1610,10 +1615,34 @@ def _propulsion_fuel_type(fuel_type):
 
 #: Petrol grades a fill-up can record (#268). E10 is the standard 95-octane
 #: grade sold at every UK and European forecourt; E5 is super unleaded.
-FUEL_GRADES = [
+PETROL_GRADES = [
     ('e10', _l('E10 (standard unleaded)')),
     ('e5', _l('E5 (super unleaded)')),
 ]
+
+#: Diesel grades (#445). Codes stay short: fuel_logs.fuel_grade is 10 wide.
+DIESEL_GRADES = [
+    ('standard', _l('Standard diesel')),
+    ('premium', _l('Premium diesel')),
+]
+
+#: The grades each fuel can record; a fill-up of any other fuel has none.
+FUEL_GRADES_BY_FUEL = {'petrol': PETROL_GRADES, 'diesel': DIESEL_GRADES}
+
+#: Every grade, for label lookups and API validation.
+FUEL_GRADES = PETROL_GRADES + DIESEL_GRADES
+
+#: Compact grade names for lists, where the fuel is already shown beside it.
+FUEL_GRADE_SHORT_LABELS = {
+    'e10': 'E10', 'e5': 'E5',
+    'standard': _l('Standard'), 'premium': _l('Premium'),
+}
+
+#: Grade -> the station price series it is filed under, when not the base fuel.
+PREMIUM_PRICE_SERIES = {
+    ('petrol', 'e5'): 'petrol_premium',
+    ('diesel', 'premium'): 'diesel_premium',
+}
 
 #: Station price series that are a grade of a fuel rather than a fuel. The UK
 #: feeds write these, and E5 fill-ups are recorded under ``petrol_premium``.
@@ -1624,20 +1653,21 @@ PRICE_SERIES_LABELS = {
 
 
 def clean_fuel_grade(fuel_grade, log_fuel_type, vehicle_fuel_type):
-    """The grade to store: a known grade on a petrol fill-up, otherwise None."""
-    if fuel_grade not in dict(FUEL_GRADES):
-        return None
-    if resolve_price_fuel_type(log_fuel_type, vehicle_fuel_type) != 'petrol':
+    """The grade to store: one of the fill-up's own fuel's grades, otherwise None.
+
+    A grade from another fuel (E5 on a diesel fill-up) or on a fuel with no
+    grades at all (LPG, AdBlue) is dropped rather than stored.
+    """
+    fuel = resolve_price_fuel_type(log_fuel_type, vehicle_fuel_type)
+    if fuel_grade not in dict(FUEL_GRADES_BY_FUEL.get(fuel, [])):
         return None
     return fuel_grade
 
 
 def price_series_fuel_type(log_fuel_type, vehicle_fuel_type, fuel_grade=None):
-    """Like :func:`resolve_price_fuel_type`, with E5 petrol filed as premium."""
+    """Like :func:`resolve_price_fuel_type`, with premium grades in their own series."""
     fuel_type = resolve_price_fuel_type(log_fuel_type, vehicle_fuel_type)
-    if fuel_type == 'petrol' and fuel_grade == 'e5':
-        return 'petrol_premium'
-    return fuel_type
+    return PREMIUM_PRICE_SERIES.get((fuel_type, fuel_grade), fuel_type)
 
 
 def fuel_type_label(fuel_type):

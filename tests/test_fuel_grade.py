@@ -36,6 +36,10 @@ class TestCleanFuelGrade:
         ('e5', 'petrol', 'lpg', 'e5'),
         ('e5', None, 'diesel', None),
         ('e5', 'lpg', 'petrol', None),
+        ('premium', None, 'diesel', 'premium'),
+        ('standard', 'diesel', 'hybrid', 'standard'),
+        ('premium', None, 'petrol', None),
+        ('standard', 'lpg', 'diesel', None),
         ('super', None, 'petrol', None),
         ('', None, 'petrol', None),
         (None, None, 'petrol', None),
@@ -50,12 +54,17 @@ class TestCleanFuelGrade:
 
 
 class TestFuelForm:
-    def test_new_form_offers_grades_defaulting_to_e10(self, auth_client, sample_vehicle):
+    def test_new_form_offers_both_fuels_grades(self, auth_client, sample_vehicle):
         body = auth_client.get('/fuel/new').get_data(as_text=True)
-        assert 'id="fuel-grade-field"' in body
-        assert '<option value="e10" selected>E10 (standard unleaded)</option>' in body
-        assert '<option value="e5" >E5 (super unleaded)</option>' in body
-        assert 'Not recorded' not in body.split('id="fuel-grade-field"')[1].split('</select>')[0]
+        grade_select = body.split('id="fuel-grade-field"')[1].split('</select>')[0]
+        # The first option of each fuel is its standard grade, which the
+        # script selects for a new fill-up of that fuel.
+        assert grade_select.index('value="e10" data-fuel="petrol"') < grade_select.index('value="e5" data-fuel="petrol"')
+        assert grade_select.index('value="standard" data-fuel="diesel"') < grade_select.index('value="premium" data-fuel="diesel"')
+        assert '>E10 (standard unleaded)</option>' in grade_select
+        assert '>Premium diesel</option>' in grade_select
+        assert 'data-label-diesel="Diesel grade"' in body
+        assert 'Not recorded' not in grade_select
 
     def test_e5_fill_up_is_stored_and_priced_as_premium(self, auth_client, sample_vehicle, station):
         resp = auth_client.post('/fuel/new', data=_form(sample_vehicle, fuel_grade='e5',
@@ -85,7 +94,7 @@ class TestFuelForm:
         log = FuelLog.query.one()
         edit = f'/fuel/{log.id}/edit'
         page = auth_client.get(edit).get_data(as_text=True)
-        assert '<option value="e10" selected>' in page
+        assert '<option value="e10" data-fuel="petrol" selected>' in page
         resp = auth_client.post(edit, data=_form(sample_vehicle, fuel_grade='e5',
                                                  station_id=str(station.id)))
         assert resp.status_code == 302
@@ -97,6 +106,62 @@ class TestFuelForm:
         page = auth_client.get(f'/fuel/{sample_fuel_log.id}/edit').get_data(as_text=True)
         grade_select = page.split('id="fuel-grade-field"')[1].split('</select>')[0]
         assert '<option value="" selected>Not recorded</option>' in grade_select
+
+
+class TestDieselGrades:
+    """Standard and premium diesel (#445)."""
+
+    @pytest.fixture
+    def diesel(self, sample_vehicle):
+        sample_vehicle.fuel_type = 'diesel'
+        db.session.commit()
+        return sample_vehicle
+
+    def test_premium_diesel_is_stored_and_priced_as_premium(self, auth_client, diesel, station):
+        resp = auth_client.post('/fuel/new', data=_form(diesel, fuel_grade='premium',
+                                                        station_id=str(station.id)))
+        assert resp.status_code == 302
+        log = FuelLog.query.one()
+        assert log.fuel_grade == 'premium'
+        assert log.effective_fuel_type == 'diesel'
+        assert FuelPriceHistory.query.one().fuel_type == 'diesel_premium'
+        assert 'Diesel · Premium' in auth_client.get('/fuel/').get_data(as_text=True)
+
+    def test_standard_diesel_stays_on_the_diesel_series(self, auth_client, diesel, station):
+        auth_client.post('/fuel/new', data=_form(diesel, fuel_grade='standard', station_id=str(station.id)))
+        assert FuelLog.query.one().fuel_grade == 'standard'
+        assert FuelPriceHistory.query.one().fuel_type == 'diesel'
+
+    def test_a_petrol_grade_is_dropped_on_a_diesel_fill_up(self, auth_client, diesel):
+        auth_client.post('/fuel/new', data=_form(diesel, fuel_grade='e5'))
+        assert FuelLog.query.one().fuel_grade is None
+
+    def test_bi_fuel_switch_to_diesel_drops_a_petrol_grade(self, client, api_headers, sample_vehicle):
+        sample_vehicle.secondary_fuel_type = 'diesel'
+        db.session.commit()
+        body = {'date': '2026-11-01', 'odometer': 15000, 'volume': 40, 'fuel_grade': 'e5'}
+        log_id = client.post(f'/api/v1/vehicles/{sample_vehicle.id}/fuel', json=body,
+                             headers=api_headers).get_json()['id']
+        updated = client.patch(f'/api/v1/fuel/{log_id}', json={'fuel_type': 'diesel'},
+                               headers=api_headers).get_json()
+        assert updated['fuel_grade'] is None
+        updated = client.patch(f'/api/v1/fuel/{log_id}', json={'fuel_grade': 'premium'},
+                               headers=api_headers).get_json()
+        assert updated['fuel_grade'] == 'premium'
+
+    def test_mixing_diesel_grades_keeps_one_figure(self, app, diesel, test_user):
+        for day, odometer, volume, grade in [(1, 10000, 40, 'standard'), (10, 10500, 30, 'premium'),
+                                             (20, 11000, 32, 'standard')]:
+            db.session.add(FuelLog(vehicle_id=diesel.id, user_id=test_user.id,
+                                   date=date(2026, 10, day), odometer=odometer, volume=volume,
+                                   is_full_tank=True, fuel_grade=grade))
+        db.session.commit()
+        assert diesel.get_propulsion_fuel_types() == ['diesel']
+        assert diesel.get_average_consumption('L/100km') == pytest.approx(6.2)
+
+    def test_grade_codes_fit_the_column(self):
+        from app.models import FUEL_GRADES
+        assert max(len(code) for code, _label in FUEL_GRADES) <= FuelLog.fuel_grade.type.length
 
 
 class TestConsumptionIgnoresGrade:
