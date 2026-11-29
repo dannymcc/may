@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Edit fitting') }}{% endblock %}
+
+{% block content %}
+{% set field = 'mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500' %}
+{% set form = request.form if request.method == 'POST' else {} %}
+<div class="max-w-2xl mx-auto">
+    <div class="mb-6">
+        <a href="{{ url_for('tires.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">&larr; {{ _('Back to tires') }}</a>
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{{ _('Edit fitting') }}</h1>
+        <p class="text-gray-500 dark:text-gray-400">{{ fitment.tire_set.name }} &middot; {{ fitment.tire_set.vehicle.name }}</p>
+    </div>
+
+    <form method="POST" class="bg-white dark:bg-gray-800 shadow rounded-lg p-6 space-y-6">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div>
+            <label for="axle" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Axle') }}</label>
+            {% set chosen_axle = form.get('axle', fitment.axle) %}
+            <select name="axle" id="axle" class="{{ field }}">
+                {% for value, label in [('all', _('All axles')), ('front', _('Front axle')), ('rear', _('Rear axle'))] %}
+                <option value="{{ value }}" {% if chosen_axle == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <fieldset class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <legend class="sr-only">{{ _('On') }}</legend>
+            <div>
+                <label for="fitted_date" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Date fitted') }}</label>
+                <input type="text" name="fitted_date" id="fitted_date" data-datepicker required
+                       value="{{ form.get('fitted_date', fitment.fitted_date.isoformat() if fitment.fitted_date else '') }}" class="{{ field }}">
+            </div>
+            <div>
+                <label for="fitted_odometer" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ fitment.tire_set.vehicle.get_reading_label() }} ({{ unit }})</label>
+                <input type="number" step="0.1" min="0" name="fitted_odometer" id="fitted_odometer" required
+                       value="{{ form.get('fitted_odometer', fitment.fitted_odometer) }}" class="{{ field }}">
+            </div>
+        </fieldset>
+
+        {% if is_open %}
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{ _('This set is still fitted. Use Take Off on the tires page to record its removal.') }}</p>
+        {% else %}
+        <fieldset class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <legend class="sr-only">{{ _('Off') }}</legend>
+            <div>
+                <label for="removed_date" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Date taken off') }}</label>
+                <input type="text" name="removed_date" id="removed_date" data-datepicker required
+                       value="{{ form.get('removed_date', fitment.removed_date.isoformat() if fitment.removed_date else '') }}" class="{{ field }}">
+            </div>
+            <div>
+                <label for="removed_odometer" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ fitment.tire_set.vehicle.get_reading_label() }} ({{ unit }})</label>
+                <input type="number" step="0.1" min="0" name="removed_odometer" id="removed_odometer" required
+                       value="{{ form.get('removed_odometer', fitment.removed_odometer) }}" class="{{ field }}">
+            </div>
+        </fieldset>
+        {% endif %}
+
+        <div class="flex justify-end space-x-3">
+            <a href="{{ url_for('tires.index') }}"
+               class="px-4 py-2 border border-gray-300 dark:border-gray-500 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">{{ _('Cancel') }}</a>
+            <button type="submit"
+                    class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">{{ _('Save Changes') }}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

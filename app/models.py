@@ -1514,6 +1514,7 @@ VEHICLE_SPEC_TYPES = [
 EXPENSE_CATEGORIES = [
     ('maintenance', _l('Maintenance')),
     ('repairs', _l('Repairs')),
+    ('tires', _l('Tires')),  # #446
     ('inspection', _l('Inspection')),
     ('insurance', _l('Insurance')),
     ('loan_payment', _l('Loan Payment')),
@@ -1697,7 +1698,7 @@ REMINDER_EXPENSE_CATEGORIES = {
     'insurance': 'insurance',
     'tax': 'tax',
     'registration': 'registration',
-    'tire_change': 'maintenance',
+    'tire_change': 'tires',
     'oil_change': 'maintenance',
 }
 

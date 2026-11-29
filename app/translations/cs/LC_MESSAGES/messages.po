@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: May\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:07+0000\n"
+"POT-Creation-Date: 2026-11-29 16:16+0000\n"
 "PO-Revision-Date: 2026-03-08 17:23+0000\n"
 "Last-Translator: javlk <jv.vlk83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/may/may-0-15-0/cs/>\n"
@@ -64,7 +64,7 @@ msgstr "Motohodiny"
 msgid "Odometer"
 msgstr "Tachometr"
 
-#: app/models.py:413 app/models.py:1549 app/templates/trips/form.html:189
+#: app/models.py:413 app/models.py:1550 app/templates/trips/form.html:189
 msgid "Hours"
 msgstr "Motohodiny"
 
@@ -131,11 +131,11 @@ msgstr "Přední brzdové destičky"
 msgid "Rear Brake Pads"
 msgstr "Zadní brzdové destičky"
 
-#: app/models.py:1509 app/models.py:2412
+#: app/models.py:1509 app/models.py:2413
 msgid "Transmission Fluid"
 msgstr "Převodový olej"
 
-#: app/models.py:1510 app/models.py:1689 app/models.py:1758
+#: app/models.py:1510 app/models.py:1690 app/models.py:1759
 #: app/templates/auth/settings.html:218
 msgid "Custom"
 msgstr "Vlastní"
@@ -150,469 +150,478 @@ msgstr "Údržba"
 msgid "Repairs"
 msgstr "Opravy"
 
-#: app/models.py:1517
+#: app/models.py:1517 app/templates/auth/settings.html:564
+#: app/templates/base.html:372 app/templates/base.html:474
+#: app/templates/tires/index.html:2 app/templates/tires/index.html:7
+msgid "Tires"
+msgstr "Pneumatiky"
+
+#: app/models.py:1518
 msgid "Inspection"
 msgstr "Technická kontrola"
 
-#: app/models.py:1518
+#: app/models.py:1519
 msgid "Insurance"
 msgstr "Pojištění"
 
-#: app/models.py:1519
+#: app/models.py:1520
 msgid "Loan Payment"
 msgstr "Splátka úvěru"
 
-#: app/models.py:1520 app/models.py:1684
+#: app/models.py:1521 app/models.py:1685
 msgid "Road Tax"
 msgstr "Silniční daň"
 
-#: app/models.py:1521
+#: app/models.py:1522
 msgid "Registration"
 msgstr "Registrace"
 
-#: app/models.py:1522
+#: app/models.py:1523
 msgid "Parking"
 msgstr "Parkování"
 
-#: app/models.py:1523
+#: app/models.py:1524
 msgid "Tolls"
 msgstr "Mýtné"
 
-#: app/models.py:1524
+#: app/models.py:1525
 msgid "Cleaning"
 msgstr "Čištění"
 
-#: app/models.py:1525
+#: app/models.py:1526
 msgid "Accessories"
 msgstr "Příslušenství"
 
-#: app/models.py:1526 app/models.py:1543 app/models.py:1572 app/models.py:1722
-#: app/models.py:1732 app/models.py:1770 app/models.py:1778 app/models.py:2418
+#: app/models.py:1527 app/models.py:1544 app/models.py:1573 app/models.py:1723
+#: app/models.py:1733 app/models.py:1771 app/models.py:1779 app/models.py:2419
 msgid "Other"
 msgstr "Ostatní"
 
-#: app/models.py:1531
+#: app/models.py:1532
 msgid "Car"
 msgstr "Auto"
 
-#: app/models.py:1532
+#: app/models.py:1533
 msgid "Van"
 msgstr "Dodávka"
 
-#: app/models.py:1533
+#: app/models.py:1534
 msgid "Motorbike"
 msgstr "Motorka"
 
-#: app/models.py:1534
+#: app/models.py:1535
 msgid "Scooter"
 msgstr "Skútr"
 
-#: app/models.py:1535
+#: app/models.py:1536
 msgid "Truck"
 msgstr "Nákladní vozidlo"
 
-#: app/models.py:1536
+#: app/models.py:1537
 msgid "SUV"
 msgstr "SUV"
 
-#: app/models.py:1537
+#: app/models.py:1538
 msgid "Hatchback"
 msgstr "Hatchback"
 
-#: app/models.py:1538
+#: app/models.py:1539
 msgid "Station Wagon / Estate"
 msgstr "Kombi"
 
-#: app/models.py:1539
+#: app/models.py:1540
 msgid "Pickup / Ute"
 msgstr "Pickup"
 
-#: app/models.py:1540
+#: app/models.py:1541
 msgid "Tractor"
 msgstr "Traktor"
 
-#: app/models.py:1541
+#: app/models.py:1542
 msgid "ATV/UTV"
 msgstr "Čtyřkolka/UTV"
 
-#: app/models.py:1542
+#: app/models.py:1543
 msgid "Boat"
 msgstr "Loď"
 
-#: app/models.py:1548
+#: app/models.py:1549
 msgid "Mileage (km/mi)"
 msgstr "Nájezd (km/mi)"
 
-#: app/models.py:1554 app/templates/auth/settings.html:129
+#: app/models.py:1555 app/templates/auth/settings.html:129
 msgid "Kilometres (km)"
 msgstr "Kilometry (km)"
 
-#: app/models.py:1555 app/templates/auth/settings.html:130
+#: app/models.py:1556 app/templates/auth/settings.html:130
 msgid "Miles (mi)"
 msgstr "Míle (mi)"
 
-#: app/models.py:1560
+#: app/models.py:1561
 msgid "Petrol/Gasoline"
 msgstr "Benzín"
 
-#: app/models.py:1561
+#: app/models.py:1562
 msgid "Diesel"
 msgstr "Nafta"
 
-#: app/models.py:1562
+#: app/models.py:1563
 msgid "Electric"
 msgstr "Elektrické"
 
-#: app/models.py:1563
+#: app/models.py:1564
 msgid "Hybrid"
 msgstr "Hybridní"
 
-#: app/models.py:1564
+#: app/models.py:1565
 msgid "Plug-in Hybrid"
 msgstr "Plug-in hybridní"
 
-#: app/models.py:1565
+#: app/models.py:1566
 msgid "LPG"
 msgstr "LPG"
 
-#: app/models.py:1566
+#: app/models.py:1567
 msgid "CNG"
 msgstr "CNG"
 
-#: app/models.py:1567
+#: app/models.py:1568
 msgid "Hydrogen"
 msgstr "Vodík"
 
-#: app/models.py:1568
+#: app/models.py:1569
 msgid "E85/Flex Fuel"
 msgstr "E85/Flex Fuel"
 
-#: app/models.py:1571
+#: app/models.py:1572
 msgid "AdBlue/DEF"
 msgstr "AdBlue/DEF"
 
-#: app/models.py:1619
+#: app/models.py:1620
 msgid "E10 (standard unleaded)"
 msgstr "E10 (standardní bezolovnatý)"
 
-#: app/models.py:1620 app/models.py:1650
+#: app/models.py:1621 app/models.py:1651
 msgid "E5 (super unleaded)"
 msgstr "E5 (super bezolovnatý)"
 
-#: app/models.py:1625
+#: app/models.py:1626
 msgid "Standard diesel"
 msgstr "Standardní nafta"
 
-#: app/models.py:1626 app/models.py:1651
+#: app/models.py:1627 app/models.py:1652
 msgid "Premium diesel"
 msgstr "Prémiová nafta"
 
-#: app/models.py:1638
+#: app/models.py:1639
 msgid "Standard"
 msgstr "Standardní"
 
-#: app/models.py:1638
+#: app/models.py:1639
 msgid "Premium"
 msgstr "Prémiová"
 
-#: app/models.py:1681
+#: app/models.py:1682
 msgid "MOT/Inspection"
 msgstr "STK/Technická kontrola"
 
-#: app/models.py:1682
+#: app/models.py:1683
 msgid "Service Due"
 msgstr "Servis je splatný"
 
-#: app/models.py:1683
+#: app/models.py:1684
 msgid "Insurance Renewal"
 msgstr "Obnovení pojištění"
 
-#: app/models.py:1685
+#: app/models.py:1686
 msgid "Registration Renewal"
 msgstr "Obnovení registrace"
 
-#: app/models.py:1686
+#: app/models.py:1687
 msgid "Warranty Expiry"
 msgstr "Konec záruky"
 
-#: app/models.py:1687
+#: app/models.py:1688
 msgid "Tire Change"
 msgstr "Výměna pneumatik"
 
-#: app/models.py:1688 app/models.py:1737
+#: app/models.py:1689 app/models.py:1738
 msgid "Oil Change"
 msgstr "Výměna oleje"
 
-#: app/models.py:1708
+#: app/models.py:1709
 msgid "No Repeat"
 msgstr "Neopakovat"
 
-#: app/models.py:1709
+#: app/models.py:1710
 msgid "Day(s)"
 msgstr "Den(dny)"
 
-#: app/models.py:1710
+#: app/models.py:1711
 msgid "Week(s)"
 msgstr "Týden(týdny)"
 
-#: app/models.py:1711
+#: app/models.py:1712
 msgid "Month(s)"
 msgstr "Měsíc(e)"
 
-#: app/models.py:1712
+#: app/models.py:1713
 msgid "Year(s)"
 msgstr "Rok(y)"
 
-#: app/models.py:1717
+#: app/models.py:1718
 msgid "Business"
 msgstr "Pracovní"
 
-#: app/models.py:1718
+#: app/models.py:1719
 msgid "Personal"
 msgstr "Soukromá"
 
-#: app/models.py:1719
+#: app/models.py:1720
 msgid "Commute"
 msgstr "Dojíždění"
 
-#: app/models.py:1720
+#: app/models.py:1721
 msgid "Medical"
 msgstr "Zdravotní"
 
-#: app/models.py:1721
+#: app/models.py:1722
 msgid "Charity"
 msgstr "Charitativní"
 
-#: app/models.py:1727
+#: app/models.py:1728
 msgid "Home Charging"
 msgstr "Domácí nabíjení"
 
-#: app/models.py:1728
+#: app/models.py:1729
 msgid "Level 1"
 msgstr "Úroveň 1"
 
-#: app/models.py:1729
+#: app/models.py:1730
 msgid "Level 2"
 msgstr "Úroveň 2"
 
-#: app/models.py:1730
+#: app/models.py:1731
 msgid "DC Fast Charge"
 msgstr "Rychlonabíjení DC"
 
-#: app/models.py:1731
+#: app/models.py:1732
 msgid "Tesla Supercharger"
 msgstr "Tesla Supercharger"
 
-#: app/models.py:1738 app/models.py:2404
+#: app/models.py:1739 app/models.py:2405
 msgid "Oil Filter"
 msgstr "Olejový filtr"
 
-#: app/models.py:1739 app/models.py:2405
+#: app/models.py:1740 app/models.py:2406
 msgid "Air Filter"
 msgstr "Vzduchový filtr"
 
-#: app/models.py:1740
+#: app/models.py:1741
 msgid "Cabin/Pollen Filter"
 msgstr "Kabinový/pylový filtr"
 
-#: app/models.py:1741
+#: app/models.py:1742
 msgid "Air-conditioning service"
 msgstr "Servis klimatizace"
 
-#: app/models.py:1742 app/models.py:2406
+#: app/models.py:1743 app/models.py:2407
 msgid "Fuel Filter"
 msgstr "Palivový filtr"
 
-#: app/models.py:1743
+#: app/models.py:1744
 msgid "Spark Plugs"
 msgstr "Zapalovací svíčky"
 
-#: app/models.py:1744
+#: app/models.py:1745
 msgid "Brake Pads"
 msgstr "Brzdové destičky"
 
-#: app/models.py:1745 app/models.py:2410
+#: app/models.py:1746 app/models.py:2411
 msgid "Brake Fluid"
 msgstr "Brzdová kapalina"
 
-#: app/models.py:1746
+#: app/models.py:1747
 msgid "Brake Rotors/Discs"
 msgstr "Brzdové kotouče"
 
-#: app/models.py:1747
+#: app/models.py:1748
 msgid "Brake Drums"
 msgstr "Brzdové bubny"
 
-#: app/models.py:1748
+#: app/models.py:1749
 msgid "Brake Shoes"
 msgstr "Brzdové čelisti"
 
-#: app/models.py:1749
+#: app/models.py:1750
 msgid "Coolant Flush"
 msgstr "Výměna chladicí kapaliny"
 
-#: app/models.py:1750
+#: app/models.py:1751
 msgid "Transmission Service"
 msgstr "Servis převodovky"
 
-#: app/models.py:1751
+#: app/models.py:1752
 msgid "Timing Belt"
 msgstr "Rozvodový řemen"
 
-#: app/models.py:1752
+#: app/models.py:1753
 msgid "Serpentine Belt"
 msgstr "Klínový žebrový řemen"
 
-#: app/models.py:1753
+#: app/models.py:1754
 msgid "Tire Rotation"
 msgstr "Rotace pneumatik"
 
-#: app/models.py:1754
+#: app/models.py:1755
 msgid "Wheel Alignment"
 msgstr "Geometrie kol"
 
-#: app/models.py:1755
+#: app/models.py:1756
 msgid "Battery Check/Replace"
 msgstr "Kontrola/výměna baterie"
 
-#: app/models.py:1756
+#: app/models.py:1757
 msgid "Wiper Blades"
 msgstr "Stěrače"
 
-#: app/models.py:1757
+#: app/models.py:1758
 msgid "Full Service"
 msgstr "Kompletní servis"
 
-#: app/models.py:1763
+#: app/models.py:1764
 msgid "Insurance Policy"
 msgstr "Pojistná smlouva"
 
-#: app/models.py:1764
+#: app/models.py:1765
 msgid "Registration/V5C"
 msgstr "Osvědčení o registraci"
 
-#: app/models.py:1765
+#: app/models.py:1766
 msgid "MOT Certificate"
 msgstr "Osvědčení o STK"
 
-#: app/models.py:1766
+#: app/models.py:1767
 msgid "Service Record"
 msgstr "Servisní záznam"
 
-#: app/models.py:1767
+#: app/models.py:1768
 msgid "Purchase Invoice"
 msgstr "Faktura o koupi"
 
-#: app/models.py:1768
+#: app/models.py:1769
 msgid "Warranty Document"
 msgstr "Záruční list"
 
-#: app/models.py:1769
+#: app/models.py:1770
 msgid "Owner's Manual"
 msgstr "Uživatelská příručka"
 
-#: app/models.py:1775
+#: app/models.py:1776
 msgid "Summer"
 msgstr "Letní"
 
-#: app/models.py:1776
+#: app/models.py:1777
 msgid "Winter"
 msgstr "Zimní"
 
-#: app/models.py:1777
+#: app/models.py:1778
 msgid "All Season"
 msgstr "Celoroční"
 
-#: app/models.py:2403
+#: app/models.py:2404
 msgid "Engine Oil"
 msgstr "Motorový olej"
 
-#: app/models.py:2407
+#: app/models.py:2408
 msgid "Cabin Filter"
 msgstr "Kabinový filtr"
 
-#: app/models.py:2408
+#: app/models.py:2409
 msgid "Spark Plug"
 msgstr "Zapalovací svíčka"
 
-#: app/models.py:2409
+#: app/models.py:2410
 msgid "Brake Pad"
 msgstr "Brzdová destička"
 
-#: app/models.py:2411
+#: app/models.py:2412
 msgid "Coolant"
 msgstr "Chladicí kapalina"
 
-#: app/models.py:2413
+#: app/models.py:2414
 msgid "Battery"
 msgstr "Baterie"
 
-#: app/models.py:2414 app/templates/tires/_tread_form.html:72
+#: app/models.py:2415 app/templates/tires/_tread_form.html:72
 #: app/templates/tires/tread.html:15
 msgid "Tire"
 msgstr "Pneumatika"
 
-#: app/models.py:2415
+#: app/models.py:2416
 msgid "Belt"
 msgstr "Řemen"
 
-#: app/models.py:2416
+#: app/models.py:2417
 msgid "Wiper Blade"
 msgstr "Stěrač"
 
-#: app/models.py:2417
+#: app/models.py:2418
 msgid "Light Bulb"
 msgstr "Žárovka"
 
-#: app/models.py:2704 app/templates/tires/index.html:113
+#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/templates/tires/index.html:113
 msgid "All axles"
 msgstr "Všechny nápravy"
 
-#: app/models.py:2704 app/templates/tires/index.html:114
+#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/templates/tires/index.html:114
 msgid "Front axle"
 msgstr "Přední náprava"
 
-#: app/models.py:2704 app/templates/tires/index.html:115
+#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/templates/tires/index.html:115
 msgid "Rear axle"
 msgstr "Zadní náprava"
 
-#: app/models.py:2733 app/templates/fuel/form.html:151
+#: app/models.py:2734 app/templates/fuel/form.html:151
 msgid "Not recorded"
 msgstr "Nezaznamenáno"
 
-#: app/models.py:2734
+#: app/models.py:2735
 msgid "Front left"
 msgstr "Přední levá"
 
-#: app/models.py:2734
+#: app/models.py:2735
 msgid "Front right"
 msgstr "Přední pravá"
 
-#: app/models.py:2735
+#: app/models.py:2736
 msgid "Rear left"
 msgstr "Zadní levá"
 
-#: app/models.py:2735
+#: app/models.py:2736
 msgid "Rear right"
 msgstr "Zadní pravá"
 
-#: app/models.py:2736
+#: app/models.py:2737
 msgid "Front"
 msgstr "Přední"
 
-#: app/models.py:2736
+#: app/models.py:2737
 msgid "Rear"
 msgstr "Zadní"
 
-#: app/models.py:2736
+#: app/models.py:2737
 msgid "Spare"
 msgstr "Rezerva"
 
-#: app/models.py:2763
+#: app/models.py:2764
 msgid "Replacement threshold reached"
 msgstr "Dosažen práh výměny"
 
-#: app/models.py:2765
+#: app/models.py:2766
 msgid "Warning threshold reached"
 msgstr "Dosažen varovný práh"
 
@@ -641,11 +650,11 @@ msgstr "Nejprve prosím přidejte vozidlo"
 #: app/routes/reminders.py:72 app/routes/reminders.py:127
 #: app/routes/reminders.py:214 app/routes/reminders.py:237
 #: app/routes/reminders.py:256 app/routes/tires.py:316 app/routes/tires.py:363
-#: app/routes/tires.py:408 app/routes/tires.py:467 app/routes/tires.py:499
-#: app/routes/tires.py:514 app/routes/tires.py:531 app/routes/tires.py:592
-#: app/routes/trips.py:84 app/routes/trips.py:157 app/routes/trips.py:201
-#: app/routes/trips.py:234 app/routes/trips.py:266 app/routes/trips.py:277
-#: app/routes/trips.py:306 app/routes/vehicles.py:187
+#: app/routes/tires.py:408 app/routes/tires.py:467 app/routes/tires.py:509
+#: app/routes/tires.py:566 app/routes/tires.py:581 app/routes/tires.py:598
+#: app/routes/tires.py:659 app/routes/trips.py:84 app/routes/trips.py:157
+#: app/routes/trips.py:201 app/routes/trips.py:234 app/routes/trips.py:266
+#: app/routes/trips.py:277 app/routes/trips.py:306 app/routes/vehicles.py:187
 #: app/routes/vehicles.py:293 app/routes/vehicles.py:394
 #: app/routes/vehicles.py:420 app/routes/vehicles.py:471
 #: app/routes/vehicles.py:476 app/routes/vehicles.py:508
@@ -1261,7 +1270,7 @@ msgstr "Tato sada pneumatik už je na vozidle"
 msgid "That tire set is retired. Reinstate it before fitting it again."
 msgstr "Tato sada pneumatik je vyřazená. Před opětovným nasazením ji obnovte."
 
-#: app/routes/tires.py:424
+#: app/routes/tires.py:424 app/routes/tires.py:525
 msgid "Invalid axle"
 msgstr "Neplatná náprava"
 
@@ -1284,21 +1293,38 @@ msgstr "„%(name)s“ nasazena"
 msgid "That tire set is not on the vehicle"
 msgstr "Tato sada pneumatik není na vozidle"
 
-#: app/routes/tires.py:480
+#: app/routes/tires.py:480 app/routes/tires.py:533
 msgid ""
 "The odometer reading cannot be lower than the one the set was fitted at"
 msgstr "Stav tachometru nemůže být nižší než při nasazení sady"
 
-#: app/routes/tires.py:504
+#: app/routes/tires.py:528
+msgid "Enter the date and reading the set was fitted at."
+msgstr "Zadejte datum a stav při nasazení."
+
+#: app/routes/tires.py:531
+msgid "Enter the date and reading the set was taken off at."
+msgstr "Zadejte datum a stav při sundání."
+
+#: app/routes/tires.py:539
+msgid "Another tire set is still fitted to that axle. Take it off first."
+msgstr ""
+"Na této nápravě je stále nasazena jiná sada pneumatik. Nejprve ji sundejte."
+
+#: app/routes/tires.py:551
+msgid "Fitting record updated"
+msgstr "Záznam o nasazení aktualizován"
+
+#: app/routes/tires.py:571
 msgid "Fitting record deleted"
 msgstr "Záznam o nasazení smazán"
 
-#: app/routes/tires.py:521
+#: app/routes/tires.py:588
 #, python-format
 msgid "Tire set \"%(name)s\" deleted"
 msgstr "Sada pneumatik „%(name)s“ smazána"
 
-#: app/routes/tires.py:579
+#: app/routes/tires.py:646
 msgid "Invalid tread measurement. Check the tire, date, depth and reading."
 msgstr ""
 "Neplatné měření. Zkontrolujte pneumatiku, datum, hloubku a stav počítadla."
@@ -1513,12 +1539,6 @@ msgstr "Nabíjení elektromobilů"
 #: app/templates/dashboard.html:181 app/templates/vehicles/view.html:153
 msgid "Mileage Allowance"
 msgstr "Náhrada za nájezd"
-
-#: app/templates/auth/settings.html:564 app/templates/base.html:372
-#: app/templates/base.html:474 app/templates/tires/index.html:2
-#: app/templates/tires/index.html:7
-msgid "Tires"
-msgstr "Pneumatiky"
 
 #: app/templates/auth/settings.html:470 app/templates/auth/settings.html:569
 #: app/templates/base.html:375 app/templates/base.html:477
@@ -1751,7 +1771,8 @@ msgstr "např. návštěvy klientů v červnu"
 #: app/templates/maintenance/form.html:177
 #: app/templates/maintenance/index.html:163 app/templates/notes/form.html:72
 #: app/templates/recurring/form.html:144 app/templates/reminders/form.html:126
-#: app/templates/stations/form.html:101 app/templates/tires/form.html:109
+#: app/templates/stations/form.html:101
+#: app/templates/tires/fitment_form.html:60 app/templates/tires/form.html:109
 #: app/templates/trips/form.html:152 app/templates/trips/template_form.html:86
 #: app/templates/vehicles/form.html:331
 #: app/templates/vehicles/part_form.html:98
@@ -1763,7 +1784,8 @@ msgstr "Zrušit"
 #: app/templates/documents/form.html:126 app/templates/expenses/form.html:149
 #: app/templates/fuel/form.html:227 app/templates/maintenance/form.html:181
 #: app/templates/notes/form.html:76 app/templates/recurring/form.html:148
-#: app/templates/stations/form.html:105 app/templates/tires/form.html:113
+#: app/templates/stations/form.html:105
+#: app/templates/tires/fitment_form.html:62 app/templates/tires/form.html:113
 #: app/templates/trips/form.html:156 app/templates/trips/template_form.html:90
 #: app/templates/vehicles/form.html:335
 #: app/templates/vehicles/part_form.html:102
@@ -1788,8 +1810,8 @@ msgstr "Akce"
 #: app/templates/fuel/index.html:174 app/templates/maintenance/index.html:86
 #: app/templates/notes/index.html:55 app/templates/stations/index.html:80
 #: app/templates/tires/_tread_history.html:26
-#: app/templates/tires/index.html:175 app/templates/vehicles/view.html:77
-#: app/templates/vehicles/view.html:602
+#: app/templates/tires/index.html:158 app/templates/tires/index.html:176
+#: app/templates/vehicles/view.html:77 app/templates/vehicles/view.html:602
 msgid "Edit"
 msgstr "Upravit"
 
@@ -1803,7 +1825,7 @@ msgstr "Smazat tento záznam o náhradě?"
 #: app/templates/notes/index.html:61 app/templates/recurring/form.html:136
 #: app/templates/stations/form.html:93
 #: app/templates/tires/_tread_history.html:29
-#: app/templates/tires/index.html:161 app/templates/tires/index.html:179
+#: app/templates/tires/index.html:162 app/templates/tires/index.html:180
 #: app/templates/vehicles/view.html:346
 msgid "Delete"
 msgstr "Vymazat"
@@ -4700,6 +4722,43 @@ msgstr "Smazat toto měření?"
 msgid "No tread measurements yet."
 msgstr "Zatím nejsou žádná měření hloubky dezénu."
 
+#: app/templates/tires/fitment_form.html:2
+#: app/templates/tires/fitment_form.html:10
+msgid "Edit fitting"
+msgstr "Upravit nasazení"
+
+#: app/templates/tires/fitment_form.html:9 app/templates/tires/form.html:8
+msgid "Back to tires"
+msgstr "Zpět na pneumatiky"
+
+#: app/templates/tires/fitment_form.html:17 app/templates/tires/index.html:111
+msgid "Axle"
+msgstr "Náprava"
+
+#: app/templates/tires/fitment_form.html:27 app/templates/tires/index.html:142
+msgid "On"
+msgstr "Nasazení"
+
+#: app/templates/tires/fitment_form.html:29
+msgid "Date fitted"
+msgstr "Datum nasazení"
+
+#: app/templates/tires/fitment_form.html:41
+msgid ""
+"This set is still fitted. Use Take Off on the tires page to record its "
+"removal."
+msgstr ""
+"Tato sada je stále nasazena. Sundání zaznamenejte tlačítkem Sundat na "
+"stránce pneumatik."
+
+#: app/templates/tires/fitment_form.html:44 app/templates/tires/index.html:143
+msgid "Off"
+msgstr "Sundání"
+
+#: app/templates/tires/fitment_form.html:46
+msgid "Date taken off"
+msgstr "Datum sundání"
+
 #: app/templates/tires/form.html:2 app/templates/tires/form.html:9
 #: app/templates/tires/tread.html:9
 msgid "Edit Tire Set"
@@ -4707,13 +4766,9 @@ msgstr "Upravit sadu pneumatik"
 
 #: app/templates/tires/form.html:2 app/templates/tires/form.html:9
 #: app/templates/tires/form.html:113 app/templates/tires/index.html:16
-#: app/templates/tires/index.html:200
+#: app/templates/tires/index.html:201
 msgid "Add Tire Set"
 msgstr "Přidat sadu pneumatik"
-
-#: app/templates/tires/form.html:8
-msgid "Back to tires"
-msgstr "Zpět na pneumatiky"
 
 #: app/templates/tires/form.html:42
 msgid "e.g., Michelin Alpin 6"
@@ -4795,10 +4850,6 @@ msgstr "Není na vozidle"
 msgid "Take Off"
 msgstr "Sundat"
 
-#: app/templates/tires/index.html:111
-msgid "Axle"
-msgstr "Náprava"
-
 #: app/templates/tires/index.html:128
 msgid "Put On"
 msgstr "Nasadit"
@@ -4807,31 +4858,23 @@ msgstr "Nasadit"
 msgid "Fitting history"
 msgstr "Historie nasazení"
 
-#: app/templates/tires/index.html:142
-msgid "On"
-msgstr "Nasazení"
-
-#: app/templates/tires/index.html:143
-msgid "Off"
-msgstr "Sundání"
-
 #: app/templates/tires/index.html:153
 msgid "Still on"
 msgstr "Stále nasazená"
 
-#: app/templates/tires/index.html:159
+#: app/templates/tires/index.html:160
 msgid "Delete this fitting record?"
 msgstr "Smazat tento záznam o nasazení?"
 
-#: app/templates/tires/index.html:177
+#: app/templates/tires/index.html:178
 msgid "Delete this tire set and its fitting history?"
 msgstr "Smazat tuto sadu pneumatik i její historii nasazení?"
 
-#: app/templates/tires/index.html:191
+#: app/templates/tires/index.html:192
 msgid "No tire sets"
 msgstr "Žádné sady pneumatik"
 
-#: app/templates/tires/index.html:192
+#: app/templates/tires/index.html:193
 msgid "Add a set of tires to track when it goes on and off the vehicle."
 msgstr ""
 "Přidejte sadu pneumatik, abyste měli přehled, kdy je na vozidle a kdy ne."
