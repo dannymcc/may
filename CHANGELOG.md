@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.47.1] - 2026-11-29
+
+### Added
+
+- Diesel fill-ups can record their grade: **Standard** or **Premium**,
+  alongside the E10 and E5 petrol grades. The fuel form offers only the grades
+  for the fill-up's fuel, labelled "Diesel grade" for diesel, and defaults to
+  the standard grade. ([#445](https://github.com/dannymcc/may/issues/445))
+- Premium diesel prices are filed under the station's premium diesel price
+  series, the same one the UK price feeds use, so they no longer mix with
+  standard prices. Consumption counts both grades as diesel.
+
+### Changed
+
+- The fill-up list shows compact grade names, such as "Diesel · Premium".
+- New interface text is translated in all 19 locales.
+
 ## [0.47.0] - 2026-11-28
 
 ### Added

@@ -141,15 +141,18 @@
                     </select>
                 </div>
 
-                {# Petrol grade (#268): shown only when this fill-up's fuel is petrol. #}
-                {% set chosen_grade = log.fuel_grade if log else 'e10' %}
+                {# Fuel grade: E10/E5 for petrol (#268), standard/premium for diesel (#445).
+                   Every option is rendered; the script shows the fill-up's fuel's own. #}
                 <div id="fuel-grade-field" class="hidden">
-                    <label for="fuel_grade" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Petrol grade') }}</label>
-                    <select name="fuel_grade" id="fuel_grade"
+                    <label for="fuel_grade" id="fuel-grade-label" class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+                           data-label-petrol="{{ _('Petrol grade') }}" data-label-diesel="{{ _('Diesel grade') }}">{{ _('Petrol grade') }}</label>
+                    <select name="fuel_grade" id="fuel_grade" data-editing="{{ 'true' if log else 'false' }}"
                             class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
-                        {% if log %}<option value="" {% if not chosen_grade %}selected{% endif %}>{{ _('Not recorded') }}</option>{% endif %}
-                        {% for value, label in fuel_grades %}
-                        <option value="{{ value }}" {% if chosen_grade == value %}selected{% endif %}>{{ label }}</option>
+                        {% if log %}<option value="" {% if not log.fuel_grade %}selected{% endif %}>{{ _('Not recorded') }}</option>{% endif %}
+                        {% for fuel, grades in fuel_grades_by_fuel.items() %}
+                        {% for value, label in grades %}
+                        <option value="{{ value }}" data-fuel="{{ fuel }}" {% if log and log.fuel_grade == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
                         {% endfor %}
                     </select>
                 </div>
@@ -331,20 +334,41 @@ function updateFuelTypeSelector(selectedOption) {
     updateFuelGradeField(primaryFuel);
 }
 
-// The petrol grade only applies when this fill-up's fuel is petrol (#268):
-// the chosen fuel type if the vehicle offers one, otherwise the vehicle's own,
-// with hybrids resolving to petrol as they do on the server.
+// The grade applies only to a fuel that has grades: petrol (#268) and diesel
+// (#445). The fuel is the chosen fuel type if the vehicle offers one,
+// otherwise the vehicle's own, with hybrids resolving to petrol as they do
+// on the server. Only that fuel's grades are offered.
 function updateFuelGradeField(primaryFuel) {
     const gradeField = document.getElementById('fuel-grade-field');
     const gradeSelect = document.getElementById('fuel_grade');
+    const gradeLabel = document.getElementById('fuel-grade-label');
     const fuelTypeField = document.getElementById('fuel-type-field');
     const fuelTypeSelect = document.getElementById('fuel_type');
     const resolvesTo = {'hybrid': 'petrol', 'plugin_hybrid': 'petrol'};
     let fuel = fuelTypeField.classList.contains('hidden') ? primaryFuel : fuelTypeSelect.value;
     fuel = resolvesTo[fuel] || fuel || 'petrol';
-    const isPetrol = fuel === 'petrol';
-    gradeField.classList.toggle('hidden', !isPetrol);
-    gradeSelect.disabled = !isPetrol;
+
+    const options = Array.from(gradeSelect.options);
+    const ownGrades = options.filter(opt => opt.dataset.fuel === fuel);
+    const hasGrades = ownGrades.length > 0;
+    gradeField.classList.toggle('hidden', !hasGrades);
+    gradeSelect.disabled = !hasGrades;
+    if (!hasGrades) return;
+
+    gradeLabel.textContent = gradeLabel.dataset['label' + fuel.charAt(0).toUpperCase() + fuel.slice(1)];
+    options.forEach(function(opt) {
+        // "Not recorded" (no data-fuel) stays available when editing.
+        const other = opt.dataset.fuel && opt.dataset.fuel !== fuel;
+        opt.hidden = other;
+        opt.disabled = other;
+    });
+    const current = gradeSelect.selectedOptions[0];
+    const editing = gradeSelect.dataset.editing === 'true';
+    if (!current || current.disabled || (!current.value && !editing)) {
+        // A new fill-up starts on the fuel's standard grade; an edited one
+        // whose grade belonged to the other fuel falls back to "Not recorded".
+        gradeSelect.value = editing ? '' : ownGrades[0].value;
+    }
 }
 
 function calculateFuelAmounts() {

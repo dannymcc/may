@@ -7,7 +7,7 @@ from werkzeug.utils import secure_filename
 from app import db
 from app.utils import parse_decimal
 from app.models import (
-    Vehicle, FuelLog, Attachment, FuelStation, FuelPriceHistory, FUEL_TYPES, FUEL_GRADES,
+    Vehicle, FuelLog, Attachment, FuelStation, FuelPriceHistory, FUEL_TYPES, FUEL_GRADES_BY_FUEL,
     clean_fuel_grade,
 )
 from app.security import (
@@ -232,7 +232,7 @@ def new():
                            log=None,
                            vehicles=vehicles,
                            stations=stations,
-                           fuel_types=FUEL_TYPES, fuel_grades=FUEL_GRADES,
+                           fuel_types=FUEL_TYPES, fuel_grades_by_fuel=FUEL_GRADES_BY_FUEL,
                            selected_vehicle_id=selected_vehicle_id)
 
 
@@ -398,7 +398,7 @@ def edit(log_id):
                            log=log,
                            vehicles=vehicles,
                            stations=stations,
-                           fuel_types=FUEL_TYPES, fuel_grades=FUEL_GRADES,
+                           fuel_types=FUEL_TYPES, fuel_grades_by_fuel=FUEL_GRADES_BY_FUEL,
                            selected_vehicle_id=log.vehicle_id)
 
 

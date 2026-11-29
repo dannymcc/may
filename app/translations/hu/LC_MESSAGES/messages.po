@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 11:18+0000\n"
+"POT-Creation-Date: 2026-11-29 15:07+0000\n"
 "PO-Revision-Date: 2026-08-12 17:06+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -65,7 +65,7 @@ msgstr "Motoróra"
 msgid "Odometer"
 msgstr "Kilométeróra"
 
-#: app/models.py:413 app/models.py:1544 app/templates/trips/form.html:189
+#: app/models.py:413 app/models.py:1549 app/templates/trips/form.html:189
 msgid "Hours"
 msgstr "Óra"
 
@@ -76,532 +76,544 @@ msgstr "Óra"
 msgid "Distance"
 msgstr "Távolság"
 
-#: app/models.py:1490
+#: app/models.py:1495
 msgid "Front Tire Size"
 msgstr "Első gumiabroncs méret"
 
-#: app/models.py:1491
+#: app/models.py:1496
 msgid "Rear Tire Size"
 msgstr "Hátsó gumiabroncs méret"
 
-#: app/models.py:1492
+#: app/models.py:1497
 msgid "Wheel Size"
 msgstr "Kerékméret"
 
-#: app/models.py:1493
+#: app/models.py:1498
 msgid "Engine Oil Type"
 msgstr "Motorolaj típus"
 
-#: app/models.py:1494
+#: app/models.py:1499
 msgid "Oil Capacity"
 msgstr "Olaj mennyiség"
 
-#: app/models.py:1495
+#: app/models.py:1500
 msgid "Coolant Type"
 msgstr "Hűtőfolyadék típus"
 
-#: app/models.py:1496
+#: app/models.py:1501
 msgid "Front Wiper Size"
 msgstr "Első ablaktörlő méret"
 
-#: app/models.py:1497
+#: app/models.py:1502
 msgid "Rear Wiper Size"
 msgstr "Hátsó ablaktörlő méret"
 
-#: app/models.py:1498
+#: app/models.py:1503
 msgid "Battery Type"
 msgstr "Akkumulátor típus"
 
-#: app/models.py:1499
+#: app/models.py:1504
 msgid "Spark Plug Type"
 msgstr "Gyújtógyertya típus"
 
-#: app/models.py:1500
+#: app/models.py:1505
 msgid "Air Filter Part #"
 msgstr "Levegőszűrő #"
 
-#: app/models.py:1501
+#: app/models.py:1506
 msgid "Cabin Filter Part #"
 msgstr "Pollenszűrő #"
 
-#: app/models.py:1502
+#: app/models.py:1507
 msgid "Front Brake Pads"
 msgstr "Első fékbetét"
 
-#: app/models.py:1503
+#: app/models.py:1508
 msgid "Rear Brake Pads"
 msgstr "Hátsó fékbetét"
 
-#: app/models.py:1504 app/models.py:2382
+#: app/models.py:1509 app/models.py:2412
 msgid "Transmission Fluid"
 msgstr "Váltóolaj"
 
-#: app/models.py:1505 app/models.py:1659 app/models.py:1728
+#: app/models.py:1510 app/models.py:1689 app/models.py:1758
 #: app/templates/auth/settings.html:218
 msgid "Custom"
 msgstr "Egyéni"
 
-#: app/models.py:1510 app/routes/maintenance.py:54
+#: app/models.py:1515 app/routes/maintenance.py:54
 #: app/templates/auth/settings.html:463 app/templates/auth/settings.html:529
 #: app/templates/base.html:354 app/templates/base.html:459
 msgid "Maintenance"
 msgstr "Karbantartás"
 
-#: app/models.py:1511
+#: app/models.py:1516
 msgid "Repairs"
 msgstr "Javítások"
 
-#: app/models.py:1512
+#: app/models.py:1517
 msgid "Inspection"
 msgstr "Ellenőrzés"
 
-#: app/models.py:1513
+#: app/models.py:1518
 msgid "Insurance"
 msgstr "Biztosítás"
 
-#: app/models.py:1514
+#: app/models.py:1519
 msgid "Loan Payment"
 msgstr "Hiteltörlesztés"
 
-#: app/models.py:1515 app/models.py:1654
+#: app/models.py:1520 app/models.py:1684
 msgid "Road Tax"
 msgstr "Adó"
 
-#: app/models.py:1516
+#: app/models.py:1521
 msgid "Registration"
 msgstr "Regisztráció"
 
-#: app/models.py:1517
+#: app/models.py:1522
 msgid "Parking"
 msgstr "Parkolás"
 
-#: app/models.py:1518
+#: app/models.py:1523
 msgid "Tolls"
 msgstr "Útdíjak"
 
-#: app/models.py:1519
+#: app/models.py:1524
 msgid "Cleaning"
 msgstr "Tisztítás"
 
-#: app/models.py:1520
+#: app/models.py:1525
 msgid "Accessories"
 msgstr "Kiegészítők"
 
-#: app/models.py:1521 app/models.py:1538 app/models.py:1567 app/models.py:1692
-#: app/models.py:1702 app/models.py:1740 app/models.py:1748 app/models.py:2388
+#: app/models.py:1526 app/models.py:1543 app/models.py:1572 app/models.py:1722
+#: app/models.py:1732 app/models.py:1770 app/models.py:1778 app/models.py:2418
 msgid "Other"
 msgstr "Egyéb"
 
-#: app/models.py:1526
+#: app/models.py:1531
 msgid "Car"
 msgstr "Személygépkocsi"
 
-#: app/models.py:1527
+#: app/models.py:1532
 msgid "Van"
 msgstr "Furgon"
 
-#: app/models.py:1528
+#: app/models.py:1533
 msgid "Motorbike"
 msgstr "Motorkerékpár"
 
-#: app/models.py:1529
+#: app/models.py:1534
 msgid "Scooter"
 msgstr "Roller"
 
-#: app/models.py:1530
+#: app/models.py:1535
 msgid "Truck"
 msgstr "Kamion"
 
-#: app/models.py:1531
+#: app/models.py:1536
 msgid "SUV"
 msgstr "SUV"
 
-#: app/models.py:1532
+#: app/models.py:1537
 msgid "Hatchback"
 msgstr "Ferdehátú"
 
-#: app/models.py:1533
+#: app/models.py:1538
 msgid "Station Wagon / Estate"
 msgstr "Kombi"
 
-#: app/models.py:1534
+#: app/models.py:1539
 msgid "Pickup / Ute"
 msgstr "Pickup"
 
-#: app/models.py:1535
+#: app/models.py:1540
 msgid "Tractor"
 msgstr "Traktor"
 
-#: app/models.py:1536
+#: app/models.py:1541
 msgid "ATV/UTV"
 msgstr "ATV/UTV"
 
-#: app/models.py:1537
+#: app/models.py:1542
 msgid "Boat"
 msgstr "Hajó"
 
-#: app/models.py:1543
+#: app/models.py:1548
 msgid "Mileage (km/mi)"
 msgstr "Futásteljesítmény (km/mi)"
 
-#: app/models.py:1549 app/templates/auth/settings.html:129
+#: app/models.py:1554 app/templates/auth/settings.html:129
 msgid "Kilometres (km)"
 msgstr "Kilométer (km)"
 
-#: app/models.py:1550 app/templates/auth/settings.html:130
+#: app/models.py:1555 app/templates/auth/settings.html:130
 msgid "Miles (mi)"
 msgstr "Mérföld (mi)"
 
-#: app/models.py:1555
+#: app/models.py:1560
 msgid "Petrol/Gasoline"
 msgstr "Benzin"
 
-#: app/models.py:1556
+#: app/models.py:1561
 msgid "Diesel"
 msgstr "Gázolaj"
 
-#: app/models.py:1557
+#: app/models.py:1562
 msgid "Electric"
 msgstr "Elektromos"
 
-#: app/models.py:1558
+#: app/models.py:1563
 msgid "Hybrid"
 msgstr "Hibrid"
 
-#: app/models.py:1559
+#: app/models.py:1564
 msgid "Plug-in Hybrid"
 msgstr "Plug-in hibrid"
 
-#: app/models.py:1560
+#: app/models.py:1565
 msgid "LPG"
 msgstr "LPG"
 
-#: app/models.py:1561
+#: app/models.py:1566
 msgid "CNG"
 msgstr "CNG"
 
-#: app/models.py:1562
+#: app/models.py:1567
 msgid "Hydrogen"
 msgstr "Hidrogén"
 
-#: app/models.py:1563
+#: app/models.py:1568
 msgid "E85/Flex Fuel"
 msgstr "Bioetanol"
 
-#: app/models.py:1566
+#: app/models.py:1571
 msgid "AdBlue/DEF"
 msgstr "AdBlue/DEF"
 
-#: app/models.py:1614
+#: app/models.py:1619
 msgid "E10 (standard unleaded)"
 msgstr "E10 (normál ólommentes)"
 
-#: app/models.py:1615 app/models.py:1621
+#: app/models.py:1620 app/models.py:1650
 msgid "E5 (super unleaded)"
 msgstr "E5 (prémium ólommentes)"
 
-#: app/models.py:1622
+#: app/models.py:1625
+msgid "Standard diesel"
+msgstr "Normál dízel"
+
+#: app/models.py:1626 app/models.py:1651
 msgid "Premium diesel"
 msgstr "Prémium dízel"
 
-#: app/models.py:1651
+#: app/models.py:1638
+msgid "Standard"
+msgstr "Normál"
+
+#: app/models.py:1638
+msgid "Premium"
+msgstr "Prémium"
+
+#: app/models.py:1681
 msgid "MOT/Inspection"
 msgstr "MOT/Átvizsgálás"
 
-#: app/models.py:1652
+#: app/models.py:1682
 msgid "Service Due"
 msgstr "Következő szerviz"
 
-#: app/models.py:1653
+#: app/models.py:1683
 msgid "Insurance Renewal"
 msgstr "Biztosítás megújítás"
 
-#: app/models.py:1655
+#: app/models.py:1685
 msgid "Registration Renewal"
 msgstr "Regisztráció megújítás"
 
-#: app/models.py:1656
+#: app/models.py:1686
 msgid "Warranty Expiry"
 msgstr "Garancia lejárat"
 
-#: app/models.py:1657
+#: app/models.py:1687
 msgid "Tire Change"
 msgstr "Gumiabroncs csere"
 
-#: app/models.py:1658 app/models.py:1707
+#: app/models.py:1688 app/models.py:1737
 msgid "Oil Change"
 msgstr "Olajcsere"
 
-#: app/models.py:1678
+#: app/models.py:1708
 msgid "No Repeat"
 msgstr "Nincs ismétlés"
 
-#: app/models.py:1679
+#: app/models.py:1709
 msgid "Day(s)"
 msgstr "Nap"
 
-#: app/models.py:1680
+#: app/models.py:1710
 msgid "Week(s)"
 msgstr "Hét"
 
-#: app/models.py:1681
+#: app/models.py:1711
 msgid "Month(s)"
 msgstr "Hónap"
 
-#: app/models.py:1682
+#: app/models.py:1712
 msgid "Year(s)"
 msgstr "Év"
 
-#: app/models.py:1687
+#: app/models.py:1717
 msgid "Business"
 msgstr "Üzleti"
 
-#: app/models.py:1688
+#: app/models.py:1718
 msgid "Personal"
 msgstr "Magán"
 
-#: app/models.py:1689
+#: app/models.py:1719
 msgid "Commute"
 msgstr "Ingázás"
 
-#: app/models.py:1690
+#: app/models.py:1720
 msgid "Medical"
 msgstr "Egészségügyi"
 
-#: app/models.py:1691
+#: app/models.py:1721
 msgid "Charity"
 msgstr "Jótékonyság"
 
-#: app/models.py:1697
+#: app/models.py:1727
 msgid "Home Charging"
 msgstr "Otthoni töltés"
 
-#: app/models.py:1698
+#: app/models.py:1728
 msgid "Level 1"
 msgstr "1-es típus"
 
-#: app/models.py:1699
+#: app/models.py:1729
 msgid "Level 2"
 msgstr "2-es típus"
 
-#: app/models.py:1700
+#: app/models.py:1730
 msgid "DC Fast Charge"
 msgstr "DC gyorstöltő"
 
-#: app/models.py:1701
+#: app/models.py:1731
 msgid "Tesla Supercharger"
 msgstr "Tesla Supercharger"
 
-#: app/models.py:1708 app/models.py:2374
+#: app/models.py:1738 app/models.py:2404
 msgid "Oil Filter"
 msgstr "Olajszűrő"
 
-#: app/models.py:1709 app/models.py:2375
+#: app/models.py:1739 app/models.py:2405
 msgid "Air Filter"
 msgstr "Levegőszűrő"
 
-#: app/models.py:1710
+#: app/models.py:1740
 msgid "Cabin/Pollen Filter"
 msgstr "Pollenszűrő"
 
-#: app/models.py:1711
+#: app/models.py:1741
 msgid "Air-conditioning service"
 msgstr "Klímakarbantartás"
 
-#: app/models.py:1712 app/models.py:2376
+#: app/models.py:1742 app/models.py:2406
 msgid "Fuel Filter"
 msgstr "Üzemanyagszűrő"
 
-#: app/models.py:1713
+#: app/models.py:1743
 msgid "Spark Plugs"
 msgstr "Gyújtógyertya"
 
-#: app/models.py:1714
+#: app/models.py:1744
 msgid "Brake Pads"
 msgstr "Fékbetét"
 
-#: app/models.py:1715 app/models.py:2380
+#: app/models.py:1745 app/models.py:2410
 msgid "Brake Fluid"
 msgstr "Fékfolyadék"
 
-#: app/models.py:1716
+#: app/models.py:1746
 msgid "Brake Rotors/Discs"
 msgstr "Féktárcsák"
 
-#: app/models.py:1717
+#: app/models.py:1747
 msgid "Brake Drums"
 msgstr "Fékdobok"
 
-#: app/models.py:1718
+#: app/models.py:1748
 msgid "Brake Shoes"
 msgstr "Fékpofák"
 
-#: app/models.py:1719
+#: app/models.py:1749
 msgid "Coolant Flush"
 msgstr "Hűtőfolyadék típus"
 
-#: app/models.py:1720
+#: app/models.py:1750
 msgid "Transmission Service"
 msgstr "Váltó karbantartás"
 
-#: app/models.py:1721
+#: app/models.py:1751
 msgid "Timing Belt"
 msgstr "Vezérműszíj"
 
-#: app/models.py:1722
+#: app/models.py:1752
 msgid "Serpentine Belt"
 msgstr "Hosszbordás szíj"
 
-#: app/models.py:1723
+#: app/models.py:1753
 msgid "Tire Rotation"
 msgstr "Forgásirány"
 
-#: app/models.py:1724
+#: app/models.py:1754
 msgid "Wheel Alignment"
 msgstr "Futómű beállítás"
 
-#: app/models.py:1725
+#: app/models.py:1755
 msgid "Battery Check/Replace"
 msgstr "Akkumulátor ellenőrzés/csere"
 
-#: app/models.py:1726
+#: app/models.py:1756
 msgid "Wiper Blades"
 msgstr "Ablaktörlő lapátok"
 
-#: app/models.py:1727
+#: app/models.py:1757
 msgid "Full Service"
 msgstr "Nagy szerviz"
 
-#: app/models.py:1733
+#: app/models.py:1763
 msgid "Insurance Policy"
 msgstr "Biztosítási kötvény"
 
-#: app/models.py:1734
+#: app/models.py:1764
 msgid "Registration/V5C"
 msgstr "Regisztráció/V5C"
 
-#: app/models.py:1735
+#: app/models.py:1765
 msgid "MOT Certificate"
 msgstr "MOT tanúsítvány"
 
-#: app/models.py:1736
+#: app/models.py:1766
 msgid "Service Record"
 msgstr "Szervizbejegyzés"
 
-#: app/models.py:1737
+#: app/models.py:1767
 msgid "Purchase Invoice"
 msgstr "Vásárlás számla"
 
-#: app/models.py:1738
+#: app/models.py:1768
 msgid "Warranty Document"
 msgstr "Jótállási dokumentum"
 
-#: app/models.py:1739
+#: app/models.py:1769
 msgid "Owner's Manual"
 msgstr "Használati kézikönyv"
 
-#: app/models.py:1745
+#: app/models.py:1775
 msgid "Summer"
 msgstr "Nyári"
 
-#: app/models.py:1746
+#: app/models.py:1776
 msgid "Winter"
 msgstr "Téli"
 
-#: app/models.py:1747
+#: app/models.py:1777
 msgid "All Season"
 msgstr "Négyévszakos"
 
-#: app/models.py:2373
+#: app/models.py:2403
 msgid "Engine Oil"
 msgstr "Motorolaj"
 
-#: app/models.py:2377
+#: app/models.py:2407
 msgid "Cabin Filter"
 msgstr "Pollenszűrő"
 
-#: app/models.py:2378
+#: app/models.py:2408
 msgid "Spark Plug"
 msgstr "Gyújtógyertya"
 
-#: app/models.py:2379
+#: app/models.py:2409
 msgid "Brake Pad"
 msgstr "Fékbetét"
 
-#: app/models.py:2381
+#: app/models.py:2411
 msgid "Coolant"
 msgstr "Hűtőfolyadék"
 
-#: app/models.py:2383
+#: app/models.py:2413
 msgid "Battery"
 msgstr "Akkumulátor"
 
-#: app/models.py:2384 app/templates/tires/_tread_form.html:72
+#: app/models.py:2414 app/templates/tires/_tread_form.html:72
 #: app/templates/tires/tread.html:15
 msgid "Tire"
 msgstr "Gumiabroncs"
 
-#: app/models.py:2385
+#: app/models.py:2415
 msgid "Belt"
 msgstr "Szíj"
 
-#: app/models.py:2386
+#: app/models.py:2416
 msgid "Wiper Blade"
 msgstr "Ablaktörlő lapát"
 
-#: app/models.py:2387
+#: app/models.py:2417
 msgid "Light Bulb"
 msgstr "Izzó"
 
-#: app/models.py:2674 app/templates/tires/index.html:113
+#: app/models.py:2704 app/templates/tires/index.html:113
 msgid "All axles"
 msgstr "Minden tengely"
 
-#: app/models.py:2674 app/templates/tires/index.html:114
+#: app/models.py:2704 app/templates/tires/index.html:114
 msgid "Front axle"
 msgstr "Első tengely"
 
-#: app/models.py:2674 app/templates/tires/index.html:115
+#: app/models.py:2704 app/templates/tires/index.html:115
 msgid "Rear axle"
 msgstr "Hátsó tengely"
 
-#: app/models.py:2703 app/templates/fuel/form.html:150
+#: app/models.py:2733 app/templates/fuel/form.html:151
 msgid "Not recorded"
 msgstr "Nincs rögzítve"
 
-#: app/models.py:2704
+#: app/models.py:2734
 msgid "Front left"
 msgstr "Bal első"
 
-#: app/models.py:2704
+#: app/models.py:2734
 msgid "Front right"
 msgstr "Jobb első"
 
-#: app/models.py:2705
+#: app/models.py:2735
 msgid "Rear left"
 msgstr "Bal hátsó"
 
-#: app/models.py:2705
+#: app/models.py:2735
 msgid "Rear right"
 msgstr "Jobb hátsó"
 
-#: app/models.py:2706
+#: app/models.py:2736
 msgid "Front"
 msgstr "Első"
 
-#: app/models.py:2706
+#: app/models.py:2736
 msgid "Rear"
 msgstr "Hátsó"
 
-#: app/models.py:2706
+#: app/models.py:2736
 msgid "Spare"
 msgstr "Pótkerék"
 
-#: app/models.py:2733
+#: app/models.py:2763
 msgid "Replacement threshold reached"
 msgstr "Cserehatár elérve"
 
-#: app/models.py:2735
+#: app/models.py:2765
 msgid "Warning threshold reached"
 msgstr "Figyelmeztetési határ elérve"
 
@@ -1517,7 +1529,7 @@ msgstr "Gumiabroncsok"
 #: app/templates/auth/settings.html:470 app/templates/auth/settings.html:569
 #: app/templates/base.html:375 app/templates/base.html:477
 #: app/templates/charging/form.html:149 app/templates/expenses/form.html:111
-#: app/templates/fuel/form.html:187 app/templates/notes/index.html:2
+#: app/templates/fuel/form.html:190 app/templates/notes/index.html:2
 #: app/templates/notes/index.html:7 app/templates/search/index.html:110
 #: app/templates/stations/form.html:74 app/templates/tires/form.html:87
 #: app/templates/trips/form.html:142 app/templates/trips/template_form.html:76
@@ -1740,7 +1752,7 @@ msgstr "pl. júniusi ügyféllátogatások"
 
 #: app/templates/allowance/form.html:77 app/templates/charging/form.html:159
 #: app/templates/documents/form.html:122 app/templates/expenses/form.html:145
-#: app/templates/fuel/form.html:220
+#: app/templates/fuel/form.html:223
 #: app/templates/import/backup_preview.html:90
 #: app/templates/maintenance/form.html:177
 #: app/templates/maintenance/index.html:163 app/templates/notes/form.html:72
@@ -1755,7 +1767,7 @@ msgstr "Mégsem"
 #: app/templates/allowance/form.html:81 app/templates/auth/edit_user.html:91
 #: app/templates/auth/settings.html:235 app/templates/charging/form.html:163
 #: app/templates/documents/form.html:126 app/templates/expenses/form.html:149
-#: app/templates/fuel/form.html:224 app/templates/maintenance/form.html:181
+#: app/templates/fuel/form.html:227 app/templates/maintenance/form.html:181
 #: app/templates/notes/form.html:76 app/templates/recurring/form.html:148
 #: app/templates/stations/form.html:105 app/templates/tires/form.html:113
 #: app/templates/trips/form.html:156 app/templates/trips/template_form.html:90
@@ -1793,7 +1805,7 @@ msgstr "Törlöd ezt a térítési bejegyzést?"
 
 #: app/templates/allowance/index.html:57 app/templates/documents/form.html:114
 #: app/templates/expenses/form.html:125 app/templates/expenses/index.html:70
-#: app/templates/fuel/form.html:201 app/templates/fuel/index.html:92
+#: app/templates/fuel/form.html:204 app/templates/fuel/index.html:92
 #: app/templates/notes/index.html:61 app/templates/recurring/form.html:136
 #: app/templates/stations/form.html:93
 #: app/templates/tires/_tread_history.html:29
@@ -3573,7 +3585,7 @@ msgstr ""
 msgid "Receipts / Attachments"
 msgstr "Nyugták / mellékletek"
 
-#: app/templates/expenses/form.html:124 app/templates/fuel/form.html:200
+#: app/templates/expenses/form.html:124 app/templates/fuel/form.html:203
 msgid "Delete this attachment?"
 msgstr "Biztos, hogy törlöd a csatolmányt?"
 
@@ -3631,7 +3643,7 @@ msgid "Edit Fuel Log"
 msgstr "Tankolás szerkesztése"
 
 #: app/templates/fuel/form.html:2 app/templates/fuel/form.html:11
-#: app/templates/fuel/form.html:224 app/templates/fuel/index.html:16
+#: app/templates/fuel/form.html:227 app/templates/fuel/index.html:16
 #: app/templates/fuel/index.html:116 app/templates/vehicles/view.html:242
 msgid "Add Fuel Log"
 msgstr "Tankolás hozzáadása"
@@ -3640,12 +3652,12 @@ msgstr "Tankolás hozzáadása"
 msgid "Back to fuel logs"
 msgstr "Vissza a tankolásokhoz"
 
-#: app/templates/fuel/form.html:39 app/templates/fuel/form.html:232
+#: app/templates/fuel/form.html:39 app/templates/fuel/form.html:235
 #: app/templates/trips/form.html:56 app/templates/trips/form.html:183
 msgid "Last engine hours"
 msgstr "Utolsó üzemóra"
 
-#: app/templates/fuel/form.html:39 app/templates/fuel/form.html:231
+#: app/templates/fuel/form.html:39 app/templates/fuel/form.html:234
 #: app/templates/trips/form.html:56 app/templates/trips/form.html:182
 msgid "Last odometer"
 msgstr "Utolsó kilométeróra állás"
@@ -3716,15 +3728,19 @@ msgstr "a gyors kiválasztáshoz és az árak nyomon követéséhez"
 msgid "Fuel Type"
 msgstr "Üzemanyag típusa"
 
-#: app/templates/fuel/form.html:147
+#: app/templates/fuel/form.html:148
 msgid "Petrol grade"
 msgstr "Benzinfajta"
 
-#: app/templates/fuel/form.html:159
+#: app/templates/fuel/form.html:148
+msgid "Diesel grade"
+msgstr "Dízelfajta"
+
+#: app/templates/fuel/form.html:162
 msgid "Distance on this fuel"
 msgstr "Ezzel az üzemanyaggal megtett táv"
 
-#: app/templates/fuel/form.html:164
+#: app/templates/fuel/form.html:167
 msgid ""
 "Distance run on this fuel since your last fill-up of it. The odometer can’t "
 "tell the fuels apart, so consumption for a dual-fuel vehicle needs this."
@@ -3733,11 +3749,11 @@ msgstr ""
 "kilométeróra nem tudja megkülönböztetni az üzemanyagokat, ezért kétüzemű "
 "járműnél a fogyasztáshoz erre szükség van."
 
-#: app/templates/fuel/form.html:173
+#: app/templates/fuel/form.html:176
 msgid "Full tank fill-up"
 msgstr "Teljes tankolás"
 
-#: app/templates/fuel/form.html:175
+#: app/templates/fuel/form.html:178
 msgid ""
 "Consumption is measured between full tanks. Leave unticked for a partial "
 "fill-up — its fuel counts towards the next full tank."
@@ -3746,11 +3762,11 @@ msgstr ""
 " hagyja jelöletlenül — az üzemanyag a következő teljes tankolásba számít "
 "bele."
 
-#: app/templates/fuel/form.html:182
+#: app/templates/fuel/form.html:185
 msgid "Missed fill-up (incomplete data)"
 msgstr "Kihagyott tankolás (hiányos adatok)"
 
-#: app/templates/fuel/form.html:193
+#: app/templates/fuel/form.html:196
 msgid "Receipt / Attachment"
 msgstr "Blokk / csatolmány"
 
