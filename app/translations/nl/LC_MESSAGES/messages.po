@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 16:16+0000\n"
+"POT-Creation-Date: 2026-11-29 17:03+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: nl <LL@li.org>\n"
@@ -1202,18 +1202,18 @@ msgstr "Station bijgewerkt"
 msgid "Station \"%(name)s\" deleted"
 msgstr "Station \"%(name)s\" verwijderd"
 
-#: app/routes/stations.py:170
+#: app/routes/stations.py:218
 #, python-format
 msgid "Updated %(prices)s live prices from %(matched)s forecourts"
 msgstr "%(prices)s actuele prijzen bijgewerkt van %(matched)s tankstations"
 
-#: app/routes/stations.py:175
+#: app/routes/stations.py:223
 msgid "Fuel price sources are unavailable. Saved prices have been kept."
 msgstr ""
 "Brandstofprijsbronnen zijn niet beschikbaar. Opgeslagen prijzen zijn "
 "behouden."
 
-#: app/routes/stations.py:177
+#: app/routes/stations.py:225
 msgid ""
 "Some stations could not be matched because fuel price coverage is "
 "incomplete."
@@ -1221,29 +1221,29 @@ msgstr ""
 "Sommige tankstations konden niet worden gekoppeld omdat de prijsgegevens "
 "onvolledig zijn."
 
-#: app/routes/stations.py:180
+#: app/routes/stations.py:228
 msgid ""
 "No unique forecourt match found. Check the station postcode, address and "
 "brand."
 msgstr ""
 "Geen eenduidig tankstation gevonden. Controleer postcode, adres en merk."
 
-#: app/routes/stations.py:186
+#: app/routes/stations.py:234
 #, python-format
 msgid "Some retailer feeds could not be read: %(errors)s"
 msgstr "Sommige feeds van aanbieders konden niet worden gelezen: %(errors)s"
 
-#: app/routes/stations.py:197 app/routes/stations.py:213
+#: app/routes/stations.py:245 app/routes/stations.py:261
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr ""
 "Britse brandstofprijzen zijn niet ingeschakeld. Een beheerder kan ze "
 "aanzetten in Instellingen."
 
-#: app/routes/stations.py:233
+#: app/routes/stations.py:281
 msgid "You can only delete your own price entries"
 msgstr "U kunt alleen uw eigen prijsvermeldingen verwijderen"
 
-#: app/routes/stations.py:240
+#: app/routes/stations.py:288
 msgid "Price entry deleted"
 msgstr "Prijsvermelding verwijderd"
 
@@ -4483,11 +4483,11 @@ msgstr "Zoekterm"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "bijv. remblokken, factuur, garagenaam"
 
-#: app/templates/search/index.html:19
+#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
 msgid "From"
 msgstr "Van"
 
-#: app/templates/search/index.html:24
+#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
 msgid "To"
 msgstr "Tot"
 
@@ -4601,11 +4601,11 @@ msgstr "Dit station verwijderen?"
 msgid "Your favorite fuel stations"
 msgstr "Uw favoriete tankstations"
 
-#: app/templates/stations/index.html:15 app/templates/stations/prices.html:26
+#: app/templates/stations/index.html:15 app/templates/stations/prices.html:75
 msgid "Fetch live prices from UK retailer feeds"
 msgstr "Actuele prijzen ophalen uit Britse aanbiederfeeds"
 
-#: app/templates/stations/index.html:19 app/templates/stations/prices.html:30
+#: app/templates/stations/index.html:19 app/templates/stations/prices.html:79
 msgid "Update UK Prices"
 msgstr "Britse prijzen bijwerken"
 
@@ -4615,7 +4615,7 @@ msgid "Used %(count)dx"
 msgstr "%(count)dx gebruikt"
 
 #: app/templates/stations/index.html:73 app/templates/stations/prices.html:2
-#: app/templates/stations/prices.html:21
+#: app/templates/stations/prices.html:70
 msgid "Price History"
 msgstr "Prijsgeschiedenis"
 
@@ -4629,20 +4629,65 @@ msgstr ""
 "Sla uw favoriete stations op voor snelle toegang bij het registreren van "
 "brandstof."
 
-#: app/templates/stations/prices.html:56
+#: app/templates/stations/prices.html:23
+msgid "Your fill-ups here"
+msgstr "Uw tankbeurten hier"
+
+#: app/templates/stations/prices.html:33
+msgid "Apply"
+msgstr "Toepassen"
+
+#: app/templates/stations/prices.html:35
+msgid "All time"
+msgstr "Hele periode"
+
+#: app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "Tankbeurten"
+
+#: app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "Totaal volume"
+
+#: app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "Totaal uitgegeven"
+
+#: app/templates/stations/prices.html:54
+msgid "Average price paid"
+msgstr "Gemiddeld betaalde prijs"
+
+#: app/templates/stations/prices.html:59
+#, python-format
+msgid ""
+"From %(first)s to %(last)s. Counts fill-ups saved with this station "
+"selected."
+msgstr ""
+"Van %(first)s tot %(last)s. Telt tankbeurten die met dit tankstation zijn "
+"opgeslagen."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups at this station in this period."
+msgstr "Geen tankbeurten bij dit tankstation in deze periode."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups saved with this station selected yet."
+msgstr "Nog geen tankbeurten opgeslagen met dit tankstation."
+
+#: app/templates/stations/prices.html:105
 msgid "Delete this price entry? This cannot be undone."
 msgstr ""
 "Deze prijsvermelding verwijderen? Dit kan niet ongedaan worden gemaakt."
 
-#: app/templates/stations/prices.html:59
+#: app/templates/stations/prices.html:108
 msgid "Delete this entry"
 msgstr "Deze vermelding verwijderen"
 
-#: app/templates/stations/prices.html:72
+#: app/templates/stations/prices.html:121
 msgid "No price history available for this station."
 msgstr "Geen prijsgeschiedenis beschikbaar voor dit station."
 
-#: app/templates/stations/prices.html:73
+#: app/templates/stations/prices.html:122
 msgid "Prices are automatically recorded when you log fuel at this station."
 msgstr ""
 "Prijzen worden automatisch geregistreerd wanneer u bij dit station tankt."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 16:16+0000\n"
+"POT-Creation-Date: 2026-11-29 17:03+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: zh <LL@li.org>\n"
@@ -1176,41 +1176,41 @@ msgstr "加油站已更新"
 msgid "Station \"%(name)s\" deleted"
 msgstr "加油站\"%(name)s\"已删除"
 
-#: app/routes/stations.py:170
+#: app/routes/stations.py:218
 #, python-format
 msgid "Updated %(prices)s live prices from %(matched)s forecourts"
 msgstr "已从 %(matched)s 个加油站更新 %(prices)s 条实时价格"
 
-#: app/routes/stations.py:175
+#: app/routes/stations.py:223
 msgid "Fuel price sources are unavailable. Saved prices have been kept."
 msgstr "燃油价格来源不可用。已保留保存的价格。"
 
-#: app/routes/stations.py:177
+#: app/routes/stations.py:225
 msgid ""
 "Some stations could not be matched because fuel price coverage is "
 "incomplete."
 msgstr "由于价格数据不完整，部分加油站无法匹配。"
 
-#: app/routes/stations.py:180
+#: app/routes/stations.py:228
 msgid ""
 "No unique forecourt match found. Check the station postcode, address and "
 "brand."
 msgstr "未找到唯一匹配的加油站。请检查邮政编码、地址和品牌。"
 
-#: app/routes/stations.py:186
+#: app/routes/stations.py:234
 #, python-format
 msgid "Some retailer feeds could not be read: %(errors)s"
 msgstr "部分零售商数据源无法读取：%(errors)s"
 
-#: app/routes/stations.py:197 app/routes/stations.py:213
+#: app/routes/stations.py:245 app/routes/stations.py:261
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr "英国燃油价格未启用。管理员可在设置中开启。"
 
-#: app/routes/stations.py:233
+#: app/routes/stations.py:281
 msgid "You can only delete your own price entries"
 msgstr "您只能删除自己添加的价格记录"
 
-#: app/routes/stations.py:240
+#: app/routes/stations.py:288
 msgid "Price entry deleted"
 msgstr "价格记录已删除"
 
@@ -4326,11 +4326,11 @@ msgstr "搜索词"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "例如：刹车片、发票、车库名称"
 
-#: app/templates/search/index.html:19
+#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
 msgid "From"
 msgstr "从"
 
-#: app/templates/search/index.html:24
+#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
 msgid "To"
 msgstr "到"
 
@@ -4442,11 +4442,11 @@ msgstr "删除此加油站？"
 msgid "Your favorite fuel stations"
 msgstr "您收藏的加油站"
 
-#: app/templates/stations/index.html:15 app/templates/stations/prices.html:26
+#: app/templates/stations/index.html:15 app/templates/stations/prices.html:75
 msgid "Fetch live prices from UK retailer feeds"
 msgstr "从英国零售商数据源获取实时价格"
 
-#: app/templates/stations/index.html:19 app/templates/stations/prices.html:30
+#: app/templates/stations/index.html:19 app/templates/stations/prices.html:79
 msgid "Update UK Prices"
 msgstr "更新英国价格"
 
@@ -4456,7 +4456,7 @@ msgid "Used %(count)dx"
 msgstr "已使用 %(count)dx"
 
 #: app/templates/stations/index.html:73 app/templates/stations/prices.html:2
-#: app/templates/stations/prices.html:21
+#: app/templates/stations/prices.html:70
 msgid "Price History"
 msgstr "价格历史"
 
@@ -4468,19 +4468,62 @@ msgstr "暂无加油站"
 msgid "Save your favorite stations for quick access when logging fuel."
 msgstr "保存常用加油站，方便记录加油时快速选择。"
 
-#: app/templates/stations/prices.html:56
+#: app/templates/stations/prices.html:23
+msgid "Your fill-ups here"
+msgstr "您在此加油站的加油记录"
+
+#: app/templates/stations/prices.html:33
+msgid "Apply"
+msgstr "应用"
+
+#: app/templates/stations/prices.html:35
+msgid "All time"
+msgstr "全部时间"
+
+#: app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "加油次数"
+
+#: app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "总加油量"
+
+#: app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "总花费"
+
+#: app/templates/stations/prices.html:54
+msgid "Average price paid"
+msgstr "平均支付单价"
+
+#: app/templates/stations/prices.html:59
+#, python-format
+msgid ""
+"From %(first)s to %(last)s. Counts fill-ups saved with this station "
+"selected."
+msgstr "%(first)s 至 %(last)s。统计选择了此加油站保存的加油记录。"
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups at this station in this period."
+msgstr "此期间在该加油站没有加油记录。"
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups saved with this station selected yet."
+msgstr "还没有选择此加油站保存的加油记录。"
+
+#: app/templates/stations/prices.html:105
 msgid "Delete this price entry? This cannot be undone."
 msgstr "删除此价格记录？此操作无法撤销。"
 
-#: app/templates/stations/prices.html:59
+#: app/templates/stations/prices.html:108
 msgid "Delete this entry"
 msgstr "删除此记录"
 
-#: app/templates/stations/prices.html:72
+#: app/templates/stations/prices.html:121
 msgid "No price history available for this station."
 msgstr "此加油站暂无价格历史记录。"
 
-#: app/templates/stations/prices.html:73
+#: app/templates/stations/prices.html:122
 msgid "Prices are automatically recorded when you log fuel at this station."
 msgstr "在此加油站记录加油时，价格会被自动记录。"
 

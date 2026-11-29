@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 16:16+0000\n"
+"POT-Creation-Date: 2026-11-29 17:03+0000\n"
 "PO-Revision-Date: 2026-03-14 20:56+0000\n"
 "Last-Translator: ewilly\n"
 "Language-Team: fr <LL@li.org>\n"
@@ -1204,18 +1204,18 @@ msgstr "Station mise à jour"
 msgid "Station \"%(name)s\" deleted"
 msgstr "Station \"%(name)s\" supprimée"
 
-#: app/routes/stations.py:170
+#: app/routes/stations.py:218
 #, python-format
 msgid "Updated %(prices)s live prices from %(matched)s forecourts"
 msgstr "%(prices)s prix en direct mis à jour depuis %(matched)s stations"
 
-#: app/routes/stations.py:175
+#: app/routes/stations.py:223
 msgid "Fuel price sources are unavailable. Saved prices have been kept."
 msgstr ""
 "Les sources de prix des carburants sont indisponibles. Les prix enregistrés "
 "ont été conservés."
 
-#: app/routes/stations.py:177
+#: app/routes/stations.py:225
 msgid ""
 "Some stations could not be matched because fuel price coverage is "
 "incomplete."
@@ -1223,7 +1223,7 @@ msgstr ""
 "Certaines stations n’ont pas pu être identifiées car les données de prix "
 "sont incomplètes."
 
-#: app/routes/stations.py:180
+#: app/routes/stations.py:228
 msgid ""
 "No unique forecourt match found. Check the station postcode, address and "
 "brand."
@@ -1231,22 +1231,22 @@ msgstr ""
 "Aucune station identifiée sans ambiguïté. Vérifiez le code postal, l’adresse"
 " et l’enseigne."
 
-#: app/routes/stations.py:186
+#: app/routes/stations.py:234
 #, python-format
 msgid "Some retailer feeds could not be read: %(errors)s"
 msgstr "Certains flux de distributeurs n'ont pas pu être lus : %(errors)s"
 
-#: app/routes/stations.py:197 app/routes/stations.py:213
+#: app/routes/stations.py:245 app/routes/stations.py:261
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr ""
 "Les prix des carburants britanniques ne sont pas activés. Un administrateur "
 "peut les activer dans les Paramètres."
 
-#: app/routes/stations.py:233
+#: app/routes/stations.py:281
 msgid "You can only delete your own price entries"
 msgstr "Vous ne pouvez supprimer que vos propres entrées de prix"
 
-#: app/routes/stations.py:240
+#: app/routes/stations.py:288
 msgid "Price entry deleted"
 msgstr "Entrée de prix supprimée"
 
@@ -4500,11 +4500,11 @@ msgstr "Terme de recherche"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "p. ex. plaquettes de frein, facture, nom du garage"
 
-#: app/templates/search/index.html:19
+#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
 msgid "From"
 msgstr "Du"
 
-#: app/templates/search/index.html:24
+#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
 msgid "To"
 msgstr "Au"
 
@@ -4618,11 +4618,11 @@ msgstr "Supprimer cette station ?"
 msgid "Your favorite fuel stations"
 msgstr "Vos stations-service favorites"
 
-#: app/templates/stations/index.html:15 app/templates/stations/prices.html:26
+#: app/templates/stations/index.html:15 app/templates/stations/prices.html:75
 msgid "Fetch live prices from UK retailer feeds"
 msgstr "Récupérer les prix en direct des flux de distributeurs britanniques"
 
-#: app/templates/stations/index.html:19 app/templates/stations/prices.html:30
+#: app/templates/stations/index.html:19 app/templates/stations/prices.html:79
 msgid "Update UK Prices"
 msgstr "Mettre à jour les prix britanniques"
 
@@ -4632,7 +4632,7 @@ msgid "Used %(count)dx"
 msgstr "Utilisé %(count)dx"
 
 #: app/templates/stations/index.html:73 app/templates/stations/prices.html:2
-#: app/templates/stations/prices.html:21
+#: app/templates/stations/prices.html:70
 msgid "Price History"
 msgstr "Historique des prix"
 
@@ -4646,19 +4646,64 @@ msgstr ""
 "Enregistrez vos stations favorites pour un accès rapide lors de la saisie de"
 " carburant."
 
-#: app/templates/stations/prices.html:56
+#: app/templates/stations/prices.html:23
+msgid "Your fill-ups here"
+msgstr "Vos pleins ici"
+
+#: app/templates/stations/prices.html:33
+msgid "Apply"
+msgstr "Appliquer"
+
+#: app/templates/stations/prices.html:35
+msgid "All time"
+msgstr "Toute la période"
+
+#: app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "Pleins"
+
+#: app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "Volume total"
+
+#: app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "Total dépensé"
+
+#: app/templates/stations/prices.html:54
+msgid "Average price paid"
+msgstr "Prix moyen payé"
+
+#: app/templates/stations/prices.html:59
+#, python-format
+msgid ""
+"From %(first)s to %(last)s. Counts fill-ups saved with this station "
+"selected."
+msgstr ""
+"Du %(first)s au %(last)s. Sont comptés les pleins enregistrés avec cette "
+"station sélectionnée."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups at this station in this period."
+msgstr "Aucun plein dans cette station sur cette période."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups saved with this station selected yet."
+msgstr "Aucun plein enregistré avec cette station pour l'instant."
+
+#: app/templates/stations/prices.html:105
 msgid "Delete this price entry? This cannot be undone."
 msgstr "Supprimer cette entrée de prix ? Cette action est irréversible."
 
-#: app/templates/stations/prices.html:59
+#: app/templates/stations/prices.html:108
 msgid "Delete this entry"
 msgstr "Supprimer cette entrée"
 
-#: app/templates/stations/prices.html:72
+#: app/templates/stations/prices.html:121
 msgid "No price history available for this station."
 msgstr "Aucun historique de prix disponible pour cette station."
 
-#: app/templates/stations/prices.html:73
+#: app/templates/stations/prices.html:122
 msgid "Prices are automatically recorded when you log fuel at this station."
 msgstr ""
 "Les prix sont automatiquement enregistrés lorsque vous saisissez du "

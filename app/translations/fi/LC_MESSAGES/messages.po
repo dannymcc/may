@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 16:16+0000\n"
+"POT-Creation-Date: 2026-11-29 17:03+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: fi <LL@li.org>\n"
@@ -1197,47 +1197,47 @@ msgstr "Asema päivitetty"
 msgid "Station \"%(name)s\" deleted"
 msgstr "Asema \"%(name)s\" poistettu"
 
-#: app/routes/stations.py:170
+#: app/routes/stations.py:218
 #, python-format
 msgid "Updated %(prices)s live prices from %(matched)s forecourts"
 msgstr "Päivitetty %(prices)s reaaliaikaista hintaa %(matched)s asemalta"
 
-#: app/routes/stations.py:175
+#: app/routes/stations.py:223
 msgid "Fuel price sources are unavailable. Saved prices have been kept."
 msgstr ""
 "Polttoainehintojen lähteet eivät ole käytettävissä. Tallennetut hinnat on "
 "säilytetty."
 
-#: app/routes/stations.py:177
+#: app/routes/stations.py:225
 msgid ""
 "Some stations could not be matched because fuel price coverage is "
 "incomplete."
 msgstr ""
 "Joitakin asemia ei voitu tunnistaa, koska hintatiedot ovat puutteellisia."
 
-#: app/routes/stations.py:180
+#: app/routes/stations.py:228
 msgid ""
 "No unique forecourt match found. Check the station postcode, address and "
 "brand."
 msgstr ""
 "Yksiselitteistä asemaa ei löytynyt. Tarkista postinumero, osoite ja ketju."
 
-#: app/routes/stations.py:186
+#: app/routes/stations.py:234
 #, python-format
 msgid "Some retailer feeds could not be read: %(errors)s"
 msgstr "Joitakin jälleenmyyjien syötteitä ei voitu lukea: %(errors)s"
 
-#: app/routes/stations.py:197 app/routes/stations.py:213
+#: app/routes/stations.py:245 app/routes/stations.py:261
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr ""
 "Ison-Britannian polttoainehinnat eivät ole käytössä. Ylläpitäjä voi ottaa ne"
 " käyttöön asetuksista."
 
-#: app/routes/stations.py:233
+#: app/routes/stations.py:281
 msgid "You can only delete your own price entries"
 msgstr "Voit poistaa vain omia hintamerkintöjäsi"
 
-#: app/routes/stations.py:240
+#: app/routes/stations.py:288
 msgid "Price entry deleted"
 msgstr "Hintamerkintä poistettu"
 
@@ -4457,11 +4457,11 @@ msgstr "Hakusana"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "esim. jarrupalat, lasku, korjaamon nimi"
 
-#: app/templates/search/index.html:19
+#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
 msgid "From"
 msgstr "Alkaen"
 
-#: app/templates/search/index.html:24
+#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
 msgid "To"
 msgstr "Päättyen"
 
@@ -4575,11 +4575,11 @@ msgstr "Poistetaanko tämä asema?"
 msgid "Your favorite fuel stations"
 msgstr "Suosikkihuoltoasemasi"
 
-#: app/templates/stations/index.html:15 app/templates/stations/prices.html:26
+#: app/templates/stations/index.html:15 app/templates/stations/prices.html:75
 msgid "Fetch live prices from UK retailer feeds"
 msgstr "Hae reaaliaikaiset hinnat brittiläisten jälleenmyyjien syötteistä"
 
-#: app/templates/stations/index.html:19 app/templates/stations/prices.html:30
+#: app/templates/stations/index.html:19 app/templates/stations/prices.html:79
 msgid "Update UK Prices"
 msgstr "Päivitä Britannian hinnat"
 
@@ -4589,7 +4589,7 @@ msgid "Used %(count)dx"
 msgstr "Käytetty %(count)dx"
 
 #: app/templates/stations/index.html:73 app/templates/stations/prices.html:2
-#: app/templates/stations/prices.html:21
+#: app/templates/stations/prices.html:70
 msgid "Price History"
 msgstr "Hintahistoria"
 
@@ -4602,19 +4602,64 @@ msgid "Save your favorite stations for quick access when logging fuel."
 msgstr ""
 "Tallenna suosikkiasemasi nopeaa käyttöä varten polttoainetta kirjattaessa."
 
-#: app/templates/stations/prices.html:56
+#: app/templates/stations/prices.html:23
+msgid "Your fill-ups here"
+msgstr "Tankkauksesi täällä"
+
+#: app/templates/stations/prices.html:33
+msgid "Apply"
+msgstr "Käytä"
+
+#: app/templates/stations/prices.html:35
+msgid "All time"
+msgstr "Koko ajalta"
+
+#: app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "Tankkaukset"
+
+#: app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "Kokonaismäärä"
+
+#: app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "Kulutettu yhteensä"
+
+#: app/templates/stations/prices.html:54
+msgid "Average price paid"
+msgstr "Keskimääräinen maksettu hinta"
+
+#: app/templates/stations/prices.html:59
+#, python-format
+msgid ""
+"From %(first)s to %(last)s. Counts fill-ups saved with this station "
+"selected."
+msgstr ""
+"%(first)s–%(last)s. Mukana tankkaukset, jotka on tallennettu tämä asema "
+"valittuna."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups at this station in this period."
+msgstr "Ei tankkauksia tällä asemalla tänä aikana."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups saved with this station selected yet."
+msgstr "Ei vielä tankkauksia tallennettuna tällä asemalla."
+
+#: app/templates/stations/prices.html:105
 msgid "Delete this price entry? This cannot be undone."
 msgstr "Poistetaanko tämä hintamerkintä? Tätä ei voi peruuttaa."
 
-#: app/templates/stations/prices.html:59
+#: app/templates/stations/prices.html:108
 msgid "Delete this entry"
 msgstr "Poista tämä merkintä"
 
-#: app/templates/stations/prices.html:72
+#: app/templates/stations/prices.html:121
 msgid "No price history available for this station."
 msgstr "Ei hintahistoriaa saatavilla tälle asemalle."
 
-#: app/templates/stations/prices.html:73
+#: app/templates/stations/prices.html:122
 msgid "Prices are automatically recorded when you log fuel at this station."
 msgstr "Hinnat kirjataan automaattisesti, kun tankkaat tällä asemalla."
 

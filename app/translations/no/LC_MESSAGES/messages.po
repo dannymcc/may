@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 16:16+0000\n"
+"POT-Creation-Date: 2026-11-29 17:03+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: no <LL@li.org>\n"
@@ -1196,45 +1196,45 @@ msgstr "Stasjon oppdatert"
 msgid "Station \"%(name)s\" deleted"
 msgstr "Stasjon \"%(name)s\" slettet"
 
-#: app/routes/stations.py:170
+#: app/routes/stations.py:218
 #, python-format
 msgid "Updated %(prices)s live prices from %(matched)s forecourts"
 msgstr "%(prices)s sanntidspriser oppdatert fra %(matched)s stasjoner"
 
-#: app/routes/stations.py:175
+#: app/routes/stations.py:223
 msgid "Fuel price sources are unavailable. Saved prices have been kept."
 msgstr ""
 "Kilder til drivstoffpriser er utilgjengelige. Lagrede priser er beholdt."
 
-#: app/routes/stations.py:177
+#: app/routes/stations.py:225
 msgid ""
 "Some stations could not be matched because fuel price coverage is "
 "incomplete."
 msgstr "Noen stasjoner kunne ikke kobles fordi prisdataene er ufullstendige."
 
-#: app/routes/stations.py:180
+#: app/routes/stations.py:228
 msgid ""
 "No unique forecourt match found. Check the station postcode, address and "
 "brand."
 msgstr ""
 "Ingen entydig stasjon funnet. Kontroller postnummer, adresse og merke."
 
-#: app/routes/stations.py:186
+#: app/routes/stations.py:234
 #, python-format
 msgid "Some retailer feeds could not be read: %(errors)s"
 msgstr "Noen forhandlerkilder kunne ikke leses: %(errors)s"
 
-#: app/routes/stations.py:197 app/routes/stations.py:213
+#: app/routes/stations.py:245 app/routes/stations.py:261
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr ""
 "Britiske drivstoffpriser er ikke aktivert. En administrator kan slå dem på i"
 " Innstillinger."
 
-#: app/routes/stations.py:233
+#: app/routes/stations.py:281
 msgid "You can only delete your own price entries"
 msgstr "Du kan bare slette dine egne prisoppføringer"
 
-#: app/routes/stations.py:240
+#: app/routes/stations.py:288
 msgid "Price entry deleted"
 msgstr "Prisoppføring slettet"
 
@@ -4449,11 +4449,11 @@ msgstr "Søkeord"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "f.eks. bremseklosser, faktura, verkstednavn"
 
-#: app/templates/search/index.html:19
+#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
 msgid "From"
 msgstr "Fra"
 
-#: app/templates/search/index.html:24
+#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
 msgid "To"
 msgstr "Til"
 
@@ -4566,11 +4566,11 @@ msgstr "Slette denne stasjonen?"
 msgid "Your favorite fuel stations"
 msgstr "Dine favorittbensinstasjoner"
 
-#: app/templates/stations/index.html:15 app/templates/stations/prices.html:26
+#: app/templates/stations/index.html:15 app/templates/stations/prices.html:75
 msgid "Fetch live prices from UK retailer feeds"
 msgstr "Hent sanntidspriser fra britiske forhandlerkilder"
 
-#: app/templates/stations/index.html:19 app/templates/stations/prices.html:30
+#: app/templates/stations/index.html:19 app/templates/stations/prices.html:79
 msgid "Update UK Prices"
 msgstr "Oppdater britiske priser"
 
@@ -4580,7 +4580,7 @@ msgid "Used %(count)dx"
 msgstr "Brukt %(count)dx"
 
 #: app/templates/stations/index.html:73 app/templates/stations/prices.html:2
-#: app/templates/stations/prices.html:21
+#: app/templates/stations/prices.html:70
 msgid "Price History"
 msgstr "Prishistorikk"
 
@@ -4593,19 +4593,64 @@ msgid "Save your favorite stations for quick access when logging fuel."
 msgstr ""
 "Lagre favorittstasjoner for hurtig tilgang ved registrering av drivstoff."
 
-#: app/templates/stations/prices.html:56
+#: app/templates/stations/prices.html:23
+msgid "Your fill-ups here"
+msgstr "Dine fyllinger her"
+
+#: app/templates/stations/prices.html:33
+msgid "Apply"
+msgstr "Bruk"
+
+#: app/templates/stations/prices.html:35
+msgid "All time"
+msgstr "Hele perioden"
+
+#: app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "Fyllinger"
+
+#: app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "Total mengde"
+
+#: app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "Brukt totalt"
+
+#: app/templates/stations/prices.html:54
+msgid "Average price paid"
+msgstr "Gjennomsnittlig betalt pris"
+
+#: app/templates/stations/prices.html:59
+#, python-format
+msgid ""
+"From %(first)s to %(last)s. Counts fill-ups saved with this station "
+"selected."
+msgstr ""
+"Fra %(first)s til %(last)s. Teller fyllinger lagret med denne stasjonen "
+"valgt."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups at this station in this period."
+msgstr "Ingen fyllinger på denne stasjonen i perioden."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups saved with this station selected yet."
+msgstr "Ingen fyllinger lagret med denne stasjonen ennå."
+
+#: app/templates/stations/prices.html:105
 msgid "Delete this price entry? This cannot be undone."
 msgstr "Slette denne prisoppføringen? Dette kan ikke angres."
 
-#: app/templates/stations/prices.html:59
+#: app/templates/stations/prices.html:108
 msgid "Delete this entry"
 msgstr "Slette denne oppføringen"
 
-#: app/templates/stations/prices.html:72
+#: app/templates/stations/prices.html:121
 msgid "No price history available for this station."
 msgstr "Ingen prishistorikk tilgjengelig for denne stasjonen."
 
-#: app/templates/stations/prices.html:73
+#: app/templates/stations/prices.html:122
 msgid "Prices are automatically recorded when you log fuel at this station."
 msgstr ""
 "Priser registreres automatisk når du fyller drivstoff ved denne stasjonen."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 16:16+0000\n"
+"POT-Creation-Date: 2026-11-29 17:03+0000\n"
 "PO-Revision-Date: 2026-08-03 16:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ru <LL@li.org>\n"
@@ -1195,46 +1195,46 @@ msgstr "Заправка обновлена"
 msgid "Station \"%(name)s\" deleted"
 msgstr "Заправка «%(name)s» удалена"
 
-#: app/routes/stations.py:170
+#: app/routes/stations.py:218
 #, python-format
 msgid "Updated %(prices)s live prices from %(matched)s forecourts"
 msgstr "Обновлено цен: %(prices)s, с заправок: %(matched)s"
 
-#: app/routes/stations.py:175
+#: app/routes/stations.py:223
 msgid "Fuel price sources are unavailable. Saved prices have been kept."
 msgstr ""
 "Источники цен на топливо недоступны. Сохранённые цены оставлены без "
 "изменений."
 
-#: app/routes/stations.py:177
+#: app/routes/stations.py:225
 msgid ""
 "Some stations could not be matched because fuel price coverage is "
 "incomplete."
 msgstr "Некоторые АЗС не удалось сопоставить из-за неполных данных о ценах."
 
-#: app/routes/stations.py:180
+#: app/routes/stations.py:228
 msgid ""
 "No unique forecourt match found. Check the station postcode, address and "
 "brand."
 msgstr ""
 "Однозначное соответствие АЗС не найдено. Проверьте индекс, адрес и бренд."
 
-#: app/routes/stations.py:186
+#: app/routes/stations.py:234
 #, python-format
 msgid "Some retailer feeds could not be read: %(errors)s"
 msgstr "Некоторые источники продавцов не удалось прочитать: %(errors)s"
 
-#: app/routes/stations.py:197 app/routes/stations.py:213
+#: app/routes/stations.py:245 app/routes/stations.py:261
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr ""
 "Цены на топливо в Великобритании не включены. Администратор может включить "
 "их в настройках."
 
-#: app/routes/stations.py:233
+#: app/routes/stations.py:281
 msgid "You can only delete your own price entries"
 msgstr "Вы можете удалять только свои записи о ценах"
 
-#: app/routes/stations.py:240
+#: app/routes/stations.py:288
 msgid "Price entry deleted"
 msgstr "Запись о цене удалена"
 
@@ -4475,11 +4475,11 @@ msgstr "Поисковый запрос"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "напр. тормозные колодки, счёт, название автосервиса"
 
-#: app/templates/search/index.html:19
+#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
 msgid "From"
 msgstr "С"
 
-#: app/templates/search/index.html:24
+#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
 msgid "To"
 msgstr "По"
 
@@ -4592,11 +4592,11 @@ msgstr "Удалить эту заправку?"
 msgid "Your favorite fuel stations"
 msgstr "Ваши избранные заправки"
 
-#: app/templates/stations/index.html:15 app/templates/stations/prices.html:26
+#: app/templates/stations/index.html:15 app/templates/stations/prices.html:75
 msgid "Fetch live prices from UK retailer feeds"
 msgstr "Получить актуальные цены из источников британских продавцов"
 
-#: app/templates/stations/index.html:19 app/templates/stations/prices.html:30
+#: app/templates/stations/index.html:19 app/templates/stations/prices.html:79
 msgid "Update UK Prices"
 msgstr "Обновить цены"
 
@@ -4606,7 +4606,7 @@ msgid "Used %(count)dx"
 msgstr "Использовано %(count)dx"
 
 #: app/templates/stations/index.html:73 app/templates/stations/prices.html:2
-#: app/templates/stations/prices.html:21
+#: app/templates/stations/prices.html:70
 msgid "Price History"
 msgstr "История цен"
 
@@ -4619,19 +4619,64 @@ msgid "Save your favorite stations for quick access when logging fuel."
 msgstr ""
 "Сохраните избранные заправки для быстрого доступа при записи заправок."
 
-#: app/templates/stations/prices.html:56
+#: app/templates/stations/prices.html:23
+msgid "Your fill-ups here"
+msgstr "Ваши заправки здесь"
+
+#: app/templates/stations/prices.html:33
+msgid "Apply"
+msgstr "Применить"
+
+#: app/templates/stations/prices.html:35
+msgid "All time"
+msgstr "За всё время"
+
+#: app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "Заправки"
+
+#: app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "Общий объём"
+
+#: app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "Всего потрачено"
+
+#: app/templates/stations/prices.html:54
+msgid "Average price paid"
+msgstr "Средняя уплаченная цена"
+
+#: app/templates/stations/prices.html:59
+#, python-format
+msgid ""
+"From %(first)s to %(last)s. Counts fill-ups saved with this station "
+"selected."
+msgstr ""
+"С %(first)s по %(last)s. Учитываются заправки, сохранённые с выбором этой "
+"АЗС."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups at this station in this period."
+msgstr "Нет заправок на этой АЗС за этот период."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups saved with this station selected yet."
+msgstr "Пока нет заправок, сохранённых с этой АЗС."
+
+#: app/templates/stations/prices.html:105
 msgid "Delete this price entry? This cannot be undone."
 msgstr "Удалить эту запись о цене? Это действие нельзя отменить."
 
-#: app/templates/stations/prices.html:59
+#: app/templates/stations/prices.html:108
 msgid "Delete this entry"
 msgstr "Удалить эту запись"
 
-#: app/templates/stations/prices.html:72
+#: app/templates/stations/prices.html:121
 msgid "No price history available for this station."
 msgstr "История цен для этой заправки отсутствует."
 
-#: app/templates/stations/prices.html:73
+#: app/templates/stations/prices.html:122
 msgid "Prices are automatically recorded when you log fuel at this station."
 msgstr "Цены записываются автоматически при заправке на этой станции."
 

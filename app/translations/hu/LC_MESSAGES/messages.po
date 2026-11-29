@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 16:16+0000\n"
+"POT-Creation-Date: 2026-11-29 17:03+0000\n"
 "PO-Revision-Date: 2026-08-12 17:06+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1201,22 +1201,22 @@ msgstr "Állomás frissítve"
 msgid "Station \"%(name)s\" deleted"
 msgstr "“%(name)s” állomás törölve"
 
-#: app/routes/stations.py:170
+#: app/routes/stations.py:218
 #, python-format
 msgid "Updated %(prices)s live prices from %(matched)s forecourts"
 msgstr "%(prices)s élő ár frissítve %(matched)s töltőállomásról"
 
-#: app/routes/stations.py:175
+#: app/routes/stations.py:223
 msgid "Fuel price sources are unavailable. Saved prices have been kept."
 msgstr "Az üzemanyagárak forrásai nem érhetők el. A mentett árak megmaradtak."
 
-#: app/routes/stations.py:177
+#: app/routes/stations.py:225
 msgid ""
 "Some stations could not be matched because fuel price coverage is "
 "incomplete."
 msgstr "Néhány kutat nem sikerült azonosítani, mert az áradatok hiányosak."
 
-#: app/routes/stations.py:180
+#: app/routes/stations.py:228
 msgid ""
 "No unique forecourt match found. Check the station postcode, address and "
 "brand."
@@ -1224,22 +1224,22 @@ msgstr ""
 "Nem található egyértelműen egyező kút. Ellenőrizd az irányítószámot, a címet"
 " és a márkát."
 
-#: app/routes/stations.py:186
+#: app/routes/stations.py:234
 #, python-format
 msgid "Some retailer feeds could not be read: %(errors)s"
 msgstr "Néhány forgalmazói adatforrás nem volt olvasható: %(errors)s"
 
-#: app/routes/stations.py:197 app/routes/stations.py:213
+#: app/routes/stations.py:245 app/routes/stations.py:261
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr ""
 "Az egyesült királyságbeli üzemanyagárak nincsenek engedélyezve. Egy "
 "rendszergazda bekapcsolhatja őket a Beállításokban."
 
-#: app/routes/stations.py:233
+#: app/routes/stations.py:281
 msgid "You can only delete your own price entries"
 msgstr "Csak a saját árbejegyzéseidet törölheted"
 
-#: app/routes/stations.py:240
+#: app/routes/stations.py:288
 msgid "Price entry deleted"
 msgstr "Árbejegyzés törölve"
 
@@ -4484,11 +4484,11 @@ msgstr "Keresőszó"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "pl.: fékbetét, számla, garázs neve"
 
-#: app/templates/search/index.html:19
+#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
 msgid "From"
 msgstr "Ettől"
 
-#: app/templates/search/index.html:24
+#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
 msgid "To"
 msgstr "Eddig"
 
@@ -4602,11 +4602,11 @@ msgstr "Biztos, hogy törlöd ezt az állomást?"
 msgid "Your favorite fuel stations"
 msgstr "Kedvenc állomásaid"
 
-#: app/templates/stations/index.html:15 app/templates/stations/prices.html:26
+#: app/templates/stations/index.html:15 app/templates/stations/prices.html:75
 msgid "Fetch live prices from UK retailer feeds"
 msgstr "Élő árak lekérése a brit forgalmazói adatforrásokból"
 
-#: app/templates/stations/index.html:19 app/templates/stations/prices.html:30
+#: app/templates/stations/index.html:19 app/templates/stations/prices.html:79
 msgid "Update UK Prices"
 msgstr "Brit árak frissítése"
 
@@ -4616,7 +4616,7 @@ msgid "Used %(count)dx"
 msgstr "%(count)dx használt"
 
 #: app/templates/stations/index.html:73 app/templates/stations/prices.html:2
-#: app/templates/stations/prices.html:21
+#: app/templates/stations/prices.html:70
 msgid "Price History"
 msgstr "Ár előzmény"
 
@@ -4630,19 +4630,64 @@ msgstr ""
 "Mentsd el kedvenc állomásaidat, hogy tankolás rögzítésekor gyorsan elérd "
 "őket."
 
-#: app/templates/stations/prices.html:56
+#: app/templates/stations/prices.html:23
+msgid "Your fill-ups here"
+msgstr "Tankolásaid itt"
+
+#: app/templates/stations/prices.html:33
+msgid "Apply"
+msgstr "Alkalmaz"
+
+#: app/templates/stations/prices.html:35
+msgid "All time"
+msgstr "Teljes időszak"
+
+#: app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "Tankolások"
+
+#: app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "Összes mennyiség"
+
+#: app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "Összes kiadás"
+
+#: app/templates/stations/prices.html:54
+msgid "Average price paid"
+msgstr "Átlagosan fizetett ár"
+
+#: app/templates/stations/prices.html:59
+#, python-format
+msgid ""
+"From %(first)s to %(last)s. Counts fill-ups saved with this station "
+"selected."
+msgstr ""
+"%(first)s és %(last)s között. Azok a tankolások számítanak, amelyeket ezzel "
+"a kúttal mentettél."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups at this station in this period."
+msgstr "Ebben az időszakban nincs tankolás ezen a kúton."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups saved with this station selected yet."
+msgstr "Még nincs ezzel a kúttal mentett tankolás."
+
+#: app/templates/stations/prices.html:105
 msgid "Delete this price entry? This cannot be undone."
 msgstr "Biztos, hogy törlöd ezt az ár bejegyzést?"
 
-#: app/templates/stations/prices.html:59
+#: app/templates/stations/prices.html:108
 msgid "Delete this entry"
 msgstr "Biztos, hogy törlöd ezt a bejegyzést?"
 
-#: app/templates/stations/prices.html:72
+#: app/templates/stations/prices.html:121
 msgid "No price history available for this station."
 msgstr "Nincsenek korábbi árak erről az állomásról"
 
-#: app/templates/stations/prices.html:73
+#: app/templates/stations/prices.html:122
 msgid "Prices are automatically recorded when you log fuel at this station."
 msgstr ""
 "Az árak automatikusan rögzítésre kerülnek, amikor ennél az állomásnál "
