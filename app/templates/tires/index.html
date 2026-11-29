@@ -155,6 +155,7 @@
                             <td class="px-3 py-2 whitespace-nowrap text-gray-500 dark:text-gray-400">{{ f.get_distance(current_odometer)|groupnum }} {{ unit }}</td>
                             <td class="px-3 py-2 whitespace-nowrap text-right">
                                 {% if can_write('tires') %}
+                                <a href="{{ url_for('tires.edit_fitment', fitment_id=f.id) }}" class="text-primary-600 hover:text-primary-900 mr-3">{{ _('Edit') }}</a>
                                 <form method="POST" action="{{ url_for('tires.delete_fitment', fitment_id=f.id) }}" class="inline"
                                       onsubmit="return confirm('{{ _('Delete this fitting record?') }}');">
                                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

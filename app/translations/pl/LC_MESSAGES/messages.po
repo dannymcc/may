@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 15:07+0000\n"
+"POT-Creation-Date: 2026-11-29 16:16+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: pl <LL@li.org>\n"
@@ -66,7 +66,7 @@ msgstr "Motogodziny"
 msgid "Odometer"
 msgstr "Przebieg"
 
-#: app/models.py:413 app/models.py:1549 app/templates/trips/form.html:189
+#: app/models.py:413 app/models.py:1550 app/templates/trips/form.html:189
 msgid "Hours"
 msgstr "Godziny"
 
@@ -133,11 +133,11 @@ msgstr "Przednie klocki hamulcowe"
 msgid "Rear Brake Pads"
 msgstr "Tylne klocki hamulcowe"
 
-#: app/models.py:1509 app/models.py:2412
+#: app/models.py:1509 app/models.py:2413
 msgid "Transmission Fluid"
 msgstr "Olej przekładniowy"
 
-#: app/models.py:1510 app/models.py:1689 app/models.py:1758
+#: app/models.py:1510 app/models.py:1690 app/models.py:1759
 #: app/templates/auth/settings.html:218
 msgid "Custom"
 msgstr "Niestandardowa"
@@ -152,469 +152,478 @@ msgstr "Konserwacja"
 msgid "Repairs"
 msgstr "Naprawy"
 
-#: app/models.py:1517
+#: app/models.py:1517 app/templates/auth/settings.html:564
+#: app/templates/base.html:372 app/templates/base.html:474
+#: app/templates/tires/index.html:2 app/templates/tires/index.html:7
+msgid "Tires"
+msgstr "Opony"
+
+#: app/models.py:1518
 msgid "Inspection"
 msgstr "Przegląd"
 
-#: app/models.py:1518
+#: app/models.py:1519
 msgid "Insurance"
 msgstr "Ubezpieczenie"
 
-#: app/models.py:1519
+#: app/models.py:1520
 msgid "Loan Payment"
 msgstr "Spłata kredytu"
 
-#: app/models.py:1520 app/models.py:1684
+#: app/models.py:1521 app/models.py:1685
 msgid "Road Tax"
 msgstr "Podatek drogowy"
 
-#: app/models.py:1521
+#: app/models.py:1522
 msgid "Registration"
 msgstr "Rejestracja"
 
-#: app/models.py:1522
+#: app/models.py:1523
 msgid "Parking"
 msgstr "Parking"
 
-#: app/models.py:1523
+#: app/models.py:1524
 msgid "Tolls"
 msgstr "Opłaty drogowe"
 
-#: app/models.py:1524
+#: app/models.py:1525
 msgid "Cleaning"
 msgstr "Mycie"
 
-#: app/models.py:1525
+#: app/models.py:1526
 msgid "Accessories"
 msgstr "Akcesoria"
 
-#: app/models.py:1526 app/models.py:1543 app/models.py:1572 app/models.py:1722
-#: app/models.py:1732 app/models.py:1770 app/models.py:1778 app/models.py:2418
+#: app/models.py:1527 app/models.py:1544 app/models.py:1573 app/models.py:1723
+#: app/models.py:1733 app/models.py:1771 app/models.py:1779 app/models.py:2419
 msgid "Other"
 msgstr "Inne"
 
-#: app/models.py:1531
+#: app/models.py:1532
 msgid "Car"
 msgstr "Samochód"
 
-#: app/models.py:1532
+#: app/models.py:1533
 msgid "Van"
 msgstr "Van"
 
-#: app/models.py:1533
+#: app/models.py:1534
 msgid "Motorbike"
 msgstr "Motocykl"
 
-#: app/models.py:1534
+#: app/models.py:1535
 msgid "Scooter"
 msgstr "Skuter"
 
-#: app/models.py:1535
+#: app/models.py:1536
 msgid "Truck"
 msgstr "Ciężarówka"
 
-#: app/models.py:1536
+#: app/models.py:1537
 msgid "SUV"
 msgstr "SUV"
 
-#: app/models.py:1537
+#: app/models.py:1538
 msgid "Hatchback"
 msgstr "Hatchback"
 
-#: app/models.py:1538
+#: app/models.py:1539
 msgid "Station Wagon / Estate"
 msgstr "Kombi"
 
-#: app/models.py:1539
+#: app/models.py:1540
 msgid "Pickup / Ute"
 msgstr "Pickup"
 
-#: app/models.py:1540
+#: app/models.py:1541
 msgid "Tractor"
 msgstr "Ciągnik"
 
-#: app/models.py:1541
+#: app/models.py:1542
 msgid "ATV/UTV"
 msgstr "ATV/UTV"
 
-#: app/models.py:1542
+#: app/models.py:1543
 msgid "Boat"
 msgstr "Łódź"
 
-#: app/models.py:1548
+#: app/models.py:1549
 msgid "Mileage (km/mi)"
 msgstr "Przebieg (km/mi)"
 
-#: app/models.py:1554 app/templates/auth/settings.html:129
+#: app/models.py:1555 app/templates/auth/settings.html:129
 msgid "Kilometres (km)"
 msgstr "Kilometry (km)"
 
-#: app/models.py:1555 app/templates/auth/settings.html:130
+#: app/models.py:1556 app/templates/auth/settings.html:130
 msgid "Miles (mi)"
 msgstr "Mile (mi)"
 
-#: app/models.py:1560
+#: app/models.py:1561
 msgid "Petrol/Gasoline"
 msgstr "Benzyna"
 
-#: app/models.py:1561
+#: app/models.py:1562
 msgid "Diesel"
 msgstr "Diesel"
 
-#: app/models.py:1562
+#: app/models.py:1563
 msgid "Electric"
 msgstr "Elektryczny"
 
-#: app/models.py:1563
+#: app/models.py:1564
 msgid "Hybrid"
 msgstr "Hybryda"
 
-#: app/models.py:1564
+#: app/models.py:1565
 msgid "Plug-in Hybrid"
 msgstr "Hybryda plug-in"
 
-#: app/models.py:1565
+#: app/models.py:1566
 msgid "LPG"
 msgstr "LPG"
 
-#: app/models.py:1566
+#: app/models.py:1567
 msgid "CNG"
 msgstr "CNG"
 
-#: app/models.py:1567
+#: app/models.py:1568
 msgid "Hydrogen"
 msgstr "Wodór"
 
-#: app/models.py:1568
+#: app/models.py:1569
 msgid "E85/Flex Fuel"
 msgstr "E85/Flex Fuel"
 
-#: app/models.py:1571
+#: app/models.py:1572
 msgid "AdBlue/DEF"
 msgstr "AdBlue/DEF"
 
-#: app/models.py:1619
+#: app/models.py:1620
 msgid "E10 (standard unleaded)"
 msgstr "E10 (standardowa bezołowiowa)"
 
-#: app/models.py:1620 app/models.py:1650
+#: app/models.py:1621 app/models.py:1651
 msgid "E5 (super unleaded)"
 msgstr "E5 (bezołowiowa super)"
 
-#: app/models.py:1625
+#: app/models.py:1626
 msgid "Standard diesel"
 msgstr "Standardowy olej napędowy"
 
-#: app/models.py:1626 app/models.py:1651
+#: app/models.py:1627 app/models.py:1652
 msgid "Premium diesel"
 msgstr "Olej napędowy premium"
 
-#: app/models.py:1638
+#: app/models.py:1639
 msgid "Standard"
 msgstr "Standardowy"
 
-#: app/models.py:1638
+#: app/models.py:1639
 msgid "Premium"
 msgstr "Premium"
 
-#: app/models.py:1681
+#: app/models.py:1682
 msgid "MOT/Inspection"
 msgstr "Przegląd techniczny"
 
-#: app/models.py:1682
+#: app/models.py:1683
 msgid "Service Due"
 msgstr "Termin serwisu"
 
-#: app/models.py:1683
+#: app/models.py:1684
 msgid "Insurance Renewal"
 msgstr "Odnowienie ubezpieczenia"
 
-#: app/models.py:1685
+#: app/models.py:1686
 msgid "Registration Renewal"
 msgstr "Odnowienie rejestracji"
 
-#: app/models.py:1686
+#: app/models.py:1687
 msgid "Warranty Expiry"
 msgstr "Wygaśnięcie gwarancji"
 
-#: app/models.py:1687
+#: app/models.py:1688
 msgid "Tire Change"
 msgstr "Wymiana opon"
 
-#: app/models.py:1688 app/models.py:1737
+#: app/models.py:1689 app/models.py:1738
 msgid "Oil Change"
 msgstr "Wymiana oleju"
 
-#: app/models.py:1708
+#: app/models.py:1709
 msgid "No Repeat"
 msgstr "Bez powtarzania"
 
-#: app/models.py:1709
+#: app/models.py:1710
 msgid "Day(s)"
 msgstr "Dni"
 
-#: app/models.py:1710
+#: app/models.py:1711
 msgid "Week(s)"
 msgstr "Tygodni"
 
-#: app/models.py:1711
+#: app/models.py:1712
 msgid "Month(s)"
 msgstr "Miesięcy"
 
-#: app/models.py:1712
+#: app/models.py:1713
 msgid "Year(s)"
 msgstr "Lat"
 
-#: app/models.py:1717
+#: app/models.py:1718
 msgid "Business"
 msgstr "Służbowe"
 
-#: app/models.py:1718
+#: app/models.py:1719
 msgid "Personal"
 msgstr "Prywatne"
 
-#: app/models.py:1719
+#: app/models.py:1720
 msgid "Commute"
 msgstr "Dojazd do pracy"
 
-#: app/models.py:1720
+#: app/models.py:1721
 msgid "Medical"
 msgstr "Medyczne"
 
-#: app/models.py:1721
+#: app/models.py:1722
 msgid "Charity"
 msgstr "Charytatywne"
 
-#: app/models.py:1727
+#: app/models.py:1728
 msgid "Home Charging"
 msgstr "Ładowanie w domu"
 
-#: app/models.py:1728
+#: app/models.py:1729
 msgid "Level 1"
 msgstr "Poziom 1"
 
-#: app/models.py:1729
+#: app/models.py:1730
 msgid "Level 2"
 msgstr "Poziom 2"
 
-#: app/models.py:1730
+#: app/models.py:1731
 msgid "DC Fast Charge"
 msgstr "Szybkie ładowanie DC"
 
-#: app/models.py:1731
+#: app/models.py:1732
 msgid "Tesla Supercharger"
 msgstr "Tesla Supercharger"
 
-#: app/models.py:1738 app/models.py:2404
+#: app/models.py:1739 app/models.py:2405
 msgid "Oil Filter"
 msgstr "Filtr oleju"
 
-#: app/models.py:1739 app/models.py:2405
+#: app/models.py:1740 app/models.py:2406
 msgid "Air Filter"
 msgstr "Filtr powietrza"
 
-#: app/models.py:1740
+#: app/models.py:1741
 msgid "Cabin/Pollen Filter"
 msgstr "Filtr kabinowy/pyłkowy"
 
-#: app/models.py:1741
+#: app/models.py:1742
 msgid "Air-conditioning service"
 msgstr "Serwis klimatyzacji"
 
-#: app/models.py:1742 app/models.py:2406
+#: app/models.py:1743 app/models.py:2407
 msgid "Fuel Filter"
 msgstr "Filtr paliwa"
 
-#: app/models.py:1743
+#: app/models.py:1744
 msgid "Spark Plugs"
 msgstr "Świece zapłonowe"
 
-#: app/models.py:1744
+#: app/models.py:1745
 msgid "Brake Pads"
 msgstr "Klocki hamulcowe"
 
-#: app/models.py:1745 app/models.py:2410
+#: app/models.py:1746 app/models.py:2411
 msgid "Brake Fluid"
 msgstr "Płyn hamulcowy"
 
-#: app/models.py:1746
+#: app/models.py:1747
 msgid "Brake Rotors/Discs"
 msgstr "Tarcze hamulcowe"
 
-#: app/models.py:1747
+#: app/models.py:1748
 msgid "Brake Drums"
 msgstr "Bębny hamulcowe"
 
-#: app/models.py:1748
+#: app/models.py:1749
 msgid "Brake Shoes"
 msgstr "Szczęki hamulcowe"
 
-#: app/models.py:1749
+#: app/models.py:1750
 msgid "Coolant Flush"
 msgstr "Wymiana płynu chłodniczego"
 
-#: app/models.py:1750
+#: app/models.py:1751
 msgid "Transmission Service"
 msgstr "Serwis skrzyni biegów"
 
-#: app/models.py:1751
+#: app/models.py:1752
 msgid "Timing Belt"
 msgstr "Pasek rozrządu"
 
-#: app/models.py:1752
+#: app/models.py:1753
 msgid "Serpentine Belt"
 msgstr "Pasek klinowy"
 
-#: app/models.py:1753
+#: app/models.py:1754
 msgid "Tire Rotation"
 msgstr "Zamiana kół"
 
-#: app/models.py:1754
+#: app/models.py:1755
 msgid "Wheel Alignment"
 msgstr "Geometria kół"
 
-#: app/models.py:1755
+#: app/models.py:1756
 msgid "Battery Check/Replace"
 msgstr "Kontrola/wymiana akumulatora"
 
-#: app/models.py:1756
+#: app/models.py:1757
 msgid "Wiper Blades"
 msgstr "Pióra wycieraczek"
 
-#: app/models.py:1757
+#: app/models.py:1758
 msgid "Full Service"
 msgstr "Pełny serwis"
 
-#: app/models.py:1763
+#: app/models.py:1764
 msgid "Insurance Policy"
 msgstr "Polisa ubezpieczeniowa"
 
-#: app/models.py:1764
+#: app/models.py:1765
 msgid "Registration/V5C"
 msgstr "Dowód rejestracyjny/V5C"
 
-#: app/models.py:1765
+#: app/models.py:1766
 msgid "MOT Certificate"
 msgstr "Zaświadczenie o przeglądzie"
 
-#: app/models.py:1766
+#: app/models.py:1767
 msgid "Service Record"
 msgstr "Historia serwisowa"
 
-#: app/models.py:1767
+#: app/models.py:1768
 msgid "Purchase Invoice"
 msgstr "Faktura zakupu"
 
-#: app/models.py:1768
+#: app/models.py:1769
 msgid "Warranty Document"
 msgstr "Dokument gwarancyjny"
 
-#: app/models.py:1769
+#: app/models.py:1770
 msgid "Owner's Manual"
 msgstr "Instrukcja obsługi"
 
-#: app/models.py:1775
+#: app/models.py:1776
 msgid "Summer"
 msgstr "Letnie"
 
-#: app/models.py:1776
+#: app/models.py:1777
 msgid "Winter"
 msgstr "Zimowe"
 
-#: app/models.py:1777
+#: app/models.py:1778
 msgid "All Season"
 msgstr "Wielosezonowe"
 
-#: app/models.py:2403
+#: app/models.py:2404
 msgid "Engine Oil"
 msgstr "Olej silnikowy"
 
-#: app/models.py:2407
+#: app/models.py:2408
 msgid "Cabin Filter"
 msgstr "Filtr kabinowy"
 
-#: app/models.py:2408
+#: app/models.py:2409
 msgid "Spark Plug"
 msgstr "Świeca zapłonowa"
 
-#: app/models.py:2409
+#: app/models.py:2410
 msgid "Brake Pad"
 msgstr "Klocek hamulcowy"
 
-#: app/models.py:2411
+#: app/models.py:2412
 msgid "Coolant"
 msgstr "Płyn chłodniczy"
 
-#: app/models.py:2413
+#: app/models.py:2414
 msgid "Battery"
 msgstr "Akumulator"
 
-#: app/models.py:2414 app/templates/tires/_tread_form.html:72
+#: app/models.py:2415 app/templates/tires/_tread_form.html:72
 #: app/templates/tires/tread.html:15
 msgid "Tire"
 msgstr "Opona"
 
-#: app/models.py:2415
+#: app/models.py:2416
 msgid "Belt"
 msgstr "Pasek"
 
-#: app/models.py:2416
+#: app/models.py:2417
 msgid "Wiper Blade"
 msgstr "Pióro wycieraczki"
 
-#: app/models.py:2417
+#: app/models.py:2418
 msgid "Light Bulb"
 msgstr "Żarówka"
 
-#: app/models.py:2704 app/templates/tires/index.html:113
+#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/templates/tires/index.html:113
 msgid "All axles"
 msgstr "Wszystkie osie"
 
-#: app/models.py:2704 app/templates/tires/index.html:114
+#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/templates/tires/index.html:114
 msgid "Front axle"
 msgstr "Oś przednia"
 
-#: app/models.py:2704 app/templates/tires/index.html:115
+#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/templates/tires/index.html:115
 msgid "Rear axle"
 msgstr "Oś tylna"
 
-#: app/models.py:2733 app/templates/fuel/form.html:151
+#: app/models.py:2734 app/templates/fuel/form.html:151
 msgid "Not recorded"
 msgstr "Nie zapisano"
 
-#: app/models.py:2734
+#: app/models.py:2735
 msgid "Front left"
 msgstr "Przód lewy"
 
-#: app/models.py:2734
+#: app/models.py:2735
 msgid "Front right"
 msgstr "Przód prawy"
 
-#: app/models.py:2735
+#: app/models.py:2736
 msgid "Rear left"
 msgstr "Tył lewy"
 
-#: app/models.py:2735
+#: app/models.py:2736
 msgid "Rear right"
 msgstr "Tył prawy"
 
-#: app/models.py:2736
+#: app/models.py:2737
 msgid "Front"
 msgstr "Przód"
 
-#: app/models.py:2736
+#: app/models.py:2737
 msgid "Rear"
 msgstr "Tył"
 
-#: app/models.py:2736
+#: app/models.py:2737
 msgid "Spare"
 msgstr "Zapasowe"
 
-#: app/models.py:2763
+#: app/models.py:2764
 msgid "Replacement threshold reached"
 msgstr "Osiągnięto próg wymiany"
 
-#: app/models.py:2765
+#: app/models.py:2766
 msgid "Warning threshold reached"
 msgstr "Osiągnięto próg ostrzegawczy"
 
@@ -643,11 +652,11 @@ msgstr "Najpierw dodaj pojazd"
 #: app/routes/reminders.py:72 app/routes/reminders.py:127
 #: app/routes/reminders.py:214 app/routes/reminders.py:237
 #: app/routes/reminders.py:256 app/routes/tires.py:316 app/routes/tires.py:363
-#: app/routes/tires.py:408 app/routes/tires.py:467 app/routes/tires.py:499
-#: app/routes/tires.py:514 app/routes/tires.py:531 app/routes/tires.py:592
-#: app/routes/trips.py:84 app/routes/trips.py:157 app/routes/trips.py:201
-#: app/routes/trips.py:234 app/routes/trips.py:266 app/routes/trips.py:277
-#: app/routes/trips.py:306 app/routes/vehicles.py:187
+#: app/routes/tires.py:408 app/routes/tires.py:467 app/routes/tires.py:509
+#: app/routes/tires.py:566 app/routes/tires.py:581 app/routes/tires.py:598
+#: app/routes/tires.py:659 app/routes/trips.py:84 app/routes/trips.py:157
+#: app/routes/trips.py:201 app/routes/trips.py:234 app/routes/trips.py:266
+#: app/routes/trips.py:277 app/routes/trips.py:306 app/routes/vehicles.py:187
 #: app/routes/vehicles.py:293 app/routes/vehicles.py:394
 #: app/routes/vehicles.py:420 app/routes/vehicles.py:471
 #: app/routes/vehicles.py:476 app/routes/vehicles.py:508
@@ -1265,7 +1274,7 @@ msgstr "Ten komplet opon jest już zamontowany w pojeździe"
 msgid "That tire set is retired. Reinstate it before fitting it again."
 msgstr "Ten komplet opon jest wycofany. Przywróć go przed ponownym montażem."
 
-#: app/routes/tires.py:424
+#: app/routes/tires.py:424 app/routes/tires.py:525
 msgid "Invalid axle"
 msgstr "Nieprawidłowa oś"
 
@@ -1288,21 +1297,38 @@ msgstr "Zamontowano „%(name)s”"
 msgid "That tire set is not on the vehicle"
 msgstr "Ten komplet opon nie jest zamontowany w pojeździe"
 
-#: app/routes/tires.py:480
+#: app/routes/tires.py:480 app/routes/tires.py:533
 msgid ""
 "The odometer reading cannot be lower than the one the set was fitted at"
 msgstr "Stan licznika nie może być niższy niż przy montażu kompletu"
 
-#: app/routes/tires.py:504
+#: app/routes/tires.py:528
+msgid "Enter the date and reading the set was fitted at."
+msgstr "Wpisz datę i stan licznika przy montażu."
+
+#: app/routes/tires.py:531
+msgid "Enter the date and reading the set was taken off at."
+msgstr "Wpisz datę i stan licznika przy zdjęciu."
+
+#: app/routes/tires.py:539
+msgid "Another tire set is still fitted to that axle. Take it off first."
+msgstr ""
+"Na tej osi nadal jest zamontowany inny komplet opon. Najpierw go zdejmij."
+
+#: app/routes/tires.py:551
+msgid "Fitting record updated"
+msgstr "Zaktualizowano wpis montażu"
+
+#: app/routes/tires.py:571
 msgid "Fitting record deleted"
 msgstr "Usunięto wpis montażu"
 
-#: app/routes/tires.py:521
+#: app/routes/tires.py:588
 #, python-format
 msgid "Tire set \"%(name)s\" deleted"
 msgstr "Usunięto komplet opon „%(name)s”"
 
-#: app/routes/tires.py:579
+#: app/routes/tires.py:646
 msgid "Invalid tread measurement. Check the tire, date, depth and reading."
 msgstr ""
 "Nieprawidłowy pomiar. Sprawdź oponę, datę, głębokość i wskazanie licznika."
@@ -1517,12 +1543,6 @@ msgstr "Ładowanie EV"
 #: app/templates/dashboard.html:181 app/templates/vehicles/view.html:153
 msgid "Mileage Allowance"
 msgstr "Ryczałt za przebieg"
-
-#: app/templates/auth/settings.html:564 app/templates/base.html:372
-#: app/templates/base.html:474 app/templates/tires/index.html:2
-#: app/templates/tires/index.html:7
-msgid "Tires"
-msgstr "Opony"
 
 #: app/templates/auth/settings.html:470 app/templates/auth/settings.html:569
 #: app/templates/base.html:375 app/templates/base.html:477
@@ -1755,7 +1775,8 @@ msgstr "np. wizyty u klientów w czerwcu"
 #: app/templates/maintenance/form.html:177
 #: app/templates/maintenance/index.html:163 app/templates/notes/form.html:72
 #: app/templates/recurring/form.html:144 app/templates/reminders/form.html:126
-#: app/templates/stations/form.html:101 app/templates/tires/form.html:109
+#: app/templates/stations/form.html:101
+#: app/templates/tires/fitment_form.html:60 app/templates/tires/form.html:109
 #: app/templates/trips/form.html:152 app/templates/trips/template_form.html:86
 #: app/templates/vehicles/form.html:331
 #: app/templates/vehicles/part_form.html:98
@@ -1767,7 +1788,8 @@ msgstr "Anuluj"
 #: app/templates/documents/form.html:126 app/templates/expenses/form.html:149
 #: app/templates/fuel/form.html:227 app/templates/maintenance/form.html:181
 #: app/templates/notes/form.html:76 app/templates/recurring/form.html:148
-#: app/templates/stations/form.html:105 app/templates/tires/form.html:113
+#: app/templates/stations/form.html:105
+#: app/templates/tires/fitment_form.html:62 app/templates/tires/form.html:113
 #: app/templates/trips/form.html:156 app/templates/trips/template_form.html:90
 #: app/templates/vehicles/form.html:335
 #: app/templates/vehicles/part_form.html:102
@@ -1792,8 +1814,8 @@ msgstr "Akcje"
 #: app/templates/fuel/index.html:174 app/templates/maintenance/index.html:86
 #: app/templates/notes/index.html:55 app/templates/stations/index.html:80
 #: app/templates/tires/_tread_history.html:26
-#: app/templates/tires/index.html:175 app/templates/vehicles/view.html:77
-#: app/templates/vehicles/view.html:602
+#: app/templates/tires/index.html:158 app/templates/tires/index.html:176
+#: app/templates/vehicles/view.html:77 app/templates/vehicles/view.html:602
 msgid "Edit"
 msgstr "Edytuj"
 
@@ -1807,7 +1829,7 @@ msgstr "Usunąć ten wpis ryczałtu?"
 #: app/templates/notes/index.html:61 app/templates/recurring/form.html:136
 #: app/templates/stations/form.html:93
 #: app/templates/tires/_tread_history.html:29
-#: app/templates/tires/index.html:161 app/templates/tires/index.html:179
+#: app/templates/tires/index.html:162 app/templates/tires/index.html:180
 #: app/templates/vehicles/view.html:346
 msgid "Delete"
 msgstr "Usuń"
@@ -4705,6 +4727,43 @@ msgstr "Usunąć ten pomiar?"
 msgid "No tread measurements yet."
 msgstr "Brak pomiarów głębokości bieżnika."
 
+#: app/templates/tires/fitment_form.html:2
+#: app/templates/tires/fitment_form.html:10
+msgid "Edit fitting"
+msgstr "Edytuj montaż"
+
+#: app/templates/tires/fitment_form.html:9 app/templates/tires/form.html:8
+msgid "Back to tires"
+msgstr "Powrót do opon"
+
+#: app/templates/tires/fitment_form.html:17 app/templates/tires/index.html:111
+msgid "Axle"
+msgstr "Oś"
+
+#: app/templates/tires/fitment_form.html:27 app/templates/tires/index.html:142
+msgid "On"
+msgstr "Montaż"
+
+#: app/templates/tires/fitment_form.html:29
+msgid "Date fitted"
+msgstr "Data montażu"
+
+#: app/templates/tires/fitment_form.html:41
+msgid ""
+"This set is still fitted. Use Take Off on the tires page to record its "
+"removal."
+msgstr ""
+"Ten komplet jest nadal zamontowany. Użyj przycisku Zdejmij na stronie opon, "
+"aby zapisać zdjęcie."
+
+#: app/templates/tires/fitment_form.html:44 app/templates/tires/index.html:143
+msgid "Off"
+msgstr "Demontaż"
+
+#: app/templates/tires/fitment_form.html:46
+msgid "Date taken off"
+msgstr "Data zdjęcia"
+
 #: app/templates/tires/form.html:2 app/templates/tires/form.html:9
 #: app/templates/tires/tread.html:9
 msgid "Edit Tire Set"
@@ -4712,13 +4771,9 @@ msgstr "Edytuj komplet opon"
 
 #: app/templates/tires/form.html:2 app/templates/tires/form.html:9
 #: app/templates/tires/form.html:113 app/templates/tires/index.html:16
-#: app/templates/tires/index.html:200
+#: app/templates/tires/index.html:201
 msgid "Add Tire Set"
 msgstr "Dodaj komplet opon"
-
-#: app/templates/tires/form.html:8
-msgid "Back to tires"
-msgstr "Powrót do opon"
 
 #: app/templates/tires/form.html:42
 msgid "e.g., Michelin Alpin 6"
@@ -4802,10 +4857,6 @@ msgstr "Nie jest w pojeździe"
 msgid "Take Off"
 msgstr "Zdejmij"
 
-#: app/templates/tires/index.html:111
-msgid "Axle"
-msgstr "Oś"
-
 #: app/templates/tires/index.html:128
 msgid "Put On"
 msgstr "Zamontuj"
@@ -4814,31 +4865,23 @@ msgstr "Zamontuj"
 msgid "Fitting history"
 msgstr "Historia montażu"
 
-#: app/templates/tires/index.html:142
-msgid "On"
-msgstr "Montaż"
-
-#: app/templates/tires/index.html:143
-msgid "Off"
-msgstr "Demontaż"
-
 #: app/templates/tires/index.html:153
 msgid "Still on"
 msgstr "Nadal zamontowany"
 
-#: app/templates/tires/index.html:159
+#: app/templates/tires/index.html:160
 msgid "Delete this fitting record?"
 msgstr "Usunąć ten wpis montażu?"
 
-#: app/templates/tires/index.html:177
+#: app/templates/tires/index.html:178
 msgid "Delete this tire set and its fitting history?"
 msgstr "Usunąć ten komplet opon wraz z historią montażu?"
 
-#: app/templates/tires/index.html:191
+#: app/templates/tires/index.html:192
 msgid "No tire sets"
 msgstr "Brak kompletów opon"
 
-#: app/templates/tires/index.html:192
+#: app/templates/tires/index.html:193
 msgid "Add a set of tires to track when it goes on and off the vehicle."
 msgstr ""
 "Dodaj komplet opon, aby śledzić, kiedy trafia na pojazd i z niego schodzi."

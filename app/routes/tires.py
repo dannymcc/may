@@ -488,6 +488,73 @@ def remove(set_id):
     return redirect(url_for('tires.index'))
 
 
+def _axles_overlap(a, b):
+    """Whether two fittings occupy a common axle ('all' covers both)."""
+    return a == 'all' or b == 'all' or a == b
+
+
+@bp.route('/fitments/<int:fitment_id>/edit', methods=['GET', 'POST'])
+@login_required
+def edit_fitment(fitment_id):
+    """Correct one fitting period: its axle, dates and readings (#448).
+
+    The same rules apply as when a set is fitted and taken off: readings are
+    finite and not negative, and a removal cannot come before its fitting.
+    An open fitting also may not share an axle with another set that is
+    still fitted, which would leave two sets on one axle.
+    """
+    fitment = db.get_or_404(TireFitment, fitment_id)
+    vehicles = current_user.get_all_vehicles()
+    if fitment.tire_set.vehicle not in vehicles:
+        flash(_('Access denied'), 'error')
+        return redirect(url_for('tires.index'))
+
+    is_open = fitment.removed_odometer is None
+    if request.method == 'POST':
+        axle = request.form.get('axle', '')
+        fitted_date = _parse_date(request.form.get('fitted_date'), None)
+        removed_date = None if is_open else _parse_date(request.form.get('removed_date'), None)
+        try:
+            fitted_odometer = parse_decimal(request.form.get('fitted_odometer'))
+            removed_odometer = None if is_open else parse_decimal(request.form.get('removed_odometer'))
+        except ValueError:
+            fitted_odometer = removed_odometer = None
+
+        error = None
+        if axle not in ('all', 'front', 'rear'):
+            error = _('Invalid axle')
+        elif (fitted_date is None or fitted_odometer is None
+              or not math.isfinite(fitted_odometer) or fitted_odometer < 0):
+            error = _('Enter the date and reading the set was fitted at.')
+        elif not is_open and (removed_date is None or removed_odometer is None
+                              or not math.isfinite(removed_odometer)):
+            error = _('Enter the date and reading the set was taken off at.')
+        elif not is_open and (removed_odometer < fitted_odometer or removed_date < fitted_date):
+            error = _('The odometer reading cannot be lower than the one the set was fitted at')
+        elif is_open and any(
+                other.id != fitment.id and other.removed_odometer is None
+                and _axles_overlap(axle, other.axle)
+                for other in TireFitment.query.join(TireSet).filter(
+                    TireSet.vehicle_id == fitment.tire_set.vehicle_id)):
+            error = _('Another tire set is still fitted to that axle. Take it off first.')
+
+        if error:
+            flash(error, 'error')
+        else:
+            fitment.axle = axle
+            fitment.fitted_date = fitted_date
+            fitment.fitted_odometer = fitted_odometer
+            if not is_open:
+                fitment.removed_date = removed_date
+                fitment.removed_odometer = removed_odometer
+            db.session.commit()
+            flash(_('Fitting record updated'), 'success')
+            return redirect(url_for('tires.index'))
+
+    return render_template('tires/fitment_form.html', fitment=fitment, is_open=is_open,
+                           unit=fitment.tire_set.vehicle.get_reading_unit())
+
+
 @bp.route('/fitments/<int:fitment_id>/delete', methods=['POST'])
 @login_required
 def delete_fitment(fitment_id):

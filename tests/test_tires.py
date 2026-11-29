@@ -1045,3 +1045,120 @@ class TestReleaseReviewFollowUps:
     def test_unassigned_tire_does_not_inherit_a_position(self, auth_client, sample_tire_set):
         body = auth_client.get(f'/tires/{sample_tire_set.id}/tread').get_data(as_text=True)
         assert "position.value = tire.selectedOptions[0].dataset.position || '';" in body
+
+
+class TestTiresExpenseCategory:
+    """A built-in category for tyre purchases and changeovers (#446)."""
+
+    def test_category_is_offered_and_saved(self, auth_client, sample_vehicle):
+        from app.models import Expense
+        body = auth_client.get('/expenses/new').get_data(as_text=True)
+        assert '<option value="tires"' in body
+        auth_client.post('/expenses/new', data={'vehicle_id': str(sample_vehicle.id), 'date': '2026-11-01',
+                                                'category': 'tires', 'description': 'Winter changeover',
+                                                'cost': '40'})
+        assert Expense.query.one().category == 'tires'
+
+    def test_tire_change_reminder_preselects_it(self, app, sample_vehicle, test_user):
+        from app.models import Reminder
+        reminder = Reminder(vehicle_id=sample_vehicle.id, user_id=test_user.id, title='Winter tyres',
+                            reminder_type='tire_change', due_date=date(2026, 11, 1))
+        assert reminder.expense_category() == 'tires'
+
+    def test_api_accepts_the_category(self, client, api_headers, sample_vehicle):
+        resp = client.post(f'/api/v1/vehicles/{sample_vehicle.id}/expenses', headers=api_headers,
+                           json={'date': '2026-11-01', 'category': 'tires', 'description': 'Tyres', 'cost': 320})
+        assert resp.status_code == 201
+
+
+class TestEditFitment:
+    """Correct one fitting period's axle, dates and readings (#448)."""
+
+    def _closed(self, tire_set):
+        fitment = TireFitment(tire_set_id=tire_set.id, axle='all', fitted_date=date(2025, 11, 1),
+                              fitted_odometer=10000, removed_date=date(2026, 4, 1), removed_odometer=13000)
+        db.session.add(fitment)
+        db.session.commit()
+        return fitment
+
+    def _data(self, **fields):
+        data = {'axle': 'front', 'fitted_date': '2025-11-02', 'fitted_odometer': '10050',
+                'removed_date': '2026-04-02', 'removed_odometer': '13100'}
+        data.update(fields)
+        return data
+
+    def test_index_links_to_edit(self, auth_client, sample_tire_set):
+        fitment = self._closed(sample_tire_set)
+        assert f'/tires/fitments/{fitment.id}/edit'.encode() in auth_client.get('/tires/').data
+
+    def test_edit_a_closed_fitting(self, auth_client, sample_tire_set):
+        fitment = self._closed(sample_tire_set)
+        page = auth_client.get(f'/tires/fitments/{fitment.id}/edit')
+        assert page.status_code == 200 and b'name="removed_odometer"' in page.data
+        resp = auth_client.post(f'/tires/fitments/{fitment.id}/edit', data=self._data())
+        assert resp.status_code == 302
+        db.session.refresh(fitment)
+        assert (fitment.axle, fitment.fitted_date, fitment.fitted_odometer) == ('front', date(2025, 11, 2), 10050)
+        assert (fitment.removed_date, fitment.removed_odometer) == (date(2026, 4, 2), 13100)
+        assert sample_tire_set.get_distance() == 3050
+
+    @pytest.mark.parametrize('fields', [
+        {'axle': 'middle'},
+        {'fitted_odometer': ''},
+        {'fitted_odometer': 'nan'},
+        {'fitted_odometer': '-5'},
+        {'fitted_date': ''},
+        {'removed_odometer': '9000'},
+        {'removed_date': '2025-10-01'},
+        {'removed_odometer': 'abc'},
+    ])
+    def test_invalid_edits_change_nothing(self, auth_client, sample_tire_set, fields):
+        fitment = self._closed(sample_tire_set)
+        resp = auth_client.post(f'/tires/fitments/{fitment.id}/edit', data=self._data(**fields))
+        assert resp.status_code == 200
+        db.session.refresh(fitment)
+        assert (fitment.axle, fitment.fitted_odometer, fitment.removed_odometer) == ('all', 10000, 13000)
+
+    def test_open_fitting_cannot_gain_a_removal_here(self, auth_client, sample_tire_set):
+        fitment = TireFitment(tire_set_id=sample_tire_set.id, axle='all', fitted_date=date(2026, 11, 1),
+                              fitted_odometer=20000)
+        db.session.add(fitment)
+        db.session.commit()
+        page = auth_client.get(f'/tires/fitments/{fitment.id}/edit')
+        assert b'name="removed_odometer"' not in page.data
+        auth_client.post(f'/tires/fitments/{fitment.id}/edit',
+                         data=self._data(axle='all', fitted_date='2026-11-02', fitted_odometer='20010'))
+        db.session.refresh(fitment)
+        assert fitment.removed_odometer is None
+        assert (fitment.fitted_date, fitment.fitted_odometer) == (date(2026, 11, 2), 20010)
+
+    def test_two_sets_cannot_end_up_on_one_axle(self, auth_client, sample_tire_set, summer_tire_set):
+        front = TireFitment(tire_set_id=sample_tire_set.id, axle='front', fitted_date=date(2026, 11, 1),
+                            fitted_odometer=20000)
+        rear = TireFitment(tire_set_id=summer_tire_set.id, axle='rear', fitted_date=date(2026, 11, 1),
+                           fitted_odometer=20000)
+        db.session.add_all([front, rear])
+        db.session.commit()
+        resp = auth_client.post(f'/tires/fitments/{rear.id}/edit',
+                                data=self._data(axle='all', fitted_date='2026-11-01', fitted_odometer='20000'))
+        assert resp.status_code == 200
+        assert b'Another tire set is still fitted to that axle' in resp.data
+        db.session.refresh(rear)
+        assert rear.axle == 'rear'
+
+    def test_other_accounts_and_viewers_cannot_edit(self, app, client, sample_tire_set, test_user):
+        from app.models import User, ROLE_VIEWER
+        fitment = self._closed(sample_tire_set)
+        other = User(username='other', email='other@example.com')
+        other.set_password('OtherPass123!')
+        db.session.add(other)
+        db.session.commit()
+        client.post('/auth/login', data={'username': 'other', 'password': 'OtherPass123!'})
+        client.post(f'/tires/fitments/{fitment.id}/edit', data=self._data())
+        client.get('/auth/logout')
+        test_user.role = ROLE_VIEWER
+        db.session.commit()
+        client.post('/auth/login', data={'username': 'testuser', 'password': 'TestPass123!'})
+        client.post(f'/tires/fitments/{fitment.id}/edit', data=self._data())
+        db.session.refresh(fitment)
+        assert fitment.axle == 'all'
