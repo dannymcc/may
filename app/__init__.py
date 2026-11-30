@@ -338,6 +338,12 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
+    if app.config.get('TRUST_PROXY_HEADERS'):
+        # One proxy hop in front (Caddy / NPM / Traefik): take scheme, host and
+        # client address from it, so https:// redirect URIs come out right.
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_port=1, x_prefix=1)
+
     # Render None as an empty string in all templates. Nullable model fields
     # (tank capacity, odometer, notes, ...) otherwise stringify to the literal
     # text "None" in value="" attributes, which then blocks form validation on
@@ -388,6 +394,10 @@ def create_app(config_class=Config):
             'APP_TAGLINE': branding.get('app_tagline', 'Vehicle Management'),
             'APP_LOGO': branding.get('logo_filename'),
             'PRIMARY_COLOR': branding.get('primary_color', '#0284c7'),
+            'OIDC_ENABLED': bool(app.config.get('OIDC_ENABLED')),
+            'OIDC_PROVIDER_NAME': app.config.get('OIDC_PROVIDER_NAME') or 'SSO',
+            'PASSWORD_LOGIN_ENABLED': not (app.config.get('OIDC_ENABLED')
+                                           and app.config.get('OIDC_DISABLE_PASSWORD_LOGIN')),
             'TAILWIND_ASSET_URL': app.config.get('TAILWIND_ASSET_URL', '/static/vendor/tailwindcss.js'),
             'TAILWIND_CDN_URL': app.config.get('TAILWIND_CDN_URL', 'https://cdn.tailwindcss.com'),
             'HTMX_ASSET_URL': app.config.get('HTMX_ASSET_URL', '/static/vendor/htmx.min.js'),

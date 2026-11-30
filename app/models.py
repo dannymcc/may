@@ -94,6 +94,8 @@ class User(UserMixin, db.Model):
     username = db.Column(db.String(64), unique=True, nullable=False, index=True)
     email = db.Column(db.String(120), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(256), nullable=False)
+    # Stable user id ("sub") from the OpenID Connect provider (Authentik etc.)
+    oidc_sub = db.Column(db.String(255), unique=True, nullable=True, index=True)
     is_admin = db.Column(db.Boolean, default=False)
     role = db.Column(db.String(20), default=ROLE_EDITOR)  # editor, contributor, viewer (#285)
     created_at = db.Column(db.DateTime, default=utcnow)

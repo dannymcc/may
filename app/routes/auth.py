@@ -2,7 +2,7 @@ import os
 import re
 import uuid
 import requests
-from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, jsonify
+from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, jsonify, session, abort
 from flask_login import login_user, logout_user, login_required, current_user
 from flask_babel import gettext as _
 from werkzeug.utils import secure_filename
@@ -18,10 +18,30 @@ from config import APP_VERSION, DISPLAY_VERSION, RELEASE_CHANNEL, GITHUB_REPO
 bp = Blueprint('auth', __name__, url_prefix='/auth')
 
 
+def _oidc_enabled():
+    return bool(current_app.config.get('OIDC_ENABLED'))
+
+
+def _password_login_enabled():
+    return not (_oidc_enabled() and current_app.config.get('OIDC_DISABLE_PASSWORD_LOGIN'))
+
+
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
         return redirect(get_start_page_url(current_user))
+
+    # Straight to the identity provider, unless the visitor asked for the
+    # local form (?local=1) or just came back from a failed SSO attempt.
+    if (request.method == 'GET' and _oidc_enabled()
+            and current_app.config.get('OIDC_AUTO_REDIRECT')
+            and not request.args.get('local') and not session.get('oidc_failed')):
+        return redirect(url_for('auth.oidc_login', next=request.args.get('next')))
+    session.pop('oidc_failed', None)
+
+    if request.method == 'POST' and not _password_login_enabled():
+        flash(_('Password sign-in is disabled. Use single sign-on.'), 'error')
+        return redirect(url_for('auth.login', local=1))
 
     if request.method == 'POST':
         username = request.form.get('username')
@@ -149,7 +169,7 @@ def register():
         return redirect(url_for('main.dashboard'))
 
     # Check if registration is enabled
-    if AppSettings.get('registration_enabled', 'true') != 'true':
+    if AppSettings.get('registration_enabled', 'true') != 'true' or not _password_login_enabled():
         flash(_('New account registration is currently disabled.'), 'error')
         return redirect(url_for('auth.login'))
 
@@ -191,9 +211,90 @@ def register():
 @bp.route('/logout')
 @login_required
 def logout():
+    id_token = session.pop('oidc_id_token', None)
+    via_oidc = session.pop('oidc_login', False)
     logout_user()
+    if via_oidc and _oidc_enabled() and current_app.config.get('OIDC_LOGOUT_FROM_PROVIDER'):
+        from app.services.oidc import client_from_config
+        # Come back to the local form so auto-redirect does not sign straight in again.
+        url = client_from_config(current_app.config).logout_url(
+            id_token_hint=id_token,
+            post_logout_redirect_uri=url_for('auth.login', local=1, _external=True),
+        )
+        if url:
+            return redirect(url)
     flash(_('You have been logged out.'), 'info')
     return redirect(url_for('auth.login'))
+
+
+def _oidc_redirect_uri():
+    return current_app.config.get('OIDC_REDIRECT_URI') or url_for('auth.oidc_callback', _external=True)
+
+
+def _oidc_fail(message):
+    session['oidc_failed'] = True
+    flash(message, 'error')
+    return redirect(url_for('auth.login', local=1))
+
+
+@bp.route('/oidc/login')
+def oidc_login():
+    if not _oidc_enabled():
+        abort(404)
+    if current_user.is_authenticated:
+        return redirect(get_start_page_url(current_user))
+    from app.services.oidc import client_from_config, OIDCError
+    try:
+        url, state = client_from_config(current_app.config).authorization_url(_oidc_redirect_uri())
+    except OIDCError as e:
+        current_app.logger.error(f'OIDC: could not start sign-in: {e}')
+        return _oidc_fail(_('Single sign-on is unavailable right now. Try again or use your password.'))
+    state['next'] = get_safe_redirect_url(request.args.get('next'), default=None)
+    session['oidc_auth'] = state
+    return redirect(url)
+
+
+@bp.route('/oidc/callback')
+def oidc_callback():
+    if not _oidc_enabled():
+        abort(404)
+    from app.services.oidc import client_from_config, OIDCError
+    from app.services.oidc_accounts import find_or_create_user, OIDCAccountError
+
+    pending = session.pop('oidc_auth', None)
+    if request.args.get('error'):
+        current_app.logger.warning(
+            f"OIDC: provider returned {request.args.get('error')}: {request.args.get('error_description')}")
+        return _oidc_fail(_('Sign-in was cancelled or refused by the identity provider.'))
+    if not pending or not request.args.get('state') or request.args.get('state') != pending.get('state'):
+        return _oidc_fail(_('That sign-in link has expired. Please try again.'))
+    code = request.args.get('code')
+    if not code:
+        return _oidc_fail(_('The identity provider did not return a sign-in code.'))
+
+    client = client_from_config(current_app.config)
+    try:
+        claims, tokens = client.sign_in(code, pending['redirect_uri'], pending['verifier'], pending['nonce'])
+    except OIDCError as e:
+        current_app.logger.error(f'OIDC: sign-in failed: {e}')
+        return _oidc_fail(_('Single sign-on failed. Check the server log for details.'))
+
+    try:
+        user, created = find_or_create_user(claims, current_app.config)
+    except OIDCAccountError as e:
+        db.session.rollback()
+        current_app.logger.warning(f"OIDC: no account for sub={claims.get('sub')}: {e}")
+        return _oidc_fail(str(e))
+
+    login_user(user, remember=bool(current_app.config.get('OIDC_REMEMBER_ME')))
+    session['oidc_login'] = True
+    # Kept only for the provider logout hint; skip it if it would bloat the cookie.
+    id_token = tokens.get('id_token') or ''
+    if len(id_token) < 2500:
+        session['oidc_id_token'] = id_token
+    if created:
+        flash(_('Welcome! Your account has been created.'), 'success')
+    return redirect(pending.get('next') or get_start_page_url(user))
 
 
 def _reject_settings_change():
@@ -387,6 +488,7 @@ def menu_preferences():
     current_user.show_menu_allowance = request.form.get('show_menu_allowance') == 'on'
     current_user.show_menu_tires = request.form.get('show_menu_tires') == 'on'
     current_user.show_quick_entry = request.form.get('show_quick_entry') == 'on'
+    current_user.show_quick_fab = request.form.get('show_quick_fab') == 'on'
     db.session.commit()
     flash(_('Menu preferences updated'), 'success')
     return redirect(url_for('auth.settings') + '#menu')

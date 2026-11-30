@@ -76,6 +76,8 @@ ENDPOINT_SCOPES = {
 ACCOUNT_ENDPOINTS = {
     'auth.login',
     'auth.logout',
+    'auth.oidc_login',
+    'auth.oidc_callback',
     'auth.register',
     'auth.forgot_password',
     'auth.reset_password',

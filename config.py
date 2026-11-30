@@ -146,6 +146,13 @@ def _load_or_create_secret_key(path=SECRET_KEY_FILE):
     return key
 
 
+def _env_flag(name, default=False):
+    value = os.environ.get(name)
+    if value is None or value.strip() == '':
+        return default
+    return value.strip().lower() in ('1', 'true', 'yes', 'on')
+
+
 class Config:
     APP_VERSION = APP_VERSION
     DISPLAY_VERSION = DISPLAY_VERSION
@@ -170,3 +177,30 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER') or str(basedir / 'data' / 'uploads')
     MAX_CONTENT_LENGTH = 300 * 1024 * 1024  # 300MB max upload
+
+    # Behind a reverse proxy (Caddy, Nginx Proxy Manager, Traefik...) trust its
+    # X-Forwarded-* headers so generated URLs use the public https address.
+    TRUST_PROXY_HEADERS = _env_flag('TRUST_PROXY_HEADERS')
+
+    # OpenID Connect single sign-on (Authentik, Authelia, Keycloak...).
+    # See docs/oidc-authentik.md.
+    OIDC_ENABLED = _env_flag('OIDC_ENABLED')
+    OIDC_PROVIDER_NAME = os.environ.get('OIDC_PROVIDER_NAME', 'Authentik')
+    OIDC_ISSUER = os.environ.get('OIDC_ISSUER', '')
+    OIDC_CLIENT_ID = os.environ.get('OIDC_CLIENT_ID', '')
+    OIDC_CLIENT_SECRET = os.environ.get('OIDC_CLIENT_SECRET', '')
+    OIDC_SCOPES = os.environ.get('OIDC_SCOPES', 'openid email profile')
+    OIDC_REDIRECT_URI = os.environ.get('OIDC_REDIRECT_URI', '')
+    OIDC_VERIFY_TLS = _env_flag('OIDC_VERIFY_TLS', True)
+    OIDC_AUTO_CREATE = _env_flag('OIDC_AUTO_CREATE', True)
+    OIDC_TRUST_EMAIL = _env_flag('OIDC_TRUST_EMAIL')
+    OIDC_LINK_BY_USERNAME = _env_flag('OIDC_LINK_BY_USERNAME')
+    OIDC_DEFAULT_ROLE = os.environ.get('OIDC_DEFAULT_ROLE', 'editor')
+    OIDC_GROUPS_CLAIM = os.environ.get('OIDC_GROUPS_CLAIM', 'groups')
+    OIDC_ADMIN_GROUP = os.environ.get('OIDC_ADMIN_GROUP', '')
+    OIDC_REQUIRED_GROUP = os.environ.get('OIDC_REQUIRED_GROUP', '')
+    OIDC_ROLE_GROUPS = os.environ.get('OIDC_ROLE_GROUPS', '')
+    OIDC_AUTO_REDIRECT = _env_flag('OIDC_AUTO_REDIRECT')
+    OIDC_DISABLE_PASSWORD_LOGIN = _env_flag('OIDC_DISABLE_PASSWORD_LOGIN')
+    OIDC_LOGOUT_FROM_PROVIDER = _env_flag('OIDC_LOGOUT_FROM_PROVIDER', True)
+    OIDC_REMEMBER_ME = _env_flag('OIDC_REMEMBER_ME', True)
