@@ -161,6 +161,8 @@ class User(UserMixin, db.Model):
     show_menu_allowance = db.Column(db.Boolean, default=True)  # issue #208
     show_menu_tires = db.Column(db.Boolean, default=True)  # issue #293
     show_quick_entry = db.Column(db.Boolean, default=False)  # Show quick entry button in navbar
+    # Floating "log fuel" button on phones; on unless switched off
+    show_quick_fab = db.Column(db.Boolean, default=True, nullable=False, server_default=db.true())
 
     # Relationships
     owned_vehicles = db.relationship('Vehicle', backref='owner', lazy='dynamic',

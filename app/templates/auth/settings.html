@@ -497,6 +497,19 @@
                                 </label>
                             </div>
 
+                            <!-- Floating quick fuel button (phones) -->
+                            <div class="flex items-center justify-between py-3 border-t border-gray-200 dark:border-gray-700 dark:border-gray-700">
+                                <div>
+                                    <h3 class="text-sm font-medium text-gray-900 dark:text-white">{{ _('Floating Fuel Button') }}</h3>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ _('On phones, show a round fuel button in the corner of every page that opens quick entry') }}</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" name="show_quick_fab" {% if current_user.show_quick_fab %}checked{% endif %}
+                                           class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 dark:peer-focus:ring-primary-800 rounded-full peer dark:bg-gray-600 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                                </label>
+                            </div>
+
                             <!-- Menu Items -->
                             <div class="pt-3 border-t border-gray-200 dark:border-gray-700 dark:border-gray-700">
                                 <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-3">{{ _('Show Menu Items') }}</h3>

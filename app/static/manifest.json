@@ -57,5 +57,23 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["utilities", "lifestyle"]
+  "categories": [
+    "utilities",
+    "lifestyle"
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick Fuel Entry",
+      "short_name": "Log fuel",
+      "description": "Log a fill-up",
+      "url": "/fuel/quick",
+      "icons": [
+        {
+          "src": "/static/icons/icon-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }

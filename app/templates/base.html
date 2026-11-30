@@ -507,6 +507,19 @@
                 {% block content %}{% endblock %}
             </div>
         </main>
+        {% if current_user.show_quick_fab and can_write('fuel') and request.endpoint not in ('fuel.quick', 'fuel.new', 'fuel.edit') %}
+        {# One-tap fuel logging on phones. Pre-selects the vehicle being viewed. #}
+        <a href="{{ url_for('fuel.quick', vehicle_id=request.view_args.get('vehicle_id') if request.view_args and request.view_args.get('vehicle_id') else None) }}"
+           data-quick-fuel-fab
+           class="sm:hidden fixed right-4 z-40 inline-flex items-center justify-center h-14 w-14 rounded-full shadow-lg text-white bg-primary-600 hover:bg-primary-700 active:scale-95 transition focus:outline-none focus:ring-4 focus:ring-primary-300"
+           style="bottom: calc(1.25rem + env(safe-area-inset-bottom));"
+           title="{{ _('Quick Fuel Entry') }}" aria-label="{{ _('Quick Fuel Entry') }}">
+            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21V5a2 2 0 012-2h7a2 2 0 012 2v16M3 21h11M6 8h5M14 10h2a2 2 0 012 2v4a1.5 1.5 0 003 0V9l-3-3"/>
+            </svg>
+        </a>
+        <div class="sm:hidden h-16" aria-hidden="true"></div>
+        {% endif %}
     </div>
     {% else %}
     <div class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
