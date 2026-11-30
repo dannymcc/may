@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [Unreleased]
+
+### Added
+
+- **Sign in with Authentik** (or any OpenID Connect provider). Existing
+  accounts are linked by verified email on first sign-in and by the
+  provider's user id after that. Optional group-based admin and roles,
+  required group, auto-redirect, provider logout, and password sign-in can be
+  turned off. See `docs/oidc-authentik.md`.
+- `TRUST_PROXY_HEADERS` for correct `https://` URLs behind a reverse proxy.
+- **Floating fuel button** on phones that opens Quick Fuel Entry, with the
+  vehicle you are viewing already picked. On by default; it can be switched
+  off under Settings → Menu.
+- **Quick Fuel** button on each vehicle page, and a "Log fuel" shortcut on the
+  installed app icon (long-press on Android / desktop).
+- Quick Fuel Entry opens the decimal keypad on phones and puts the cursor in
+  the first field.
+
 ## [0.47.2] - 2026-11-29
 
 ### Added

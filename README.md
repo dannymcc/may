@@ -26,7 +26,7 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 
 - **🚗 Multi-Vehicle Support**: Track cars, vans, motorbikes, and scooters with custom vehicle types
 - **⛽ Fuel Logging**: Record fill-ups with automatic consumption calculations (L/100km, MPG) and optional sales tax totals by year
-- **⚡ Quick Entry Mode**: Rapid fuel logging with a streamlined interface
+- **⚡ Quick Entry Mode**: Rapid fuel logging with a streamlined interface, one tap away from a floating button on phones or a long-press on the installed app icon
 - **💰 Expense Tracking**: Monitor maintenance, insurance, repairs, tax, and other costs by category
 - **🔄 Recurring Expenses**: Track regular payments like insurance, tax, and subscriptions
 - **🧭 Trip Logging**: Log journeys for mileage and tax records, with optional fuel gauge readings for a per-trip view of consumption
@@ -38,6 +38,7 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 - **⛽ Favorite Stations**: Save and quickly select your preferred fuel stations
 - **👥 Multi-User**: Share vehicles between family members or team members
 - **🔐 User Roles**: Give each account full access, fuel-and-charging only, or read-only
+- **🔑 Single Sign-On**: Sign in with Authentik or any OpenID Connect provider, with group-based admin and roles ([setup guide](docs/oidc-authentik.md))
 - **📊 Analytics Dashboard**: View spending trends and consumption statistics with interactive charts
 - **📎 Attachment Support**: Upload receipts and documents to fuel logs and expenses
 - **📄 PDF Reports**: Generate comprehensive vehicle reports for record-keeping, optionally with receipt images attached
