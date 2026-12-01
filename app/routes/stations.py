@@ -5,7 +5,7 @@ from sqlalchemy import func
 from flask_babel import gettext as _
 from app import db
 from app.utils import parse_decimal
-from app.models import FuelStation, FuelPriceHistory
+from app.models import FuelLog, FuelStation, FuelPriceHistory
 from app.services.uk_fuel_prices import UKFuelPriceService
 
 bp = Blueprint('stations', __name__, url_prefix='/stations')
@@ -154,13 +154,61 @@ def price_history(station_id):
         for p in price_records
     ]
 
+    period_from = _parse_iso_date(request.args.get('from'))
+    period_to = _parse_iso_date(request.args.get('to'))
+    if period_from and period_to and period_from > period_to:
+        period_from, period_to = period_to, period_from
+
     return render_template(
         'stations/prices.html',
         station=station,
         prices=prices,
         prices_json=prices_json,
         uk_fuel_enabled=UKFuelPriceService.is_enabled(),
+        stats=_station_fill_up_stats(station, period_from, period_to),
+        period_from=period_from,
+        period_to=period_to,
     )
+
+
+def _parse_iso_date(value):
+    """A yyyy-mm-dd query value as a date, or None if missing or malformed."""
+    try:
+        return datetime.strptime(value, '%Y-%m-%d').date() if value else None
+    except ValueError:
+        return None
+
+
+def _station_fill_up_stats(station, period_from=None, period_to=None):
+    """Totals for the signed-in user's fill-ups at a station (#447).
+
+    Stations are shared across the instance, but spending is personal, so
+    only fill-ups on vehicles the user can access are counted. A fill-up
+    belongs to a station when it was saved with the station selected, which
+    links it through the station's price history.
+    """
+    vehicle_ids = [v.id for v in current_user.get_all_vehicles()]
+    query = (FuelLog.query
+             .join(FuelPriceHistory, FuelPriceHistory.fuel_log_id == FuelLog.id)
+             .filter(FuelPriceHistory.station_id == station.id,
+                     FuelLog.vehicle_id.in_(vehicle_ids)))
+    if period_from:
+        query = query.filter(FuelLog.date >= period_from)
+    if period_to:
+        query = query.filter(FuelLog.date <= period_to)
+    logs = query.distinct().all()
+
+    volume = sum(log.volume or 0 for log in logs)
+    spent = sum(log.total_cost or 0 for log in logs)
+    return {
+        'count': len(logs),
+        'volume': volume,
+        'spent': spent,
+        # What was actually paid per unit, discounts included.
+        'average_price': spent / volume if volume else None,
+        'first': min((log.date for log in logs), default=None),
+        'last': max((log.date for log in logs), default=None),
+    }
 
 
 def _flash_uk_refresh(stats):

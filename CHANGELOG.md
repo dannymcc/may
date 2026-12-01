@@ -8,6 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.47.3] - 2026-12-01
+
+### Added
+
+- Each fuel station's page shows **Your fill-ups here**: the number of
+  fill-ups, total volume, total spent, average price paid and the dates
+  covered, for all time or a chosen date range. Stations are shared across the
+  instance, but the totals only count fill-ups on vehicles you can access that
+  were saved with the station selected. The average price includes discounts.
+  ([#447](https://github.com/dannymcc/may/issues/447))
+
+### Changed
+
+- New interface text is translated in all 19 locales.
+
 ## [0.47.2] - 2026-11-29
 
 ### Added

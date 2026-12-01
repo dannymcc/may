@@ -16,6 +16,55 @@
     </p>
 </div>
 
+{# Your fill-ups at this station (#447): personal totals, optionally for a period. #}
+{% set field = 'mt-1 block w-40 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500' %}
+<section class="bg-white dark:bg-gray-800 shadow rounded-lg mb-6" aria-labelledby="fill-up-totals">
+    <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+        <h2 id="fill-up-totals" class="text-lg font-medium text-gray-900 dark:text-white">{{ _('Your fill-ups here') }}</h2>
+        <form method="get" class="mt-3 flex flex-wrap items-end gap-3">
+            <div>
+                <label for="from" class="block text-xs font-medium text-gray-700 dark:text-gray-300">{{ _('From') }}</label>
+                <input type="text" name="from" id="from" data-datepicker value="{{ period_from.isoformat() if period_from else '' }}" class="{{ field }}">
+            </div>
+            <div>
+                <label for="to" class="block text-xs font-medium text-gray-700 dark:text-gray-300">{{ _('To') }}</label>
+                <input type="text" name="to" id="to" data-datepicker value="{{ period_to.isoformat() if period_to else '' }}" class="{{ field }}">
+            </div>
+            <button type="submit" class="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">{{ _('Apply') }}</button>
+            {% if period_from or period_to %}
+            <a href="{{ url_for('stations.price_history', station_id=station.id) }}" class="px-3 py-2 text-sm text-primary-600 hover:text-primary-500">{{ _('All time') }}</a>
+            {% endif %}
+        </form>
+    </div>
+    {% if stats.count %}
+    <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6">
+        <div>
+            <dt class="text-sm text-gray-500 dark:text-gray-400">{{ _('Fill-ups') }}</dt>
+            <dd class="text-lg font-semibold text-gray-900 dark:text-white">{{ stats.count }}</dd>
+        </div>
+        <div>
+            <dt class="text-sm text-gray-500 dark:text-gray-400">{{ _('Total volume') }}</dt>
+            <dd class="text-lg font-semibold text-gray-900 dark:text-white">{{ stats.volume|groupnum(1) }} {{ current_user.volume_unit }}</dd>
+        </div>
+        <div>
+            <dt class="text-sm text-gray-500 dark:text-gray-400">{{ _('Total spent') }}</dt>
+            <dd class="text-lg font-semibold text-gray-900 dark:text-white">{{ stats.spent|money }} {{ current_user.currency }}</dd>
+        </div>
+        <div>
+            <dt class="text-sm text-gray-500 dark:text-gray-400">{{ _('Average price paid') }}</dt>
+            <dd class="text-lg font-semibold text-gray-900 dark:text-white">{% if stats.average_price is not none %}{{ "%.3f"|format(stats.average_price) }} {{ current_user.currency }}/{{ current_user.volume_unit }}{% else %}-{% endif %}</dd>
+        </div>
+    </dl>
+    <p class="px-6 pb-4 -mt-2 text-xs text-gray-500 dark:text-gray-400">
+        {{ _('From %(first)s to %(last)s. Counts fill-ups saved with this station selected.', first=stats.first|format_date, last=stats.last|format_date) }}
+    </p>
+    {% else %}
+    <p class="p-6 text-sm text-gray-500 dark:text-gray-400">
+        {% if period_from or period_to %}{{ _('No fill-ups at this station in this period.') }}{% else %}{{ _('No fill-ups saved with this station selected yet.') }}{% endif %}
+    </p>
+    {% endif %}
+</section>
+
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-4">
         <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ _('Price History') }}</h2>

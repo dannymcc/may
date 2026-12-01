@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: May\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:16+0000\n"
+"POT-Creation-Date: 2026-11-29 17:03+0000\n"
 "PO-Revision-Date: 2026-03-08 17:23+0000\n"
 "Last-Translator: javlk <jv.vlk83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/may/may-0-15-0/cs/>\n"
@@ -1198,24 +1198,24 @@ msgstr "Stanice aktualizována"
 msgid "Station \"%(name)s\" deleted"
 msgstr "Stanice „%(name)s“ byla smazána"
 
-#: app/routes/stations.py:170
+#: app/routes/stations.py:218
 #, python-format
 msgid "Updated %(prices)s live prices from %(matched)s forecourts"
 msgstr ""
 "Aktualizováno %(prices)s aktuálních cen z %(matched)s čerpacích stanic"
 
-#: app/routes/stations.py:175
+#: app/routes/stations.py:223
 msgid "Fuel price sources are unavailable. Saved prices have been kept."
 msgstr "Zdroje cen paliv nejsou dostupné. Uložené ceny byly zachovány."
 
-#: app/routes/stations.py:177
+#: app/routes/stations.py:225
 msgid ""
 "Some stations could not be matched because fuel price coverage is "
 "incomplete."
 msgstr ""
 "Některé stanice nebylo možné přiřadit, protože cenové údaje nejsou úplné."
 
-#: app/routes/stations.py:180
+#: app/routes/stations.py:228
 msgid ""
 "No unique forecourt match found. Check the station postcode, address and "
 "brand."
@@ -1223,21 +1223,21 @@ msgstr ""
 "Nebyla nalezena jednoznačná shoda stanice. Zkontrolujte PSČ, adresu a "
 "značku."
 
-#: app/routes/stations.py:186
+#: app/routes/stations.py:234
 #, python-format
 msgid "Some retailer feeds could not be read: %(errors)s"
 msgstr "Některé zdroje prodejců se nepodařilo načíst: %(errors)s"
 
-#: app/routes/stations.py:197 app/routes/stations.py:213
+#: app/routes/stations.py:245 app/routes/stations.py:261
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr ""
 "Britské ceny paliv nejsou povoleny. Správce je může zapnout v Nastavení."
 
-#: app/routes/stations.py:233
+#: app/routes/stations.py:281
 msgid "You can only delete your own price entries"
 msgstr "Můžete mazat pouze vlastní záznamy o cenách"
 
-#: app/routes/stations.py:240
+#: app/routes/stations.py:288
 msgid "Price entry deleted"
 msgstr "Záznam o ceně smazán"
 
@@ -4460,11 +4460,11 @@ msgstr "Hledaný výraz"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "např. brzdové destičky, faktura, název servisu"
 
-#: app/templates/search/index.html:19
+#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
 msgid "From"
 msgstr "Od"
 
-#: app/templates/search/index.html:24
+#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
 msgid "To"
 msgstr "Do"
 
@@ -4578,11 +4578,11 @@ msgstr "Smazat tuto stanici?"
 msgid "Your favorite fuel stations"
 msgstr "Vaše oblíbené čerpací stanice"
 
-#: app/templates/stations/index.html:15 app/templates/stations/prices.html:26
+#: app/templates/stations/index.html:15 app/templates/stations/prices.html:75
 msgid "Fetch live prices from UK retailer feeds"
 msgstr "Načíst aktuální ceny ze zdrojů britských prodejců"
 
-#: app/templates/stations/index.html:19 app/templates/stations/prices.html:30
+#: app/templates/stations/index.html:19 app/templates/stations/prices.html:79
 msgid "Update UK Prices"
 msgstr "Aktualizovat britské ceny"
 
@@ -4592,7 +4592,7 @@ msgid "Used %(count)dx"
 msgstr "Použito %(count)dx"
 
 #: app/templates/stations/index.html:73 app/templates/stations/prices.html:2
-#: app/templates/stations/prices.html:21
+#: app/templates/stations/prices.html:70
 msgid "Price History"
 msgstr "Historie cen"
 
@@ -4605,19 +4605,64 @@ msgid "Save your favorite stations for quick access when logging fuel."
 msgstr ""
 "Uložte si své oblíbené stanice pro rychlý přístup při zaznamenávání paliva."
 
-#: app/templates/stations/prices.html:56
+#: app/templates/stations/prices.html:23
+msgid "Your fill-ups here"
+msgstr "Vaše tankování zde"
+
+#: app/templates/stations/prices.html:33
+msgid "Apply"
+msgstr "Použít"
+
+#: app/templates/stations/prices.html:35
+msgid "All time"
+msgstr "Celé období"
+
+#: app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "Tankování"
+
+#: app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "Celkové množství"
+
+#: app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "Celkem utraceno"
+
+#: app/templates/stations/prices.html:54
+msgid "Average price paid"
+msgstr "Průměrná zaplacená cena"
+
+#: app/templates/stations/prices.html:59
+#, python-format
+msgid ""
+"From %(first)s to %(last)s. Counts fill-ups saved with this station "
+"selected."
+msgstr ""
+"Od %(first)s do %(last)s. Počítají se tankování uložená s vybranou touto "
+"stanicí."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups at this station in this period."
+msgstr "Na této stanici v tomto období žádná tankování."
+
+#: app/templates/stations/prices.html:63
+msgid "No fill-ups saved with this station selected yet."
+msgstr "Zatím žádná tankování uložená s touto stanicí."
+
+#: app/templates/stations/prices.html:105
 msgid "Delete this price entry? This cannot be undone."
 msgstr "Smazat tento záznam o ceně? Tuto akci nelze vzít zpět."
 
-#: app/templates/stations/prices.html:59
+#: app/templates/stations/prices.html:108
 msgid "Delete this entry"
 msgstr "Smazat tento záznam"
 
-#: app/templates/stations/prices.html:72
+#: app/templates/stations/prices.html:121
 msgid "No price history available for this station."
 msgstr "Pro tuto stanici není k dispozici historie cen."
 
-#: app/templates/stations/prices.html:73
+#: app/templates/stations/prices.html:122
 msgid "Prices are automatically recorded when you log fuel at this station."
 msgstr ""
 "Ceny se automaticky zaznamenávají při natankování paliva na této čerpací "
