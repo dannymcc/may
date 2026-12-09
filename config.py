@@ -188,8 +188,10 @@ class Config:
     # the exact URL registered with the provider instead.
     OIDC_REDIRECT_URI = os.environ.get('OIDC_REDIRECT_URI', '')
     OIDC_AUTO_CREATE = _env_flag('OIDC_AUTO_CREATE', True)
-    # Link an existing account on first sign-in by verified email. Safe only
-    # while self-registration is off; otherwise users link from Settings.
+    # Link an existing account on first sign-in by verified email. May never
+    # verifies account emails, so anyone who can register or edit their own
+    # email could claim someone else's address: only for instances where every
+    # account holder is trusted. Otherwise users link from Settings.
     OIDC_LINK_BY_EMAIL = _env_flag('OIDC_LINK_BY_EMAIL', False)
     OIDC_GROUPS_CLAIM = os.environ.get('OIDC_GROUPS_CLAIM', 'groups')
     OIDC_ADMIN_GROUP = os.environ.get('OIDC_ADMIN_GROUP', '')

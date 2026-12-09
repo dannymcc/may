@@ -103,8 +103,12 @@ def callback():
     client = _client()
     state = request.args.get('state')
     pending = _pending()
-    intent = next((p for p in pending if p['state'] == state), {})
+    intent = next((p for p in pending if p['state'] == state), None)
     session[_PENDING_KEY] = [p for p in pending if p['state'] != state]
+    # Without its intent we can't tell a link from a sign-in, so run neither.
+    if intent is None:
+        flash(_('Single sign-on failed. Please try again.'), 'error')
+        return redirect(url_for('auth.login'))
     failed = url_for('auth.settings') if intent.get('link') else url_for('auth.login')
 
     try:
@@ -170,13 +174,17 @@ def _claims(client, token):
 
     Authlib puts the decoded ID token under ``userinfo``; some providers only
     return email or groups from the UserInfo endpoint, so fetch it too. None
-    when the two disagree on the subject.
+    when there is no validated ID token or the two disagree on the subject.
     """
     claims = dict(token.get('userinfo') or {})
+    # Without a validated ID token there is no nonce check, so UserInfo alone
+    # is not enough to sign anyone in.
+    if not claims.get('sub'):
+        return None
     if 'userinfo_endpoint' not in client.load_server_metadata():
         return claims
     userinfo = client.userinfo(token=token)
-    if claims.get('sub') and userinfo.get('sub') != claims['sub']:
+    if userinfo.get('sub') != claims['sub']:
         return None
     merged = {**claims, **userinfo}
     # email_verified vouches for one address: drop it if UserInfo swaps the

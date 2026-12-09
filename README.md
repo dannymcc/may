@@ -185,12 +185,12 @@ in `.env` has no effect — edit `docker-compose.yml` instead.
 | `OIDC_PROVIDER_NAME` | Button label: "Sign in with …" | `SSO` |
 | `OIDC_REDIRECT_URI` | Exact callback URL, needed behind a TLS-terminating proxy | `<host>/auth/oidc/callback` |
 | `OIDC_AUTO_CREATE` | Create an account on first SSO sign-in | `true` |
-| `OIDC_LINK_BY_EMAIL` | Link an existing account on its first SSO sign-in by verified email. Only safe while self-registration is off | `false` |
+| `OIDC_LINK_BY_EMAIL` | Link an existing account on its first SSO sign-in by verified email. Only safe when you trust every account holder (see below) | `false` |
 | `OIDC_ADMIN_GROUP` | Group that makes a user admin (synced every sign-in); add `groups` to `OIDC_SCOPES` | unset |
 | `OIDC_GROUPS_CLAIM` | Claim holding the user's groups | `groups` |
-| `OIDC_DISABLE_PASSWORD_LOGIN` | Hide and refuse username/password login and registration | `false` |
+| `OIDC_DISABLE_PASSWORD_LOGIN` | Hide and refuse username/password login and registration. Have existing users link SSO in Settings first: once it's on, unlinked accounts can't sign in | `false` |
 
-SSO accounts are matched on the provider's `sub`. To link an existing account, sign in with your password and use **Settings → Account & Security → Link**. An SSO sign-in whose email matches an unlinked account is refused, because with self-registration open someone could register that address first and keep its password. If registration is off and you trust your accounts' emails, `OIDC_LINK_BY_EMAIL=true` links on first sign-in instead, and only when the provider marks the email as verified.
+SSO accounts are matched on the provider's `sub`. To link an existing account, sign in with your password and use **Settings → Account & Security → Link**. An SSO sign-in whose email matches an unlinked account is refused, because with self-registration open someone could register that address first and keep its password. `OIDC_LINK_BY_EMAIL=true` links on first sign-in instead, and only when the provider marks the email as verified. May does not verify the email on an account: anyone who can register, or any existing user (who can change their own email in Settings), can put someone else's address on an account they control and keep its password after the link. Turn it on only for an instance where you trust every account holder, such as a household, and keep self-registration off.
 
 By default, Tailwind loads from `app/static/vendor/tailwindcss.js` and falls back to the CDN URL if the local asset is missing.
 

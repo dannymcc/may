@@ -374,6 +374,34 @@ def test_pending_in_old_format_is_discarded(oidc_app, monkeypatch):
     client = app.test_client()
     with client.session_transaction() as sess:
         sess['oidc_pending'] = {'old-state': {'next': None, 'link': None}}
-    assert client.get('/auth/oidc/callback?state=old-state').status_code == 302
+    assert client.get('/auth/oidc/callback?state=old-state').location.endswith('/auth/login')
     with client.session_transaction() as sess:
         assert sess['oidc_pending'] == []
+
+
+def test_token_without_id_token_is_refused(oidc_app, monkeypatch):
+    app = oidc_app()
+    stub_provider(app, monkeypatch, {}, userinfo={'sub': 's', 'email': 'u@example.com', 'email_verified': True})
+    provider = app.extensions['may_oidc'].provider
+    monkeypatch.setattr(provider, 'authorize_access_token', lambda: {'access_token': 'at'})
+    g.pop('_login_user', None)
+    client = app.test_client()
+    state = state_of(client.get('/auth/oidc/login'))
+    assert client.get(f'/auth/oidc/callback?state={state}').location.endswith('/auth/login')
+    assert User.query.filter_by(email='u@example.com').first() is None
+
+
+def test_callback_without_its_intent_is_refused(oidc_app, monkeypatch):
+    app = oidc_app()
+    make_user('alice', 'alice@example.com', oidc_sub='alice-sub')
+    bob = make_user('bob', 'bob@example.com')
+    client = password_login(app, 'bob')
+    stub_provider(app, monkeypatch, {'sub': 'alice-sub'})
+    link_state = state_of(client.post('/auth/oidc/link'))
+    for _ in range(10):
+        client.post('/auth/oidc/link')
+    resp = client.get(f'/auth/oidc/callback?state={link_state}')
+    assert resp.location.endswith('/auth/login')
+    g.pop('_login_user', None)
+    assert b'bob' in client.get('/auth/settings').data
+    assert db.session.get(User, bob.id).oidc_sub is None
