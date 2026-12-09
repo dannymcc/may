@@ -38,6 +38,7 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 - **⛽ Favorite Stations**: Save and quickly select your preferred fuel stations
 - **👥 Multi-User**: Share vehicles between family members or team members
 - **🔐 User Roles**: Give each account full access, fuel-and-charging only, or read-only
+- **🔑 Single Sign-On**: Sign in through any OpenID Connect provider (Pocket ID, Authelia, Authentik, Keycloak), with optional admin rights from a provider group
 - **📊 Analytics Dashboard**: View spending trends and consumption statistics with interactive charts
 - **📎 Attachment Support**: Upload receipts and documents to fuel logs and expenses
 - **📄 PDF Reports**: Generate comprehensive vehicle reports for record-keeping, optionally with receipt images attached
