@@ -5980,3 +5980,11 @@ msgstr "Bejelentkezés ezzel: %(provider)s"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "vagy"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Ezt az e-mail-címet több fiók is használja. Kérd meg a rendszergazdát, hogy rendezze."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Az identitásszolgáltató nem igazolta az e-mail-címedet."

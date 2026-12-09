@@ -5766,3 +5766,11 @@ msgstr "使用 %(provider)s 登录"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "或"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "有多个账户使用此邮箱。请联系管理员处理。"
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "身份提供方尚未验证您的邮箱地址。"

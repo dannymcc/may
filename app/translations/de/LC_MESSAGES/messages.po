@@ -5988,11 +5988,11 @@ msgstr "Noch keine Kraftstoffpreise erfasst."
 
 #: app/routes/oidc.py
 msgid "Single sign-on failed. Please try again."
-msgstr "Single Sign-On fehlgeschlagen. Bitte versuche es erneut."
+msgstr "Single Sign-On fehlgeschlagen. Bitte versuchen Sie es erneut."
 
 #: app/routes/oidc.py
 msgid "The sign-in provider could not be reached. Please try again."
-msgstr "Der Anmeldedienst ist nicht erreichbar. Bitte versuche es erneut."
+msgstr "Der Anmeldedienst ist nicht erreichbar. Bitte versuchen Sie es erneut."
 
 #: app/routes/oidc.py
 msgid "The identity provider did not return a subject."
@@ -6008,7 +6008,7 @@ msgstr "Dieses Konto ist bereits mit einer anderen Single-Sign-On-Identität ver
 
 #: app/routes/oidc.py
 msgid "No account is linked to this identity. Ask an administrator to create one."
-msgstr "Mit dieser Identität ist kein Konto verknüpft. Bitte einen Administrator, eines anzulegen."
+msgstr "Mit dieser Identität ist kein Konto verknüpft. Bitten Sie einen Administrator, eines anzulegen."
 
 #: app/routes/oidc.py
 msgid "The identity provider did not return an email address."
@@ -6022,3 +6022,11 @@ msgstr "Mit %(provider)s anmelden"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "oder"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Mehr als ein Konto verwendet diese E-Mail-Adresse. Bitten Sie einen Administrator, das zu klären."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Der Identitätsanbieter hat Ihre E-Mail-Adresse nicht bestätigt."

@@ -5990,3 +5990,11 @@ msgstr "Accedi con %(provider)s"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "oppure"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Più di un account usa questa email. Chiedi a un amministratore di risolvere il problema."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Il provider di identità non ha verificato il tuo indirizzo email."

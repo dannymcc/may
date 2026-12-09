@@ -5947,3 +5947,11 @@ msgstr "Přihlásit se přes %(provider)s"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "nebo"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Tento e-mail používá více než jeden účet. Požádejte správce o vyřešení."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Poskytovatel identity neověřil vaši e-mailovou adresu."

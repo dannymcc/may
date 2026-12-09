@@ -5961,3 +5961,11 @@ msgstr "%(provider)s ile oturum aç"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "veya"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Bu e-postayı birden fazla hesap kullanıyor. Bir yöneticiden sorunu çözmesini isteyin."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Kimlik sağlayıcı e-posta adresinizi doğrulamadı."

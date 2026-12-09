@@ -5972,3 +5972,11 @@ msgstr "Iniciar sessão com %(provider)s"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "ou"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Mais de uma conta usa este email. Peça a um administrador para resolver."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "O fornecedor de identidade não verificou o seu endereço de email."

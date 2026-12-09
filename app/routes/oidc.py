@@ -69,12 +69,18 @@ def login():
     client = _client()
     if current_user.is_authenticated:
         return redirect(url_for('main.dashboard'))
-    session[_NEXT_KEY] = get_safe_redirect_url(request.args.get('next'), default=None)
     redirect_uri = current_app.config.get('OIDC_REDIRECT_URI') or url_for('oidc.callback', _external=True)
     try:
-        return client.authorize_redirect(redirect_uri)
+        rv = client.create_authorization_url(redirect_uri)
     except requests.RequestException as e:
         return _provider_unreachable(e)
+    client.save_authorize_data(redirect_uri=redirect_uri, **rv)
+    # Keyed by state so sign-ins started in two tabs each return to their own page.
+    session[_NEXT_KEY] = {
+        **session.get(_NEXT_KEY, {}),
+        rv['state']: get_safe_redirect_url(request.args.get('next'), default=None),
+    }
+    return redirect(rv['url'])
 
 
 @bp.route('/callback')
@@ -82,13 +88,18 @@ def callback():
     client = _client()
     try:
         token = client.authorize_access_token()
-        claims = token.get('userinfo') or client.userinfo(token=token)
+        claims = _claims(client, token)
     except OAuthError as e:
         current_app.logger.warning(f'OIDC sign-in failed: {e.error}')
         flash(_('Single sign-on failed. Please try again.'), 'error')
         return redirect(url_for('auth.login'))
     except requests.RequestException as e:
         return _provider_unreachable(e)
+
+    if claims is None:
+        current_app.logger.warning('OIDC sign-in refused: UserInfo subject differs from the ID token')
+        flash(_('Single sign-on failed. Please try again.'), 'error')
+        return redirect(url_for('auth.login'))
 
     user, error = _resolve_user(claims)
     if error:
@@ -101,7 +112,26 @@ def callback():
     login_user(user)
 
     from app.routes.auth import get_start_page_url
-    return redirect(session.pop(_NEXT_KEY, None) or get_start_page_url(user))
+    pending = session.get(_NEXT_KEY, {})
+    next_page = pending.pop(request.args.get('state'), None)
+    session[_NEXT_KEY] = pending
+    return redirect(next_page or get_start_page_url(user))
+
+
+def _claims(client, token):
+    """ID token claims merged with the UserInfo response.
+
+    Authlib puts the decoded ID token under ``userinfo``; some providers only
+    return email or groups from the UserInfo endpoint, so fetch it too. None
+    when the two disagree on the subject.
+    """
+    claims = dict(token.get('userinfo') or {})
+    if 'userinfo_endpoint' not in client.load_server_metadata():
+        return claims
+    userinfo = client.userinfo(token=token)
+    if claims.get('sub') and userinfo.get('sub') != claims['sub']:
+        return None
+    return {**claims, **userinfo}
 
 
 def _provider_unreachable(error):
@@ -120,9 +150,13 @@ def _resolve_user(claims):
         return user, None
 
     email = (claims.get('email') or '').strip()
-    existing = User.query.filter(func.lower(User.email) == email.lower()).first() if email else None
+    verified = claims.get('email_verified') is True
+    matches = User.query.filter(func.lower(User.email) == email.lower()).limit(2).all() if email else []
+    if len(matches) > 1:
+        return None, _('More than one account uses this email. Ask an administrator to resolve it.')
+    existing = matches[0] if matches else None
     if existing:
-        if claims.get('email_verified') is not True:
+        if not verified:
             return None, _('An account with this email exists, but the identity provider has not verified the address.')
         if existing.oidc_sub:
             return None, _('This account is already linked to a different single sign-on identity.')
@@ -133,6 +167,9 @@ def _resolve_user(claims):
         return None, _('No account is linked to this identity. Ask an administrator to create one.')
     if not email:
         return None, _('The identity provider did not return an email address.')
+    # An unverified address would claim the email for whoever owns this sub.
+    if not verified:
+        return None, _('The identity provider has not verified your email address.')
 
     user = User(username=_unique_username(claims, email), email=email, oidc_sub=sub)
     # SSO-only accounts get a password nobody knows, so the password form can never match.

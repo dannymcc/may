@@ -5962,3 +5962,11 @@ msgstr "Войти через %(provider)s"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "или"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Этот адрес электронной почты используют несколько учётных записей. Обратитесь к администратору."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Провайдер удостоверений не подтвердил ваш адрес электронной почты."

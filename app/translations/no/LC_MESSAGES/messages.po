@@ -5940,3 +5940,11 @@ msgstr "Logg inn med %(provider)s"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "eller"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Mer enn én konto bruker denne e-postadressen. Be en administrator om å løse det."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Identitetsleverandøren har ikke bekreftet e-postadressen din."

@@ -5954,3 +5954,11 @@ msgstr "Zaloguj się przez %(provider)s"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "lub"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Ten adres e-mail jest używany przez więcej niż jedno konto. Poproś administratora o rozwiązanie problemu."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Dostawca tożsamości nie zweryfikował Twojego adresu e-mail."

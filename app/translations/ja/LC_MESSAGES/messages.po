@@ -5777,3 +5777,11 @@ msgstr "%(provider)s でサインイン"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "または"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "このメールアドレスは複数のアカウントで使用されています。管理者に解決を依頼してください。"
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "IDプロバイダーがあなたのメールアドレスを確認していません。"

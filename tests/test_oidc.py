@@ -1,6 +1,6 @@
 import pytest
 import requests
-from flask import redirect
+from flask import g
 
 from app import create_app, db
 from app.models import User
@@ -42,17 +42,39 @@ def oidc_app():
         ctx.pop()
 
 
-def stub_provider(app, monkeypatch, claims):
+def stub_provider(app, monkeypatch, claims, userinfo=None):
+    """Stand in for the provider: one authorization round trip per login call.
+
+    ``claims`` play the decoded ID token; ``userinfo``, when given, is what the
+    UserInfo endpoint returns.
+    """
     client = app.extensions['may_oidc'].provider
-    monkeypatch.setattr(client, 'authorize_redirect', lambda uri: redirect(f'https://idp.example.com/auth?redirect_uri={uri}'))
+    states = iter(f'state-{n}' for n in range(1000))
+
+    def create_authorization_url(uri):
+        state = next(states)
+        return {'url': f'https://idp.example.com/auth?redirect_uri={uri}&state={state}', 'state': state}
+
+    metadata = {'userinfo_endpoint': 'https://idp.example.com/userinfo'} if userinfo is not None else {}
+    monkeypatch.setattr(client, 'create_authorization_url', create_authorization_url)
+    monkeypatch.setattr(client, 'save_authorize_data', lambda **kwargs: None)
+    monkeypatch.setattr(client, 'load_server_metadata', lambda: metadata)
     monkeypatch.setattr(client, 'authorize_access_token', lambda: {'userinfo': claims})
+    monkeypatch.setattr(client, 'userinfo', lambda token: dict(userinfo or {}))
 
 
-def sign_in(app, monkeypatch, claims):
-    stub_provider(app, monkeypatch, claims)
-    client = app.test_client()
-    client.get('/auth/oidc/login')
-    return client, client.get('/auth/oidc/callback')
+def state_of(resp):
+    return resp.location.rsplit('state=', 1)[1]
+
+
+def sign_in(app, monkeypatch, claims, userinfo=None, client=None):
+    stub_provider(app, monkeypatch, claims, userinfo)
+    # The fixture keeps one app context alive, so Flask-Login's cached user in g
+    # would otherwise leak from the previous sign-in into this one.
+    g.pop('_login_user', None)
+    client = client or app.test_client()
+    state = state_of(client.get('/auth/oidc/login'))
+    return client, client.get(f'/auth/oidc/callback?state={state}')
 
 
 def test_disabled_without_config(client):
@@ -137,27 +159,71 @@ def test_auto_create_off_refuses_unknown(oidc_app, monkeypatch):
 
 def test_username_collision_gets_suffix(oidc_app, monkeypatch):
     app = oidc_app()
-    sign_in(app, monkeypatch, {'sub': 's1', 'email': 'a@example.com', 'preferred_username': 'admin'})
+    sign_in(app, monkeypatch, {'sub': 's1', 'email': 'a@example.com', 'preferred_username': 'admin', 'email_verified': True})
     assert User.query.filter_by(oidc_sub='s1').one().username == 'admin2'
 
 
 def test_admin_group_grants_and_revokes(oidc_app, monkeypatch):
     app = oidc_app(OIDC_ADMIN_GROUP='may-admins')
-    sign_in(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'groups': ['may-admins']})
+    sign_in(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'groups': ['may-admins'], 'email_verified': True})
     assert User.query.filter_by(oidc_sub='s').one().is_admin
-    sign_in(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'groups': []})
+    sign_in(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'groups': [], 'email_verified': True})
     assert not User.query.filter_by(oidc_sub='s').one().is_admin
 
 
 def test_next_is_honoured_and_open_redirect_blocked(oidc_app, monkeypatch):
     app = oidc_app()
-    stub_provider(app, monkeypatch, {'sub': 's', 'email': 'a@example.com'})
+    stub_provider(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'email_verified': True})
     client = app.test_client()
-    client.get('/auth/oidc/login?next=/vehicles/')
-    assert client.get('/auth/oidc/callback').location.endswith('/vehicles/')
+    state = state_of(client.get('/auth/oidc/login?next=/vehicles/'))
+    assert client.get(f'/auth/oidc/callback?state={state}').location.endswith('/vehicles/')
     client.get('/auth/logout')
-    client.get('/auth/oidc/login?next=https://evil.example.com/')
-    assert 'evil' not in client.get('/auth/oidc/callback').location
+    state = state_of(client.get('/auth/oidc/login?next=https://evil.example.com/'))
+    assert 'evil' not in client.get(f'/auth/oidc/callback?state={state}').location
+
+
+def test_next_is_kept_per_sign_in(oidc_app, monkeypatch):
+    app = oidc_app()
+    stub_provider(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'email_verified': True})
+    client = app.test_client()
+    first = state_of(client.get('/auth/oidc/login?next=/vehicles/'))
+    state_of(client.get('/auth/oidc/login?next=/fuel/'))
+    assert client.get(f'/auth/oidc/callback?state={first}').location.endswith('/vehicles/')
+
+
+def test_claims_from_userinfo_endpoint(oidc_app, monkeypatch):
+    app = oidc_app(OIDC_ADMIN_GROUP='may-admins')
+    sign_in(app, monkeypatch, {'sub': 's'},
+            userinfo={'sub': 's', 'email': 'u@example.com', 'email_verified': True, 'groups': ['may-admins']})
+    user = User.query.filter_by(oidc_sub='s').one()
+    assert (user.email, user.is_admin) == ('u@example.com', True)
+
+
+def test_userinfo_with_other_subject_is_refused(oidc_app, monkeypatch):
+    app = oidc_app()
+    _, resp = sign_in(app, monkeypatch, {'sub': 's'},
+                      userinfo={'sub': 'other', 'email': 'u@example.com', 'email_verified': True})
+    assert resp.location.endswith('/auth/login')
+    assert User.query.filter_by(email='u@example.com').first() is None
+
+
+def test_ambiguous_email_is_refused(oidc_app, monkeypatch):
+    app = oidc_app()
+    for name, email in (('bob1', 'Bob@example.com'), ('bob2', 'bob@example.com')):
+        user = User(username=name, email=email)
+        user.set_password('x')
+        db.session.add(user)
+    db.session.commit()
+    _, resp = sign_in(app, monkeypatch, {'sub': 'b', 'email': 'BOB@example.com', 'email_verified': True})
+    assert resp.location.endswith('/auth/login')
+    assert User.query.filter_by(oidc_sub='b').first() is None
+
+
+def test_auto_create_requires_verified_email(oidc_app, monkeypatch):
+    app = oidc_app()
+    _, resp = sign_in(app, monkeypatch, {'sub': 'n', 'email': 'n@example.com', 'email_verified': False})
+    assert resp.location.endswith('/auth/login')
+    assert User.query.filter_by(email='n@example.com').first() is None
 
 
 def test_password_login_can_be_disabled(oidc_app):

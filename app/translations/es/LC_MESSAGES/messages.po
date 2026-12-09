@@ -5959,11 +5959,11 @@ msgstr "Aún no se han registrado precios de combustible."
 
 #: app/routes/oidc.py
 msgid "Single sign-on failed. Please try again."
-msgstr "El inicio de sesión único ha fallado. Inténtalo de nuevo."
+msgstr "El inicio de sesión único ha fallado. Inténtelo de nuevo."
 
 #: app/routes/oidc.py
 msgid "The sign-in provider could not be reached. Please try again."
-msgstr "No se pudo contactar con el proveedor de inicio de sesión. Inténtalo de nuevo."
+msgstr "No se pudo contactar con el proveedor de inicio de sesión. Inténtelo de nuevo."
 
 #: app/routes/oidc.py
 msgid "The identity provider did not return a subject."
@@ -5979,7 +5979,7 @@ msgstr "Esta cuenta ya está vinculada a otra identidad de inicio de sesión ún
 
 #: app/routes/oidc.py
 msgid "No account is linked to this identity. Ask an administrator to create one."
-msgstr "No hay ninguna cuenta vinculada a esta identidad. Pide a un administrador que cree una."
+msgstr "No hay ninguna cuenta vinculada a esta identidad. Pida a un administrador que cree una."
 
 #: app/routes/oidc.py
 msgid "The identity provider did not return an email address."
@@ -5993,3 +5993,11 @@ msgstr "Iniciar sesión con %(provider)s"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "o"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Más de una cuenta usa este correo. Pida a un administrador que lo resuelva."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "El proveedor de identidad no ha verificado su dirección de correo."

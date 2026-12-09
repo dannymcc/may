@@ -5786,3 +5786,11 @@ msgstr "%(provider)s(으)로 로그인"
 #: app/templates/auth/login.html
 msgid "or"
 msgstr "또는"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "이 이메일을 사용하는 계정이 둘 이상입니다. 관리자에게 해결을 요청하세요."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "ID 제공자가 이메일 주소를 확인하지 않았습니다."
