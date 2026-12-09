@@ -5845,9 +5845,6 @@ msgstr "فشل تسجيل الدخول الموحد. يرجى المحاولة �
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "تعذر الوصول إلى مزود تسجيل الدخول. يرجى المحاولة مرة أخرى."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "لم يُرجع مزود الهوية معرّفًا."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5881,3 +5878,35 @@ msgstr "يستخدم أكثر من حساب هذا البريد الإلكترو
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "لم يتحقق مزود الهوية من عنوان بريدك الإلكتروني."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "هوية تسجيل الدخول الموحد هذه مرتبطة بالفعل بحساب آخر."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "حسابك الآن مرتبط بـ %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول بكلمة المرور واربط تسجيل الدخول الموحد من الإعدادات."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "تسجيل الدخول الموحد"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "حسابك مرتبط بـ %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "اربط %(provider)s لتسجيل الدخول بدون كلمة مرور."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "ربط %(provider)s"

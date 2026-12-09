@@ -5955,9 +5955,6 @@ msgstr "Single sign-on is mislukt. Probeer het opnieuw."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "De aanmeldprovider is niet bereikbaar. Probeer het opnieuw."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "De identiteitsprovider gaf geen identificatie terug."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5991,3 +5988,35 @@ msgstr "Meer dan één account gebruikt dit e-mailadres. Vraag een beheerder dit
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "De identiteitsprovider heeft uw e-mailadres niet geverifieerd."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Deze single sign-on-identiteit is al aan een ander account gekoppeld."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Uw account is nu gekoppeld aan %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Er bestaat al een account met dit e-mailadres. Meld u aan met uw wachtwoord en koppel single sign-on bij Instellingen."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Single sign-on"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Uw account is gekoppeld aan %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Koppel %(provider)s om zonder wachtwoord aan te melden."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "%(provider)s koppelen"

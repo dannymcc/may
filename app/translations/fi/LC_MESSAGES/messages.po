@@ -5916,9 +5916,6 @@ msgstr "Kertakirjautuminen epäonnistui. Yritä uudelleen."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "Kirjautumispalveluun ei saatu yhteyttä. Yritä uudelleen."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "Tunnistuspalvelu ei palauttanut tunnistetta."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5952,3 +5949,35 @@ msgstr "Tätä sähköpostiosoitetta käyttää useampi tili. Pyydä ylläpitäj
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "Tunnistuspalvelu ei ole vahvistanut sähköpostiosoitettasi."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Tämä kertakirjautumistunnus on jo yhdistetty toiseen tiliin."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Tilisi on nyt yhdistetty palveluun %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Tällä sähköpostiosoitteella on jo tili. Kirjaudu salasanalla ja yhdistä kertakirjautuminen asetuksissa."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Kertakirjautuminen"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Tilisi on yhdistetty palveluun %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Yhdistä %(provider)s, niin voit kirjautua ilman salasanaa."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Yhdistä %(provider)s"

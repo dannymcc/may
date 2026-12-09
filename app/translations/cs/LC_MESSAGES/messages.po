@@ -5919,9 +5919,6 @@ msgstr "Jednotné přihlášení selhalo. Zkuste to znovu."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "Poskytovatele přihlášení nelze kontaktovat. Zkuste to znovu."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "Poskytovatel identity nevrátil identifikátor."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5955,3 +5952,35 @@ msgstr "Tento e-mail používá více než jeden účet. Požádejte správce o 
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "Poskytovatel identity neověřil vaši e-mailovou adresu."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Tato identita jednotného přihlášení je již propojena s jiným účtem."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Váš účet je nyní propojen s %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Účet s tímto e-mailem již existuje. Přihlaste se heslem a propojte jednotné přihlášení v Nastavení."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Jednotné přihlášení"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Váš účet je propojen s %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Propojte %(provider)s a přihlašujte se bez hesla."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Propojit %(provider)s"

@@ -5962,9 +5962,6 @@ msgstr "Accesso singolo non riuscito. Riprova."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "Impossibile raggiungere il provider di accesso. Riprova."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "Il provider di identità non ha restituito un identificativo."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5998,3 +5995,35 @@ msgstr "Più di un account usa questa email. Chiedi a un amministratore di risol
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "Il provider di identità non ha verificato il tuo indirizzo email."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Questa identità di accesso singolo è già collegata a un altro account."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Il tuo account è ora collegato a %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Esiste già un account con questa email. Accedi con la tua password e collega l'accesso singolo nelle Impostazioni."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Accesso singolo"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Il tuo account è collegato a %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Collega %(provider)s per accedere senza password."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Collega %(provider)s"

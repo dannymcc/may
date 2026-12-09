@@ -1,9 +1,10 @@
 """Sign-in through an OpenID Connect provider (Authelia, Authentik, Keycloak, ...).
 
-Accounts are matched on the token's ``sub``. The first sign-in links an
-existing account by email only when the provider vouches for the address
-(``email_verified``); linking on an unverified address would let anyone who
-can set their email at the provider take over the matching May account.
+Accounts are matched on the token's ``sub``. An existing account is linked by
+a signed-in user from Settings, which proves they own both sides. Linking on
+first sign-in by email is opt-in (``OIDC_LINK_BY_EMAIL``): with self-registration
+open, someone could register the address first, set a password, and keep access
+to the account once its owner links it.
 """
 import re
 import secrets
@@ -14,7 +15,7 @@ from authlib.integrations.flask_client import OAuth
 from authlib.integrations.base_client.errors import OAuthError
 from flask import Blueprint, abort, current_app, flash, redirect, request, session, url_for
 from flask_babel import gettext as _
-from flask_login import login_user, current_user
+from flask_login import current_user, login_required, login_user
 from sqlalchemy import func
 
 from app import db
@@ -23,7 +24,7 @@ from app.security import get_safe_redirect_url
 
 bp = Blueprint('oidc', __name__, url_prefix='/auth/oidc')
 
-_NEXT_KEY = 'oidc_next'
+_PENDING_KEY = 'oidc_pending'
 
 
 def oidc_enabled(app=None):
@@ -66,19 +67,31 @@ def _client():
 
 @bp.route('/login')
 def login():
-    client = _client()
+    _client()
     if current_user.is_authenticated:
         return redirect(url_for('main.dashboard'))
+    return _start(next_page=get_safe_redirect_url(request.args.get('next'), default=None))
+
+
+@bp.route('/link', methods=['POST'])
+@login_required
+def link():
+    _client()
+    return _start(link_user_id=current_user.id)
+
+
+def _start(next_page=None, link_user_id=None):
+    client = _client()
     redirect_uri = current_app.config.get('OIDC_REDIRECT_URI') or url_for('oidc.callback', _external=True)
     try:
         rv = client.create_authorization_url(redirect_uri)
     except requests.RequestException as e:
         return _provider_unreachable(e)
     client.save_authorize_data(redirect_uri=redirect_uri, **rv)
-    # Keyed by state so sign-ins started in two tabs each return to their own page.
-    session[_NEXT_KEY] = {
-        **session.get(_NEXT_KEY, {}),
-        rv['state']: get_safe_redirect_url(request.args.get('next'), default=None),
+    # Keyed by state so sign-ins started in two tabs each keep their own intent.
+    session[_PENDING_KEY] = {
+        **session.get(_PENDING_KEY, {}),
+        rv['state']: {'next': next_page, 'link': link_user_id},
     }
     return redirect(rv['url'])
 
@@ -86,20 +99,28 @@ def login():
 @bp.route('/callback')
 def callback():
     client = _client()
+    pending = session.get(_PENDING_KEY, {})
+    intent = pending.pop(request.args.get('state'), None) or {}
+    session[_PENDING_KEY] = pending
+    failed = url_for('auth.settings') if intent.get('link') else url_for('auth.login')
+
     try:
         token = client.authorize_access_token()
         claims = _claims(client, token)
     except OAuthError as e:
         current_app.logger.warning(f'OIDC sign-in failed: {e.error}')
         flash(_('Single sign-on failed. Please try again.'), 'error')
-        return redirect(url_for('auth.login'))
+        return redirect(failed)
     except requests.RequestException as e:
-        return _provider_unreachable(e)
+        return _provider_unreachable(e, failed)
 
-    if claims is None:
-        current_app.logger.warning('OIDC sign-in refused: UserInfo subject differs from the ID token')
+    if claims is None or not claims.get('sub'):
+        current_app.logger.warning('OIDC sign-in refused: missing subject, or UserInfo subject differs from the ID token')
         flash(_('Single sign-on failed. Please try again.'), 'error')
-        return redirect(url_for('auth.login'))
+        return redirect(failed)
+
+    if intent.get('link'):
+        return _link_current_user(intent['link'], claims['sub'])
 
     user, error = _resolve_user(claims)
     if error:
@@ -112,10 +133,28 @@ def callback():
     login_user(user)
 
     from app.routes.auth import get_start_page_url
-    pending = session.get(_NEXT_KEY, {})
-    next_page = pending.pop(request.args.get('state'), None)
-    session[_NEXT_KEY] = pending
-    return redirect(next_page or get_start_page_url(user))
+    return redirect(intent.get('next') or get_start_page_url(user))
+
+
+def _link_current_user(user_id, sub):
+    settings = url_for('auth.settings')
+    if not current_user.is_authenticated or current_user.id != user_id:
+        flash(_('Single sign-on failed. Please try again.'), 'error')
+        return redirect(settings)
+    owner = User.query.filter_by(oidc_sub=sub).first()
+    if owner and owner.id != current_user.id:
+        flash(_('This single sign-on identity is already linked to another account.'), 'error')
+        return redirect(settings)
+    current_user.oidc_sub = sub
+    db.session.commit()
+    flash(_('Your account is now linked to %(provider)s.', provider=current_app.config.get('OIDC_PROVIDER_NAME', 'SSO')), 'success')
+    return redirect(settings)
+
+
+def _provider_unreachable(error, target=None):
+    current_app.logger.warning(f'OIDC provider unreachable: {error!r}')
+    flash(_('The sign-in provider could not be reached. Please try again.'), 'error')
+    return redirect(target or url_for('auth.login'))
 
 
 def _claims(client, token):
@@ -134,17 +173,8 @@ def _claims(client, token):
     return {**claims, **userinfo}
 
 
-def _provider_unreachable(error):
-    current_app.logger.warning(f'OIDC provider unreachable: {error!r}')
-    flash(_('The sign-in provider could not be reached. Please try again.'), 'error')
-    return redirect(url_for('auth.login'))
-
-
 def _resolve_user(claims):
-    sub = claims.get('sub')
-    if not sub:
-        return None, _('The identity provider did not return a subject.')
-
+    sub = claims['sub']
     user = User.query.filter_by(oidc_sub=sub).first()
     if user:
         return user, None
@@ -156,6 +186,8 @@ def _resolve_user(claims):
         return None, _('More than one account uses this email. Ask an administrator to resolve it.')
     existing = matches[0] if matches else None
     if existing:
+        if not current_app.config.get('OIDC_LINK_BY_EMAIL', False):
+            return None, _('An account with this email already exists. Sign in with your password and link single sign-on in Settings.')
         if not verified:
             return None, _('An account with this email exists, but the identity provider has not verified the address.')
         if existing.oidc_sub:

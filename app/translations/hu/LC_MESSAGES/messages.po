@@ -5952,9 +5952,6 @@ msgstr "Az egyszeri bejelentkezés sikertelen. Próbáld újra."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "A bejelentkezési szolgáltató nem érhető el. Próbáld újra."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "Az identitásszolgáltató nem adott vissza azonosítót."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5988,3 +5985,35 @@ msgstr "Ezt az e-mail-címet több fiók is használja. Kérd meg a rendszergazd
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "Az identitásszolgáltató nem igazolta az e-mail-címedet."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Ez az egyszeri bejelentkezési identitás már egy másik fiókhoz van kapcsolva."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "A fiókod mostantól össze van kapcsolva ezzel: %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Ezzel az e-mail-címmel már létezik fiók. Jelentkezz be a jelszavaddal, és kapcsold össze az egyszeri bejelentkezést a Beállításokban."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Egyszeri bejelentkezés"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "A fiókod össze van kapcsolva ezzel: %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Kapcsold össze ezzel: %(provider)s, hogy jelszó nélkül jelentkezhess be."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Összekapcsolás: %(provider)s"

@@ -5927,9 +5927,6 @@ msgstr "Single sign-on mislykkedes. Prøv igen."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "Login-udbyderen kunne ikke nås. Prøv igen."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "Identitetsudbyderen returnerede ikke en identifikator."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5963,3 +5960,35 @@ msgstr "Mere end én konto bruger denne e-mail. Bed en administrator om at løse
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "Identitetsudbyderen har ikke bekræftet din e-mailadresse."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Denne single sign-on-identitet er allerede knyttet til en anden konto."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Din konto er nu knyttet til %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Der findes allerede en konto med denne e-mail. Log ind med din adgangskode, og tilknyt single sign-on under Indstillinger."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Single sign-on"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Din konto er knyttet til %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Tilknyt %(provider)s for at logge ind uden adgangskode."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Tilknyt %(provider)s"

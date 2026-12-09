@@ -5926,9 +5926,6 @@ msgstr "Logowanie jednokrotne nie powiodło się. Spróbuj ponownie."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "Nie można połączyć się z dostawcą logowania. Spróbuj ponownie."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "Dostawca tożsamości nie zwrócił identyfikatora."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5962,3 +5959,35 @@ msgstr "Ten adres e-mail jest używany przez więcej niż jedno konto. Poproś a
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "Dostawca tożsamości nie zweryfikował Twojego adresu e-mail."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Ta tożsamość logowania jednokrotnego jest już powiązana z innym kontem."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Twoje konto jest teraz powiązane z %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Konto z tym adresem e-mail już istnieje. Zaloguj się hasłem i powiąż logowanie jednokrotne w Ustawieniach."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Logowanie jednokrotne"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Twoje konto jest powiązane z %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Powiąż %(provider)s, aby logować się bez hasła."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Powiąż %(provider)s"

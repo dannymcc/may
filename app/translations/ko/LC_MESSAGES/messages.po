@@ -5758,9 +5758,6 @@ msgstr "싱글 사인온에 실패했습니다. 다시 시도하세요."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "로그인 제공자에 연결할 수 없습니다. 다시 시도하세요."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "ID 제공자가 식별자를 반환하지 않았습니다."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5794,3 +5791,35 @@ msgstr "이 이메일을 사용하는 계정이 둘 이상입니다. 관리자�
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "ID 제공자가 이메일 주소를 확인하지 않았습니다."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "이 싱글 사인온 ID는 이미 다른 계정에 연결되어 있습니다."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "계정이 이제 %(provider)s에 연결되었습니다."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "이 이메일로 된 계정이 이미 있습니다. 비밀번호로 로그인한 후 설정에서 싱글 사인온을 연결하세요."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "싱글 사인온"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "계정이 %(provider)s에 연결되어 있습니다."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "%(provider)s을(를) 연결하면 비밀번호 없이 로그인할 수 있습니다."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "%(provider)s 연결"

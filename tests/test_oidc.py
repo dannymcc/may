@@ -122,7 +122,7 @@ def test_returning_user_matched_on_sub_not_email(oidc_app, monkeypatch):
 
 
 def test_links_existing_account_by_verified_email(oidc_app, monkeypatch):
-    app = oidc_app()
+    app = oidc_app(OIDC_LINK_BY_EMAIL=True)
     user = User(username='bob', email='Bob@example.com')
     user.set_password('x')
     db.session.add(user)
@@ -132,7 +132,7 @@ def test_links_existing_account_by_verified_email(oidc_app, monkeypatch):
 
 
 def test_refuses_link_on_unverified_email(oidc_app, monkeypatch):
-    app = oidc_app()
+    app = oidc_app(OIDC_LINK_BY_EMAIL=True)
     user = User(username='bob', email='bob@example.com')
     user.set_password('x')
     db.session.add(user)
@@ -144,7 +144,7 @@ def test_refuses_link_on_unverified_email(oidc_app, monkeypatch):
 
 
 def test_refuses_relink_of_already_linked_account(oidc_app, monkeypatch):
-    app = oidc_app()
+    app = oidc_app(OIDC_LINK_BY_EMAIL=True)
     sign_in(app, monkeypatch, {'sub': 'one', 'email': 'jane@example.com', 'email_verified': True})
     sign_in(app, monkeypatch, {'sub': 'two', 'email': 'jane@example.com', 'email_verified': True})
     assert User.query.filter_by(oidc_sub='two').first() is None
@@ -208,7 +208,7 @@ def test_userinfo_with_other_subject_is_refused(oidc_app, monkeypatch):
 
 
 def test_ambiguous_email_is_refused(oidc_app, monkeypatch):
-    app = oidc_app()
+    app = oidc_app(OIDC_LINK_BY_EMAIL=True)
     for name, email in (('bob1', 'Bob@example.com'), ('bob2', 'bob@example.com')):
         user = User(username=name, email=email)
         user.set_password('x')
@@ -247,3 +247,88 @@ def test_unreachable_provider_flashes_instead_of_500(oidc_app, monkeypatch):
     client = app.test_client()
     assert client.get('/auth/oidc/login').location.endswith('/auth/login')
     assert client.get('/auth/oidc/callback').location.endswith('/auth/login')
+
+
+def make_user(username, email, password='Sup3r-secret-pw', **kwargs):
+    user = User(username=username, email=email, **kwargs)
+    user.set_password(password)
+    db.session.add(user)
+    db.session.commit()
+    return user
+
+
+def password_login(app, username, password='Sup3r-secret-pw'):
+    g.pop('_login_user', None)
+    client = app.test_client()
+    resp = client.post('/auth/login', data={'username': username, 'password': password})
+    assert resp.status_code == 302 and '/auth/login' not in resp.location
+    return client
+
+
+def test_email_match_is_not_linked_by_default(oidc_app, monkeypatch):
+    app = oidc_app()
+    user = make_user('bob', 'bob@example.com')
+    client, resp = sign_in(app, monkeypatch, {'sub': 'bob-sub', 'email': 'bob@example.com', 'email_verified': True})
+    assert resp.location.endswith('/auth/login')
+    assert db.session.get(User, user.id).oidc_sub is None
+    assert User.query.filter_by(oidc_sub='bob-sub').first() is None
+
+
+def test_signed_in_user_links_from_settings(oidc_app, monkeypatch):
+    app = oidc_app()
+    user = make_user('bob', 'bob@example.com')
+    client = password_login(app, 'bob')
+    page = client.get('/auth/settings').data
+    assert b'Link Authelia' in page
+
+    stub_provider(app, monkeypatch, {'sub': 'bob-sub', 'email': 'other@example.com'})
+    state = state_of(client.post('/auth/oidc/link'))
+    resp = client.get(f'/auth/oidc/callback?state={state}')
+    assert resp.location.endswith('/auth/settings')
+    assert db.session.get(User, user.id).oidc_sub == 'bob-sub'
+    assert b'Your account is linked to Authelia' in client.get('/auth/settings').data
+
+    g.pop('_login_user', None)
+    _, resp = sign_in(app, monkeypatch, {'sub': 'bob-sub'})
+    assert '/auth/login' not in resp.location
+
+
+def test_link_refuses_identity_owned_by_another_account(oidc_app, monkeypatch):
+    app = oidc_app()
+    make_user('alice', 'alice@example.com', oidc_sub='taken')
+    bob = make_user('bob', 'bob@example.com')
+    client = password_login(app, 'bob')
+    stub_provider(app, monkeypatch, {'sub': 'taken'})
+    state = state_of(client.post('/auth/oidc/link'))
+    assert client.get(f'/auth/oidc/callback?state={state}').location.endswith('/auth/settings')
+    assert db.session.get(User, bob.id).oidc_sub is None
+
+
+def test_link_needs_a_signed_in_post(oidc_app, monkeypatch):
+    app = oidc_app()
+    stub_provider(app, monkeypatch, {'sub': 's'})
+    client = app.test_client()
+    assert client.get('/auth/oidc/link').status_code == 405
+    assert '/auth/login' in client.post('/auth/oidc/link').location
+
+
+def test_link_intent_is_not_used_by_another_session(oidc_app, monkeypatch):
+    app = oidc_app()
+    bob = make_user('bob', 'bob@example.com')
+    client = password_login(app, 'bob')
+    stub_provider(app, monkeypatch, {'sub': 'x'})
+    state = state_of(client.post('/auth/oidc/link'))
+    client.get('/auth/logout')
+    g.pop('_login_user', None)
+    client.get(f'/auth/oidc/callback?state={state}')
+    assert db.session.get(User, bob.id).oidc_sub is None
+
+
+def test_viewer_can_link(oidc_app, monkeypatch):
+    app = oidc_app()
+    viewer = make_user('viv', 'viv@example.com', role='viewer')
+    client = password_login(app, 'viv')
+    stub_provider(app, monkeypatch, {'sub': 'viv-sub'})
+    state = state_of(client.post('/auth/oidc/link'))
+    client.get(f'/auth/oidc/callback?state={state}')
+    assert db.session.get(User, viewer.id).oidc_sub == 'viv-sub'

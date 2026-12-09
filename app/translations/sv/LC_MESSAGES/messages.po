@@ -5926,9 +5926,6 @@ msgstr "Enkel inloggning misslyckades. Försök igen."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "Inloggningstjänsten kunde inte nås. Försök igen."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "Identitetsleverantören returnerade ingen identifierare."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5962,3 +5959,35 @@ msgstr "Fler än ett konto använder den här e-postadressen. Be en administrat�
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "Identitetsleverantören har inte verifierat din e-postadress."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Den här identiteten för enkel inloggning är redan kopplad till ett annat konto."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Ditt konto är nu kopplat till %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Det finns redan ett konto med den här e-postadressen. Logga in med ditt lösenord och koppla enkel inloggning i Inställningar."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Enkel inloggning"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Ditt konto är kopplat till %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Koppla %(provider)s för att logga in utan lösenord."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Koppla %(provider)s"

@@ -185,11 +185,12 @@ in `.env` has no effect — edit `docker-compose.yml` instead.
 | `OIDC_PROVIDER_NAME` | Button label: "Sign in with …" | `SSO` |
 | `OIDC_REDIRECT_URI` | Exact callback URL, needed behind a TLS-terminating proxy | `<host>/auth/oidc/callback` |
 | `OIDC_AUTO_CREATE` | Create an account on first SSO sign-in | `true` |
+| `OIDC_LINK_BY_EMAIL` | Link an existing account on its first SSO sign-in by verified email. Only safe while self-registration is off | `false` |
 | `OIDC_ADMIN_GROUP` | Group that makes a user admin (synced every sign-in); add `groups` to `OIDC_SCOPES` | unset |
 | `OIDC_GROUPS_CLAIM` | Claim holding the user's groups | `groups` |
 | `OIDC_DISABLE_PASSWORD_LOGIN` | Hide and refuse username/password login and registration | `false` |
 
-SSO accounts are matched on the provider's `sub`. On first sign-in an existing account is linked by email only if the provider marks the address as verified (`email_verified`); otherwise sign-in is refused.
+SSO accounts are matched on the provider's `sub`. To link an existing account, sign in with your password and use **Settings → Account & Security → Link**. An SSO sign-in whose email matches an unlinked account is refused, because with self-registration open someone could register that address first and keep its password. If registration is off and you trust your accounts' emails, `OIDC_LINK_BY_EMAIL=true` links on first sign-in instead, and only when the provider marks the email as verified.
 
 By default, Tailwind loads from `app/static/vendor/tailwindcss.js` and falls back to the CDN URL if the local asset is missing.
 

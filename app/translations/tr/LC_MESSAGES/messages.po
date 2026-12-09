@@ -5933,9 +5933,6 @@ msgstr "Çoklu oturum açma başarısız oldu. Lütfen tekrar deneyin."
 msgid "The sign-in provider could not be reached. Please try again."
 msgstr "Oturum açma sağlayıcısına ulaşılamadı. Lütfen tekrar deneyin."
 
-#: app/routes/oidc.py
-msgid "The identity provider did not return a subject."
-msgstr "Kimlik sağlayıcı bir tanımlayıcı döndürmedi."
 
 #: app/routes/oidc.py
 msgid "An account with this email exists, but the identity provider has not verified the address."
@@ -5969,3 +5966,35 @@ msgstr "Bu e-postayı birden fazla hesap kullanıyor. Bir yöneticiden sorunu ç
 #: app/routes/oidc.py
 msgid "The identity provider has not verified your email address."
 msgstr "Kimlik sağlayıcı e-posta adresinizi doğrulamadı."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Bu çoklu oturum açma kimliği zaten başka bir hesaba bağlı."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Hesabınız artık %(provider)s ile bağlı."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Bu e-posta ile zaten bir hesap var. Parolanızla oturum açın ve çoklu oturum açmayı Ayarlar'dan bağlayın."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Çoklu oturum açma"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Hesabınız %(provider)s ile bağlı."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Parolasız oturum açmak için %(provider)s bağlayın."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "%(provider)s bağla"
