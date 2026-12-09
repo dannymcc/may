@@ -242,7 +242,7 @@ def test_unreachable_provider_flashes_instead_of_500(oidc_app, monkeypatch):
     def boom(*args, **kwargs):
         raise requests.ConnectionError('idp down')
 
-    monkeypatch.setattr(client_obj, 'authorize_redirect', boom)
+    monkeypatch.setattr(client_obj, 'create_authorization_url', boom)
     monkeypatch.setattr(client_obj, 'authorize_access_token', boom)
     client = app.test_client()
     assert client.get('/auth/oidc/login').location.endswith('/auth/login')
@@ -332,3 +332,48 @@ def test_viewer_can_link(oidc_app, monkeypatch):
     state = state_of(client.post('/auth/oidc/link'))
     client.get(f'/auth/oidc/callback?state={state}')
     assert db.session.get(User, viewer.id).oidc_sub == 'viv-sub'
+
+
+def test_userinfo_email_change_drops_id_token_verification(oidc_app, monkeypatch):
+    app = oidc_app()
+    _, resp = sign_in(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'email_verified': True},
+                      userinfo={'sub': 's', 'email': 'b@example.com'})
+    assert resp.location.endswith('/auth/login')
+    assert User.query.filter_by(email='b@example.com').first() is None
+
+
+def test_userinfo_same_email_keeps_verification(oidc_app, monkeypatch):
+    app = oidc_app()
+    sign_in(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'email_verified': True},
+            userinfo={'sub': 's', 'email': 'a@example.com', 'name': 'A'})
+    assert User.query.filter_by(oidc_sub='s').one().email == 'a@example.com'
+
+
+def test_pending_sign_ins_are_bounded(oidc_app, monkeypatch):
+    app = oidc_app()
+    stub_provider(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'email_verified': True})
+    client = app.test_client()
+    states = [state_of(client.get('/auth/oidc/login')) for _ in range(25)]
+    with client.session_transaction() as sess:
+        assert [p['state'] for p in sess['oidc_pending']] == states[-10:]
+
+
+def test_failed_callback_clears_its_pending_entry(oidc_app, monkeypatch):
+    app = oidc_app()
+    stub_provider(app, monkeypatch, {'sub': 's', 'email': 'nobody@example.com', 'email_verified': False})
+    client = app.test_client()
+    state = state_of(client.get('/auth/oidc/login'))
+    client.get(f'/auth/oidc/callback?state={state}')
+    with client.session_transaction() as sess:
+        assert state not in [p['state'] for p in sess['oidc_pending']]
+
+
+def test_pending_in_old_format_is_discarded(oidc_app, monkeypatch):
+    app = oidc_app()
+    stub_provider(app, monkeypatch, {'sub': 's', 'email': 'a@example.com', 'email_verified': True})
+    client = app.test_client()
+    with client.session_transaction() as sess:
+        sess['oidc_pending'] = {'old-state': {'next': None, 'link': None}}
+    assert client.get('/auth/oidc/callback?state=old-state').status_code == 302
+    with client.session_transaction() as sess:
+        assert sess['oidc_pending'] == []

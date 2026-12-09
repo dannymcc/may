@@ -25,6 +25,7 @@ from app.security import get_safe_redirect_url
 bp = Blueprint('oidc', __name__, url_prefix='/auth/oidc')
 
 _PENDING_KEY = 'oidc_pending'
+_MAX_PENDING = 10
 
 
 def oidc_enabled(app=None):
@@ -89,19 +90,21 @@ def _start(next_page=None, link_user_id=None):
         return _provider_unreachable(e)
     client.save_authorize_data(redirect_uri=redirect_uri, **rv)
     # Keyed by state so sign-ins started in two tabs each keep their own intent.
-    session[_PENDING_KEY] = {
-        **session.get(_PENDING_KEY, {}),
-        rv['state']: {'next': next_page, 'link': link_user_id},
-    }
+    # A list, not a dict: Flask's session serializer sorts dict keys, which
+    # would lose the order. Abandoned starts never reach the callback, so keep
+    # only the newest few rather than letting the signed cookie grow.
+    pending = _pending()[-(_MAX_PENDING - 1):]
+    session[_PENDING_KEY] = pending + [{'state': rv['state'], 'next': next_page, 'link': link_user_id}]
     return redirect(rv['url'])
 
 
 @bp.route('/callback')
 def callback():
     client = _client()
-    pending = session.get(_PENDING_KEY, {})
-    intent = pending.pop(request.args.get('state'), None) or {}
-    session[_PENDING_KEY] = pending
+    state = request.args.get('state')
+    pending = _pending()
+    intent = next((p for p in pending if p['state'] == state), {})
+    session[_PENDING_KEY] = [p for p in pending if p['state'] != state]
     failed = url_for('auth.settings') if intent.get('link') else url_for('auth.login')
 
     try:
@@ -134,6 +137,11 @@ def callback():
 
     from app.routes.auth import get_start_page_url
     return redirect(intent.get('next') or get_start_page_url(user))
+
+
+def _pending():
+    pending = session.get(_PENDING_KEY)
+    return pending if isinstance(pending, list) else []
 
 
 def _link_current_user(user_id, sub):
@@ -170,7 +178,12 @@ def _claims(client, token):
     userinfo = client.userinfo(token=token)
     if claims.get('sub') and userinfo.get('sub') != claims['sub']:
         return None
-    return {**claims, **userinfo}
+    merged = {**claims, **userinfo}
+    # email_verified vouches for one address: drop it if UserInfo swaps the
+    # address without verifying the new one.
+    if 'email' in userinfo and userinfo['email'] != claims.get('email') and 'email_verified' not in userinfo:
+        merged.pop('email_verified', None)
+    return merged
 
 
 def _resolve_user(claims):
