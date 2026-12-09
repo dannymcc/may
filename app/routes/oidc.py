@@ -8,6 +8,8 @@ can set their email at the provider take over the matching May account.
 import re
 import secrets
 
+import requests
+
 from authlib.integrations.flask_client import OAuth
 from authlib.integrations.base_client.errors import OAuthError
 from flask import Blueprint, abort, current_app, flash, redirect, request, session, url_for
@@ -69,7 +71,10 @@ def login():
         return redirect(url_for('main.dashboard'))
     session[_NEXT_KEY] = get_safe_redirect_url(request.args.get('next'), default=None)
     redirect_uri = current_app.config.get('OIDC_REDIRECT_URI') or url_for('oidc.callback', _external=True)
-    return client.authorize_redirect(redirect_uri)
+    try:
+        return client.authorize_redirect(redirect_uri)
+    except requests.RequestException as e:
+        return _provider_unreachable(e)
 
 
 @bp.route('/callback')
@@ -77,12 +82,14 @@ def callback():
     client = _client()
     try:
         token = client.authorize_access_token()
+        claims = token.get('userinfo') or client.userinfo(token=token)
     except OAuthError as e:
         current_app.logger.warning(f'OIDC sign-in failed: {e.error}')
         flash(_('Single sign-on failed. Please try again.'), 'error')
         return redirect(url_for('auth.login'))
+    except requests.RequestException as e:
+        return _provider_unreachable(e)
 
-    claims = token.get('userinfo') or client.userinfo(token=token)
     user, error = _resolve_user(claims)
     if error:
         current_app.logger.warning(f"OIDC sign-in refused for sub={claims.get('sub')}: {error}")
@@ -95,6 +102,12 @@ def callback():
 
     from app.routes.auth import get_start_page_url
     return redirect(session.pop(_NEXT_KEY, None) or get_start_page_url(user))
+
+
+def _provider_unreachable(error):
+    current_app.logger.warning(f'OIDC provider unreachable: {error!r}')
+    flash(_('The sign-in provider could not be reached. Please try again.'), 'error')
+    return redirect(url_for('auth.login'))
 
 
 def _resolve_user(claims):

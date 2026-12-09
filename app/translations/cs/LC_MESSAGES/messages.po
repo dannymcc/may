@@ -5910,3 +5910,39 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Zatím nejsou zaznamenány žádné ceny paliva."
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "Jednotné přihlášení selhalo. Zkuste to znovu."
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "Poskytovatele přihlášení nelze kontaktovat. Zkuste to znovu."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return a subject."
+msgstr "Poskytovatel identity nevrátil identifikátor."
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "Účet s tímto e-mailem existuje, ale poskytovatel identity adresu neověřil."
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "Tento účet je již propojen s jinou identitou jednotného přihlášení."
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "S touto identitou není propojen žádný účet. Požádejte správce o jeho vytvoření."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "Poskytovatel identity nevrátil e-mailovou adresu."
+
+#: app/templates/auth/login.html
+msgid "Sign in with %(provider)s"
+msgstr "Přihlásit se přes %(provider)s"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "nebo"

@@ -5749,3 +5749,39 @@ msgstr "소비 추이를 표시할 데이터가 충분하지 않습니다. 완�
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "아직 기록된 연료 가격이 없습니다."
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "싱글 사인온에 실패했습니다. 다시 시도하세요."
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "로그인 제공자에 연결할 수 없습니다. 다시 시도하세요."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return a subject."
+msgstr "ID 제공자가 식별자를 반환하지 않았습니다."
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "이 이메일로 된 계정이 있지만 ID 제공자가 주소를 확인하지 않았습니다."
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "이 계정은 이미 다른 싱글 사인온 ID에 연결되어 있습니다."
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "이 ID에 연결된 계정이 없습니다. 관리자에게 계정 생성을 요청하세요."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "ID 제공자가 이메일 주소를 반환하지 않았습니다."
+
+#: app/templates/auth/login.html
+msgid "Sign in with %(provider)s"
+msgstr "%(provider)s(으)로 로그인"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "또는"

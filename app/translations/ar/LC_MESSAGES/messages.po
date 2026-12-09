@@ -5836,3 +5836,39 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "لم يتم تسجيل أي أسعار وقود بعد."
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "فشل تسجيل الدخول الموحد. يرجى المحاولة مرة أخرى."
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "تعذر الوصول إلى مزود تسجيل الدخول. يرجى المحاولة مرة أخرى."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return a subject."
+msgstr "لم يُرجع مزود الهوية معرّفًا."
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "يوجد حساب بهذا البريد الإلكتروني، لكن مزود الهوية لم يتحقق من العنوان."
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "هذا الحساب مرتبط بالفعل بهوية تسجيل دخول موحد أخرى."
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "لا يوجد حساب مرتبط بهذه الهوية. اطلب من المسؤول إنشاء حساب."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "لم يُرجع مزود الهوية عنوان بريد إلكتروني."
+
+#: app/templates/auth/login.html
+msgid "Sign in with %(provider)s"
+msgstr "تسجيل الدخول باستخدام %(provider)s"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "أو"

@@ -5917,3 +5917,39 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Nie zarejestrowano jeszcze żadnych cen paliwa."
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "Logowanie jednokrotne nie powiodło się. Spróbuj ponownie."
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "Nie można połączyć się z dostawcą logowania. Spróbuj ponownie."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return a subject."
+msgstr "Dostawca tożsamości nie zwrócił identyfikatora."
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "Istnieje konto z tym adresem e-mail, ale dostawca tożsamości nie zweryfikował adresu."
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "To konto jest już powiązane z inną tożsamością logowania jednokrotnego."
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "Z tą tożsamością nie jest powiązane żadne konto. Poproś administratora o jego utworzenie."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "Dostawca tożsamości nie zwrócił adresu e-mail."
+
+#: app/templates/auth/login.html
+msgid "Sign in with %(provider)s"
+msgstr "Zaloguj się przez %(provider)s"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "lub"

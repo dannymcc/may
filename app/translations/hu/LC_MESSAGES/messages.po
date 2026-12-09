@@ -5943,3 +5943,39 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Még nem rögzítettek üzemanyag árat."
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "Az egyszeri bejelentkezés sikertelen. Próbáld újra."
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "A bejelentkezési szolgáltató nem érhető el. Próbáld újra."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return a subject."
+msgstr "Az identitásszolgáltató nem adott vissza azonosítót."
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "Ezzel az e-mail-címmel már létezik fiók, de az identitásszolgáltató nem igazolta a címet."
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "Ez a fiók már egy másik egyszeri bejelentkezési identitáshoz van kapcsolva."
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "Ehhez az identitáshoz nincs fiók kapcsolva. Kérd meg a rendszergazdát, hogy hozzon létre egyet."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "Az identitásszolgáltató nem adott vissza e-mail-címet."
+
+#: app/templates/auth/login.html
+msgid "Sign in with %(provider)s"
+msgstr "Bejelentkezés ezzel: %(provider)s"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "vagy"

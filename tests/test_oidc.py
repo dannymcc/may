@@ -1,4 +1,5 @@
 import pytest
+import requests
 from flask import redirect
 
 from app import create_app, db
@@ -166,3 +167,17 @@ def test_password_login_can_be_disabled(oidc_app):
     assert b'name="password"' not in page
     assert client.post('/auth/login', data={'username': 'admin', 'password': 'admin'}).status_code == 403
     assert client.get('/auth/register').status_code == 302
+
+
+def test_unreachable_provider_flashes_instead_of_500(oidc_app, monkeypatch):
+    app = oidc_app()
+    client_obj = app.extensions['may_oidc'].provider
+
+    def boom(*args, **kwargs):
+        raise requests.ConnectionError('idp down')
+
+    monkeypatch.setattr(client_obj, 'authorize_redirect', boom)
+    monkeypatch.setattr(client_obj, 'authorize_access_token', boom)
+    client = app.test_client()
+    assert client.get('/auth/oidc/login').location.endswith('/auth/login')
+    assert client.get('/auth/oidc/callback').location.endswith('/auth/login')

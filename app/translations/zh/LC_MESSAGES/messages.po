@@ -5729,3 +5729,39 @@ msgstr "数据不足，无法显示消耗趋势。请添加更多满箱加油记
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "尚未记录任何燃油价格。"
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "单点登录失败，请重试。"
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "无法连接登录提供方，请重试。"
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return a subject."
+msgstr "身份提供方未返回标识符。"
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "已存在使用此邮箱的账户，但身份提供方尚未验证该地址。"
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "此账户已关联到另一个单点登录身份。"
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "没有账户关联到此身份。请联系管理员创建账户。"
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "身份提供方未返回邮箱地址。"
+
+#: app/templates/auth/login.html
+msgid "Sign in with %(provider)s"
+msgstr "使用 %(provider)s 登录"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "或"
