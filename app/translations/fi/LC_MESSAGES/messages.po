@@ -5937,8 +5937,9 @@ msgid "The identity provider did not return an email address."
 msgstr "Tunnistuspalvelu ei palauttanut sähköpostiosoitetta."
 
 #: app/templates/auth/login.html
+#, python-format
 msgid "Sign in with %(provider)s"
-msgstr "Kirjaudu palvelulla %(provider)s"
+msgstr "Kirjaudu sisään palvelun %(provider)s kautta"
 
 #: app/templates/auth/login.html
 msgid "or"

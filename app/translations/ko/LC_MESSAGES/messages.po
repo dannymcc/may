@@ -5779,6 +5779,7 @@ msgid "The identity provider did not return an email address."
 msgstr "ID 제공자가 이메일 주소를 반환하지 않았습니다."
 
 #: app/templates/auth/login.html
+#, python-format
 msgid "Sign in with %(provider)s"
 msgstr "%(provider)s(으)로 로그인"
 

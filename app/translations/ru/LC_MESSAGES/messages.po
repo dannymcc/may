@@ -5955,6 +5955,7 @@ msgid "The identity provider did not return an email address."
 msgstr "Провайдер удостоверений не вернул адрес электронной почты."
 
 #: app/templates/auth/login.html
+#, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Войти через %(provider)s"
 

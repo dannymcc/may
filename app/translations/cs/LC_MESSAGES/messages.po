@@ -5940,6 +5940,7 @@ msgid "The identity provider did not return an email address."
 msgstr "Poskytovatel identity nevrátil e-mailovou adresu."
 
 #: app/templates/auth/login.html
+#, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Přihlásit se přes %(provider)s"
 

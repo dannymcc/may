@@ -6015,6 +6015,7 @@ msgid "The identity provider did not return an email address."
 msgstr "Der Identitätsanbieter hat keine E-Mail-Adresse zurückgegeben."
 
 #: app/templates/auth/login.html
+#, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Mit %(provider)s anmelden"
 

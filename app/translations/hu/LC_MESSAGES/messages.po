@@ -5973,6 +5973,7 @@ msgid "The identity provider did not return an email address."
 msgstr "Az identitásszolgáltató nem adott vissza e-mail-címet."
 
 #: app/templates/auth/login.html
+#, python-format
 msgid "Sign in with %(provider)s"
 msgstr "Bejelentkezés ezzel: %(provider)s"
 

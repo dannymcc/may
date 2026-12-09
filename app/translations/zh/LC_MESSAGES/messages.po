@@ -5759,6 +5759,7 @@ msgid "The identity provider did not return an email address."
 msgstr "身份提供方未返回邮箱地址。"
 
 #: app/templates/auth/login.html
+#, python-format
 msgid "Sign in with %(provider)s"
 msgstr "使用 %(provider)s 登录"
 
