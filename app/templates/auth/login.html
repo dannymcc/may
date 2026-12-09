@@ -12,6 +12,21 @@
             <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{{ APP_TAGLINE }}</p>
         </div>
 
+        {% if OIDC_ENABLED %}
+        <a href="{{ url_for('oidc.login', next=request.args.get('next')) }}"
+           class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+            {{ _('Sign in with %(provider)s', provider=OIDC_PROVIDER_NAME) }}
+        </a>
+        {% if not PASSWORD_LOGIN_DISABLED %}
+        <div class="my-6 flex items-center text-xs uppercase text-gray-500 dark:text-gray-400">
+            <span class="flex-1 border-t border-gray-300 dark:border-gray-600"></span>
+            <span class="px-3">{{ _('or') }}</span>
+            <span class="flex-1 border-t border-gray-300 dark:border-gray-600"></span>
+        </div>
+        {% endif %}
+        {% endif %}
+
+        {% if not PASSWORD_LOGIN_DISABLED %}
         <form method="POST" class="space-y-6">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div>
@@ -42,8 +57,9 @@
                 {{ _('Sign in') }}
             </button>
         </form>
+        {% endif %}
 
-        {% if registration_enabled %}
+        {% if registration_enabled and not PASSWORD_LOGIN_DISABLED %}
         <p class="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
             {{ _("Don't have an account?") }}
             <a href="{{ url_for('auth.register') }}" class="font-medium text-primary-600 hover:text-primary-500">{{ _('Register') }}</a>

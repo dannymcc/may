@@ -179,6 +179,17 @@ in `.env` has no effect — edit `docker-compose.yml` instead.
 | `TAILWIND_CDN_URL` | Tailwind CDN fallback URL | `https://cdn.tailwindcss.com` |
 | `HTMX_CDN_URL` | HTMX CDN URL | `https://unpkg.com/htmx.org@1.9.10` |
 | `ALLOW_SELFHOSTED_WEBHOOK` | Allow application to send webhooks in the same network | `0` (`Disabled`) |
+| `OIDC_ISSUER` | OpenID Connect issuer URL; with client id and secret set, enables "Sign in with SSO" | unset |
+| `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | Client credentials registered at the provider | unset |
+| `OIDC_SCOPES` | Scopes requested | `openid email profile` |
+| `OIDC_PROVIDER_NAME` | Button label: "Sign in with …" | `SSO` |
+| `OIDC_REDIRECT_URI` | Exact callback URL, needed behind a TLS-terminating proxy | `<host>/auth/oidc/callback` |
+| `OIDC_AUTO_CREATE` | Create an account on first SSO sign-in | `true` |
+| `OIDC_ADMIN_GROUP` | Group that makes a user admin (synced every sign-in); add `groups` to `OIDC_SCOPES` | unset |
+| `OIDC_GROUPS_CLAIM` | Claim holding the user's groups | `groups` |
+| `OIDC_DISABLE_PASSWORD_LOGIN` | Hide and refuse username/password login and registration | `false` |
+
+SSO accounts are matched on the provider's `sub`. On first sign-in an existing account is linked by email only if the provider marks the address as verified (`email_verified`); otherwise sign-in is refused.
 
 By default, Tailwind loads from `app/static/vendor/tailwindcss.js` and falls back to the CDN URL if the local asset is missing.
 

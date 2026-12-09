@@ -129,6 +129,9 @@ class User(UserMixin, db.Model):
     api_key = db.Column(db.String(64), unique=True, index=True)
     api_key_created_at = db.Column(db.DateTime)
 
+    # OpenID Connect subject this account is linked to (issuer is fixed per instance)
+    oidc_sub = db.Column(db.String(255), unique=True, index=True)
+
     show_net_cost_per_distance = db.Column(db.Boolean, default=False, nullable=False)
 
     # Menu preferences
