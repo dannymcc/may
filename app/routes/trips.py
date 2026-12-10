@@ -165,6 +165,14 @@ def edit(trip_id):
             flash(_('Fuel levels must be a percentage between 0 and 100.'), 'error')
             return redirect(url_for('trips.edit', trip_id=trip.id))
 
+        # Move a trip logged against the wrong vehicle (#460)
+        new_vehicle_id = request.form.get('vehicle_id', type=int)
+        if new_vehicle_id and new_vehicle_id != trip.vehicle_id:
+            new_vehicle = db.session.get(Vehicle, new_vehicle_id)
+            if new_vehicle in vehicles:
+                trip.vehicle_id = new_vehicle_id
+                trip.vehicle = new_vehicle
+
         date_str = request.form.get('date')
         trip.date = datetime.strptime(date_str, '%Y-%m-%d').date() if date_str else trip.date
         trip.start_odometer = parse_decimal(request.form.get('start_odometer'))
