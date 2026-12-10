@@ -18,6 +18,7 @@
             <a href="#expenses" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Expenses</a>
             <a href="#trips" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Trips</a>
             <a href="#charging" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Charging</a>
+            <a href="#tire-sets" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Tire Sets</a>
             <a href="#errors" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Error Handling</a>
         </div>
     </div>
@@ -657,6 +658,195 @@
         </div>
     </section>
 
+    <!-- Tire Sets -->
+    <section id="tire-sets" class="mb-12">
+        <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+            <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Tire Sets</h2>
+                <p class="mt-1 text-gray-500 dark:text-gray-400">Manage tire sets, record them going on and off the vehicle, and log tread depth. Odometer values are in the vehicle's own odometer unit; tread depths are always in millimetres.</p>
+            </div>
+
+            <!-- List Tire Sets -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded">GET</span>
+                        <code class="text-gray-900 dark:text-white">/vehicles/{id}/tire-sets</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">List a vehicle's tire sets, active sets first. Each set includes its fitting history (<code>fitments</code>), whether and where it is fitted (<code>is_fitted</code>, <code>current_axle</code>), the <code>distance</code> it has covered, and its <code>tires</code> with their latest tread reading.</p>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mb-2">Query Parameters</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Parameter</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Default</th>
+                                    <th class="text-left py-2 font-medium text-gray-900 dark:text-white">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 dark:text-gray-400">
+                                <tr><td class="py-2 pr-4"><code>retired</code></td><td class="py-2 pr-4">-</td><td class="py-2"><code>true</code> for retired sets only, <code>false</code> for active sets only</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Tire Set -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">POST</span>
+                        <code class="text-gray-900 dark:text-white">/vehicles/{id}/tire-sets</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Create a tire set</p>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mb-2">Request Body</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Field</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Type</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Required</th>
+                                    <th class="text-left py-2 font-medium text-gray-900 dark:text-white">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 dark:text-gray-400">
+                                <tr class="border-b"><td class="py-2 pr-4"><code>name</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">Yes</td><td class="py-2">Name of the set (max 100 characters)</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>tire_type</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2"><code>summer</code>, <code>winter</code>, <code>all_season</code> (default) or <code>other</code></td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>size</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">Tire size, e.g. "205/55 R16 91H"</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>purchase_date</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">Date in YYYY-MM-DD format</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>purchase_odometer</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Vehicle odometer when the set was bought</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>cost</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Purchase cost</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>notes</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">Additional notes</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>is_retired</code></td><td class="py-2 pr-4">boolean</td><td class="py-2 pr-4">No</td><td class="py-2">Worn out, sold or scrapped. A retired set cannot be fitted</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>tread_tracking</code></td><td class="py-2 pr-4">boolean</td><td class="py-2 pr-4">No</td><td class="py-2">Whether tread depth is tracked for this set</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>tread_warning_mm</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Depth (0-100 mm) at which to warn</td></tr>
+                                <tr><td class="py-2 pr-4"><code>tread_replace_mm</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Depth (0-100 mm) at which to replace; cannot exceed the warning depth</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-4">Tire types, axles and wheel positions are also available from <code>GET /v1/tire-types</code></p>
+                </div>
+            </div>
+
+            <!-- Get/Update/Delete Tire Set -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded">GET</span>
+                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded">PATCH</span>
+                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs font-medium rounded">DELETE</span>
+                        <code class="text-gray-900 dark:text-white">/tire-sets/{id}</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">Get, update, or delete a specific tire set. An update changes only the fields sent; deleting a set also deletes its fitting history and tread readings.</p>
+                </div>
+            </div>
+
+            <!-- Fit -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">POST</span>
+                        <code class="text-gray-900 dark:text-white">/tire-sets/{id}/fit</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Record the set going on to its vehicle. Any set still fitted to the same axle is taken off at the same date and reading; fitting one axle over a set on both axles leaves the other pair fitted. Returns <code>201</code> with the new fitment and <code>displaced_tire_set_ids</code>, the sets taken off. A set that is already fitted or retired returns <code>409</code>, and a date or reading earlier than the current fitting's returns <code>400</code>.</p>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mb-2">Request Body</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Field</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Type</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Required</th>
+                                    <th class="text-left py-2 font-medium text-gray-900 dark:text-white">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 dark:text-gray-400">
+                                <tr class="border-b"><td class="py-2 pr-4"><code>axle</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2"><code>all</code> (default), <code>front</code> or <code>rear</code></td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>date</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">Date in YYYY-MM-DD format (default today)</td></tr>
+                                <tr><td class="py-2 pr-4"><code>odometer</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Odometer at fitting (default the vehicle's latest reading)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Remove -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">POST</span>
+                        <code class="text-gray-900 dark:text-white">/tire-sets/{id}/remove</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">Record the set coming off its vehicle. Optional fields: <code>date</code> (default today) and <code>odometer</code> (default the vehicle's latest reading), neither earlier than the fitting. Returns the closed fitment, or <code>409</code> if the set is not fitted.</p>
+                </div>
+            </div>
+
+            <!-- Fitments -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded">PATCH</span>
+                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs font-medium rounded">DELETE</span>
+                        <code class="text-gray-900 dark:text-white">/tire-fitments/{id}</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">Correct or delete a recorded fitting period. Updatable fields: <code>axle</code>, <code>fitted_date</code>, <code>fitted_odometer</code>, and for a fitting that has ended, <code>removed_date</code> and <code>removed_odometer</code>. An open fitting is ended with <code>/remove</code>, and moving it to an axle another set is fitted to returns <code>409</code>.</p>
+                </div>
+            </div>
+
+            <!-- List / Record Measurements -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded">GET</span>
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">POST</span>
+                        <code class="text-gray-900 dark:text-white">/tire-sets/{id}/measurements</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">List a set's tread readings, newest first, or record one. Recording a reading turns tread tracking on for a set that has never used it; a set with <code>tread_tracking</code> set to <code>false</code> returns <code>409</code>.</p>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mb-2">Request Body</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Field</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Type</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Required</th>
+                                    <th class="text-left py-2 font-medium text-gray-900 dark:text-white">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 dark:text-gray-400">
+                                <tr class="border-b"><td class="py-2 pr-4"><code>date</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">Yes</td><td class="py-2">Date in YYYY-MM-DD format</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>depth_mm</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">Yes</td><td class="py-2">Tread depth in millimetres (0-100)</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>tire_id</code></td><td class="py-2 pr-4">integer</td><td class="py-2 pr-4">Yes*</td><td class="py-2">An existing tire in this set</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>label</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">Yes*</td><td class="py-2">Name for a new tire in this set, unique within the set. *Send <code>tire_id</code> or <code>label</code></td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>position</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">Wheel the tire was on: <code>front_left</code>, <code>front_right</code>, <code>rear_left</code>, <code>rear_right</code>, <code>front</code>, <code>rear</code>, <code>spare</code> or empty</td></tr>
+                                <tr><td class="py-2 pr-4"><code>odometer</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Odometer at the time of the reading</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Get/Update/Delete Measurement -->
+            <div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded">GET</span>
+                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded">PATCH</span>
+                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs font-medium rounded">DELETE</span>
+                        <code class="text-gray-900 dark:text-white">/tire-measurements/{id}</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">Get, correct, or delete a specific tread reading. A correction accepts the same fields as recording one and changes only the fields sent.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Error Handling -->
     <section id="errors" class="mb-12">
         <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
@@ -689,7 +879,8 @@
                             <tr class="border-b"><td class="py-2 pr-4">400</td><td class="py-2 pr-4"><code>invalid_request</code>, <code>validation_error</code></td><td class="py-2">Bad request or validation failed</td></tr>
                             <tr class="border-b"><td class="py-2 pr-4">401</td><td class="py-2 pr-4"><code>missing_api_key</code>, <code>invalid_api_key</code></td><td class="py-2">Authentication required or failed</td></tr>
                             <tr class="border-b"><td class="py-2 pr-4">403</td><td class="py-2 pr-4"><code>forbidden</code>, <code>permission_denied</code></td><td class="py-2">Permission denied. <code>permission_denied</code> means the account's role does not allow this change</td></tr>
-                            <tr><td class="py-2 pr-4">404</td><td class="py-2 pr-4"><code>not_found</code></td><td class="py-2">Resource not found</td></tr>
+                            <tr class="border-b"><td class="py-2 pr-4">404</td><td class="py-2 pr-4"><code>not_found</code></td><td class="py-2">Resource not found</td></tr>
+                            <tr><td class="py-2 pr-4">409</td><td class="py-2 pr-4"><code>conflict</code></td><td class="py-2">The change conflicts with the record's current state, e.g. fitting a tire set that is already fitted</td></tr>
                         </tbody>
                     </table>
                 </div>

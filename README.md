@@ -439,7 +439,11 @@ curl -H "Authorization: Bearer may_your_api_key" \
 ```
 
 Vehicles, fuel logs, expenses, trips, and charging sessions can all be read and
-created through the API. See the API documentation at `/api/docs` when logged in.
+created through the API. Tire sets can be managed too: create and edit sets,
+fit them to an axle and take them off (`POST /api/v1/tire-sets/{id}/fit` and
+`/remove`), correct fitting records, and record tread depth readings, under the
+same rules as the web pages. See the API documentation at `/api/docs` when
+logged in.
 
 ## 🔗 Integrations
 

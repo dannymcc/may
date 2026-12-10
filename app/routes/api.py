@@ -11,7 +11,7 @@ import tempfile
 import traceback
 import zipfile
 from functools import wraps
-from datetime import datetime
+from datetime import datetime, date as date_cls
 from flask import Blueprint, jsonify, request, send_from_directory, current_app, url_for, render_template, Response, flash, redirect, session
 from flask_login import login_required, current_user
 from app import db
@@ -20,8 +20,13 @@ from app.models import (
     Reminder, MaintenanceSchedule, RecurringExpense, FuelStation,
     Document, Trip, ChargingSession, VehiclePart, FuelPriceHistory, Attachment,
     TRIP_PURPOSES, CHARGER_TYPES, VEHICLE_TYPES, FUEL_GRADES, clean_fuel_grade,
-    fuel_type_label
+    fuel_type_label, TireSet, TireFitment, Tire, TireMeasurement, TIRE_TYPES, TIRE_POSITIONS,
 )
+from app.routes.tires import (
+    AXLES as TIRE_AXLES, check_reading, fit_tire_set, fitment_update_error, new_tire,
+    remove_tire_set, store_measurement,
+)
+from sqlalchemy.exc import IntegrityError
 
 #: Vehicle types the API accepts: the same list the web form offers.
 API_VEHICLE_TYPES = [value for value, _label in VEHICLE_TYPES]
@@ -1347,6 +1352,541 @@ def api_delete_charging_session(session_id):
 
 
 # =============================================================================
+# Public API v1 - Tire sets (#458)
+# =============================================================================
+#
+# The fitting and tread rules live in app/routes/tires.py and are shared with
+# the web pages, so a set fitted over the API displaces the same sets, and is
+# refused for the same reasons, as one fitted in the browser.
+
+def _api_error(message, code='validation_error', status=400):
+    return jsonify({'error': message, 'code': code}), status
+
+
+def _api_date(value, field):
+    """A YYYY-MM-DD request value as a date; ValueError names the field."""
+    try:
+        return datetime.strptime(value, '%Y-%m-%d').date()
+    except (TypeError, ValueError):
+        raise ValueError(f'{field} must be a date in YYYY-MM-DD format')
+
+
+def _api_number(value, field, maximum=None):
+    """A finite, non-negative number (or None for null); ValueError names the field."""
+    try:
+        number = parse_decimal(value)
+    except (TypeError, ValueError):
+        number = math.nan
+    if number is None:
+        return None
+    if not math.isfinite(number) or number < 0 or (maximum is not None and number > maximum):
+        limit = f' and at most {maximum}' if maximum is not None else ''
+        raise ValueError(f'{field} must be a number of at least 0{limit}')
+    return number
+
+
+def _api_tire_measurement(measurement):
+    return {
+        'id': measurement.id,
+        'tire_id': measurement.tire_id,
+        'tire_label': measurement.tire.label,
+        'measured_date': measurement.measured_date.isoformat(),
+        'depth_mm': measurement.depth_mm,
+        'odometer': measurement.odometer,
+        'position': measurement.position,
+    }
+
+
+def _api_tire_set(tire_set):
+    current = tire_set.current_fitment
+    return {
+        'id': tire_set.id,
+        'vehicle_id': tire_set.vehicle_id,
+        'name': tire_set.name,
+        'tire_type': tire_set.tire_type,
+        'size': tire_set.size,
+        'purchase_date': tire_set.purchase_date.isoformat() if tire_set.purchase_date else None,
+        'purchase_odometer': tire_set.purchase_odometer,
+        'cost': tire_set.cost,
+        'notes': tire_set.notes,
+        'is_retired': bool(tire_set.is_retired),
+        'is_fitted': current is not None,
+        'current_axle': current.axle if current else None,
+        'distance': tire_set.get_distance(),
+        'fitments': [fitment.to_dict() for fitment in tire_set.fitments.all()],
+        'tread_tracking': tire_set.tracks_tread,
+        'tread_warning_mm': tire_set.tread_warning_mm,
+        'tread_replace_mm': tire_set.tread_replace_mm,
+        'tires': [{
+            'id': tire.id,
+            'label': tire.label,
+            'latest_measurement': (_api_tire_measurement(tire.latest_measurement)
+                                   if tire.latest_measurement else None),
+        } for tire in tire_set.tires],
+        'created_at': tire_set.created_at.isoformat() if tire_set.created_at else None,
+        'updated_at': tire_set.updated_at.isoformat() if tire_set.updated_at else None,
+    }
+
+
+def _api_accessible_tire_set(set_id, user):
+    """The tire set if the API user can see its vehicle, else None (404s if missing)."""
+    tire_set = db.get_or_404(TireSet, set_id)
+    return tire_set if tire_set.vehicle in user.get_all_vehicles() else None
+
+
+def _tire_set_not_found():
+    return _api_error('Tire set not found or access denied', 'not_found', 404)
+
+
+def _apply_tire_set_fields(tire_set, data):
+    """Copy the writable tire set fields present in ``data``; ValueError on bad input."""
+    if 'name' in data:
+        name = data['name'].strip() if isinstance(data['name'], str) else ''
+        if not name or len(name) > 100:
+            raise ValueError('name is required and must be at most 100 characters')
+        tire_set.name = name
+    if 'tire_type' in data:
+        valid_types = [value for value, _label in TIRE_TYPES]
+        if data['tire_type'] not in valid_types:
+            raise ValueError(f'tire_type must be one of: {", ".join(valid_types)}')
+        tire_set.tire_type = data['tire_type']
+    for field, length in (('size', 50), ('notes', None)):
+        if field in data:
+            value = data[field]
+            if value is not None and not isinstance(value, str):
+                raise ValueError(f'{field} must be a string')
+            if value and length and len(value) > length:
+                raise ValueError(f'{field} must be at most {length} characters')
+            setattr(tire_set, field, value or None)
+    if 'purchase_date' in data:
+        tire_set.purchase_date = (_api_date(data['purchase_date'], 'purchase_date')
+                                  if data['purchase_date'] else None)
+    for field in ('purchase_odometer', 'cost'):
+        if field in data:
+            setattr(tire_set, field, _api_number(data[field], field))
+    for field in ('is_retired', 'tread_tracking'):
+        if field in data:
+            if not isinstance(data[field], bool):
+                raise ValueError(f'{field} must be true or false')
+            setattr(tire_set, field, data[field])
+    for field in ('tread_warning_mm', 'tread_replace_mm'):
+        if field in data:
+            setattr(tire_set, field, _api_number(data[field], field, maximum=100))
+    if (tire_set.tread_warning_mm is not None and tire_set.tread_replace_mm is not None
+            and tire_set.tread_warning_mm < tire_set.tread_replace_mm):
+        raise ValueError('tread_warning_mm cannot be lower than tread_replace_mm')
+
+
+@bp.route('/v1/vehicles/<int:vehicle_id>/tire-sets', methods=['GET'])
+@api_auth_required
+def api_list_tire_sets(vehicle_id):
+    """List a vehicle's tire sets, active sets first.
+
+    Query parameters:
+    - retired: 'true' for retired sets only, 'false' for active sets only
+    """
+    user = get_api_user()
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+    if vehicle not in user.get_all_vehicles():
+        return _api_error('Vehicle not found or access denied', 'not_found', 404)
+
+    query = vehicle.tire_sets
+    retired = request.args.get('retired', '').lower()
+    if retired in ('true', '1'):
+        query = query.filter(TireSet.is_retired.is_(True))
+    elif retired in ('false', '0'):
+        query = query.filter(db.or_(TireSet.is_retired.is_(False), TireSet.is_retired.is_(None)))
+    tire_sets = query.order_by(TireSet.is_retired, TireSet.name).all()
+
+    return jsonify({
+        'tire_sets': [_api_tire_set(tire_set) for tire_set in tire_sets],
+        'count': len(tire_sets),
+    })
+
+
+@bp.route('/v1/vehicles/<int:vehicle_id>/tire-sets', methods=['POST'])
+@api_auth_required
+def api_create_tire_set(vehicle_id):
+    """
+    Create a tire set
+
+    Required fields: name
+    Optional fields: tire_type, size, purchase_date, purchase_odometer, cost,
+    notes, is_retired, tread_tracking, tread_warning_mm, tread_replace_mm
+    """
+    user = get_api_user()
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+    if vehicle not in user.get_all_vehicles():
+        return _api_error('Vehicle not found or access denied', 'not_found', 404)
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return _api_error('JSON body required', 'invalid_request')
+    if not data.get('name'):
+        return _api_error('name is required')
+
+    tire_set = TireSet(vehicle_id=vehicle.id, user_id=user.id, tire_type='all_season', is_retired=False)
+    try:
+        _apply_tire_set_fields(tire_set, data)
+    except ValueError as error:
+        return _api_error(str(error))
+
+    db.session.add(tire_set)
+    db.session.commit()
+    return jsonify(_api_tire_set(tire_set)), 201
+
+
+@bp.route('/v1/tire-sets/<int:set_id>', methods=['GET'])
+@api_auth_required
+def api_get_tire_set(set_id):
+    """Get a tire set with its fitting history and tires"""
+    tire_set = _api_accessible_tire_set(set_id, get_api_user())
+    if tire_set is None:
+        return _tire_set_not_found()
+    return jsonify(_api_tire_set(tire_set))
+
+
+@bp.route('/v1/tire-sets/<int:set_id>', methods=['PUT', 'PATCH'])
+@api_auth_required
+def api_update_tire_set(set_id):
+    """Update a tire set; only the fields sent are changed"""
+    tire_set = _api_accessible_tire_set(set_id, get_api_user())
+    if tire_set is None:
+        return _tire_set_not_found()
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return _api_error('JSON body required', 'invalid_request')
+    try:
+        _apply_tire_set_fields(tire_set, data)
+    except ValueError as error:
+        db.session.rollback()
+        return _api_error(str(error))
+
+    db.session.commit()
+    return jsonify(_api_tire_set(tire_set))
+
+
+@bp.route('/v1/tire-sets/<int:set_id>', methods=['DELETE'])
+@api_auth_required
+def api_delete_tire_set(set_id):
+    """Delete a tire set with its fitting history and tread readings"""
+    tire_set = _api_accessible_tire_set(set_id, get_api_user())
+    if tire_set is None:
+        return _tire_set_not_found()
+
+    db.session.delete(tire_set)
+    db.session.commit()
+    return jsonify({'success': True, 'message': 'Tire set deleted'})
+
+
+@bp.route('/v1/tire-sets/<int:set_id>/fit', methods=['POST'])
+@api_auth_required
+def api_fit_tire_set(set_id):
+    """
+    Record a tire set going on to its vehicle
+
+    Optional fields: axle ('all', 'front' or 'rear'; default 'all'),
+    date (default today), odometer (default the vehicle's latest reading).
+    A set still fitted to the same axle is taken off at that date and reading.
+    """
+    tire_set = _api_accessible_tire_set(set_id, get_api_user())
+    if tire_set is None:
+        return _tire_set_not_found()
+
+    data = request.get_json(silent=True)
+    if data is None:
+        data = {}
+    if not isinstance(data, dict):
+        return _api_error('JSON body must be an object', 'invalid_request')
+
+    try:
+        fitted_date = _api_date(data['date'], 'date') if data.get('date') else date_cls.today()
+        fitted_odometer = _api_number(data.get('odometer'), 'odometer')
+    except ValueError as error:
+        return _api_error(str(error))
+    if fitted_odometer is None:
+        fitted_odometer = tire_set.vehicle.get_last_odometer()
+
+    error, displaced = fit_tire_set(tire_set, data.get('axle', 'all'), fitted_date, fitted_odometer)
+    if error == 'already_fitted':
+        return _api_error('Tire set is already fitted', 'conflict', 409)
+    if error == 'retired':
+        return _api_error('Tire set is retired. Set is_retired to false before fitting it', 'conflict', 409)
+    if error == 'invalid_axle':
+        return _api_error('axle must be one of: ' + ', '.join(TIRE_AXLES))
+    if error:
+        return _api_error('The fitting date and odometer cannot precede those of the set '
+                          'currently fitted to that axle')
+
+    db.session.commit()
+    fitment = tire_set.current_fitment
+    return jsonify({**fitment.to_dict(),
+                    'displaced_tire_set_ids': [old.id for old in displaced]}), 201
+
+
+@bp.route('/v1/tire-sets/<int:set_id>/remove', methods=['POST'])
+@api_auth_required
+def api_remove_tire_set(set_id):
+    """
+    Record a tire set coming off its vehicle
+
+    Optional fields: date (default today), odometer (default the vehicle's latest reading)
+    """
+    tire_set = _api_accessible_tire_set(set_id, get_api_user())
+    if tire_set is None:
+        return _tire_set_not_found()
+
+    data = request.get_json(silent=True)
+    if data is None:
+        data = {}
+    if not isinstance(data, dict):
+        return _api_error('JSON body must be an object', 'invalid_request')
+
+    fitment = tire_set.current_fitment
+    if fitment is None:
+        return _api_error('Tire set is not fitted', 'conflict', 409)
+
+    try:
+        removed_date = _api_date(data['date'], 'date') if data.get('date') else date_cls.today()
+        removed_odometer = _api_number(data.get('odometer'), 'odometer')
+    except ValueError as error:
+        return _api_error(str(error))
+    if removed_odometer is None:
+        removed_odometer = tire_set.vehicle.get_last_odometer()
+
+    if remove_tire_set(tire_set, removed_date, removed_odometer):
+        return _api_error('The removal date and odometer cannot be earlier than those the set '
+                          'was fitted at')
+
+    db.session.commit()
+    return jsonify(fitment.to_dict())
+
+
+def _api_accessible_fitment(fitment_id, user):
+    fitment = db.get_or_404(TireFitment, fitment_id)
+    return fitment if fitment.tire_set.vehicle in user.get_all_vehicles() else None
+
+
+@bp.route('/v1/tire-fitments/<int:fitment_id>', methods=['PUT', 'PATCH'])
+@api_auth_required
+def api_update_tire_fitment(fitment_id):
+    """
+    Correct a recorded fitting period
+
+    Fields: axle, fitted_date, fitted_odometer, and for a fitting that has
+    ended, removed_date and removed_odometer. Fields not sent keep their value.
+    """
+    fitment = _api_accessible_fitment(fitment_id, get_api_user())
+    if fitment is None:
+        return _api_error('Fitment not found or access denied', 'not_found', 404)
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return _api_error('JSON body required', 'invalid_request')
+
+    is_open = fitment.removed_odometer is None
+    if is_open and ('removed_date' in data or 'removed_odometer' in data):
+        return _api_error('This fitting is still open. Use POST /tire-sets/{id}/remove to end it')
+
+    try:
+        fitted_date = (_api_date(data['fitted_date'], 'fitted_date')
+                       if 'fitted_date' in data else fitment.fitted_date)
+        fitted_odometer = (_api_number(data['fitted_odometer'], 'fitted_odometer')
+                           if 'fitted_odometer' in data else fitment.fitted_odometer)
+        removed_date = (_api_date(data['removed_date'], 'removed_date')
+                        if 'removed_date' in data else fitment.removed_date)
+        removed_odometer = (_api_number(data['removed_odometer'], 'removed_odometer')
+                            if 'removed_odometer' in data else fitment.removed_odometer)
+    except ValueError as error:
+        return _api_error(str(error))
+    axle = data.get('axle', fitment.axle)
+
+    error = fitment_update_error(fitment, axle, fitted_date, fitted_odometer,
+                                 removed_date, removed_odometer)
+    if error == 'axle_occupied':
+        return _api_error('Another tire set is still fitted to that axle. Remove it first',
+                          'conflict', 409)
+    if error:
+        return _api_error({
+            'invalid_axle': 'axle must be one of: ' + ', '.join(TIRE_AXLES),
+            'fitted_missing': 'fitted_date and fitted_odometer are required',
+            'removed_missing': 'removed_date and removed_odometer are required',
+            'out_of_order': 'The removal date and odometer cannot be earlier than those the set '
+                            'was fitted at',
+        }[error])
+
+    fitment.axle = axle
+    fitment.fitted_date = fitted_date
+    fitment.fitted_odometer = fitted_odometer
+    if not is_open:
+        fitment.removed_date = removed_date
+        fitment.removed_odometer = removed_odometer
+    db.session.commit()
+    return jsonify(fitment.to_dict())
+
+
+@bp.route('/v1/tire-fitments/<int:fitment_id>', methods=['DELETE'])
+@api_auth_required
+def api_delete_tire_fitment(fitment_id):
+    """Delete a fitting period recorded by mistake"""
+    fitment = _api_accessible_fitment(fitment_id, get_api_user())
+    if fitment is None:
+        return _api_error('Fitment not found or access denied', 'not_found', 404)
+
+    db.session.delete(fitment)
+    db.session.commit()
+    return jsonify({'success': True, 'message': 'Fitment deleted'})
+
+
+def _apply_tire_measurement(tire_set, measurement, data):
+    """Validate ``data`` and save a new or corrected tread reading; ValueError on bad input.
+
+    ``measurement`` is None for a new reading, when date, depth_mm and one of
+    tire_id or label are required. A label names a new tire in the set.
+    """
+    creating = measurement is None
+    if creating:
+        for field in ('date', 'depth_mm'):
+            if data.get(field) in (None, ''):
+                raise ValueError(f'{field} is required')
+
+    measured_date = (_api_date(data['date'], 'date') if 'date' in data
+                     else measurement.measured_date)
+    depth = (_api_number(data['depth_mm'], 'depth_mm', maximum=100) if 'depth_mm' in data
+             else measurement.depth_mm)
+    odometer = (_api_number(data['odometer'], 'odometer') if 'odometer' in data
+                else (None if creating else measurement.odometer))
+    position = data.get('position', '' if creating else measurement.position)
+    if position is None:
+        position = ''
+    valid_positions = [value for value, _label in TIRE_POSITIONS]
+    try:
+        check_reading(depth, position)
+    except ValueError:
+        raise ValueError('depth_mm is required and position must be one of: '
+                         + ', '.join(p for p in valid_positions if p) + ' (or empty)')
+
+    if data.get('tire_id') not in (None, ''):
+        tire_id = data['tire_id']
+        valid_id = isinstance(tire_id, int) and not isinstance(tire_id, bool)
+        tire = db.session.get(Tire, tire_id) if valid_id else None
+        if tire is None or tire.tire_set_id != tire_set.id:
+            raise ValueError('tire_id must be a tire in this tire set')
+    elif data.get('label') not in (None, ''):
+        try:
+            tire = new_tire(tire_set, data['label'] if isinstance(data['label'], str) else '')
+        except ValueError:
+            raise ValueError('label must be at most 100 characters and not already used in this set')
+    elif creating:
+        raise ValueError('tire_id or label is required')
+    else:
+        tire = measurement.tire
+
+    return store_measurement(tire_set, measurement, tire, measured_date, depth, odometer, position)
+
+
+@bp.route('/v1/tire-sets/<int:set_id>/measurements', methods=['GET'])
+@api_auth_required
+def api_list_tire_measurements(set_id):
+    """List a tire set's tread readings, newest first"""
+    tire_set = _api_accessible_tire_set(set_id, get_api_user())
+    if tire_set is None:
+        return _tire_set_not_found()
+
+    readings = sorted((m for tire in tire_set.tires for m in tire.measurements),
+                      key=lambda m: m.chronology, reverse=True)
+    return jsonify({
+        'measurements': [_api_tire_measurement(m) for m in readings],
+        'count': len(readings),
+    })
+
+
+@bp.route('/v1/tire-sets/<int:set_id>/measurements', methods=['POST'])
+@api_auth_required
+def api_create_tire_measurement(set_id):
+    """
+    Record a tread depth reading
+
+    Required fields: date, depth_mm, and tire_id (an existing tire in the set)
+    or label (creates a new tire). Optional fields: position, odometer
+    """
+    tire_set = _api_accessible_tire_set(set_id, get_api_user())
+    if tire_set is None:
+        return _tire_set_not_found()
+    if tire_set.tread_tracking is False:
+        return _api_error('Tread tracking is turned off for this tire set. '
+                          'Set tread_tracking to true first', 'conflict', 409)
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return _api_error('JSON body required', 'invalid_request')
+    try:
+        measurement = _apply_tire_measurement(tire_set, None, data)
+        db.session.commit()
+    except (ValueError, IntegrityError) as error:
+        db.session.rollback()
+        return _api_error(str(error) if isinstance(error, ValueError) else 'Invalid tread measurement')
+    return jsonify(_api_tire_measurement(measurement)), 201
+
+
+def _api_accessible_measurement(measurement_id, user):
+    measurement = db.get_or_404(TireMeasurement, measurement_id)
+    return measurement if measurement.tire.tire_set.vehicle in user.get_all_vehicles() else None
+
+
+def _measurement_not_found():
+    return _api_error('Tire measurement not found or access denied', 'not_found', 404)
+
+
+@bp.route('/v1/tire-measurements/<int:measurement_id>', methods=['GET'])
+@api_auth_required
+def api_get_tire_measurement(measurement_id):
+    """Get a tread reading"""
+    measurement = _api_accessible_measurement(measurement_id, get_api_user())
+    if measurement is None:
+        return _measurement_not_found()
+    return jsonify(_api_tire_measurement(measurement))
+
+
+@bp.route('/v1/tire-measurements/<int:measurement_id>', methods=['PUT', 'PATCH'])
+@api_auth_required
+def api_update_tire_measurement(measurement_id):
+    """Correct a tread reading; only the fields sent are changed"""
+    measurement = _api_accessible_measurement(measurement_id, get_api_user())
+    if measurement is None:
+        return _measurement_not_found()
+    tire_set = measurement.tire.tire_set
+    if tire_set.tread_tracking is False:
+        return _api_error('Tread tracking is turned off for this tire set. '
+                          'Set tread_tracking to true first', 'conflict', 409)
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return _api_error('JSON body required', 'invalid_request')
+    try:
+        _apply_tire_measurement(tire_set, measurement, data)
+        db.session.commit()
+    except (ValueError, IntegrityError) as error:
+        db.session.rollback()
+        return _api_error(str(error) if isinstance(error, ValueError) else 'Invalid tread measurement')
+    return jsonify(_api_tire_measurement(measurement))
+
+
+@bp.route('/v1/tire-measurements/<int:measurement_id>', methods=['DELETE'])
+@api_auth_required
+def api_delete_tire_measurement(measurement_id):
+    """Delete a tread reading"""
+    measurement = _api_accessible_measurement(measurement_id, get_api_user())
+    if measurement is None:
+        return _measurement_not_found()
+
+    db.session.delete(measurement)
+    db.session.commit()
+    return jsonify({'success': True, 'message': 'Tire measurement deleted'})
+
+
+# =============================================================================
 # Public API v1 - Metadata
 # =============================================================================
 
@@ -1374,6 +1914,17 @@ def api_list_charger_types():
     """List all charger types"""
     return jsonify({
         'charger_types': [{'id': c[0], 'name': c[1]} for c in CHARGER_TYPES]
+    })
+
+
+@bp.route('/v1/tire-types', methods=['GET'])
+@api_auth_required
+def api_list_tire_types():
+    """List tire set types, axles and wheel positions"""
+    return jsonify({
+        'tire_types': [{'id': value, 'name': str(label)} for value, label in TIRE_TYPES],
+        'axles': list(TIRE_AXLES),
+        'positions': [{'id': value, 'name': str(label)} for value, label in TIRE_POSITIONS],
     })
 
 
