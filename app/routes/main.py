@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, redirect, url_for, send_from_directory, current_app
 from flask_login import login_required, current_user
 from flask_babel import gettext
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from sqlalchemy import func
 from app import db
 from app.models import Vehicle, FuelLog, Expense, ChargingSession, FuelPriceHistory, FuelStation, MileageAllowance, Attachment, EXPENSE_CATEGORIES
@@ -195,11 +195,14 @@ def get_monthly_spending(vehicle_ids):
         while month <= 0:
             month += 12
             year -= 1
-        month_start = now.replace(year=year, month=month, day=1, hour=0, minute=0, second=0, microsecond=0)
+        # Bounds are dates, not datetimes: FuelLog.date and Expense.date are
+        # db.Date columns, and SQLite compares them as text, so a midnight
+        # datetime bound sorts after a record dated on the 1st (#462).
+        month_start = date(year, month, 1)
         if month == 12:
-            month_end = month_start.replace(year=year + 1, month=1, day=1)
+            month_end = date(year + 1, 1, 1)
         else:
-            month_end = month_start.replace(month=month + 1, day=1)
+            month_end = date(year, month + 1, 1)
 
         months.append(month_start.strftime('%b'))
 
@@ -318,11 +321,12 @@ def timeline(vehicle_id):
         if month == 0:
             year, month = year - 1, 12
     for year, month in reversed(months):
-        month_start = datetime(year, month, 1)
+        # Date bounds, since the compared columns are db.Date (#462).
+        month_start = date(year, month, 1)
         if month == 12:
-            month_end = datetime(year + 1, 1, 1)
+            month_end = date(year + 1, 1, 1)
         else:
-            month_end = datetime(year, month + 1, 1)
+            month_end = date(year, month + 1, 1)
 
         chart_data['labels'].append(month_start.strftime('%b %Y'))
 
