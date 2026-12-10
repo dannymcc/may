@@ -1,8 +1,10 @@
+import mimetypes
 import os
 import uuid
 from datetime import datetime
 from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, send_from_directory
 from flask_login import login_required, current_user
+from sqlalchemy import or_
 from werkzeug.utils import secure_filename
 from flask_babel import gettext as _
 from app import db
@@ -11,6 +13,19 @@ from app.models import Vehicle, Document, DOCUMENT_TYPES
 bp = Blueprint('documents', __name__, url_prefix='/documents')
 
 ALLOWED_EXTENSIONS = {'pdf', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'doc', 'docx', 'xlsx', 'xls', 'txt', 'csv', 'epub'}
+IMAGE_PREVIEW_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
+IFRAME_PREVIEW_EXTENSIONS = {'pdf', 'txt', 'csv'}
+PREVIEWABLE_EXTENSIONS = IMAGE_PREVIEW_EXTENSIONS | IFRAME_PREVIEW_EXTENSIONS
+PREVIEW_MIMETYPES = {
+    'pdf': 'application/pdf',
+    'png': 'image/png',
+    'jpg': 'image/jpeg',
+    'jpeg': 'image/jpeg',
+    'gif': 'image/gif',
+    'webp': 'image/webp',
+    'txt': 'text/plain; charset=utf-8',
+    'csv': 'text/plain; charset=utf-8',
+}
 
 
 def allowed_file(filename):
@@ -26,10 +41,23 @@ def index():
 
     # Filter by vehicle if specified
     vehicle_filter = request.args.get('vehicle')
+    search_query = (request.args.get('q') or '').strip()
 
-    query = Document.query.filter(Document.vehicle_id.in_(vehicle_ids))
+    query = Document.query.join(Vehicle).filter(Document.vehicle_id.in_(vehicle_ids))
     if vehicle_filter:
         query = query.filter(Document.vehicle_id == vehicle_filter)
+
+    if search_query:
+        for term in search_query.split():
+            like = f'%{term}%'
+            query = query.filter(or_(
+                Document.title.ilike(like),
+                Document.description.ilike(like),
+                Document.original_filename.ilike(like),
+                Document.reference_number.ilike(like),
+                Document.document_type.ilike(like),
+                Vehicle.name.ilike(like),
+            ))
 
     documents = query.order_by(Document.created_at.desc()).all()
 
@@ -45,6 +73,8 @@ def index():
                            docs_by_type=docs_by_type,
                            vehicles=vehicles,
                            vehicle_filter=vehicle_filter,
+                           search_query=search_query,
+                           previewable_extensions=PREVIEWABLE_EXTENSIONS,
                            document_types=DOCUMENT_TYPES)
 
 
@@ -132,7 +162,37 @@ def view(document_id):
 
     return render_template('documents/view.html',
                            document=document,
-                           document_types=DOCUMENT_TYPES)
+                           document_types=DOCUMENT_TYPES,
+                           previewable_extensions=PREVIEWABLE_EXTENSIONS,
+                           iframe_preview_extensions=IFRAME_PREVIEW_EXTENSIONS,
+                           image_preview_extensions=IMAGE_PREVIEW_EXTENSIONS)
+
+
+@bp.route('/<int:document_id>/preview')
+@login_required
+def preview(document_id):
+    """Serve a document inline for browser viewing without forcing download"""
+    document = db.get_or_404(Document, document_id)
+    vehicles = current_user.get_all_vehicles()
+
+    if document.vehicle not in vehicles:
+        flash(_('Access denied'), 'error')
+        return redirect(url_for('documents.index'))
+
+    ext = (document.file_type or '').lower().lstrip('.')
+    mimetype = PREVIEW_MIMETYPES.get(ext) or mimetypes.guess_type(
+        document.original_filename or document.filename
+    )[0]
+
+    response = send_from_directory(
+        current_app.config['UPLOAD_FOLDER'],
+        document.filename,
+        mimetype=mimetype,
+        download_name=document.original_filename,
+        as_attachment=False,
+    )
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    return response
 
 
 @bp.route('/<int:document_id>/download')
