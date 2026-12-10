@@ -6,7 +6,8 @@ from flask_babel import gettext as _
 from app import db
 from app.utils import parse_decimal
 from app.models import (
-    Vehicle, MaintenanceSchedule, MaintenanceEvent, Expense, MAINTENANCE_TYPES, EXPENSE_CATEGORIES
+    Vehicle, MaintenanceSchedule, MaintenanceEvent, Expense, MAINTENANCE_TYPES, EXPENSE_CATEGORIES,
+    _add_months_keeping_month_end,
 )
 
 bp = Blueprint('maintenance', __name__, url_prefix='/maintenance')
@@ -126,8 +127,8 @@ def new():
 
         # If no next_due_date calculated but we have interval_months and no last date, set from today
         if not schedule.next_due_date and schedule.interval_months:
-            from dateutil.relativedelta import relativedelta
-            schedule.next_due_date = date.today() + relativedelta(months=schedule.interval_months)
+            schedule.next_due_date = _add_months_keeping_month_end(
+                date.today(), schedule.interval_months)
 
         db.session.add(schedule)
         _record_completion(schedule)
