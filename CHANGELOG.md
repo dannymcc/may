@@ -8,6 +8,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.48.1] - 2026-12-10
+
+### Fixed
+
+- Editing a fill-up from Fuel Logs preserves the vehicle and date filters,
+  and returns to the previous list position. Back and Cancel keep the same
+  context, as do edits to charging sessions opened from Fuel Logs. Clearing
+  the filters or navigating to Fuel Logs afresh starts a new list.
+  ([#452](https://github.com/dannymcc/may/issues/452))
+- Station statistics show volume and average price paid separately for each
+  fuel type or grade, so diesel and AdBlue are no longer combined. Station
+  price-history rows show the station and linked fill-up volume; volumes are
+  only shown for vehicles the signed-in user can access.
+  ([#444](https://github.com/dannymcc/may/issues/444))
+- PostgreSQL deployments using `postgresql://` or legacy `postgres://` URLs
+  start with the bundled psycopg2 driver again. SQLAlchemy 2.1 changed the
+  implicit driver to psycopg 3, which is not included in the Docker image.
+  Explicit driver choices in database URLs are preserved.
+
 ## [0.48.0] - 2026-12-10
 
 ### Added

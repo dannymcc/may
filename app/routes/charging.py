@@ -4,6 +4,7 @@ from flask_login import login_required, current_user
 from flask_babel import gettext as _
 from app import db
 from app.utils import parse_decimal
+from app.routes.fuel import fuel_return_url
 from app.models import Vehicle, ChargingSession, CHARGER_TYPES
 
 def _soc_input(field):
@@ -136,6 +137,7 @@ def new():
 def edit(session_id):
     """Edit an existing charging session"""
     session = db.get_or_404(ChargingSession, session_id)
+    next_url = fuel_return_url()
     vehicles = current_user.get_all_vehicles()
     ev_vehicles = [v for v in vehicles if v.is_electric()]
 
@@ -182,10 +184,11 @@ def edit(session_id):
 
         db.session.commit()
         flash(_('Charging session updated successfully'), 'success')
-        return redirect(url_for('charging.index'))
+        return redirect(next_url or url_for('charging.index'))
 
     return render_template('charging/form.html',
                            session=session,
+                           next_url=next_url,
                            vehicles=ev_vehicles,
                            charger_types=CHARGER_TYPES,
                            selected_vehicle_id=session.vehicle_id)

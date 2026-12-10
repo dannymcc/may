@@ -1,4 +1,6 @@
 """Your fill-up totals at a fuel station, overall or for a period (#447)."""
+from datetime import date
+
 import pytest
 
 from app import db
@@ -100,3 +102,50 @@ def test_shared_vehicle_fill_ups_count_for_both_users(app, client, sample_vehicl
     client.get('/auth/logout')
     client.post('/auth/login', data={'username': 'testuser', 'password': 'TestPass123!'})
     assert '30.0 L' in _stats_text(client, station)
+
+
+def test_fuel_and_adblue_totals_and_averages_are_separate(auth_client, sample_vehicle, station):
+    from app.models import FuelLog
+    _fill(auth_client, sample_vehicle, station, '2026-09-01', 40, 1.50)
+    _fill(auth_client, sample_vehicle, station, '2026-10-01', 10, 0.90)
+    FuelLog.query.order_by(FuelLog.id.desc()).first().fuel_type = 'adblue'
+    # The series is kept in sync by the edit route in normal use.
+    log = FuelLog.query.order_by(FuelLog.id.desc()).first()
+    log.price_history_entries.first().fuel_type = 'adblue'
+    db.session.commit()
+    section = _stats_text(auth_client, station)
+    assert '40.0 L' in section and '10.0 L' in section
+    assert 'Petrol' in section and 'AdBlue/DEF' in section
+    assert '1.500 GBP/L' in section and '0.900 GBP/L' in section
+    assert '50.0 L' not in section and '1.380 GBP/L' not in section
+    # Date filtering applies to each group, not just the overall count.
+    section = _stats_text(auth_client, station, '?from=2026-10-01')
+    assert '10.0 L' in section and '40.0 L' not in section
+
+
+def test_price_rows_show_linked_volume_and_station(auth_client, sample_vehicle, station):
+    _fill(auth_client, sample_vehicle, station, '2026-09-01', 37.5, 1.50)
+    body = auth_client.get(f'/stations/{station.id}/prices').get_data(as_text=True)
+    rows = body.split('<!-- Price List -->')[1]
+    assert 'Riverside Services' in rows and '37.5 L' in rows
+
+
+def test_price_rows_do_not_reveal_private_vehicle_volumes(app, auth_client, station):
+    from app.models import FuelLog, FuelPriceHistory
+    other = User(username='private', email='private@example.com')
+    other.set_password('PrivatePass123!')
+    db.session.add(other)
+    db.session.flush()
+    car = Vehicle(owner_id=other.id, name='Private car', vehicle_type='car', fuel_type='petrol')
+    db.session.add(car)
+    db.session.flush()
+    log = FuelLog(vehicle_id=car.id, user_id=other.id, date=date(2026, 12, 1),
+                  odometer=12345, volume=89.7, price_per_unit=1.5, total_cost=134.55)
+    db.session.add(log)
+    db.session.flush()
+    db.session.add(FuelPriceHistory(station_id=station.id, user_id=other.id, fuel_log_id=log.id,
+                                    date=log.date, fuel_type='petrol', price_per_unit=1.5))
+    db.session.commit()
+    body = auth_client.get(f'/stations/{station.id}/prices').get_data(as_text=True)
+    assert '89.7' not in body and 'Private car' not in body
+    assert '1.500 GBP/L' in body  # Station prices themselves remain shared.

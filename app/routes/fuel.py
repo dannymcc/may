@@ -1,5 +1,6 @@
 import os
 import uuid
+from urllib.parse import urlsplit, parse_qs
 from datetime import datetime
 from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app
 from flask_login import login_required, current_user
@@ -39,6 +40,26 @@ def _parse_iso_date(value):
         return datetime.strptime(value, '%Y-%m-%d').date() if value else None
     except ValueError:
         return None
+
+
+def fuel_return_url():
+    """Carry list context through an edit, accepting only the local fuel list."""
+    target = request.form.get('next') if request.method == 'POST' else request.args.get('next')
+    if not target:
+        return None
+    try:
+        parts = urlsplit(target)
+    except ValueError:
+        return None
+    if parts.scheme or parts.netloc or parts.path != url_for('fuel.index'):
+        return None
+    query = parse_qs(parts.query)
+    values = {key: query[key][0] for key in ('vehicle', 'from', 'to') if key in query}
+    # A stable row anchor also works when JavaScript/storage is unavailable.
+    anchor = parts.fragment
+    if not (anchor.startswith(('fuel-log-', 'charging-session-')) and anchor.rsplit('-', 1)[-1].isdigit()):
+        anchor = None
+    return url_for('fuel.index', **values, _anchor=anchor)
 
 
 @bp.route('/')
@@ -283,6 +304,7 @@ def new():
 def edit(log_id):
     log = db.get_or_404(FuelLog, log_id)
     vehicles = current_user.get_all_vehicles()
+    next_url = fuel_return_url()
 
     # Check access
     if log.vehicle not in vehicles:
@@ -304,7 +326,7 @@ def edit(log_id):
                     request.form.get(field), label, max_value=maximum)
                 if err:
                     flash(err, 'error')
-                    return redirect(url_for('fuel.edit', log_id=log.id))
+                    return redirect(url_for('fuel.edit', log_id=log.id, next=next_url))
             if values['volume'] and values['total_cost'] is not None:
                 derived_price, err = validate_positive_number(
                     round(values['total_cost'] / values['volume']
@@ -312,7 +334,7 @@ def edit(log_id):
                     'Price per unit', max_value=MAX_PRICE_PER_UNIT)
                 if err:
                     flash(err, 'error')
-                    return redirect(url_for('fuel.edit', log_id=log.id))
+                    return redirect(url_for('fuel.edit', log_id=log.id, next=next_url))
 
         # Capture old values before updating for price history sync
         old_price = log.price_per_unit
@@ -329,7 +351,7 @@ def edit(log_id):
         if err:
             db.session.rollback()
             flash(err, 'error')
-            return redirect(url_for('fuel.edit', log_id=log.id))
+            return redirect(url_for('fuel.edit', log_id=log.id, next=next_url))
         log.odometer = reading or 0
         log.odometer_confirmed = reading is not None
         log.volume = parse_decimal(request.form.get('volume')) if request.form.get('volume') else None
@@ -424,6 +446,9 @@ def edit(log_id):
         db.session.commit()
         flash(_('Fuel log updated successfully'), 'success')
 
+        if next_url:
+            return redirect(next_url)
+
         # Redirect back to vehicle page if we came from there (#283)
         if request.form.get('return_to') == 'vehicle':
             return redirect(url_for('vehicles.view', vehicle_id=log.vehicle_id))
@@ -437,6 +462,7 @@ def edit(log_id):
     ).all()
 
     return render_template('fuel/form.html',
+                           next_url=next_url,
                            log=log,
                            vehicles=vehicles,
                            stations=stations,

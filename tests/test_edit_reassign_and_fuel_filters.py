@@ -186,3 +186,61 @@ class TestHvo100Grade:
     def test_series_label(self, app):
         with app.test_request_context():
             assert str(fuel_type_label('diesel_hvo100')) == 'HVO100 (renewable diesel)'
+
+
+class TestFuelListReturnContext:
+    def test_edit_links_and_form_keep_filters_and_row(self, auth_client, test_user, sample_vehicle):
+        from html import unescape
+        from urllib.parse import parse_qs, urlsplit
+        import re
+
+        log = _fill_up(test_user, sample_vehicle, date(2026, 12, 1), 40, 60)
+        list_url = f'/fuel/?vehicle={sample_vehicle.id}&from=2026-12-01&to=2026-12-31'
+        body = auth_client.get(list_url).get_data(as_text=True)
+        href = unescape(re.search(r'href="([^"]*/fuel/\d+/edit\?[^"]+)"', body)[1])
+        target = parse_qs(urlsplit(href).query)['next'][0]
+        assert parse_qs(urlsplit(target).query) == parse_qs(urlsplit(list_url).query)
+        assert urlsplit(target).fragment == f'fuel-log-{log.id}'
+        form = auth_client.get(href).get_data(as_text=True)
+        assert f'name="next" value="{target.replace("&", "&amp;")}"' in form
+        assert form.count(f'href="{target.replace("&", "&amp;")}"') == 2  # Back and Cancel
+        response = auth_client.post(href, data={'next': target, 'odometer': '1600',
+                                              'volume': '40', 'total_cost': '62'})
+        assert response.location == target
+        assert db.session.get(FuelLog, log.id).total_cost == 62
+
+    def test_invalid_edit_keeps_return_context(self, auth_client, test_user, sample_vehicle):
+        log = _fill_up(test_user, sample_vehicle, date(2026, 12, 1), 40, 60)
+        target = f'/fuel/?vehicle={sample_vehicle.id}#fuel-log-{log.id}'
+        response = auth_client.post(f'/fuel/{log.id}/edit', data={
+            'next': target, 'odometer': '-1', 'volume': '40', 'total_cost': '60'})
+        from urllib.parse import parse_qs, urlsplit
+        assert parse_qs(urlsplit(response.location).query)['next'] == [target]
+        assert db.session.get(FuelLog, log.id).total_cost == 60
+
+    @pytest.mark.parametrize('target', ['https://evil.example/fuel/', '//evil.example/fuel/',
+                                       'javascript:alert(1)', '/auth/logout', 'http://[bad'])
+    def test_return_target_is_restricted_to_fuel_list(self, auth_client, test_user,
+                                                     sample_vehicle, target):
+        log = _fill_up(test_user, sample_vehicle, date(2026, 12, 1), 40, 60)
+        response = auth_client.post(f'/fuel/{log.id}/edit', data={
+            'next': target, 'odometer': '1600', 'volume': '40', 'total_cost': '60'})
+        assert response.location == '/fuel/'
+
+    def test_charging_edit_returns_to_filtered_fuel_list(self, auth_client, test_user):
+        vehicle = _vehicle(test_user, 'Electric', 'electric')
+        session = ChargingSession(vehicle_id=vehicle.id, user_id=test_user.id,
+                                  date=date(2026, 12, 1), kwh_added=20)
+        db.session.add(session)
+        db.session.commit()
+        target = f'/fuel/?vehicle={vehicle.id}#charging-session-{session.id}'
+        from urllib.parse import urlencode
+        form = auth_client.get(f'/charging/{session.id}/edit?' + urlencode({'next': target}))
+        assert 'name="next"' in form.get_data(as_text=True)
+        assert 'Back to fuel logs' in form.get_data(as_text=True)
+        assert 'Back to charging sessions' in auth_client.get(
+            f'/charging/{session.id}/edit').get_data(as_text=True)
+        response = auth_client.post(f'/charging/{session.id}/edit', data={
+            'next': target, 'date': '2026-12-01', 'kwh_added': '25'})
+        assert response.location == target
+        assert db.session.get(ChargingSession, session.id).kwh_added == 25
