@@ -17,5 +17,5 @@ python-dateutil>=4.0.0
 psycopg2-binary>=2.9.13
 pytest>=9.2.0
 pytest-cov>=7.1.0
-coverage>=7.17.4
+coverage>=7.18.0
 authlib>=1.6.0
