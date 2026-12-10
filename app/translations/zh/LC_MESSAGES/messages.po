@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 17:03+0000\n"
+"POT-Creation-Date: 2026-12-10 10:13+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: zh <LL@li.org>\n"
@@ -44,19 +44,19 @@ msgstr "可以记录加油和充电。其他内容均为只读。"
 msgid "Read-only. Can see the data but cannot change anything."
 msgstr "只读。可以查看数据，但不能进行任何修改。"
 
-#: app/models.py:193 app/templates/auth/create_user.html:71
+#: app/models.py:196 app/templates/auth/create_user.html:71
 #: app/templates/auth/edit_user.html:59
 msgid "Administrator"
 msgstr "管理员"
 
-#: app/models.py:407 app/templates/maintenance/form.html:126
+#: app/models.py:410 app/templates/maintenance/form.html:126
 msgid "Engine hours"
 msgstr "发动机小时"
 
-#: app/models.py:408 app/templates/charging/form.html:86
+#: app/models.py:411 app/templates/charging/form.html:86
 #: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
-#: app/templates/fuel/form.html:51 app/templates/fuel/index.html:43
-#: app/templates/fuel/index.html:146 app/templates/fuel/quick.html:36
+#: app/templates/fuel/form.html:51 app/templates/fuel/index.html:91
+#: app/templates/fuel/index.html:198 app/templates/fuel/quick.html:36
 #: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
@@ -64,587 +64,595 @@ msgstr "发动机小时"
 msgid "Odometer"
 msgstr "里程表"
 
-#: app/models.py:413 app/models.py:1550 app/templates/trips/form.html:189
+#: app/models.py:416 app/models.py:1554 app/templates/trips/form.html:189
 msgid "Hours"
 msgstr "小时"
 
-#: app/models.py:414 app/templates/allowance/form.html:48
+#: app/models.py:417 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
 #: app/templates/tires/index.html:144 app/templates/trips/form.html:97
 #: app/templates/trips/form.html:188 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "距离"
 
-#: app/models.py:1495
+#: app/models.py:1498
 msgid "Front Tire Size"
 msgstr "前轮胎尺寸"
 
-#: app/models.py:1496
+#: app/models.py:1499
 msgid "Rear Tire Size"
 msgstr "后轮胎尺寸"
 
-#: app/models.py:1497
+#: app/models.py:1500
 msgid "Wheel Size"
 msgstr "轮毂尺寸"
 
-#: app/models.py:1498
+#: app/models.py:1501
 msgid "Engine Oil Type"
 msgstr "机油类型"
 
-#: app/models.py:1499
+#: app/models.py:1502
 msgid "Oil Capacity"
 msgstr "机油容量"
 
-#: app/models.py:1500
+#: app/models.py:1503
 msgid "Coolant Type"
 msgstr "冷却液类型"
 
-#: app/models.py:1501
+#: app/models.py:1504
 msgid "Front Wiper Size"
 msgstr "前雨刷尺寸"
 
-#: app/models.py:1502
+#: app/models.py:1505
 msgid "Rear Wiper Size"
 msgstr "后雨刷尺寸"
 
-#: app/models.py:1503
+#: app/models.py:1506
 msgid "Battery Type"
 msgstr "电池类型"
 
-#: app/models.py:1504
+#: app/models.py:1507
 msgid "Spark Plug Type"
 msgstr "火花塞类型"
 
-#: app/models.py:1505
+#: app/models.py:1508
 msgid "Air Filter Part #"
 msgstr "空气滤清器编号"
 
-#: app/models.py:1506
+#: app/models.py:1509
 msgid "Cabin Filter Part #"
 msgstr "空调滤芯编号"
 
-#: app/models.py:1507
+#: app/models.py:1510
 msgid "Front Brake Pads"
 msgstr "前刹车片"
 
-#: app/models.py:1508
+#: app/models.py:1511
 msgid "Rear Brake Pads"
 msgstr "后刹车片"
 
-#: app/models.py:1509 app/models.py:2413
+#: app/models.py:1512 app/models.py:2422
 msgid "Transmission Fluid"
 msgstr "变速箱油"
 
-#: app/models.py:1510 app/models.py:1690 app/models.py:1759
+#: app/models.py:1513 app/models.py:1699 app/models.py:1768
 #: app/templates/auth/settings.html:218
 msgid "Custom"
 msgstr "自定义"
 
-#: app/models.py:1515 app/routes/maintenance.py:54
-#: app/templates/auth/settings.html:463 app/templates/auth/settings.html:529
+#: app/models.py:1518 app/routes/maintenance.py:54
+#: app/templates/auth/settings.html:483 app/templates/auth/settings.html:549
 #: app/templates/base.html:354 app/templates/base.html:459
 msgid "Maintenance"
 msgstr "保养"
 
-#: app/models.py:1516
+#: app/models.py:1519
 msgid "Repairs"
 msgstr "维修"
 
-#: app/models.py:1517 app/templates/auth/settings.html:564
+#: app/models.py:1520
+msgid "Spare Parts"
+msgstr "备件"
+
+#: app/models.py:1521 app/templates/auth/settings.html:584
 #: app/templates/base.html:372 app/templates/base.html:474
 #: app/templates/tires/index.html:2 app/templates/tires/index.html:7
 msgid "Tires"
 msgstr "轮胎"
 
-#: app/models.py:1518
+#: app/models.py:1522
 msgid "Inspection"
 msgstr "检验"
 
-#: app/models.py:1519
+#: app/models.py:1523
 msgid "Insurance"
 msgstr "保险"
 
-#: app/models.py:1520
+#: app/models.py:1524
 msgid "Loan Payment"
 msgstr "贷款还款"
 
-#: app/models.py:1521 app/models.py:1685
+#: app/models.py:1525 app/models.py:1694
 msgid "Road Tax"
 msgstr "车船税"
 
-#: app/models.py:1522
+#: app/models.py:1526
 msgid "Registration"
 msgstr "登记"
 
-#: app/models.py:1523
+#: app/models.py:1527
 msgid "Parking"
 msgstr "停车"
 
-#: app/models.py:1524
+#: app/models.py:1528
 msgid "Tolls"
 msgstr "过路费"
 
-#: app/models.py:1525
+#: app/models.py:1529
 msgid "Cleaning"
 msgstr "清洁"
 
-#: app/models.py:1526
+#: app/models.py:1530
 msgid "Accessories"
 msgstr "配件"
 
-#: app/models.py:1527 app/models.py:1544 app/models.py:1573 app/models.py:1723
-#: app/models.py:1733 app/models.py:1771 app/models.py:1779 app/models.py:2419
+#: app/models.py:1531 app/models.py:1548 app/models.py:1577 app/models.py:1732
+#: app/models.py:1742 app/models.py:1780 app/models.py:1788 app/models.py:2428
 msgid "Other"
 msgstr "其他"
 
-#: app/models.py:1532
+#: app/models.py:1536
 msgid "Car"
 msgstr "汽车"
 
-#: app/models.py:1533
+#: app/models.py:1537
 msgid "Van"
 msgstr "面包车"
 
-#: app/models.py:1534
+#: app/models.py:1538
 msgid "Motorbike"
 msgstr "摩托车"
 
-#: app/models.py:1535
+#: app/models.py:1539
 msgid "Scooter"
 msgstr "踏板车"
 
-#: app/models.py:1536
+#: app/models.py:1540
 msgid "Truck"
 msgstr "卡车"
 
-#: app/models.py:1537
+#: app/models.py:1541
 msgid "SUV"
 msgstr "SUV"
 
-#: app/models.py:1538
+#: app/models.py:1542
 msgid "Hatchback"
 msgstr "掀背车"
 
-#: app/models.py:1539
+#: app/models.py:1543
 msgid "Station Wagon / Estate"
 msgstr "旅行车"
 
-#: app/models.py:1540
+#: app/models.py:1544
 msgid "Pickup / Ute"
 msgstr "皮卡"
 
-#: app/models.py:1541
+#: app/models.py:1545
 msgid "Tractor"
 msgstr "拖拉机"
 
-#: app/models.py:1542
+#: app/models.py:1546
 msgid "ATV/UTV"
 msgstr "全地形车/UTV"
 
-#: app/models.py:1543
+#: app/models.py:1547
 msgid "Boat"
 msgstr "船"
 
-#: app/models.py:1549
+#: app/models.py:1553
 msgid "Mileage (km/mi)"
 msgstr "里程 (公里/英里)"
 
-#: app/models.py:1555 app/templates/auth/settings.html:129
+#: app/models.py:1559 app/templates/auth/settings.html:129
 msgid "Kilometres (km)"
 msgstr "公里 (km)"
 
-#: app/models.py:1556 app/templates/auth/settings.html:130
+#: app/models.py:1560 app/templates/auth/settings.html:130
 msgid "Miles (mi)"
 msgstr "英里 (mi)"
 
-#: app/models.py:1561
+#: app/models.py:1565
 msgid "Petrol/Gasoline"
 msgstr "汽油"
 
-#: app/models.py:1562
+#: app/models.py:1566
 msgid "Diesel"
 msgstr "柴油"
 
-#: app/models.py:1563
+#: app/models.py:1567
 msgid "Electric"
 msgstr "电动"
 
-#: app/models.py:1564
+#: app/models.py:1568
 msgid "Hybrid"
 msgstr "混合动力"
 
-#: app/models.py:1565
+#: app/models.py:1569
 msgid "Plug-in Hybrid"
 msgstr "插电式混合动力"
 
-#: app/models.py:1566
+#: app/models.py:1570
 msgid "LPG"
 msgstr "液化石油气 (LPG)"
 
-#: app/models.py:1567
+#: app/models.py:1571
 msgid "CNG"
 msgstr "压缩天然气 (CNG)"
 
-#: app/models.py:1568
+#: app/models.py:1572
 msgid "Hydrogen"
 msgstr "氢燃料"
 
-#: app/models.py:1569
+#: app/models.py:1573
 msgid "E85/Flex Fuel"
 msgstr "E85/灵活燃料"
 
-#: app/models.py:1572
+#: app/models.py:1576
 msgid "AdBlue/DEF"
 msgstr "AdBlue/DEF"
 
-#: app/models.py:1620
+#: app/models.py:1624
 msgid "E10 (standard unleaded)"
 msgstr "E10（标准无铅）"
 
-#: app/models.py:1621 app/models.py:1651
+#: app/models.py:1625 app/models.py:1659
 msgid "E5 (super unleaded)"
 msgstr "E5（高级无铅）"
 
-#: app/models.py:1626
+#: app/models.py:1632
 msgid "Standard diesel"
 msgstr "标准柴油"
 
-#: app/models.py:1627 app/models.py:1652
+#: app/models.py:1633 app/models.py:1660
 msgid "Premium diesel"
 msgstr "高级柴油"
 
-#: app/models.py:1639
+#: app/models.py:1634 app/models.py:1661
+msgid "HVO100 (renewable diesel)"
+msgstr "HVO100（可再生柴油）"
+
+#: app/models.py:1646
 msgid "Standard"
 msgstr "标准"
 
-#: app/models.py:1639
+#: app/models.py:1646
 msgid "Premium"
 msgstr "高级"
 
-#: app/models.py:1682
+#: app/models.py:1691
 msgid "MOT/Inspection"
 msgstr "年检/验车"
 
-#: app/models.py:1683
+#: app/models.py:1692
 msgid "Service Due"
 msgstr "保养到期"
 
-#: app/models.py:1684
+#: app/models.py:1693
 msgid "Insurance Renewal"
 msgstr "保险续保"
 
-#: app/models.py:1686
+#: app/models.py:1695
 msgid "Registration Renewal"
 msgstr "登记续期"
 
-#: app/models.py:1687
+#: app/models.py:1696
 msgid "Warranty Expiry"
 msgstr "保修到期"
 
-#: app/models.py:1688
+#: app/models.py:1697
 msgid "Tire Change"
 msgstr "更换轮胎"
 
-#: app/models.py:1689 app/models.py:1738
+#: app/models.py:1698 app/models.py:1747
 msgid "Oil Change"
 msgstr "更换机油"
 
-#: app/models.py:1709
+#: app/models.py:1718
 msgid "No Repeat"
 msgstr "不重复"
 
-#: app/models.py:1710
+#: app/models.py:1719
 msgid "Day(s)"
 msgstr "天"
 
-#: app/models.py:1711
+#: app/models.py:1720
 msgid "Week(s)"
 msgstr "周"
 
-#: app/models.py:1712
+#: app/models.py:1721
 msgid "Month(s)"
 msgstr "月"
 
-#: app/models.py:1713
+#: app/models.py:1722
 msgid "Year(s)"
 msgstr "年"
 
-#: app/models.py:1718
+#: app/models.py:1727
 msgid "Business"
 msgstr "商务"
 
-#: app/models.py:1719
+#: app/models.py:1728
 msgid "Personal"
 msgstr "私人"
 
-#: app/models.py:1720
+#: app/models.py:1729
 msgid "Commute"
 msgstr "通勤"
 
-#: app/models.py:1721
+#: app/models.py:1730
 msgid "Medical"
 msgstr "就医"
 
-#: app/models.py:1722
+#: app/models.py:1731
 msgid "Charity"
 msgstr "公益"
 
-#: app/models.py:1728
+#: app/models.py:1737
 msgid "Home Charging"
 msgstr "家庭充电"
 
-#: app/models.py:1729
+#: app/models.py:1738
 msgid "Level 1"
 msgstr "一级充电"
 
-#: app/models.py:1730
+#: app/models.py:1739
 msgid "Level 2"
 msgstr "二级充电"
 
-#: app/models.py:1731
+#: app/models.py:1740
 msgid "DC Fast Charge"
 msgstr "直流快充"
 
-#: app/models.py:1732
+#: app/models.py:1741
 msgid "Tesla Supercharger"
 msgstr "特斯拉超级充电桩"
 
-#: app/models.py:1739 app/models.py:2405
+#: app/models.py:1748 app/models.py:2414
 msgid "Oil Filter"
 msgstr "机油滤清器"
 
-#: app/models.py:1740 app/models.py:2406
+#: app/models.py:1749 app/models.py:2415
 msgid "Air Filter"
 msgstr "空气滤清器"
 
-#: app/models.py:1741
+#: app/models.py:1750
 msgid "Cabin/Pollen Filter"
 msgstr "空调滤芯"
 
-#: app/models.py:1742
+#: app/models.py:1751
 msgid "Air-conditioning service"
 msgstr "空调保养"
 
-#: app/models.py:1743 app/models.py:2407
+#: app/models.py:1752 app/models.py:2416
 msgid "Fuel Filter"
 msgstr "燃油滤清器"
 
-#: app/models.py:1744
+#: app/models.py:1753
 msgid "Spark Plugs"
 msgstr "火花塞"
 
-#: app/models.py:1745
+#: app/models.py:1754
 msgid "Brake Pads"
 msgstr "刹车片"
 
-#: app/models.py:1746 app/models.py:2411
+#: app/models.py:1755 app/models.py:2420
 msgid "Brake Fluid"
 msgstr "刹车油"
 
-#: app/models.py:1747
+#: app/models.py:1756
 msgid "Brake Rotors/Discs"
 msgstr "刹车盘/制动盘"
 
-#: app/models.py:1748
+#: app/models.py:1757
 msgid "Brake Drums"
 msgstr "刹车鼓"
 
-#: app/models.py:1749
+#: app/models.py:1758
 msgid "Brake Shoes"
 msgstr "刹车蹄"
 
-#: app/models.py:1750
+#: app/models.py:1759
 msgid "Coolant Flush"
 msgstr "冷却液更换"
 
-#: app/models.py:1751
+#: app/models.py:1760
 msgid "Transmission Service"
 msgstr "变速箱保养"
 
-#: app/models.py:1752
+#: app/models.py:1761
 msgid "Timing Belt"
 msgstr "正时皮带"
 
-#: app/models.py:1753
+#: app/models.py:1762
 msgid "Serpentine Belt"
 msgstr "传动皮带"
 
-#: app/models.py:1754
+#: app/models.py:1763
 msgid "Tire Rotation"
 msgstr "轮胎换位"
 
-#: app/models.py:1755
+#: app/models.py:1764
 msgid "Wheel Alignment"
 msgstr "四轮定位"
 
-#: app/models.py:1756
+#: app/models.py:1765
 msgid "Battery Check/Replace"
 msgstr "电池检查/更换"
 
-#: app/models.py:1757
+#: app/models.py:1766
 msgid "Wiper Blades"
 msgstr "雨刷片"
 
-#: app/models.py:1758
+#: app/models.py:1767
 msgid "Full Service"
 msgstr "全面保养"
 
-#: app/models.py:1764
+#: app/models.py:1773
 msgid "Insurance Policy"
 msgstr "保险单"
 
-#: app/models.py:1765
+#: app/models.py:1774
 msgid "Registration/V5C"
 msgstr "登记证/V5C"
 
-#: app/models.py:1766
+#: app/models.py:1775
 msgid "MOT Certificate"
 msgstr "年检证明"
 
-#: app/models.py:1767
+#: app/models.py:1776
 msgid "Service Record"
 msgstr "保养记录"
 
-#: app/models.py:1768
+#: app/models.py:1777
 msgid "Purchase Invoice"
 msgstr "购车发票"
 
-#: app/models.py:1769
+#: app/models.py:1778
 msgid "Warranty Document"
 msgstr "保修文件"
 
-#: app/models.py:1770
+#: app/models.py:1779
 msgid "Owner's Manual"
 msgstr "车主手册"
 
-#: app/models.py:1776
+#: app/models.py:1785
 msgid "Summer"
 msgstr "夏季"
 
-#: app/models.py:1777
+#: app/models.py:1786
 msgid "Winter"
 msgstr "冬季"
 
-#: app/models.py:1778
+#: app/models.py:1787
 msgid "All Season"
 msgstr "四季"
 
-#: app/models.py:2404
+#: app/models.py:2413
 msgid "Engine Oil"
 msgstr "机油"
 
-#: app/models.py:2408
+#: app/models.py:2417
 msgid "Cabin Filter"
 msgstr "空调滤芯"
 
-#: app/models.py:2409
+#: app/models.py:2418
 msgid "Spark Plug"
 msgstr "火花塞"
 
-#: app/models.py:2410
+#: app/models.py:2419
 msgid "Brake Pad"
 msgstr "刹车片"
 
-#: app/models.py:2412
+#: app/models.py:2421
 msgid "Coolant"
 msgstr "冷却液"
 
-#: app/models.py:2414
+#: app/models.py:2423
 msgid "Battery"
 msgstr "电池"
 
-#: app/models.py:2415 app/templates/tires/_tread_form.html:72
+#: app/models.py:2424 app/templates/tires/_tread_form.html:72
 #: app/templates/tires/tread.html:15
 msgid "Tire"
 msgstr "轮胎"
 
-#: app/models.py:2416
+#: app/models.py:2425
 msgid "Belt"
 msgstr "皮带"
 
-#: app/models.py:2417
+#: app/models.py:2426
 msgid "Wiper Blade"
 msgstr "雨刷片"
 
-#: app/models.py:2418
+#: app/models.py:2427
 msgid "Light Bulb"
 msgstr "灯泡"
 
-#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/models.py:2714 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:113
 msgid "All axles"
 msgstr "所有车轴"
 
-#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/models.py:2714 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:114
 msgid "Front axle"
 msgstr "前轴"
 
-#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/models.py:2714 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:115
 msgid "Rear axle"
 msgstr "后轴"
 
-#: app/models.py:2734 app/templates/fuel/form.html:151
+#: app/models.py:2743 app/templates/fuel/form.html:151
 msgid "Not recorded"
 msgstr "未记录"
 
-#: app/models.py:2735
+#: app/models.py:2744
 msgid "Front left"
 msgstr "左前"
 
-#: app/models.py:2735
+#: app/models.py:2744
 msgid "Front right"
 msgstr "右前"
 
-#: app/models.py:2736
+#: app/models.py:2745
 msgid "Rear left"
 msgstr "左后"
 
-#: app/models.py:2736
+#: app/models.py:2745
 msgid "Rear right"
 msgstr "右后"
 
-#: app/models.py:2737
+#: app/models.py:2746
 msgid "Front"
 msgstr "前"
 
-#: app/models.py:2737
+#: app/models.py:2746
 msgid "Rear"
 msgstr "后"
 
-#: app/models.py:2737
+#: app/models.py:2746
 msgid "Spare"
 msgstr "备胎"
 
-#: app/models.py:2764
+#: app/models.py:2773
 msgid "Replacement threshold reached"
 msgstr "已达到更换阈值"
 
-#: app/models.py:2766
+#: app/models.py:2775
 msgid "Warning threshold reached"
 msgstr "已达到警告阈值"
 
-#: app/permissions.py:134
+#: app/permissions.py:135
 msgid "Your account does not have permission to change this data."
 msgstr "您的账号没有修改这些数据的权限。"
 
-#: app/routes/allowance.py:31 app/routes/expenses.py:155 app/routes/fuel.py:78
-#: app/routes/fuel.py:507 app/routes/notes.py:31 app/routes/reminders.py:64
-#: app/routes/tires.py:309 app/routes/trips.py:76
+#: app/routes/allowance.py:31 app/routes/expenses.py:155
+#: app/routes/fuel.py:120 app/routes/fuel.py:549 app/routes/notes.py:31
+#: app/routes/reminders.py:64 app/routes/tires.py:309 app/routes/trips.py:76
 msgid "Please add a vehicle first"
 msgstr "请先添加车辆"
 
 #: app/routes/allowance.py:40 app/routes/allowance.py:78
 #: app/routes/allowance.py:110 app/routes/charging.py:83
-#: app/routes/charging.py:143 app/routes/charging.py:193
+#: app/routes/charging.py:143 app/routes/charging.py:202
 #: app/routes/documents.py:130 app/routes/documents.py:146
 #: app/routes/documents.py:165 app/routes/documents.py:205
 #: app/routes/expenses.py:164 app/routes/expenses.py:251
-#: app/routes/expenses.py:300 app/routes/expenses.py:329
-#: app/routes/expenses.py:334 app/routes/fuel.py:87 app/routes/fuel.py:247
-#: app/routes/fuel.py:413 app/routes/fuel.py:468 app/routes/fuel.py:473
-#: app/routes/fuel.py:521 app/routes/maintenance.py:157
+#: app/routes/expenses.py:309 app/routes/expenses.py:338
+#: app/routes/expenses.py:343 app/routes/fuel.py:129 app/routes/fuel.py:289
+#: app/routes/fuel.py:455 app/routes/fuel.py:510 app/routes/fuel.py:515
+#: app/routes/fuel.py:563 app/routes/maintenance.py:157
 #: app/routes/maintenance.py:202 app/routes/maintenance.py:259
 #: app/routes/notes.py:40 app/routes/notes.py:87 app/routes/notes.py:128
 #: app/routes/reminders.py:72 app/routes/reminders.py:127
@@ -653,8 +661,8 @@ msgstr "请先添加车辆"
 #: app/routes/tires.py:408 app/routes/tires.py:467 app/routes/tires.py:509
 #: app/routes/tires.py:566 app/routes/tires.py:581 app/routes/tires.py:598
 #: app/routes/tires.py:659 app/routes/trips.py:84 app/routes/trips.py:157
-#: app/routes/trips.py:201 app/routes/trips.py:234 app/routes/trips.py:266
-#: app/routes/trips.py:277 app/routes/trips.py:306 app/routes/vehicles.py:187
+#: app/routes/trips.py:209 app/routes/trips.py:242 app/routes/trips.py:274
+#: app/routes/trips.py:285 app/routes/trips.py:314 app/routes/vehicles.py:187
 #: app/routes/vehicles.py:293 app/routes/vehicles.py:394
 #: app/routes/vehicles.py:420 app/routes/vehicles.py:471
 #: app/routes/vehicles.py:476 app/routes/vehicles.py:508
@@ -816,134 +824,134 @@ msgstr "备份已恢复：新增 %(added)s 条记录，%(skipped)s 条已存在�
 msgid "Restore failed: %(error)s"
 msgstr "恢复失败：%(error)s"
 
-#: app/routes/auth.py:40
+#: app/routes/auth.py:44
 msgid "Invalid username or password"
 msgstr "用户名或密码无效"
 
-#: app/routes/auth.py:55
+#: app/routes/auth.py:59
 msgid ""
 "Password reset by email is not available. Please contact an administrator."
 msgstr "暂不支持通过邮件重置密码。请联系管理员。"
 
-#: app/routes/auth.py:84
+#: app/routes/auth.py:88
 msgid ""
 "If an account with that email exists, a password reset link has been sent."
 msgstr "如果存在使用该邮箱的账户，密码重置链接已发送。"
 
-#: app/routes/auth.py:97
+#: app/routes/auth.py:101
 msgid "Invalid or expired reset link. Please request a new one."
 msgstr "重置链接无效或已过期。请重新申请。"
 
-#: app/routes/auth.py:105 app/routes/auth.py:163 app/routes/auth.py:249
-#: app/routes/auth.py:604 app/routes/auth.py:651
+#: app/routes/auth.py:109 app/routes/auth.py:167 app/routes/auth.py:253
+#: app/routes/auth.py:608 app/routes/auth.py:655
 msgid "Passwords do not match"
 msgstr "密码不匹配"
 
-#: app/routes/auth.py:117
+#: app/routes/auth.py:121
 msgid "Your password has been reset. Please log in."
 msgstr "密码已重置。请登录。"
 
-#: app/routes/auth.py:153
+#: app/routes/auth.py:157
 msgid "New account registration is currently disabled."
 msgstr "新账户注册目前已禁用。"
 
-#: app/routes/auth.py:173 app/routes/auth.py:662
+#: app/routes/auth.py:177 app/routes/auth.py:666
 msgid "Username already exists"
 msgstr "用户名已存在"
 
-#: app/routes/auth.py:177
+#: app/routes/auth.py:181
 msgid "Email already registered"
 msgstr "邮箱已被注册"
 
-#: app/routes/auth.py:185
+#: app/routes/auth.py:189
 msgid "Registration successful! Please log in."
 msgstr "注册成功！请登录。"
 
-#: app/routes/auth.py:195
+#: app/routes/auth.py:199
 msgid "You have been logged out."
 msgstr "您已退出登录。"
 
-#: app/routes/auth.py:240 app/routes/auth.py:595
+#: app/routes/auth.py:244 app/routes/auth.py:599
 msgid "Email already in use by another account"
 msgstr "该邮箱已被其他账户使用"
 
-#: app/routes/auth.py:259
+#: app/routes/auth.py:263
 msgid "Settings updated successfully"
 msgstr "设置更新成功"
 
-#: app/routes/auth.py:350
+#: app/routes/auth.py:354
 #, python-format
 msgid "Invalid webhook URL: %(error)s"
 msgstr "无效的Webhook URL：%(error)s"
 
-#: app/routes/auth.py:365
+#: app/routes/auth.py:369
 msgid "Notification preferences updated"
 msgstr "通知偏好已更新"
 
-#: app/routes/auth.py:391
+#: app/routes/auth.py:395
 msgid "Menu preferences updated"
 msgstr "菜单偏好已更新"
 
-#: app/routes/auth.py:423
+#: app/routes/auth.py:427
 msgid "Enter a valid sender email address for Resend."
 msgstr "请为 Resend 输入有效的发件人邮箱地址。"
 
-#: app/routes/auth.py:437
+#: app/routes/auth.py:441
 msgid "Notification settings updated"
 msgstr "通知设置已更新"
 
-#: app/routes/auth.py:466
+#: app/routes/auth.py:470
 msgid "Branding settings updated successfully"
 msgstr "品牌设置更新成功"
 
-#: app/routes/auth.py:482
+#: app/routes/auth.py:486
 msgid "Logo removed successfully"
 msgstr "Logo已成功移除"
 
-#: app/routes/auth.py:495
+#: app/routes/auth.py:499
 msgid "DVLA settings updated"
 msgstr "DVLA设置已更新"
 
-#: app/routes/auth.py:510
+#: app/routes/auth.py:514
 msgid "UK fuel price settings updated"
 msgstr "英国燃油价格设置已更新"
 
-#: app/routes/auth.py:523
+#: app/routes/auth.py:527
 msgid "Tessie settings updated"
 msgstr "Tessie设置已更新"
 
-#: app/routes/auth.py:536
+#: app/routes/auth.py:540
 msgid "Registration settings updated"
 msgstr "注册设置已更新"
 
-#: app/routes/auth.py:560
+#: app/routes/auth.py:564
 msgid "Cannot remove admin status from the last administrator."
 msgstr "无法移除最后一位管理员的管理员权限。"
 
-#: app/routes/auth.py:565
+#: app/routes/auth.py:569
 #, python-format
 msgid "Admin status updated for %(username)s"
 msgstr "已更新%(username)s的管理员状态"
 
-#: app/routes/auth.py:578
+#: app/routes/auth.py:582
 #, python-format
 msgid "User %(username)s deleted"
 msgstr "用户%(username)s已删除"
 
-#: app/routes/auth.py:623
+#: app/routes/auth.py:627
 #, python-format
 msgid "User %(username)s updated successfully"
 msgstr "用户%(username)s更新成功"
 
-#: app/routes/auth.py:646
+#: app/routes/auth.py:650
 msgid "Username, email, and password are required"
 msgstr "用户名、邮箱和密码为必填项"
 
-#: app/routes/auth.py:667
+#: app/routes/auth.py:671
 msgid "Email already in use"
 msgstr "邮箱已被使用"
 
-#: app/routes/auth.py:676
+#: app/routes/auth.py:680
 #, python-format
 msgid "User %(username)s created successfully"
 msgstr "用户%(username)s创建成功"
@@ -956,11 +964,11 @@ msgstr "未找到电动车辆。请先添加电动或混合动力车辆。"
 msgid "Charging session logged successfully"
 msgstr "充电记录已成功保存"
 
-#: app/routes/charging.py:175
+#: app/routes/charging.py:184
 msgid "Charging session updated successfully"
 msgstr "充电记录已成功更新"
 
-#: app/routes/charging.py:198
+#: app/routes/charging.py:207
 msgid "Charging session deleted successfully"
 msgstr "充电记录已成功删除"
 
@@ -996,35 +1004,35 @@ msgstr "以下文件未保存，因为不支持该文件类型：%(names)s"
 msgid "Expense added successfully"
 msgstr "费用已成功添加"
 
-#: app/routes/expenses.py:265
+#: app/routes/expenses.py:274
 msgid "Invalid data submitted. Please check the date and cost fields."
 msgstr "提交的数据无效，请检查日期和费用字段。"
 
-#: app/routes/expenses.py:277
+#: app/routes/expenses.py:286
 msgid "Expense updated successfully"
 msgstr "费用已成功更新"
 
-#: app/routes/expenses.py:313
+#: app/routes/expenses.py:322
 msgid "Expense deleted successfully"
 msgstr "费用已成功删除"
 
-#: app/routes/expenses.py:343 app/routes/fuel.py:482
+#: app/routes/expenses.py:352 app/routes/fuel.py:524
 msgid "Attachment deleted"
 msgstr "附件已删除"
 
-#: app/routes/fuel.py:214
+#: app/routes/fuel.py:256
 msgid "Fuel log added successfully"
 msgstr "加油记录已成功添加"
 
-#: app/routes/fuel.py:383
+#: app/routes/fuel.py:425
 msgid "Fuel log updated successfully"
 msgstr "加油记录已成功更新"
 
-#: app/routes/fuel.py:447
+#: app/routes/fuel.py:489
 msgid "Fuel log deleted successfully"
 msgstr "加油记录已成功删除"
 
-#: app/routes/fuel.py:580
+#: app/routes/fuel.py:622
 msgid "Fuel log added!"
 msgstr "加油记录已添加！"
 
@@ -1040,21 +1048,21 @@ msgstr "燃油"
 msgid "Charging"
 msgstr "充电"
 
-#: app/routes/main.py:270
+#: app/routes/main.py:273
 #, python-format
 msgid "Fuel: %(volume).1f L"
 msgstr "燃油：%(volume).1f L"
 
-#: app/routes/main.py:271 app/templates/search/index.html:74
+#: app/routes/main.py:274 app/templates/search/index.html:74
 msgid "Fuel Log"
 msgstr "加油记录"
 
-#: app/routes/main.py:295
+#: app/routes/main.py:298
 #, python-format
 msgid "Charging: %(kwh).1f kWh"
 msgstr "充电：%(kwh).1f kWh"
 
-#: app/routes/main.py:296 app/templates/search/index.html:160
+#: app/routes/main.py:299 app/templates/search/index.html:160
 msgid "Charging Session"
 msgstr "充电记录"
 
@@ -1096,6 +1104,58 @@ msgstr "备注已成功更新"
 #: app/routes/notes.py:134
 msgid "Note deleted successfully"
 msgstr "备注已成功删除"
+
+#: app/routes/oidc.py:110 app/routes/oidc.py:119 app/routes/oidc.py:126
+#: app/routes/oidc.py:154
+msgid "Single sign-on failed. Please try again."
+msgstr "单点登录失败，请重试。"
+
+#: app/routes/oidc.py:158
+msgid "This single sign-on identity is already linked to another account."
+msgstr "此单点登录身份已关联到另一个账户。"
+
+#: app/routes/oidc.py:162
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "您的账户现已关联到 %(provider)s。"
+
+#: app/routes/oidc.py:168
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "无法连接登录提供方，请重试。"
+
+#: app/routes/oidc.py:207
+msgid ""
+"More than one account uses this email. Ask an administrator to resolve it."
+msgstr "有多个账户使用此邮箱。请联系管理员处理。"
+
+#: app/routes/oidc.py:211
+msgid ""
+"An account with this email already exists. Sign in with your password and "
+"link single sign-on in Settings."
+msgstr "已存在使用此邮箱的账户。请使用密码登录，然后在设置中关联单点登录。"
+
+#: app/routes/oidc.py:213
+msgid ""
+"An account with this email exists, but the identity provider has not "
+"verified the address."
+msgstr "已存在使用此邮箱的账户，但身份提供方尚未验证该地址。"
+
+#: app/routes/oidc.py:215
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "此账户已关联到另一个单点登录身份。"
+
+#: app/routes/oidc.py:220
+msgid ""
+"No account is linked to this identity. Ask an administrator to create one."
+msgstr "没有账户关联到此身份。请联系管理员创建账户。"
+
+#: app/routes/oidc.py:222
+msgid "The identity provider did not return an email address."
+msgstr "身份提供方未返回邮箱地址。"
+
+#: app/routes/oidc.py:225
+msgid "The identity provider has not verified your email address."
+msgstr "身份提供方尚未验证您的邮箱地址。"
 
 #: app/routes/recurring.py:38
 msgid "Please add a vehicle first."
@@ -1307,23 +1367,23 @@ msgstr "燃油液位必须是 0 到 100 之间的百分比。"
 msgid "Trip logged successfully"
 msgstr "行程已成功记录"
 
-#: app/routes/trips.py:181
+#: app/routes/trips.py:189
 msgid "Trip updated successfully"
 msgstr "行程已成功更新"
 
-#: app/routes/trips.py:206
+#: app/routes/trips.py:214
 msgid "Trip deleted successfully"
 msgstr "行程已成功删除"
 
-#: app/routes/trips.py:251
+#: app/routes/trips.py:259
 msgid "Template saved"
 msgstr "模板已保存"
 
-#: app/routes/trips.py:291
+#: app/routes/trips.py:299
 msgid "Template updated"
 msgstr "模板已更新"
 
-#: app/routes/trips.py:311
+#: app/routes/trips.py:319
 msgid "Template deleted"
 msgstr "模板已删除"
 
@@ -1433,27 +1493,27 @@ msgstr "单条轮胎"
 msgid "Tread depth history"
 msgstr "胎纹深度历史"
 
-#: app/templates/auth/settings.html:457 app/templates/base.html:304
+#: app/templates/auth/settings.html:477 app/templates/base.html:304
 #: app/templates/base.html:438 app/templates/dashboard.html:2
 #: app/templates/dashboard.html:11
 msgid "Dashboard"
 msgstr "仪表盘"
 
-#: app/templates/auth/settings.html:458 app/templates/auth/settings.html:509
+#: app/templates/auth/settings.html:478 app/templates/auth/settings.html:529
 #: app/templates/base.html:308 app/templates/base.html:440
 #: app/templates/dashboard.html:27 app/templates/vehicles/index.html:2
 #: app/templates/vehicles/index.html:7
 msgid "Vehicles"
 msgstr "车辆"
 
-#: app/templates/auth/settings.html:459 app/templates/auth/settings.html:514
+#: app/templates/auth/settings.html:479 app/templates/auth/settings.html:534
 #: app/templates/base.html:313 app/templates/base.html:443
 #: app/templates/fuel/index.html:2 app/templates/fuel/index.html:7
 #: app/templates/search/index.html:66 app/templates/vehicles/view.html:956
 msgid "Fuel Logs"
 msgstr "加油记录"
 
-#: app/templates/auth/settings.html:461 app/templates/auth/settings.html:519
+#: app/templates/auth/settings.html:481 app/templates/auth/settings.html:539
 #: app/templates/base.html:318 app/templates/base.html:446
 #: app/templates/dashboard.html:382 app/templates/expenses/index.html:2
 #: app/templates/expenses/index.html:7 app/templates/expenses/index.html:143
@@ -1462,13 +1522,13 @@ msgstr "加油记录"
 msgid "Expenses"
 msgstr "费用"
 
-#: app/templates/auth/settings.html:462 app/templates/auth/settings.html:524
+#: app/templates/auth/settings.html:482 app/templates/auth/settings.html:544
 #: app/templates/base.html:323 app/templates/base.html:449
 #: app/templates/reminders/index.html:2 app/templates/reminders/index.html:7
 msgid "Reminders"
 msgstr "提醒"
 
-#: app/templates/auth/settings.html:467 app/templates/auth/settings.html:549
+#: app/templates/auth/settings.html:487 app/templates/auth/settings.html:569
 #: app/templates/base.html:328 app/templates/base.html:453
 #: app/templates/search/index.html:130 app/templates/trips/index.html:2
 #: app/templates/trips/index.html:7
@@ -1483,32 +1543,32 @@ msgstr "更多"
 msgid "Recurring"
 msgstr "定期"
 
-#: app/templates/auth/settings.html:465 app/templates/auth/settings.html:539
+#: app/templates/auth/settings.html:485 app/templates/auth/settings.html:559
 #: app/templates/base.html:360 app/templates/base.html:465
 #: app/templates/documents/index.html:2 app/templates/documents/index.html:7
 #: app/templates/search/index.html:89
 msgid "Documents"
 msgstr "文档"
 
-#: app/templates/auth/settings.html:466 app/templates/auth/settings.html:544
+#: app/templates/auth/settings.html:486 app/templates/auth/settings.html:564
 #: app/templates/base.html:363 app/templates/base.html:468
 #: app/templates/stations/index.html:2 app/templates/stations/index.html:7
 msgid "Fuel Stations"
 msgstr "加油站"
 
-#: app/templates/auth/settings.html:468 app/templates/auth/settings.html:554
+#: app/templates/auth/settings.html:488 app/templates/auth/settings.html:574
 #: app/templates/base.html:366 app/templates/base.html:456
 msgid "EV Charging"
 msgstr "电动车充电"
 
 #: app/templates/allowance/index.html:2 app/templates/allowance/index.html:7
-#: app/templates/auth/settings.html:469 app/templates/auth/settings.html:559
+#: app/templates/auth/settings.html:489 app/templates/auth/settings.html:579
 #: app/templates/base.html:369 app/templates/base.html:471
 #: app/templates/dashboard.html:181 app/templates/vehicles/view.html:153
 msgid "Mileage Allowance"
 msgstr "里程补贴"
 
-#: app/templates/auth/settings.html:470 app/templates/auth/settings.html:569
+#: app/templates/auth/settings.html:490 app/templates/auth/settings.html:589
 #: app/templates/base.html:375 app/templates/base.html:477
 #: app/templates/charging/form.html:149 app/templates/expenses/form.html:111
 #: app/templates/fuel/form.html:190 app/templates/notes/index.html:2
@@ -1521,7 +1581,7 @@ msgstr "里程补贴"
 msgid "Notes"
 msgstr "备注"
 
-#: app/templates/auth/settings.html:460 app/templates/base.html:378
+#: app/templates/auth/settings.html:480 app/templates/base.html:378
 #: app/templates/base.html:390 app/templates/base.html:419
 #: app/templates/base.html:480 app/templates/fuel/quick.html:2
 #: app/templates/fuel/quick.html:7
@@ -1678,8 +1738,9 @@ msgstr "返回里程补贴"
 #: app/templates/charging/form.html:19 app/templates/charging/index.html:38
 #: app/templates/documents/form.html:21 app/templates/expenses/form.html:29
 #: app/templates/expenses/index.html:29 app/templates/fuel/form.html:19
-#: app/templates/fuel/index.html:42 app/templates/fuel/index.html:145
-#: app/templates/fuel/quick.html:15 app/templates/maintenance/form.html:30
+#: app/templates/fuel/index.html:42 app/templates/fuel/index.html:90
+#: app/templates/fuel/index.html:197 app/templates/fuel/quick.html:15
+#: app/templates/maintenance/form.html:30
 #: app/templates/maintenance/history.html:6 app/templates/notes/form.html:19
 #: app/templates/notes/index.html:29 app/templates/recurring/form.html:21
 #: app/templates/reminders/form.html:26 app/templates/reminders/index.html:27
@@ -1691,7 +1752,7 @@ msgstr "车辆"
 #: app/templates/allowance/form.html:34 app/templates/allowance/index.html:27
 #: app/templates/charging/form.html:37 app/templates/expenses/form.html:44
 #: app/templates/expenses/index.html:28 app/templates/fuel/form.html:43
-#: app/templates/fuel/index.html:41 app/templates/fuel/index.html:144
+#: app/templates/fuel/index.html:89 app/templates/fuel/index.html:196
 #: app/templates/maintenance/form.html:119 app/templates/notes/form.html:34
 #: app/templates/notes/index.html:28 app/templates/tires/_tread_form.html:18
 #: app/templates/tires/index.html:96 app/templates/tires/index.html:119
@@ -1761,14 +1822,14 @@ msgid ""
 msgstr "记录用于商务用途的补贴收入，用以抵消您的运营成本"
 
 #: app/templates/allowance/index.html:32 app/templates/expenses/index.html:34
-#: app/templates/fuel/index.html:49 app/templates/fuel/index.html:150
+#: app/templates/fuel/index.html:97 app/templates/fuel/index.html:202
 #: app/templates/notes/index.html:32 app/templates/tires/index.html:145
 msgid "Actions"
 msgstr "操作"
 
 #: app/templates/allowance/index.html:51 app/templates/documents/view.html:31
-#: app/templates/expenses/index.html:64 app/templates/fuel/index.html:85
-#: app/templates/fuel/index.html:174 app/templates/maintenance/index.html:86
+#: app/templates/expenses/index.html:64 app/templates/fuel/index.html:133
+#: app/templates/fuel/index.html:226 app/templates/maintenance/index.html:86
 #: app/templates/notes/index.html:55 app/templates/stations/index.html:80
 #: app/templates/tires/_tread_history.html:26
 #: app/templates/tires/index.html:158 app/templates/tires/index.html:176
@@ -1782,7 +1843,7 @@ msgstr "删除此补贴记录？"
 
 #: app/templates/allowance/index.html:57 app/templates/documents/form.html:114
 #: app/templates/expenses/form.html:125 app/templates/expenses/index.html:70
-#: app/templates/fuel/form.html:204 app/templates/fuel/index.html:92
+#: app/templates/fuel/form.html:204 app/templates/fuel/index.html:140
 #: app/templates/notes/index.html:61 app/templates/recurring/form.html:136
 #: app/templates/stations/form.html:93
 #: app/templates/tires/_tread_history.html:29
@@ -1821,7 +1882,7 @@ msgid "Account Details"
 msgstr "账户详情"
 
 #: app/templates/auth/create_user.html:27 app/templates/auth/edit_user.html:28
-#: app/templates/auth/login.html:18 app/templates/auth/register.html:18
+#: app/templates/auth/login.html:33 app/templates/auth/register.html:18
 #: app/templates/auth/settings.html:253
 msgid "Username"
 msgstr "用户名"
@@ -1829,11 +1890,11 @@ msgstr "用户名"
 #: app/templates/auth/create_user.html:33 app/templates/auth/edit_user.html:33
 #: app/templates/auth/forgot_password.html:20
 #: app/templates/auth/register.html:24 app/templates/auth/settings.html:270
-#: app/templates/auth/settings.html:1393
+#: app/templates/auth/settings.html:1413
 msgid "Email"
 msgstr "邮箱"
 
-#: app/templates/auth/create_user.html:40 app/templates/auth/login.html:24
+#: app/templates/auth/create_user.html:40 app/templates/auth/login.html:39
 #: app/templates/auth/register.html:30
 msgid "Password"
 msgstr "密码"
@@ -1872,11 +1933,11 @@ msgstr "保持当前密码请留空"
 
 #: app/templates/auth/edit_user.html:75
 #: app/templates/auth/reset_password.html:18
-#: app/templates/auth/settings.html:395
+#: app/templates/auth/settings.html:415
 msgid "New Password"
 msgstr "新密码"
 
-#: app/templates/auth/edit_user.html:80 app/templates/auth/settings.html:401
+#: app/templates/auth/edit_user.html:80 app/templates/auth/settings.html:421
 msgid "Confirm New Password"
 msgstr "确认新密码"
 
@@ -1906,23 +1967,32 @@ msgstr "返回登录"
 msgid "Login"
 msgstr "登录"
 
-#: app/templates/auth/login.html:33
+#: app/templates/auth/login.html:18
+#, python-format
+msgid "Sign in with %(provider)s"
+msgstr "使用 %(provider)s 登录"
+
+#: app/templates/auth/login.html:23
+msgid "or"
+msgstr "或"
+
+#: app/templates/auth/login.html:48
 msgid "Remember me"
 msgstr "记住我"
 
-#: app/templates/auth/login.html:36
+#: app/templates/auth/login.html:51
 msgid "Forgot password?"
 msgstr "忘记密码？"
 
-#: app/templates/auth/login.html:42 app/templates/auth/register.html:49
+#: app/templates/auth/login.html:57 app/templates/auth/register.html:49
 msgid "Sign in"
 msgstr "登录"
 
-#: app/templates/auth/login.html:48
+#: app/templates/auth/login.html:64
 msgid "Don't have an account?"
 msgstr "还没有账户？"
 
-#: app/templates/auth/login.html:49 app/templates/auth/register.html:2
+#: app/templates/auth/login.html:65 app/templates/auth/register.html:2
 msgid "Register"
 msgstr "注册"
 
@@ -1954,7 +2024,7 @@ msgstr "单位和数值"
 msgid "Account & Security"
 msgstr "账户和安全"
 
-#: app/templates/auth/settings.html:34 app/templates/auth/settings.html:446
+#: app/templates/auth/settings.html:34 app/templates/auth/settings.html:466
 msgid "Menu & Navigation"
 msgstr "菜单和导航"
 
@@ -1967,7 +2037,7 @@ msgid "API"
 msgstr "API"
 
 #: app/templates/auth/settings.html:58 app/templates/auth/settings.html:379
-#: app/templates/auth/settings.html:819
+#: app/templates/auth/settings.html:839
 msgid "Integrations"
 msgstr "集成"
 
@@ -1979,7 +2049,7 @@ msgstr "通知"
 msgid "Branding"
 msgstr "品牌"
 
-#: app/templates/auth/settings.html:84 app/templates/auth/settings.html:1852
+#: app/templates/auth/settings.html:84 app/templates/auth/settings.html:1872
 msgid "About"
 msgstr "关于"
 
@@ -2020,7 +2090,7 @@ msgid "US"
 msgstr "美国"
 
 #: app/templates/auth/settings.html:149 app/templates/fuel/form.html:69
-#: app/templates/fuel/index.html:45 app/templates/fuel/quick.html:58
+#: app/templates/fuel/index.html:93 app/templates/fuel/quick.html:58
 msgid "Volume"
 msgstr "容量"
 
@@ -2194,543 +2264,562 @@ msgstr "SMTP / 通知"
 msgid "Branding / Appearance"
 msgstr "品牌 / 外观"
 
-#: app/templates/auth/settings.html:388
+#: app/templates/auth/settings.html:390
+msgid "Single sign-on"
+msgstr "单点登录"
+
+#: app/templates/auth/settings.html:392
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "您的账户已关联到 %(provider)s。"
+
+#: app/templates/auth/settings.html:392
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "关联 %(provider)s 后即可免密码登录。"
+
+#: app/templates/auth/settings.html:398
+#, python-format
+msgid "Link %(provider)s"
+msgstr "关联 %(provider)s"
+
+#: app/templates/auth/settings.html:408
 msgid "Change Password"
 msgstr "修改密码"
 
-#: app/templates/auth/settings.html:389
+#: app/templates/auth/settings.html:409
 msgid "Update your password to keep your account secure"
 msgstr "更新密码以保护您的账户安全"
 
-#: app/templates/auth/settings.html:411
+#: app/templates/auth/settings.html:431
 msgid "Update Password"
 msgstr "更新密码"
 
-#: app/templates/auth/settings.html:419 app/templates/vehicles/view.html:1063
+#: app/templates/auth/settings.html:439 app/templates/vehicles/view.html:1063
 msgid "Danger Zone"
 msgstr "危险操作"
 
-#: app/templates/auth/settings.html:420
+#: app/templates/auth/settings.html:440
 msgid "Irreversible actions"
 msgstr "不可撤销的操作"
 
-#: app/templates/auth/settings.html:426 app/templates/auth/settings.html:431
+#: app/templates/auth/settings.html:446 app/templates/auth/settings.html:451
 msgid "Delete Account"
 msgstr "删除账户"
 
-#: app/templates/auth/settings.html:427
+#: app/templates/auth/settings.html:447
 msgid "Permanently delete your account and all data"
 msgstr "永久删除您的账户和所有数据"
 
-#: app/templates/auth/settings.html:447
+#: app/templates/auth/settings.html:467
 msgid "Customize which menu items to show and your start page"
 msgstr "自定义显示的菜单项和起始页面"
 
-#: app/templates/auth/settings.html:453
+#: app/templates/auth/settings.html:473
 msgid "Start Page"
 msgstr "起始页面"
 
-#: app/templates/auth/settings.html:454
+#: app/templates/auth/settings.html:474
 msgid "Which page to show when you log in"
 msgstr "登录后显示的页面"
 
-#: app/templates/auth/settings.html:464 app/templates/auth/settings.html:534
+#: app/templates/auth/settings.html:484 app/templates/auth/settings.html:554
 #: app/templates/recurring/index.html:2 app/templates/recurring/index.html:7
 msgid "Recurring Expenses"
 msgstr "定期费用"
 
-#: app/templates/auth/settings.html:476
+#: app/templates/auth/settings.html:496
 #: app/templates/trips/template_form.html:27
 msgid "Default Vehicle"
 msgstr "默认车辆"
 
-#: app/templates/auth/settings.html:477
+#: app/templates/auth/settings.html:497
 msgid ""
 "Pre-selected vehicle when adding fuel logs, expenses, trips, and charging "
 "sessions"
 msgstr "添加加油记录、费用、行程和充电记录时预先选中的车辆"
 
-#: app/templates/auth/settings.html:480
+#: app/templates/auth/settings.html:500
 msgid "No default"
 msgstr "无默认"
 
-#: app/templates/auth/settings.html:490
+#: app/templates/auth/settings.html:510
 msgid "Quick Entry Button"
 msgstr "快速录入按钮"
 
-#: app/templates/auth/settings.html:491
+#: app/templates/auth/settings.html:511
 msgid "Show a quick fuel entry button in the navigation bar for rapid logging"
 msgstr "在导航栏中显示快速加油录入按钮"
 
-#: app/templates/auth/settings.html:502
+#: app/templates/auth/settings.html:522
 msgid "Show Menu Items"
 msgstr "显示菜单项"
 
-#: app/templates/auth/settings.html:503
+#: app/templates/auth/settings.html:523
 msgid "Choose which items appear in the navigation menu"
 msgstr "选择在导航菜单中显示的项目"
 
-#: app/templates/auth/settings.html:578 app/templates/auth/settings.html:1499
+#: app/templates/auth/settings.html:598 app/templates/auth/settings.html:1519
 msgid "Save Preferences"
 msgstr "保存偏好设置"
 
-#: app/templates/auth/settings.html:591
+#: app/templates/auth/settings.html:611
 msgid "Import Data"
 msgstr "导入数据"
 
-#: app/templates/auth/settings.html:592
+#: app/templates/auth/settings.html:612
 msgid ""
 "Restore a May backup, or import your data from other fuel tracking "
 "applications"
 msgstr "恢复 May 备份，或从其他燃油记录应用导入您的数据"
 
-#: app/templates/auth/settings.html:598
+#: app/templates/auth/settings.html:618
 msgid "Restore May Backup"
 msgstr "恢复 May 备份"
 
-#: app/templates/auth/settings.html:599
+#: app/templates/auth/settings.html:619
 msgid ""
 "Restore a JSON export (.json) or full backup (.zip) from another May "
 "instance"
 msgstr "恢复来自其他 May 实例的 JSON 导出文件（.json）或完整备份（.zip）"
 
-#: app/templates/auth/settings.html:603
+#: app/templates/auth/settings.html:623
 msgid "Restore"
 msgstr "恢复"
 
-#: app/templates/auth/settings.html:610
+#: app/templates/auth/settings.html:630
 msgid "Import from Hammond SQLite database (.db file)"
 msgstr "从 Hammond SQLite 数据库导入（.db 文件）"
 
-#: app/templates/auth/settings.html:618 app/templates/auth/settings.html:634
-#: app/templates/auth/settings.html:650 app/templates/auth/settings.html:662
+#: app/templates/auth/settings.html:638 app/templates/auth/settings.html:654
+#: app/templates/auth/settings.html:670 app/templates/auth/settings.html:682
 msgid "Import"
 msgstr "导入"
 
-#: app/templates/auth/settings.html:626
+#: app/templates/auth/settings.html:646
 msgid "Import from Clarkson MySQL dump (.sql file)"
 msgstr "从 Clarkson MySQL 转储导入（.sql 文件）"
 
-#: app/templates/auth/settings.html:642
+#: app/templates/auth/settings.html:662
 msgid "Import from Fuelly CSV export (.csv file)"
 msgstr "从 Fuelly CSV 导出文件导入（.csv 文件）"
 
-#: app/templates/auth/settings.html:657 app/templates/import/csv_upload.html:2
+#: app/templates/auth/settings.html:677 app/templates/import/csv_upload.html:2
 msgid "CSV Import"
 msgstr "CSV导入"
 
-#: app/templates/auth/settings.html:658
+#: app/templates/auth/settings.html:678
 msgid ""
 "Import fuel logs, expenses, trips, or charging sessions from any CSV file"
 msgstr "从任意 CSV 文件导入加油、支出、行程或充电记录"
 
-#: app/templates/auth/settings.html:669
+#: app/templates/auth/settings.html:689
 msgid "Import from Drivvo backup files"
 msgstr "从 Drivvo 备份文件导入"
 
-#: app/templates/auth/settings.html:673
+#: app/templates/auth/settings.html:693
 msgid "Soon"
 msgstr "即将推出"
 
-#: app/templates/auth/settings.html:682
+#: app/templates/auth/settings.html:702
 msgid "Export Data"
 msgstr "导出数据"
 
-#: app/templates/auth/settings.html:683
+#: app/templates/auth/settings.html:703
 msgid "Download your data for backup or migration"
 msgstr "下载数据用于备份或迁移"
 
-#: app/templates/auth/settings.html:689
+#: app/templates/auth/settings.html:709
 msgid "Export as CSV"
 msgstr "导出为CSV"
 
-#: app/templates/auth/settings.html:690
+#: app/templates/auth/settings.html:710
 msgid ""
 "Download all your vehicles, fuel logs, and expenses as CSV files (ZIP "
 "archive)"
 msgstr "将所有车辆、加油记录和费用下载为CSV文件（ZIP压缩包）"
 
-#: app/templates/auth/settings.html:694
+#: app/templates/auth/settings.html:714
 msgid "Download CSV"
 msgstr "下载CSV"
 
-#: app/templates/auth/settings.html:700
+#: app/templates/auth/settings.html:720
 msgid "Export as JSON"
 msgstr "导出为JSON"
 
-#: app/templates/auth/settings.html:701
+#: app/templates/auth/settings.html:721
 msgid "Download a complete backup of your data in JSON format"
 msgstr "以JSON格式下载数据的完整备份"
 
-#: app/templates/auth/settings.html:705
+#: app/templates/auth/settings.html:725
 msgid "Download JSON"
 msgstr "下载JSON"
 
-#: app/templates/auth/settings.html:711
+#: app/templates/auth/settings.html:731
 msgid "Full Backup"
 msgstr "完整备份"
 
-#: app/templates/auth/settings.html:712
+#: app/templates/auth/settings.html:732
 msgid ""
 "Download all data and files (images, documents, attachments) as a ZIP "
 "archive"
 msgstr "将所有数据和文件（图片、文档、附件）下载为ZIP压缩包"
 
-#: app/templates/auth/settings.html:716
+#: app/templates/auth/settings.html:736
 msgid "Download ZIP"
 msgstr "下载ZIP"
 
-#: app/templates/auth/settings.html:732
+#: app/templates/auth/settings.html:752
 msgid "API Access"
 msgstr "API访问"
 
-#: app/templates/auth/settings.html:733
+#: app/templates/auth/settings.html:753
 msgid "Generate API keys to connect external applications"
 msgstr "生成API密钥以连接外部应用"
 
-#: app/templates/auth/settings.html:735
+#: app/templates/auth/settings.html:755
 msgid "View API Docs"
 msgstr "查看API文档"
 
-#: app/templates/auth/settings.html:744
+#: app/templates/auth/settings.html:764
 msgid "Your API Key"
 msgstr "您的API密钥"
 
-#: app/templates/auth/settings.html:763 app/templates/auth/settings.html:800
-#: app/templates/auth/settings.html:976 app/templates/auth/settings.html:990
+#: app/templates/auth/settings.html:783 app/templates/auth/settings.html:820
+#: app/templates/auth/settings.html:996 app/templates/auth/settings.html:1010
 msgid "Copy"
 msgstr "复制"
 
-#: app/templates/auth/settings.html:766
+#: app/templates/auth/settings.html:786
 msgid "Created"
 msgstr "创建时间"
 
-#: app/templates/auth/settings.html:770
+#: app/templates/auth/settings.html:790
 msgid "Regenerate Key"
 msgstr "重新生成密钥"
 
-#: app/templates/auth/settings.html:774
+#: app/templates/auth/settings.html:794
 msgid "Revoke Key"
 msgstr "撤销密钥"
 
-#: app/templates/auth/settings.html:781
+#: app/templates/auth/settings.html:801
 msgid "API Key"
 msgstr "API密钥"
 
-#: app/templates/auth/settings.html:782
+#: app/templates/auth/settings.html:802
 msgid ""
 "Generate an API key to access May programmatically. You can use it to "
 "integrate with other applications or build your own tools."
 msgstr "生成API密钥以便通过编程方式访问May。您可以用它与其他应用集成或构建自己的工具。"
 
-#: app/templates/auth/settings.html:785
+#: app/templates/auth/settings.html:805
 msgid "Generate API Key"
 msgstr "生成API密钥"
 
-#: app/templates/auth/settings.html:794
+#: app/templates/auth/settings.html:814
 msgid "API Key Generated"
 msgstr "API密钥已生成"
 
-#: app/templates/auth/settings.html:795
+#: app/templates/auth/settings.html:815
 msgid "Copy your API key now. For security, it won't be shown in full again."
 msgstr "请立即复制您的API密钥。出于安全考虑，密钥不会再次完整显示。"
 
-#: app/templates/auth/settings.html:806
+#: app/templates/auth/settings.html:826
 msgid "Done"
 msgstr "完成"
 
-#: app/templates/auth/settings.html:820
+#: app/templates/auth/settings.html:840
 msgid "Connect May with external services and applications"
 msgstr "将May与外部服务和应用连接"
 
-#: app/templates/auth/settings.html:834
+#: app/templates/auth/settings.html:854
 msgid "Calendar"
 msgstr "日历"
 
-#: app/templates/auth/settings.html:837
+#: app/templates/auth/settings.html:857
 msgid "Subscribe to reminders in your calendar app"
 msgstr "在日历应用中订阅提醒"
 
-#: app/templates/auth/settings.html:839 app/templates/auth/settings.html:860
+#: app/templates/auth/settings.html:859 app/templates/auth/settings.html:880
 msgid "Ready"
 msgstr "就绪"
 
-#: app/templates/auth/settings.html:841 app/templates/auth/settings.html:862
+#: app/templates/auth/settings.html:861 app/templates/auth/settings.html:882
 msgid "Requires API key"
 msgstr "需要API密钥"
 
-#: app/templates/auth/settings.html:855 app/templates/auth/settings.html:1042
+#: app/templates/auth/settings.html:875 app/templates/auth/settings.html:1062
 msgid "Home Assistant"
 msgstr "Home Assistant"
 
-#: app/templates/auth/settings.html:858 app/templates/auth/settings.html:1043
+#: app/templates/auth/settings.html:878 app/templates/auth/settings.html:1063
 msgid "Create sensors and automations for your vehicles"
 msgstr "为您的车辆创建传感器和自动化"
 
-#: app/templates/auth/settings.html:877
+#: app/templates/auth/settings.html:897
 msgid "DVLA"
 msgstr "DVLA"
 
-#: app/templates/auth/settings.html:878 app/templates/auth/settings.html:900
-#: app/templates/auth/settings.html:922 app/templates/auth/settings.html:1515
+#: app/templates/auth/settings.html:898 app/templates/auth/settings.html:920
+#: app/templates/auth/settings.html:942 app/templates/auth/settings.html:1535
 msgid "Admin"
 msgstr "管理员"
 
-#: app/templates/auth/settings.html:881 app/templates/auth/settings.html:1138
+#: app/templates/auth/settings.html:901 app/templates/auth/settings.html:1158
 msgid "Look up UK vehicle MOT and tax status"
 msgstr "查询英国车辆MOT和税务状态"
 
-#: app/templates/auth/settings.html:883 app/templates/auth/settings.html:905
+#: app/templates/auth/settings.html:903 app/templates/auth/settings.html:925
 msgid "Configured"
 msgstr "已配置"
 
-#: app/templates/auth/settings.html:885 app/templates/auth/settings.html:907
+#: app/templates/auth/settings.html:905 app/templates/auth/settings.html:927
 msgid "Not configured"
 msgstr "未配置"
 
-#: app/templates/auth/settings.html:899
+#: app/templates/auth/settings.html:919
 msgid "Tessie"
 msgstr "Tessie"
 
-#: app/templates/auth/settings.html:903
+#: app/templates/auth/settings.html:923
 msgid "Sync Tesla vehicle odometer and battery"
 msgstr "同步Tesla车辆里程表和电池"
 
-#: app/templates/auth/settings.html:921 app/templates/auth/settings.html:1288
+#: app/templates/auth/settings.html:941 app/templates/auth/settings.html:1308
 msgid "UK Fuel Prices"
 msgstr "英国燃油价格"
 
-#: app/templates/auth/settings.html:925 app/templates/auth/settings.html:1289
+#: app/templates/auth/settings.html:945 app/templates/auth/settings.html:1309
 msgid "Pull live forecourt prices for saved stations"
 msgstr "为已保存的加油站获取实时价格"
 
-#: app/templates/auth/settings.html:927
+#: app/templates/auth/settings.html:947
 msgid "Enabled"
 msgstr "已启用"
 
-#: app/templates/auth/settings.html:929
+#: app/templates/auth/settings.html:949
 msgid "Disabled"
 msgstr "已停用"
 
-#: app/templates/auth/settings.html:943 app/templates/auth/settings.html:1029
-#: app/templates/auth/settings.html:1124 app/templates/auth/settings.html:1195
-#: app/templates/auth/settings.html:1275
+#: app/templates/auth/settings.html:963 app/templates/auth/settings.html:1049
+#: app/templates/auth/settings.html:1144 app/templates/auth/settings.html:1215
+#: app/templates/auth/settings.html:1295
 msgid "Back to Integrations"
 msgstr "返回集成"
 
-#: app/templates/auth/settings.html:956
+#: app/templates/auth/settings.html:976
 msgid "Calendar Subscription"
 msgstr "日历订阅"
 
-#: app/templates/auth/settings.html:957
+#: app/templates/auth/settings.html:977
 msgid "Subscribe to your reminders in any calendar app"
 msgstr "在任意日历应用中订阅您的提醒"
 
-#: app/templates/auth/settings.html:965
+#: app/templates/auth/settings.html:985
 msgid ""
 "Add this calendar to Apple Calendar, Google Calendar, Outlook, or any other "
 "calendar app that supports iCal subscriptions."
 msgstr "将此日历添加到Apple日历、Google日历、Outlook或其他支持iCal订阅的日历应用。"
 
-#: app/templates/auth/settings.html:968
+#: app/templates/auth/settings.html:988
 msgid "Webcal URL"
 msgstr "Webcal URL"
 
-#: app/templates/auth/settings.html:969
+#: app/templates/auth/settings.html:989
 msgid "Use this URL for most calendar apps (Apple Calendar, Outlook, etc.)"
 msgstr "大多数日历应用（Apple日历、Outlook等）请使用此URL"
 
-#: app/templates/auth/settings.html:982
+#: app/templates/auth/settings.html:1002
 msgid "HTTPS URL"
 msgstr "HTTPS URL"
 
-#: app/templates/auth/settings.html:983
+#: app/templates/auth/settings.html:1003
 msgid "Use this URL for Google Calendar"
 msgstr "Google日历请使用此URL"
 
-#: app/templates/auth/settings.html:996
+#: app/templates/auth/settings.html:1016
 msgid "What's included in the calendar?"
 msgstr "日历包含哪些内容？"
 
-#: app/templates/auth/settings.html:998
+#: app/templates/auth/settings.html:1018
 msgid "Maintenance schedules"
 msgstr "保养计划"
 
-#: app/templates/auth/settings.html:999
+#: app/templates/auth/settings.html:1019
 msgid "Recurring expense due dates"
 msgstr "定期费用到期日"
 
-#: app/templates/auth/settings.html:1000
+#: app/templates/auth/settings.html:1020
 msgid "Document expiry dates"
 msgstr "文档到期日"
 
-#: app/templates/auth/settings.html:1001
+#: app/templates/auth/settings.html:1021
 msgid "Custom reminders"
 msgstr "自定义提醒"
 
-#: app/templates/auth/settings.html:1010 app/templates/auth/settings.html:1104
+#: app/templates/auth/settings.html:1030 app/templates/auth/settings.html:1124
 msgid "API Key Required"
 msgstr "需要API密钥"
 
-#: app/templates/auth/settings.html:1011
+#: app/templates/auth/settings.html:1031
 msgid "Generate an API key in the API section to enable calendar integration."
 msgstr "请在API部分生成API密钥以启用日历集成。"
 
-#: app/templates/auth/settings.html:1014 app/templates/auth/settings.html:1108
+#: app/templates/auth/settings.html:1034 app/templates/auth/settings.html:1128
 msgid "Go to API Settings"
 msgstr "前往API设置"
 
-#: app/templates/auth/settings.html:1051
+#: app/templates/auth/settings.html:1071
 msgid ""
 "Add the following configuration to your Home Assistant configuration.yaml to"
 " create vehicle sensors."
 msgstr "将以下配置添加到您的Home Assistant configuration.yaml以创建车辆传感器。"
 
-#: app/templates/auth/settings.html:1054
+#: app/templates/auth/settings.html:1074
 msgid "REST Sensor Configuration"
 msgstr "REST传感器配置"
 
-#: app/templates/auth/settings.html:1070
+#: app/templates/auth/settings.html:1090
 msgid "Copy configuration"
 msgstr "复制配置"
 
-#: app/templates/auth/settings.html:1074
+#: app/templates/auth/settings.html:1094
 msgid "Available API Endpoints"
 msgstr "可用API端点"
 
-#: app/templates/auth/settings.html:1078
+#: app/templates/auth/settings.html:1098
 msgid "API health check"
 msgstr "API健康检查"
 
-#: app/templates/auth/settings.html:1082
+#: app/templates/auth/settings.html:1102
 msgid "List all vehicles"
 msgstr "列出所有车辆"
 
-#: app/templates/auth/settings.html:1086
+#: app/templates/auth/settings.html:1106
 msgid "Vehicle statistics"
 msgstr "车辆统计"
 
-#: app/templates/auth/settings.html:1090
+#: app/templates/auth/settings.html:1110
 msgid "Upcoming reminders"
 msgstr "即将到来的提醒"
 
-#: app/templates/auth/settings.html:1094
+#: app/templates/auth/settings.html:1114
 msgid "Combined summary"
 msgstr "综合摘要"
 
-#: app/templates/auth/settings.html:1105
+#: app/templates/auth/settings.html:1125
 msgid ""
 "Generate an API key in the API section to enable Home Assistant integration."
 msgstr "请在API部分生成API密钥以启用Home Assistant集成。"
 
-#: app/templates/auth/settings.html:1137
+#: app/templates/auth/settings.html:1157
 msgid "DVLA Vehicle Lookup"
 msgstr "DVLA车辆查询"
 
-#: app/templates/auth/settings.html:1146
+#: app/templates/auth/settings.html:1166
 msgid ""
 "The DVLA Vehicle Enquiry Service allows you to look up MOT status, tax "
 "status, and vehicle details for UK registered vehicles. This enables "
 "automatic population of vehicle information when adding new vehicles."
 msgstr "DVLA车辆查询服务允许您查询英国注册车辆的MOT状态、税务状态和车辆详情。添加新车辆时可自动填充车辆信息。"
 
-#: app/templates/auth/settings.html:1150
+#: app/templates/auth/settings.html:1170
 msgid "How to get an API key"
 msgstr "如何获取API密钥"
 
-#: app/templates/auth/settings.html:1152
+#: app/templates/auth/settings.html:1172
 msgid "Visit the"
 msgstr "访问"
 
-#: app/templates/auth/settings.html:1152
+#: app/templates/auth/settings.html:1172
 msgid "DVLA Developer Portal"
 msgstr "DVLA开发者门户"
 
-#: app/templates/auth/settings.html:1153
+#: app/templates/auth/settings.html:1173
 msgid "Register for a free account"
 msgstr "注册免费账户"
 
-#: app/templates/auth/settings.html:1154
+#: app/templates/auth/settings.html:1174
 msgid "Subscribe to the Vehicle Enquiry Service API"
 msgstr "订阅Vehicle Enquiry Service API"
 
-#: app/templates/auth/settings.html:1155
+#: app/templates/auth/settings.html:1175
 msgid "Copy your API key and paste it below"
 msgstr "复制您的API密钥并粘贴到下方"
 
-#: app/templates/auth/settings.html:1162
+#: app/templates/auth/settings.html:1182
 msgid "DVLA API Key"
 msgstr "DVLA API密钥"
 
-#: app/templates/auth/settings.html:1170 app/templates/auth/settings.html:1250
-#: app/templates/auth/settings.html:1658
+#: app/templates/auth/settings.html:1190 app/templates/auth/settings.html:1270
+#: app/templates/auth/settings.html:1678
 msgid "Test"
 msgstr "测试"
 
-#: app/templates/auth/settings.html:1179
+#: app/templates/auth/settings.html:1199
 msgid "Save DVLA Settings"
 msgstr "保存DVLA设置"
 
-#: app/templates/auth/settings.html:1208 app/templates/vehicles/form.html:278
+#: app/templates/auth/settings.html:1228 app/templates/vehicles/form.html:278
 msgid "Tessie Integration"
 msgstr "Tessie集成"
 
-#: app/templates/auth/settings.html:1209
+#: app/templates/auth/settings.html:1229
 msgid "Sync Tesla vehicle data via Tessie"
 msgstr "通过Tessie同步Tesla车辆数据"
 
-#: app/templates/auth/settings.html:1217
+#: app/templates/auth/settings.html:1237
 msgid ""
 "Tessie allows you to automatically sync odometer readings, battery level, "
 "and range from your Tesla vehicles. When enabled for a vehicle, odometer "
 "tracking becomes automatic."
 msgstr "Tessie允许您自动同步Tesla车辆的里程表读数、电池电量和续航里程。为车辆启用后，里程表追踪将变为自动。"
 
-#: app/templates/auth/settings.html:1221
+#: app/templates/auth/settings.html:1241
 msgid "Important"
 msgstr "重要"
 
-#: app/templates/auth/settings.html:1223
+#: app/templates/auth/settings.html:1243
 msgid "Tessie subscription required ($6.99/month per vehicle)"
 msgstr "需要Tessie订阅（每辆车$6.99/月）"
 
-#: app/templates/auth/settings.html:1224
+#: app/templates/auth/settings.html:1244
 msgid "Your Tesla must be connected to Tessie"
 msgstr "您的Tesla必须已连接到Tessie"
 
-#: app/templates/auth/settings.html:1225
+#: app/templates/auth/settings.html:1245
 msgid "When enabled, manual odometer entry is disabled"
 msgstr "启用后，将禁止手动输入里程表"
 
-#: app/templates/auth/settings.html:1230
+#: app/templates/auth/settings.html:1250
 msgid "How to get an API token"
 msgstr "如何获取API令牌"
 
-#: app/templates/auth/settings.html:1232
+#: app/templates/auth/settings.html:1252
 msgid "Sign up at"
 msgstr "注册地址："
 
-#: app/templates/auth/settings.html:1233
+#: app/templates/auth/settings.html:1253
 msgid "Connect your Tesla account"
 msgstr "连接您的Tesla账户"
 
-#: app/templates/auth/settings.html:1234
+#: app/templates/auth/settings.html:1254
 msgid "Go to Settings and create an API token"
 msgstr "前往设置并创建API令牌"
 
-#: app/templates/auth/settings.html:1235
+#: app/templates/auth/settings.html:1255
 msgid "Paste the token below"
 msgstr "将令牌粘贴到下方"
 
-#: app/templates/auth/settings.html:1242
+#: app/templates/auth/settings.html:1262
 msgid "Tessie API Token"
 msgstr "Tessie API令牌"
 
-#: app/templates/auth/settings.html:1259
+#: app/templates/auth/settings.html:1279
 msgid "Save Tessie Settings"
 msgstr "保存Tessie设置"
 
-#: app/templates/auth/settings.html:1297
+#: app/templates/auth/settings.html:1317
 msgid ""
 "UK retailers publish forecourt prices under the government fuel price "
 "transparency scheme. May matches your saved stations to those forecourts by "
@@ -2740,470 +2829,470 @@ msgstr ""
 "英国零售商依据政府燃油价格透明计划公布加油站价格。May "
 "通过邮政编码将您保存的加油站与这些加油站匹配并记录价格，因此价格历史和最便宜燃油无需手动录入即可保持最新。"
 
-#: app/templates/auth/settings.html:1301
+#: app/templates/auth/settings.html:1321
 msgid "Before you start"
 msgstr "开始之前"
 
-#: app/templates/auth/settings.html:1303
+#: app/templates/auth/settings.html:1323
 msgid "No API key is needed; the feeds are open data"
 msgstr "无需 API 密钥；这些数据源为开放数据"
 
-#: app/templates/auth/settings.html:1304
+#: app/templates/auth/settings.html:1324
 msgid "Give each station a postcode so it can be matched to a forecourt"
 msgstr "为每个加油站填写邮政编码，才能与实际加油站匹配"
 
-#: app/templates/auth/settings.html:1305
+#: app/templates/auth/settings.html:1325
 msgid ""
 "Prices refresh automatically every few hours, or on demand from the Fuel "
 "Stations page"
 msgstr "价格每隔几小时自动刷新，也可在加油站页面手动更新"
 
-#: app/templates/auth/settings.html:1306
+#: app/templates/auth/settings.html:1326
 msgid "See the"
 msgstr "参见"
 
-#: app/templates/auth/settings.html:1306
+#: app/templates/auth/settings.html:1326
 msgid "gov.uk guidance"
 msgstr "gov.uk 指南"
 
-#: app/templates/auth/settings.html:1306
+#: app/templates/auth/settings.html:1326
 msgid "for the current retailer list"
 msgstr "查看当前零售商名单"
 
-#: app/templates/auth/settings.html:1316
+#: app/templates/auth/settings.html:1336
 msgid "Enable UK fuel price updates"
 msgstr "启用英国燃油价格更新"
 
-#: app/templates/auth/settings.html:1320
+#: app/templates/auth/settings.html:1340
 msgid "Retailer feeds (optional)"
 msgstr "零售商数据源（可选）"
 
-#: app/templates/auth/settings.html:1325
+#: app/templates/auth/settings.html:1345
 #, python-format
 msgid ""
 "One feed per line. Leave blank to use the built-in list (%(count)s "
 "retailers)."
 msgstr "每行一个数据源。留空则使用内置名单（%(count)s 家零售商）。"
 
-#: app/templates/auth/settings.html:1332
+#: app/templates/auth/settings.html:1352
 msgid "Save UK Fuel Price Settings"
 msgstr "保存英国燃油价格设置"
 
-#: app/templates/auth/settings.html:1351
+#: app/templates/auth/settings.html:1371
 msgid "Notification Preferences"
 msgstr "通知偏好"
 
-#: app/templates/auth/settings.html:1352
+#: app/templates/auth/settings.html:1372
 msgid "Configure how you receive reminders about your vehicles"
 msgstr "配置您接收车辆提醒的方式"
 
-#: app/templates/auth/settings.html:1359
+#: app/templates/auth/settings.html:1379
 msgid "Enable Reminders"
 msgstr "启用提醒"
 
-#: app/templates/auth/settings.html:1360
+#: app/templates/auth/settings.html:1380
 msgid "Receive notifications for upcoming reminders"
 msgstr "接收即将到来的提醒通知"
 
-#: app/templates/auth/settings.html:1372
+#: app/templates/auth/settings.html:1392
 msgid "Default Reminder Lead Time"
 msgstr "默认提醒提前时间"
 
-#: app/templates/auth/settings.html:1373
+#: app/templates/auth/settings.html:1393
 msgid "How many days before the due date should you be notified?"
 msgstr "您希望在到期前多少天收到通知？"
 
-#: app/templates/auth/settings.html:1376 app/templates/reminders/form.html:108
+#: app/templates/auth/settings.html:1396 app/templates/reminders/form.html:108
 msgid "On the due date"
 msgstr "到期当天"
 
-#: app/templates/auth/settings.html:1377 app/templates/reminders/form.html:109
+#: app/templates/auth/settings.html:1397 app/templates/reminders/form.html:109
 msgid "1 day before"
 msgstr "1天前"
 
-#: app/templates/auth/settings.html:1378 app/templates/reminders/form.html:110
+#: app/templates/auth/settings.html:1398 app/templates/reminders/form.html:110
 msgid "3 days before"
 msgstr "3天前"
 
-#: app/templates/auth/settings.html:1379 app/templates/reminders/form.html:111
+#: app/templates/auth/settings.html:1399 app/templates/reminders/form.html:111
 msgid "1 week before"
 msgstr "1周前"
 
-#: app/templates/auth/settings.html:1380 app/templates/reminders/form.html:112
+#: app/templates/auth/settings.html:1400 app/templates/reminders/form.html:112
 msgid "2 weeks before"
 msgstr "2周前"
 
-#: app/templates/auth/settings.html:1381 app/templates/reminders/form.html:113
+#: app/templates/auth/settings.html:1401 app/templates/reminders/form.html:113
 msgid "1 month before"
 msgstr "1个月前"
 
-#: app/templates/auth/settings.html:1387
+#: app/templates/auth/settings.html:1407
 msgid "Notification Method"
 msgstr "通知方式"
 
-#: app/templates/auth/settings.html:1388
+#: app/templates/auth/settings.html:1408
 msgid "Choose how you want to receive notifications"
 msgstr "选择您希望接收通知的方式"
 
-#: app/templates/auth/settings.html:1393 app/templates/auth/settings.html:1397
+#: app/templates/auth/settings.html:1413 app/templates/auth/settings.html:1417
 msgid "not configured"
 msgstr "未配置"
 
-#: app/templates/auth/settings.html:1395
+#: app/templates/auth/settings.html:1415
 msgid "ntfy (Push Notifications)"
 msgstr "ntfy（推送通知）"
 
-#: app/templates/auth/settings.html:1397 app/templates/auth/settings.html:1671
+#: app/templates/auth/settings.html:1417 app/templates/auth/settings.html:1691
 msgid "Pushover"
 msgstr "Pushover"
 
-#: app/templates/auth/settings.html:1399
+#: app/templates/auth/settings.html:1419
 msgid "Webhook (HTTP POST)"
 msgstr "Webhook (HTTP POST)"
 
-#: app/templates/auth/settings.html:1409
+#: app/templates/auth/settings.html:1429
 msgid "Notifications will be sent to"
 msgstr "通知将发送至"
 
-#: app/templates/auth/settings.html:1416
+#: app/templates/auth/settings.html:1436
 msgid "Email is not set up yet. Ask an administrator to set it up."
 msgstr "邮件尚未设置。请联系管理员进行设置。"
 
-#: app/templates/auth/settings.html:1425
+#: app/templates/auth/settings.html:1445
 msgid "is a simple pub-sub notification service. Enter your topic below."
 msgstr "是一个简单的发布-订阅通知服务。请在下方输入您的主题。"
 
-#: app/templates/auth/settings.html:1428
+#: app/templates/auth/settings.html:1448
 msgid "ntfy Topic or Server URL"
 msgstr "ntfy主题或服务器URL"
 
-#: app/templates/auth/settings.html:1433
+#: app/templates/auth/settings.html:1453
 msgid ""
 "For ntfy.sh, just enter your topic name. For self-hosted, enter the full "
 "URL."
 msgstr "使用ntfy.sh时只需输入主题名称。自建服务器请输入完整URL。"
 
-#: app/templates/auth/settings.html:1436
+#: app/templates/auth/settings.html:1456
 msgid "ntfy Access Token"
 msgstr "ntfy 访问令牌"
 
-#: app/templates/auth/settings.html:1438
+#: app/templates/auth/settings.html:1458
 msgid "Token saved — enter a new one to replace it"
 msgstr "令牌已保存——输入新令牌以替换"
 
-#: app/templates/auth/settings.html:1441
+#: app/templates/auth/settings.html:1461
 msgid ""
 "Optional — only needed for self-hosted ntfy servers with authentication "
 "enabled. Leave blank to keep the saved token."
 msgstr "可选——仅在自建的ntfy服务器启用了身份验证时需要。留空以保留已保存的令牌。"
 
-#: app/templates/auth/settings.html:1446
+#: app/templates/auth/settings.html:1466
 msgid "Remove the saved token"
 msgstr "移除已保存的令牌"
 
-#: app/templates/auth/settings.html:1456
+#: app/templates/auth/settings.html:1476
 msgid "sends notifications to your devices. Enter your User Key below."
 msgstr "向您的设备发送通知。请在下方输入您的User Key。"
 
-#: app/templates/auth/settings.html:1459
+#: app/templates/auth/settings.html:1479
 msgid "Pushover User Key"
 msgstr "Pushover User Key"
 
-#: app/templates/auth/settings.html:1464
+#: app/templates/auth/settings.html:1484
 msgid "Find your User Key on your Pushover dashboard."
 msgstr "在您的Pushover仪表盘上查找User Key。"
 
-#: app/templates/auth/settings.html:1471
+#: app/templates/auth/settings.html:1491
 msgid "Notifications will be sent as JSON POST requests to your webhook URL."
 msgstr "通知将以JSON POST请求的形式发送到您的Webhook URL。"
 
-#: app/templates/auth/settings.html:1474
+#: app/templates/auth/settings.html:1494
 msgid "Webhook URL"
 msgstr "Webhook URL"
 
-#: app/templates/auth/settings.html:1479
+#: app/templates/auth/settings.html:1499
 #, python-brace-format
 msgid "JSON payload: {title, message, reminder_id, vehicle_name, due_date}"
 msgstr "JSON负载：{title, message, reminder_id, vehicle_name, due_date}"
 
-#: app/templates/auth/settings.html:1490
+#: app/templates/auth/settings.html:1510
 msgid "Send Test Notification"
 msgstr "发送测试通知"
 
-#: app/templates/auth/settings.html:1514
+#: app/templates/auth/settings.html:1534
 msgid "Notification Services"
 msgstr "通知服务"
 
-#: app/templates/auth/settings.html:1517
+#: app/templates/auth/settings.html:1537
 msgid "Configure notification services available to all users"
 msgstr "配置所有用户可用的通知服务"
 
-#: app/templates/auth/settings.html:1526
+#: app/templates/auth/settings.html:1546
 msgid "Email provider"
 msgstr "邮件服务商"
 
-#: app/templates/auth/settings.html:1527
+#: app/templates/auth/settings.html:1547
 msgid ""
 "Reminder emails, password resets and test emails are sent with the provider "
 "chosen here."
 msgstr "提醒邮件、密码重置邮件和测试邮件都通过此处选择的服务商发送。"
 
-#: app/templates/auth/settings.html:1529
+#: app/templates/auth/settings.html:1549
 msgid "SMTP server"
 msgstr "SMTP 服务器"
 
-#: app/templates/auth/settings.html:1546
+#: app/templates/auth/settings.html:1566
 msgid "Email (Resend)"
 msgstr "邮件（Resend）"
 
-#: app/templates/auth/settings.html:1549
+#: app/templates/auth/settings.html:1569
 msgid ""
 "Create an API key with sending access in your Resend dashboard, and send "
 "from an address on a domain you have verified there."
 msgstr "请在 Resend 控制台创建具有发送权限的 API 密钥，并使用在那里验证过的域名下的地址发送。"
 
-#: app/templates/auth/settings.html:1550
+#: app/templates/auth/settings.html:1570
 msgid "Resend documentation"
 msgstr "Resend 文档"
 
-#: app/templates/auth/settings.html:1554
+#: app/templates/auth/settings.html:1574
 msgid "API key"
 msgstr "API 密钥"
 
-#: app/templates/auth/settings.html:1556
+#: app/templates/auth/settings.html:1576
 msgid "Saved. Leave blank to keep it."
 msgstr "已保存。留空即可保留。"
 
-#: app/templates/auth/settings.html:1560 app/templates/auth/settings.html:1628
+#: app/templates/auth/settings.html:1580 app/templates/auth/settings.html:1648
 msgid "Sender Email"
 msgstr "发件人邮箱"
 
-#: app/templates/auth/settings.html:1566 app/templates/auth/settings.html:1635
+#: app/templates/auth/settings.html:1586 app/templates/auth/settings.html:1655
 msgid "Sender Name"
 msgstr "发件人名称"
 
-#: app/templates/auth/settings.html:1575
+#: app/templates/auth/settings.html:1595
 msgid "Send test email"
 msgstr "发送测试邮件"
 
-#: app/templates/auth/settings.html:1588
+#: app/templates/auth/settings.html:1608
 msgid "Email (SMTP)"
 msgstr "邮件 (SMTP)"
 
-#: app/templates/auth/settings.html:1600
+#: app/templates/auth/settings.html:1620
 msgid "SMTP Host"
 msgstr "SMTP主机"
 
-#: app/templates/auth/settings.html:1607
+#: app/templates/auth/settings.html:1627
 msgid "SMTP Port"
 msgstr "SMTP端口"
 
-#: app/templates/auth/settings.html:1614
+#: app/templates/auth/settings.html:1634
 msgid "SMTP Username"
 msgstr "SMTP用户名"
 
-#: app/templates/auth/settings.html:1621
+#: app/templates/auth/settings.html:1641
 msgid "SMTP Password"
 msgstr "SMTP密码"
 
-#: app/templates/auth/settings.html:1648
+#: app/templates/auth/settings.html:1668
 msgid "Use TLS"
 msgstr "使用TLS"
 
-#: app/templates/auth/settings.html:1654
+#: app/templates/auth/settings.html:1674
 msgid "Use SSL"
 msgstr "使用SSL"
 
-#: app/templates/auth/settings.html:1682
+#: app/templates/auth/settings.html:1702
 msgid "sends push notifications to iOS and Android devices."
 msgstr "向iOS和Android设备发送推送通知。"
 
-#: app/templates/auth/settings.html:1685
+#: app/templates/auth/settings.html:1705
 msgid "Application Token"
 msgstr "应用令牌"
 
-#: app/templates/auth/settings.html:1690
+#: app/templates/auth/settings.html:1710
 msgid "Create an application at pushover.net to get your token"
 msgstr "在pushover.net创建应用以获取令牌"
 
-#: app/templates/auth/settings.html:1700
+#: app/templates/auth/settings.html:1720
 msgid "ntfy"
 msgstr "ntfy"
 
-#: app/templates/auth/settings.html:1701 app/templates/auth/settings.html:1716
+#: app/templates/auth/settings.html:1721 app/templates/auth/settings.html:1736
 msgid "Always available"
 msgstr "始终可用"
 
-#: app/templates/auth/settings.html:1705
+#: app/templates/auth/settings.html:1725
 msgid ""
 "is a free, open-source notification service that requires no admin "
 "configuration. Users can set their own topic."
 msgstr "是一个免费的开源通知服务，无需管理员配置。用户可以设置自己的主题。"
 
-#: app/templates/auth/settings.html:1715
+#: app/templates/auth/settings.html:1735
 msgid "Webhook"
 msgstr "Webhook"
 
-#: app/templates/auth/settings.html:1719
+#: app/templates/auth/settings.html:1739
 msgid ""
 "Webhooks allow users to integrate with any service that accepts HTTP POST "
 "requests (Home Assistant, Discord, Slack, etc.)"
 msgstr "Webhook允许用户与任何接受HTTP POST请求的服务集成（Home Assistant、Discord、Slack等）"
 
-#: app/templates/auth/settings.html:1726
+#: app/templates/auth/settings.html:1746
 msgid "Save Notification Settings"
 msgstr "保存通知设置"
 
-#: app/templates/auth/settings.html:1737
+#: app/templates/auth/settings.html:1757
 msgid "Manage Reminders"
 msgstr "管理提醒"
 
-#: app/templates/auth/settings.html:1738
+#: app/templates/auth/settings.html:1758
 msgid "View and manage your upcoming reminders"
 msgstr "查看和管理即将到来的提醒"
 
-#: app/templates/auth/settings.html:1743
+#: app/templates/auth/settings.html:1763
 msgid "View all reminders"
 msgstr "查看所有提醒"
 
-#: app/templates/auth/settings.html:1760
+#: app/templates/auth/settings.html:1780
 msgid "Application Branding"
 msgstr "应用品牌"
 
-#: app/templates/auth/settings.html:1761
+#: app/templates/auth/settings.html:1781
 msgid "Customize how May appears to all users"
 msgstr "自定义May对所有用户的外观"
 
-#: app/templates/auth/settings.html:1767
+#: app/templates/auth/settings.html:1787
 msgid "Application Name"
 msgstr "应用名称"
 
-#: app/templates/auth/settings.html:1775
+#: app/templates/auth/settings.html:1795
 msgid "Tagline"
 msgstr "标语"
 
-#: app/templates/auth/settings.html:1783
+#: app/templates/auth/settings.html:1803
 msgid "Primary Color"
 msgstr "主色调"
 
-#: app/templates/auth/settings.html:1795
+#: app/templates/auth/settings.html:1815
 msgid "Logo"
 msgstr "Logo"
 
-#: app/templates/auth/settings.html:1799 app/templates/auth/settings.html:1800
+#: app/templates/auth/settings.html:1819 app/templates/auth/settings.html:1820
 msgid "Current logo"
 msgstr "当前Logo"
 
-#: app/templates/auth/settings.html:1812
+#: app/templates/auth/settings.html:1832
 msgid "Remove Logo"
 msgstr "移除Logo"
 
-#: app/templates/auth/settings.html:1817
+#: app/templates/auth/settings.html:1837
 msgid "Are you sure you want to remove the logo?"
 msgstr "您确定要移除Logo吗？"
 
-#: app/templates/auth/settings.html:1840
+#: app/templates/auth/settings.html:1860
 msgid "Save Branding"
 msgstr "保存品牌设置"
 
-#: app/templates/auth/settings.html:1853
+#: app/templates/auth/settings.html:1873
 msgid "Version information and updates"
 msgstr "版本信息和更新"
 
-#: app/templates/auth/settings.html:1860
+#: app/templates/auth/settings.html:1880
 msgid "Current Version"
 msgstr "当前版本"
 
-#: app/templates/auth/settings.html:1883
+#: app/templates/auth/settings.html:1903
 msgid "Check for Updates"
 msgstr "检查更新"
 
-#: app/templates/auth/settings.html:1884
+#: app/templates/auth/settings.html:1904
 msgid "Click to check for newer versions"
 msgstr "点击检查新版本"
 
-#: app/templates/auth/settings.html:1891
+#: app/templates/auth/settings.html:1911
 msgid "Check Now"
 msgstr "立即检查"
 
-#: app/templates/auth/settings.html:1902
+#: app/templates/auth/settings.html:1922
 msgid "Update Available"
 msgstr "有可用更新"
 
-#: app/templates/auth/settings.html:1904
+#: app/templates/auth/settings.html:1924
 msgid "Version"
 msgstr "版本"
 
-#: app/templates/auth/settings.html:1904
+#: app/templates/auth/settings.html:1924
 msgid "is available"
 msgstr "可用"
 
-#: app/templates/auth/settings.html:1908
+#: app/templates/auth/settings.html:1928
 msgid "View Release Notes"
 msgstr "查看发布说明"
 
-#: app/templates/auth/settings.html:1915
+#: app/templates/auth/settings.html:1935
 msgid "To update (Docker):"
 msgstr "更新方法（Docker）："
 
-#: app/templates/auth/settings.html:1918
+#: app/templates/auth/settings.html:1938
 msgid "Or use Watchtower for automatic updates."
 msgstr "或使用Watchtower进行自动更新。"
 
-#: app/templates/auth/settings.html:1930
+#: app/templates/auth/settings.html:1950
 msgid "You are running the latest version"
 msgstr "您正在运行最新版本"
 
-#: app/templates/auth/settings.html:1937
+#: app/templates/auth/settings.html:1957
 msgid "Resources"
 msgstr "资源"
 
-#: app/templates/auth/settings.html:1944
+#: app/templates/auth/settings.html:1964
 msgid "Source Code"
 msgstr "源代码"
 
-#: app/templates/auth/settings.html:1951
+#: app/templates/auth/settings.html:1971
 msgid "Report an Issue"
 msgstr "报告问题"
 
-#: app/templates/auth/settings.html:1958
+#: app/templates/auth/settings.html:1978
 msgid "All Releases"
 msgstr "所有版本"
 
-#: app/templates/auth/settings.html:1965
+#: app/templates/auth/settings.html:1985
 msgid "Documentation"
 msgstr "文档"
 
-#: app/templates/auth/settings.html:2216
+#: app/templates/auth/settings.html:2236
 msgid "Sending..."
 msgstr "正在发送…"
 
-#: app/templates/auth/settings.html:2230
+#: app/templates/auth/settings.html:2250
 #, python-format
 msgid "Test email sent to %(email)s"
 msgstr "测试邮件已发送至 %(email)s"
 
-#: app/templates/auth/settings.html:2233 app/templates/auth/settings.html:2238
+#: app/templates/auth/settings.html:2253 app/templates/auth/settings.html:2258
 msgid "Failed to send email"
 msgstr "邮件发送失败"
 
-#: app/templates/auth/settings.html:2413
+#: app/templates/auth/settings.html:2433
 msgid "Checking..."
 msgstr "检查中..."
 
-#: app/templates/auth/settings.html:2432
+#: app/templates/auth/settings.html:2452
 msgid "A newer version is available"
 msgstr "有新版本可用"
 
-#: app/templates/auth/settings.html:2437
+#: app/templates/auth/settings.html:2457
 msgid "Last checked just now"
 msgstr "刚刚检查过"
 
-#: app/templates/auth/settings.html:2441
+#: app/templates/auth/settings.html:2461
 msgid "Could not check for updates"
 msgstr "无法检查更新"
 
-#: app/templates/auth/settings.html:2446
+#: app/templates/auth/settings.html:2466
 msgid "Error checking for updates"
 msgstr "检查更新时出错"
 
@@ -3236,7 +3325,7 @@ msgstr "开始时间"
 msgid "End Time"
 msgstr "结束时间"
 
-#: app/templates/charging/form.html:69 app/templates/fuel/index.html:149
+#: app/templates/charging/form.html:69 app/templates/fuel/index.html:201
 msgid "Location"
 msgstr "位置"
 
@@ -3269,8 +3358,8 @@ msgid "End SOC"
 msgstr "结束SOC"
 
 #: app/templates/charging/form.html:130 app/templates/expenses/form.html:69
-#: app/templates/expenses/index.html:33 app/templates/fuel/index.html:47
-#: app/templates/fuel/index.html:148 app/templates/tires/form.html:65
+#: app/templates/expenses/index.html:33 app/templates/fuel/index.html:95
+#: app/templates/fuel/index.html:200 app/templates/tires/form.html:65
 #: app/templates/tires/index.html:62
 msgid "Cost"
 msgstr "费用"
@@ -3297,17 +3386,18 @@ msgid "Total Energy"
 msgstr "总电量"
 
 #: app/templates/charging/index.html:40 app/templates/documents/index.html:25
-#: app/templates/maintenance/history.html:8
+#: app/templates/fuel/index.html:44 app/templates/maintenance/history.html:8
 #: app/templates/reminders/index.html:29 app/templates/trips/index.html:55
 msgid "All Vehicles"
 msgstr "所有车辆"
 
-#: app/templates/charging/index.html:47 app/templates/reminders/index.html:50
-#: app/templates/trips/index.html:80
+#: app/templates/charging/index.html:47 app/templates/fuel/index.html:59
+#: app/templates/reminders/index.html:50 app/templates/trips/index.html:80
 msgid "Filter"
 msgstr "筛选"
 
-#: app/templates/charging/index.html:51 app/templates/trips/index.html:84
+#: app/templates/charging/index.html:51 app/templates/fuel/index.html:61
+#: app/templates/trips/index.html:84
 msgid "Clear"
 msgstr "清除"
 
@@ -3540,7 +3630,7 @@ msgstr "编辑加油记录"
 
 #: app/templates/fuel/form.html:2 app/templates/fuel/form.html:11
 #: app/templates/fuel/form.html:227 app/templates/fuel/index.html:16
-#: app/templates/fuel/index.html:116 app/templates/vehicles/view.html:242
+#: app/templates/fuel/index.html:168 app/templates/vehicles/view.html:242
 msgid "Add Fuel Log"
 msgstr "添加加油记录"
 
@@ -3615,7 +3705,7 @@ msgstr "添加已保存的加油站"
 msgid "for quick selection and price tracking"
 msgstr "用于快速选择和价格追踪"
 
-#: app/templates/fuel/form.html:138 app/templates/fuel/index.html:44
+#: app/templates/fuel/form.html:138 app/templates/fuel/index.html:92
 #: app/templates/vehicles/form.html:59
 msgid "Fuel Type"
 msgstr "燃油类型"
@@ -3664,52 +3754,78 @@ msgstr "记录您的加油和油耗情况"
 msgid "Sales Tax Paid"
 msgstr "已付税额"
 
-#: app/templates/fuel/index.html:46
+#: app/templates/fuel/index.html:52 app/templates/search/index.html:19
+#: app/templates/stations/prices.html:26
+msgid "From"
+msgstr "从"
+
+#: app/templates/fuel/index.html:56 app/templates/search/index.html:24
+#: app/templates/stations/prices.html:30
+msgid "To"
+msgstr "到"
+
+#: app/templates/fuel/index.html:67 app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "加油次数"
+
+#: app/templates/fuel/index.html:71 app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "总加油量"
+
+#: app/templates/fuel/index.html:75 app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "总花费"
+
+#: app/templates/fuel/index.html:94
 msgid "Price/Unit"
 msgstr "单价"
 
-#: app/templates/fuel/index.html:48
+#: app/templates/fuel/index.html:96
 msgid "Consumption"
 msgstr "油耗"
 
-#: app/templates/fuel/index.html:66
+#: app/templates/fuel/index.html:114
 msgid "Full"
 msgstr "已加满"
 
-#: app/templates/fuel/index.html:69
+#: app/templates/fuel/index.html:117
 msgid "Missed"
 msgstr "未完整"
 
-#: app/templates/fuel/index.html:76
+#: app/templates/fuel/index.html:124
 #, python-format
 msgid "incl. tax %(amount)s"
 msgstr "含税 %(amount)s"
 
-#: app/templates/fuel/index.html:89 app/templates/vehicles/view.html:990
+#: app/templates/fuel/index.html:137 app/templates/vehicles/view.html:990
 msgid "Delete this fuel log?"
 msgstr "删除此加油记录？"
 
-#: app/templates/fuel/index.html:107
+#: app/templates/fuel/index.html:152
+msgid "No fill-ups match these filters."
+msgstr "没有符合这些筛选条件的加油记录。"
+
+#: app/templates/fuel/index.html:159
 msgid "No fuel logs"
 msgstr "暂无加油记录"
 
-#: app/templates/fuel/index.html:108
+#: app/templates/fuel/index.html:160
 msgid "Start tracking your fuel fill-ups."
 msgstr "开始记录您的加油情况。"
 
-#: app/templates/fuel/index.html:126
+#: app/templates/fuel/index.html:178
 msgid "Charging History"
 msgstr "充电历史"
 
-#: app/templates/fuel/index.html:127
+#: app/templates/fuel/index.html:179
 msgid "Sessions logged for your electric and plug-in hybrid vehicles"
 msgstr "为您的电动车和插电式混合动力车记录的充电记录"
 
-#: app/templates/fuel/index.html:135
+#: app/templates/fuel/index.html:187
 msgid "Add Charging Session"
 msgstr "添加充电记录"
 
-#: app/templates/fuel/index.html:147
+#: app/templates/fuel/index.html:199
 msgid "kWh"
 msgstr "千瓦时 (kWh)"
 
@@ -4326,14 +4442,6 @@ msgstr "搜索词"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "例如：刹车片、发票、车库名称"
 
-#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
-msgid "From"
-msgstr "从"
-
-#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
-msgid "To"
-msgstr "到"
-
 #: app/templates/search/index.html:38
 #, python-format
 msgid "%(count)s results"
@@ -4479,18 +4587,6 @@ msgstr "应用"
 #: app/templates/stations/prices.html:35
 msgid "All time"
 msgstr "全部时间"
-
-#: app/templates/stations/prices.html:42
-msgid "Fill-ups"
-msgstr "加油次数"
-
-#: app/templates/stations/prices.html:46
-msgid "Total volume"
-msgstr "总加油量"
-
-#: app/templates/stations/prices.html:50
-msgid "Total spent"
-msgstr "总花费"
 
 #: app/templates/stations/prices.html:54
 msgid "Average price paid"
@@ -5729,77 +5825,3 @@ msgstr "数据不足，无法显示消耗趋势。请添加更多满箱加油记
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "尚未记录任何燃油价格。"
-
-#: app/routes/oidc.py
-msgid "Single sign-on failed. Please try again."
-msgstr "单点登录失败，请重试。"
-
-#: app/routes/oidc.py
-msgid "The sign-in provider could not be reached. Please try again."
-msgstr "无法连接登录提供方，请重试。"
-
-
-#: app/routes/oidc.py
-msgid "An account with this email exists, but the identity provider has not verified the address."
-msgstr "已存在使用此邮箱的账户，但身份提供方尚未验证该地址。"
-
-#: app/routes/oidc.py
-msgid "This account is already linked to a different single sign-on identity."
-msgstr "此账户已关联到另一个单点登录身份。"
-
-#: app/routes/oidc.py
-msgid "No account is linked to this identity. Ask an administrator to create one."
-msgstr "没有账户关联到此身份。请联系管理员创建账户。"
-
-#: app/routes/oidc.py
-msgid "The identity provider did not return an email address."
-msgstr "身份提供方未返回邮箱地址。"
-
-#: app/templates/auth/login.html
-#, python-format
-msgid "Sign in with %(provider)s"
-msgstr "使用 %(provider)s 登录"
-
-#: app/templates/auth/login.html
-msgid "or"
-msgstr "或"
-
-#: app/routes/oidc.py
-msgid "More than one account uses this email. Ask an administrator to resolve it."
-msgstr "有多个账户使用此邮箱。请联系管理员处理。"
-
-#: app/routes/oidc.py
-msgid "The identity provider has not verified your email address."
-msgstr "身份提供方尚未验证您的邮箱地址。"
-
-#: app/routes/oidc.py
-msgid "This single sign-on identity is already linked to another account."
-msgstr "此单点登录身份已关联到另一个账户。"
-
-#: app/routes/oidc.py
-#, python-format
-msgid "Your account is now linked to %(provider)s."
-msgstr "您的账户现已关联到 %(provider)s。"
-
-#: app/routes/oidc.py
-msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
-msgstr "已存在使用此邮箱的账户。请使用密码登录，然后在设置中关联单点登录。"
-
-#: app/templates/auth/settings.html
-msgid "Single sign-on"
-msgstr "单点登录"
-
-#: app/templates/auth/settings.html
-#, python-format
-msgid "Your account is linked to %(provider)s."
-msgstr "您的账户已关联到 %(provider)s。"
-
-#: app/templates/auth/settings.html
-#, python-format
-msgid "Link %(provider)s to sign in without a password."
-msgstr "关联 %(provider)s 后即可免密码登录。"
-
-#: app/templates/auth/settings.html
-#, python-format
-msgid "Link %(provider)s"
-msgstr "关联 %(provider)s"

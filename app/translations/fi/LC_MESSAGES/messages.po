@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 17:03+0000\n"
+"POT-Creation-Date: 2026-12-10 10:13+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: fi <LL@li.org>\n"
@@ -45,19 +45,19 @@ msgstr ""
 msgid "Read-only. Can see the data but cannot change anything."
 msgstr "Vain luku. Näkee tiedot mutta ei voi muuttaa mitään."
 
-#: app/models.py:193 app/templates/auth/create_user.html:71
+#: app/models.py:196 app/templates/auth/create_user.html:71
 #: app/templates/auth/edit_user.html:59
 msgid "Administrator"
 msgstr "Ylläpitäjä"
 
-#: app/models.py:407 app/templates/maintenance/form.html:126
+#: app/models.py:410 app/templates/maintenance/form.html:126
 msgid "Engine hours"
 msgstr "Moottorin käyttötunnit"
 
-#: app/models.py:408 app/templates/charging/form.html:86
+#: app/models.py:411 app/templates/charging/form.html:86
 #: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
-#: app/templates/fuel/form.html:51 app/templates/fuel/index.html:43
-#: app/templates/fuel/index.html:146 app/templates/fuel/quick.html:36
+#: app/templates/fuel/form.html:51 app/templates/fuel/index.html:91
+#: app/templates/fuel/index.html:198 app/templates/fuel/quick.html:36
 #: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
@@ -65,587 +65,595 @@ msgstr "Moottorin käyttötunnit"
 msgid "Odometer"
 msgstr "Mittarilukema"
 
-#: app/models.py:413 app/models.py:1550 app/templates/trips/form.html:189
+#: app/models.py:416 app/models.py:1554 app/templates/trips/form.html:189
 msgid "Hours"
 msgstr "Tunnit"
 
-#: app/models.py:414 app/templates/allowance/form.html:48
+#: app/models.py:417 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
 #: app/templates/tires/index.html:144 app/templates/trips/form.html:97
 #: app/templates/trips/form.html:188 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "Matka"
 
-#: app/models.py:1495
+#: app/models.py:1498
 msgid "Front Tire Size"
 msgstr "Eturenkaan koko"
 
-#: app/models.py:1496
+#: app/models.py:1499
 msgid "Rear Tire Size"
 msgstr "Takarenkaan koko"
 
-#: app/models.py:1497
+#: app/models.py:1500
 msgid "Wheel Size"
 msgstr "Vanteen koko"
 
-#: app/models.py:1498
+#: app/models.py:1501
 msgid "Engine Oil Type"
 msgstr "Moottoriöljyn tyyppi"
 
-#: app/models.py:1499
+#: app/models.py:1502
 msgid "Oil Capacity"
 msgstr "Öljymäärä"
 
-#: app/models.py:1500
+#: app/models.py:1503
 msgid "Coolant Type"
 msgstr "Jäähdytysnesteen tyyppi"
 
-#: app/models.py:1501
+#: app/models.py:1504
 msgid "Front Wiper Size"
 msgstr "Etupyyhkijän koko"
 
-#: app/models.py:1502
+#: app/models.py:1505
 msgid "Rear Wiper Size"
 msgstr "Takapyyhkijän koko"
 
-#: app/models.py:1503
+#: app/models.py:1506
 msgid "Battery Type"
 msgstr "Akun tyyppi"
 
-#: app/models.py:1504
+#: app/models.py:1507
 msgid "Spark Plug Type"
 msgstr "Sytytystulpan tyyppi"
 
-#: app/models.py:1505
+#: app/models.py:1508
 msgid "Air Filter Part #"
 msgstr "Ilmansuodattimen osanumero"
 
-#: app/models.py:1506
+#: app/models.py:1509
 msgid "Cabin Filter Part #"
 msgstr "Sisätilansuodattimen osanumero"
 
-#: app/models.py:1507
+#: app/models.py:1510
 msgid "Front Brake Pads"
 msgstr "Etujarrupalat"
 
-#: app/models.py:1508
+#: app/models.py:1511
 msgid "Rear Brake Pads"
 msgstr "Takajarrupalat"
 
-#: app/models.py:1509 app/models.py:2413
+#: app/models.py:1512 app/models.py:2422
 msgid "Transmission Fluid"
 msgstr "Vaihteistoöljy"
 
-#: app/models.py:1510 app/models.py:1690 app/models.py:1759
+#: app/models.py:1513 app/models.py:1699 app/models.py:1768
 #: app/templates/auth/settings.html:218
 msgid "Custom"
 msgstr "Mukautettu"
 
-#: app/models.py:1515 app/routes/maintenance.py:54
-#: app/templates/auth/settings.html:463 app/templates/auth/settings.html:529
+#: app/models.py:1518 app/routes/maintenance.py:54
+#: app/templates/auth/settings.html:483 app/templates/auth/settings.html:549
 #: app/templates/base.html:354 app/templates/base.html:459
 msgid "Maintenance"
 msgstr "Huolto"
 
-#: app/models.py:1516
+#: app/models.py:1519
 msgid "Repairs"
 msgstr "Korjaukset"
 
-#: app/models.py:1517 app/templates/auth/settings.html:564
+#: app/models.py:1520
+msgid "Spare Parts"
+msgstr "Varaosat"
+
+#: app/models.py:1521 app/templates/auth/settings.html:584
 #: app/templates/base.html:372 app/templates/base.html:474
 #: app/templates/tires/index.html:2 app/templates/tires/index.html:7
 msgid "Tires"
 msgstr "Renkaat"
 
-#: app/models.py:1518
+#: app/models.py:1522
 msgid "Inspection"
 msgstr "Katsastus"
 
-#: app/models.py:1519
+#: app/models.py:1523
 msgid "Insurance"
 msgstr "Vakuutus"
 
-#: app/models.py:1520
+#: app/models.py:1524
 msgid "Loan Payment"
 msgstr "Lainanmaksu"
 
-#: app/models.py:1521 app/models.py:1685
+#: app/models.py:1525 app/models.py:1694
 msgid "Road Tax"
 msgstr "Ajoneuvovero"
 
-#: app/models.py:1522
+#: app/models.py:1526
 msgid "Registration"
 msgstr "Rekisteröinti"
 
-#: app/models.py:1523
+#: app/models.py:1527
 msgid "Parking"
 msgstr "Pysäköinti"
 
-#: app/models.py:1524
+#: app/models.py:1528
 msgid "Tolls"
 msgstr "Tietullit"
 
-#: app/models.py:1525
+#: app/models.py:1529
 msgid "Cleaning"
 msgstr "Pesu"
 
-#: app/models.py:1526
+#: app/models.py:1530
 msgid "Accessories"
 msgstr "Lisävarusteet"
 
-#: app/models.py:1527 app/models.py:1544 app/models.py:1573 app/models.py:1723
-#: app/models.py:1733 app/models.py:1771 app/models.py:1779 app/models.py:2419
+#: app/models.py:1531 app/models.py:1548 app/models.py:1577 app/models.py:1732
+#: app/models.py:1742 app/models.py:1780 app/models.py:1788 app/models.py:2428
 msgid "Other"
 msgstr "Muu"
 
-#: app/models.py:1532
+#: app/models.py:1536
 msgid "Car"
 msgstr "Henkilöauto"
 
-#: app/models.py:1533
+#: app/models.py:1537
 msgid "Van"
 msgstr "Pakettiauto"
 
-#: app/models.py:1534
+#: app/models.py:1538
 msgid "Motorbike"
 msgstr "Moottoripyörä"
 
-#: app/models.py:1535
+#: app/models.py:1539
 msgid "Scooter"
 msgstr "Skootteri"
 
-#: app/models.py:1536
+#: app/models.py:1540
 msgid "Truck"
 msgstr "Kuorma-auto"
 
-#: app/models.py:1537
+#: app/models.py:1541
 msgid "SUV"
 msgstr "Maastoauto"
 
-#: app/models.py:1538
+#: app/models.py:1542
 msgid "Hatchback"
 msgstr "Viistoperä"
 
-#: app/models.py:1539
+#: app/models.py:1543
 msgid "Station Wagon / Estate"
 msgstr "Farmariauto"
 
-#: app/models.py:1540
+#: app/models.py:1544
 msgid "Pickup / Ute"
 msgstr "Pickup-auto"
 
-#: app/models.py:1541
+#: app/models.py:1545
 msgid "Tractor"
 msgstr "Traktori"
 
-#: app/models.py:1542
+#: app/models.py:1546
 msgid "ATV/UTV"
 msgstr "Mönkijä/UTV"
 
-#: app/models.py:1543
+#: app/models.py:1547
 msgid "Boat"
 msgstr "Vene"
 
-#: app/models.py:1549
+#: app/models.py:1553
 msgid "Mileage (km/mi)"
 msgstr "Kilometrit (km/mi)"
 
-#: app/models.py:1555 app/templates/auth/settings.html:129
+#: app/models.py:1559 app/templates/auth/settings.html:129
 msgid "Kilometres (km)"
 msgstr "Kilometrit (km)"
 
-#: app/models.py:1556 app/templates/auth/settings.html:130
+#: app/models.py:1560 app/templates/auth/settings.html:130
 msgid "Miles (mi)"
 msgstr "Mailit (mi)"
 
-#: app/models.py:1561
+#: app/models.py:1565
 msgid "Petrol/Gasoline"
 msgstr "Bensiini"
 
-#: app/models.py:1562
+#: app/models.py:1566
 msgid "Diesel"
 msgstr "Diesel"
 
-#: app/models.py:1563
+#: app/models.py:1567
 msgid "Electric"
 msgstr "Sähkö"
 
-#: app/models.py:1564
+#: app/models.py:1568
 msgid "Hybrid"
 msgstr "Hybridi"
 
-#: app/models.py:1565
+#: app/models.py:1569
 msgid "Plug-in Hybrid"
 msgstr "Ladattava hybridi"
 
-#: app/models.py:1566
+#: app/models.py:1570
 msgid "LPG"
 msgstr "Nestekaasu (LPG)"
 
-#: app/models.py:1567
+#: app/models.py:1571
 msgid "CNG"
 msgstr "Maakaasu (CNG)"
 
-#: app/models.py:1568
+#: app/models.py:1572
 msgid "Hydrogen"
 msgstr "Vety"
 
-#: app/models.py:1569
+#: app/models.py:1573
 msgid "E85/Flex Fuel"
 msgstr "E85/Flex-polttoaine"
 
-#: app/models.py:1572
+#: app/models.py:1576
 msgid "AdBlue/DEF"
 msgstr "AdBlue/DEF"
 
-#: app/models.py:1620
+#: app/models.py:1624
 msgid "E10 (standard unleaded)"
 msgstr "E10 (tavallinen lyijytön)"
 
-#: app/models.py:1621 app/models.py:1651
+#: app/models.py:1625 app/models.py:1659
 msgid "E5 (super unleaded)"
 msgstr "E5 (lyijytön super)"
 
-#: app/models.py:1626
+#: app/models.py:1632
 msgid "Standard diesel"
 msgstr "Tavallinen diesel"
 
-#: app/models.py:1627 app/models.py:1652
+#: app/models.py:1633 app/models.py:1660
 msgid "Premium diesel"
 msgstr "Premium-diesel"
 
-#: app/models.py:1639
+#: app/models.py:1634 app/models.py:1661
+msgid "HVO100 (renewable diesel)"
+msgstr "HVO100 (uusiutuva diesel)"
+
+#: app/models.py:1646
 msgid "Standard"
 msgstr "Tavallinen"
 
-#: app/models.py:1639
+#: app/models.py:1646
 msgid "Premium"
 msgstr "Premium"
 
-#: app/models.py:1682
+#: app/models.py:1691
 msgid "MOT/Inspection"
 msgstr "Katsastus"
 
-#: app/models.py:1683
+#: app/models.py:1692
 msgid "Service Due"
 msgstr "Huolto erääntyy"
 
-#: app/models.py:1684
+#: app/models.py:1693
 msgid "Insurance Renewal"
 msgstr "Vakuutuksen uusiminen"
 
-#: app/models.py:1686
+#: app/models.py:1695
 msgid "Registration Renewal"
 msgstr "Rekisteröinnin uusiminen"
 
-#: app/models.py:1687
+#: app/models.py:1696
 msgid "Warranty Expiry"
 msgstr "Takuun päättyminen"
 
-#: app/models.py:1688
+#: app/models.py:1697
 msgid "Tire Change"
 msgstr "Renkaanvaihto"
 
-#: app/models.py:1689 app/models.py:1738
+#: app/models.py:1698 app/models.py:1747
 msgid "Oil Change"
 msgstr "Öljynvaihto"
 
-#: app/models.py:1709
+#: app/models.py:1718
 msgid "No Repeat"
 msgstr "Ei toistoa"
 
-#: app/models.py:1710
+#: app/models.py:1719
 msgid "Day(s)"
 msgstr "Päivää"
 
-#: app/models.py:1711
+#: app/models.py:1720
 msgid "Week(s)"
 msgstr "Viikkoa"
 
-#: app/models.py:1712
+#: app/models.py:1721
 msgid "Month(s)"
 msgstr "Kuukautta"
 
-#: app/models.py:1713
+#: app/models.py:1722
 msgid "Year(s)"
 msgstr "Vuotta"
 
-#: app/models.py:1718
+#: app/models.py:1727
 msgid "Business"
 msgstr "Työajo"
 
-#: app/models.py:1719
+#: app/models.py:1728
 msgid "Personal"
 msgstr "Yksityinen"
 
-#: app/models.py:1720
+#: app/models.py:1729
 msgid "Commute"
 msgstr "Työmatka"
 
-#: app/models.py:1721
+#: app/models.py:1730
 msgid "Medical"
 msgstr "Terveydenhoito"
 
-#: app/models.py:1722
+#: app/models.py:1731
 msgid "Charity"
 msgstr "Hyväntekeväisyys"
 
-#: app/models.py:1728
+#: app/models.py:1737
 msgid "Home Charging"
 msgstr "Kotilataus"
 
-#: app/models.py:1729
+#: app/models.py:1738
 msgid "Level 1"
 msgstr "Taso 1"
 
-#: app/models.py:1730
+#: app/models.py:1739
 msgid "Level 2"
 msgstr "Taso 2"
 
-#: app/models.py:1731
+#: app/models.py:1740
 msgid "DC Fast Charge"
 msgstr "DC-pikalataus"
 
-#: app/models.py:1732
+#: app/models.py:1741
 msgid "Tesla Supercharger"
 msgstr "Tesla Supercharger"
 
-#: app/models.py:1739 app/models.py:2405
+#: app/models.py:1748 app/models.py:2414
 msgid "Oil Filter"
 msgstr "Öljynsuodatin"
 
-#: app/models.py:1740 app/models.py:2406
+#: app/models.py:1749 app/models.py:2415
 msgid "Air Filter"
 msgstr "Ilmansuodatin"
 
-#: app/models.py:1741
+#: app/models.py:1750
 msgid "Cabin/Pollen Filter"
 msgstr "Sisätilan-/siitepölysuodatin"
 
-#: app/models.py:1742
+#: app/models.py:1751
 msgid "Air-conditioning service"
 msgstr "Ilmastointihuolto"
 
-#: app/models.py:1743 app/models.py:2407
+#: app/models.py:1752 app/models.py:2416
 msgid "Fuel Filter"
 msgstr "Polttoainesuodatin"
 
-#: app/models.py:1744
+#: app/models.py:1753
 msgid "Spark Plugs"
 msgstr "Sytytystulpat"
 
-#: app/models.py:1745
+#: app/models.py:1754
 msgid "Brake Pads"
 msgstr "Jarrupalat"
 
-#: app/models.py:1746 app/models.py:2411
+#: app/models.py:1755 app/models.py:2420
 msgid "Brake Fluid"
 msgstr "Jarruneste"
 
-#: app/models.py:1747
+#: app/models.py:1756
 msgid "Brake Rotors/Discs"
 msgstr "Jarrulevyt"
 
-#: app/models.py:1748
+#: app/models.py:1757
 msgid "Brake Drums"
 msgstr "Jarrurummut"
 
-#: app/models.py:1749
+#: app/models.py:1758
 msgid "Brake Shoes"
 msgstr "Jarrukengät"
 
-#: app/models.py:1750
+#: app/models.py:1759
 msgid "Coolant Flush"
 msgstr "Jäähdytysnesteen vaihto"
 
-#: app/models.py:1751
+#: app/models.py:1760
 msgid "Transmission Service"
 msgstr "Vaihteiston huolto"
 
-#: app/models.py:1752
+#: app/models.py:1761
 msgid "Timing Belt"
 msgstr "Jakohihna"
 
-#: app/models.py:1753
+#: app/models.py:1762
 msgid "Serpentine Belt"
 msgstr "Apulaitehihna"
 
-#: app/models.py:1754
+#: app/models.py:1763
 msgid "Tire Rotation"
 msgstr "Renkaiden ristiinvaihto"
 
-#: app/models.py:1755
+#: app/models.py:1764
 msgid "Wheel Alignment"
 msgstr "Pyörien linjaus"
 
-#: app/models.py:1756
+#: app/models.py:1765
 msgid "Battery Check/Replace"
 msgstr "Akun tarkistus/vaihto"
 
-#: app/models.py:1757
+#: app/models.py:1766
 msgid "Wiper Blades"
 msgstr "Pyyhkijänsulat"
 
-#: app/models.py:1758
+#: app/models.py:1767
 msgid "Full Service"
 msgstr "Määräaikaishuolto"
 
-#: app/models.py:1764
+#: app/models.py:1773
 msgid "Insurance Policy"
 msgstr "Vakuutuskirja"
 
-#: app/models.py:1765
+#: app/models.py:1774
 msgid "Registration/V5C"
 msgstr "Rekisteröintitodistus/V5C"
 
-#: app/models.py:1766
+#: app/models.py:1775
 msgid "MOT Certificate"
 msgstr "Katsastustodistus"
 
-#: app/models.py:1767
+#: app/models.py:1776
 msgid "Service Record"
 msgstr "Huoltokirja"
 
-#: app/models.py:1768
+#: app/models.py:1777
 msgid "Purchase Invoice"
 msgstr "Ostolasku"
 
-#: app/models.py:1769
+#: app/models.py:1778
 msgid "Warranty Document"
 msgstr "Takuutodistus"
 
-#: app/models.py:1770
+#: app/models.py:1779
 msgid "Owner's Manual"
 msgstr "Käyttöohjekirja"
 
-#: app/models.py:1776
+#: app/models.py:1785
 msgid "Summer"
 msgstr "Kesä"
 
-#: app/models.py:1777
+#: app/models.py:1786
 msgid "Winter"
 msgstr "Talvi"
 
-#: app/models.py:1778
+#: app/models.py:1787
 msgid "All Season"
 msgstr "Ympärivuotiset"
 
-#: app/models.py:2404
+#: app/models.py:2413
 msgid "Engine Oil"
 msgstr "Moottoriöljy"
 
-#: app/models.py:2408
+#: app/models.py:2417
 msgid "Cabin Filter"
 msgstr "Sisätilansuodatin"
 
-#: app/models.py:2409
+#: app/models.py:2418
 msgid "Spark Plug"
 msgstr "Sytytystulppa"
 
-#: app/models.py:2410
+#: app/models.py:2419
 msgid "Brake Pad"
 msgstr "Jarrupala"
 
-#: app/models.py:2412
+#: app/models.py:2421
 msgid "Coolant"
 msgstr "Jäähdytysneste"
 
-#: app/models.py:2414
+#: app/models.py:2423
 msgid "Battery"
 msgstr "Akku"
 
-#: app/models.py:2415 app/templates/tires/_tread_form.html:72
+#: app/models.py:2424 app/templates/tires/_tread_form.html:72
 #: app/templates/tires/tread.html:15
 msgid "Tire"
 msgstr "Rengas"
 
-#: app/models.py:2416
+#: app/models.py:2425
 msgid "Belt"
 msgstr "Hihna"
 
-#: app/models.py:2417
+#: app/models.py:2426
 msgid "Wiper Blade"
 msgstr "Pyyhkijänsulka"
 
-#: app/models.py:2418
+#: app/models.py:2427
 msgid "Light Bulb"
 msgstr "Polttimo"
 
-#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/models.py:2714 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:113
 msgid "All axles"
 msgstr "Kaikki akselit"
 
-#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/models.py:2714 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:114
 msgid "Front axle"
 msgstr "Etuakseli"
 
-#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/models.py:2714 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:115
 msgid "Rear axle"
 msgstr "Taka-akseli"
 
-#: app/models.py:2734 app/templates/fuel/form.html:151
+#: app/models.py:2743 app/templates/fuel/form.html:151
 msgid "Not recorded"
 msgstr "Ei kirjattu"
 
-#: app/models.py:2735
+#: app/models.py:2744
 msgid "Front left"
 msgstr "Vasen etu"
 
-#: app/models.py:2735
+#: app/models.py:2744
 msgid "Front right"
 msgstr "Oikea etu"
 
-#: app/models.py:2736
+#: app/models.py:2745
 msgid "Rear left"
 msgstr "Vasen taka"
 
-#: app/models.py:2736
+#: app/models.py:2745
 msgid "Rear right"
 msgstr "Oikea taka"
 
-#: app/models.py:2737
+#: app/models.py:2746
 msgid "Front"
 msgstr "Etu"
 
-#: app/models.py:2737
+#: app/models.py:2746
 msgid "Rear"
 msgstr "Taka"
 
-#: app/models.py:2737
+#: app/models.py:2746
 msgid "Spare"
 msgstr "Vararengas"
 
-#: app/models.py:2764
+#: app/models.py:2773
 msgid "Replacement threshold reached"
 msgstr "Vaihtoraja saavutettu"
 
-#: app/models.py:2766
+#: app/models.py:2775
 msgid "Warning threshold reached"
 msgstr "Varoitusraja saavutettu"
 
-#: app/permissions.py:134
+#: app/permissions.py:135
 msgid "Your account does not have permission to change this data."
 msgstr "Tililläsi ei ole oikeutta muuttaa näitä tietoja."
 
-#: app/routes/allowance.py:31 app/routes/expenses.py:155 app/routes/fuel.py:78
-#: app/routes/fuel.py:507 app/routes/notes.py:31 app/routes/reminders.py:64
-#: app/routes/tires.py:309 app/routes/trips.py:76
+#: app/routes/allowance.py:31 app/routes/expenses.py:155
+#: app/routes/fuel.py:120 app/routes/fuel.py:549 app/routes/notes.py:31
+#: app/routes/reminders.py:64 app/routes/tires.py:309 app/routes/trips.py:76
 msgid "Please add a vehicle first"
 msgstr "Lisää ensin ajoneuvo"
 
 #: app/routes/allowance.py:40 app/routes/allowance.py:78
 #: app/routes/allowance.py:110 app/routes/charging.py:83
-#: app/routes/charging.py:143 app/routes/charging.py:193
+#: app/routes/charging.py:143 app/routes/charging.py:202
 #: app/routes/documents.py:130 app/routes/documents.py:146
 #: app/routes/documents.py:165 app/routes/documents.py:205
 #: app/routes/expenses.py:164 app/routes/expenses.py:251
-#: app/routes/expenses.py:300 app/routes/expenses.py:329
-#: app/routes/expenses.py:334 app/routes/fuel.py:87 app/routes/fuel.py:247
-#: app/routes/fuel.py:413 app/routes/fuel.py:468 app/routes/fuel.py:473
-#: app/routes/fuel.py:521 app/routes/maintenance.py:157
+#: app/routes/expenses.py:309 app/routes/expenses.py:338
+#: app/routes/expenses.py:343 app/routes/fuel.py:129 app/routes/fuel.py:289
+#: app/routes/fuel.py:455 app/routes/fuel.py:510 app/routes/fuel.py:515
+#: app/routes/fuel.py:563 app/routes/maintenance.py:157
 #: app/routes/maintenance.py:202 app/routes/maintenance.py:259
 #: app/routes/notes.py:40 app/routes/notes.py:87 app/routes/notes.py:128
 #: app/routes/reminders.py:72 app/routes/reminders.py:127
@@ -654,8 +662,8 @@ msgstr "Lisää ensin ajoneuvo"
 #: app/routes/tires.py:408 app/routes/tires.py:467 app/routes/tires.py:509
 #: app/routes/tires.py:566 app/routes/tires.py:581 app/routes/tires.py:598
 #: app/routes/tires.py:659 app/routes/trips.py:84 app/routes/trips.py:157
-#: app/routes/trips.py:201 app/routes/trips.py:234 app/routes/trips.py:266
-#: app/routes/trips.py:277 app/routes/trips.py:306 app/routes/vehicles.py:187
+#: app/routes/trips.py:209 app/routes/trips.py:242 app/routes/trips.py:274
+#: app/routes/trips.py:285 app/routes/trips.py:314 app/routes/vehicles.py:187
 #: app/routes/vehicles.py:293 app/routes/vehicles.py:394
 #: app/routes/vehicles.py:420 app/routes/vehicles.py:471
 #: app/routes/vehicles.py:476 app/routes/vehicles.py:508
@@ -831,138 +839,138 @@ msgstr ""
 msgid "Restore failed: %(error)s"
 msgstr "Palautus epäonnistui: %(error)s"
 
-#: app/routes/auth.py:40
+#: app/routes/auth.py:44
 msgid "Invalid username or password"
 msgstr "Virheellinen käyttäjänimi tai salasana"
 
-#: app/routes/auth.py:55
+#: app/routes/auth.py:59
 msgid ""
 "Password reset by email is not available. Please contact an administrator."
 msgstr ""
 "Salasanan nollaus sähköpostitse ei ole käytettävissä. Ota yhteyttä "
 "ylläpitäjään."
 
-#: app/routes/auth.py:84
+#: app/routes/auth.py:88
 msgid ""
 "If an account with that email exists, a password reset link has been sent."
 msgstr ""
 "Jos tili kyseisellä sähköpostiosoitteella on olemassa, salasanan "
 "nollauslinkki on lähetetty."
 
-#: app/routes/auth.py:97
+#: app/routes/auth.py:101
 msgid "Invalid or expired reset link. Please request a new one."
 msgstr "Virheellinen tai vanhentunut nollauslinkki. Pyydä uusi."
 
-#: app/routes/auth.py:105 app/routes/auth.py:163 app/routes/auth.py:249
-#: app/routes/auth.py:604 app/routes/auth.py:651
+#: app/routes/auth.py:109 app/routes/auth.py:167 app/routes/auth.py:253
+#: app/routes/auth.py:608 app/routes/auth.py:655
 msgid "Passwords do not match"
 msgstr "Salasanat eivät täsmää"
 
-#: app/routes/auth.py:117
+#: app/routes/auth.py:121
 msgid "Your password has been reset. Please log in."
 msgstr "Salasanasi on nollattu. Kirjaudu sisään."
 
-#: app/routes/auth.py:153
+#: app/routes/auth.py:157
 msgid "New account registration is currently disabled."
 msgstr "Uusien tilien rekisteröinti on tällä hetkellä poistettu käytöstä."
 
-#: app/routes/auth.py:173 app/routes/auth.py:662
+#: app/routes/auth.py:177 app/routes/auth.py:666
 msgid "Username already exists"
 msgstr "Käyttäjänimi on jo olemassa"
 
-#: app/routes/auth.py:177
+#: app/routes/auth.py:181
 msgid "Email already registered"
 msgstr "Sähköposti on jo rekisteröity"
 
-#: app/routes/auth.py:185
+#: app/routes/auth.py:189
 msgid "Registration successful! Please log in."
 msgstr "Rekisteröinti onnistui! Kirjaudu sisään."
 
-#: app/routes/auth.py:195
+#: app/routes/auth.py:199
 msgid "You have been logged out."
 msgstr "Olet kirjautunut ulos."
 
-#: app/routes/auth.py:240 app/routes/auth.py:595
+#: app/routes/auth.py:244 app/routes/auth.py:599
 msgid "Email already in use by another account"
 msgstr "Sähköposti on jo käytössä toisella tilillä"
 
-#: app/routes/auth.py:259
+#: app/routes/auth.py:263
 msgid "Settings updated successfully"
 msgstr "Asetukset päivitetty"
 
-#: app/routes/auth.py:350
+#: app/routes/auth.py:354
 #, python-format
 msgid "Invalid webhook URL: %(error)s"
 msgstr "Virheellinen webhook-URL: %(error)s"
 
-#: app/routes/auth.py:365
+#: app/routes/auth.py:369
 msgid "Notification preferences updated"
 msgstr "Ilmoitusasetukset päivitetty"
 
-#: app/routes/auth.py:391
+#: app/routes/auth.py:395
 msgid "Menu preferences updated"
 msgstr "Valikkoasetukset päivitetty"
 
-#: app/routes/auth.py:423
+#: app/routes/auth.py:427
 msgid "Enter a valid sender email address for Resend."
 msgstr "Anna kelvollinen lähettäjän sähköpostiosoite Resendille."
 
-#: app/routes/auth.py:437
+#: app/routes/auth.py:441
 msgid "Notification settings updated"
 msgstr "Ilmoitusasetukset päivitetty"
 
-#: app/routes/auth.py:466
+#: app/routes/auth.py:470
 msgid "Branding settings updated successfully"
 msgstr "Brändiasettelu päivitetty"
 
-#: app/routes/auth.py:482
+#: app/routes/auth.py:486
 msgid "Logo removed successfully"
 msgstr "Logo poistettu"
 
-#: app/routes/auth.py:495
+#: app/routes/auth.py:499
 msgid "DVLA settings updated"
 msgstr "DVLA-asetukset päivitetty"
 
-#: app/routes/auth.py:510
+#: app/routes/auth.py:514
 msgid "UK fuel price settings updated"
 msgstr "Ison-Britannian polttoainehintojen asetukset päivitetty"
 
-#: app/routes/auth.py:523
+#: app/routes/auth.py:527
 msgid "Tessie settings updated"
 msgstr "Tessie-asetukset päivitetty"
 
-#: app/routes/auth.py:536
+#: app/routes/auth.py:540
 msgid "Registration settings updated"
 msgstr "Rekisteröintiasetukset päivitetty"
 
-#: app/routes/auth.py:560
+#: app/routes/auth.py:564
 msgid "Cannot remove admin status from the last administrator."
 msgstr "Viimeiseltä ylläpitäjältä ei voi poistaa ylläpitäjän oikeuksia."
 
-#: app/routes/auth.py:565
+#: app/routes/auth.py:569
 #, python-format
 msgid "Admin status updated for %(username)s"
 msgstr "Ylläpitäjän tila päivitetty käyttäjälle %(username)s"
 
-#: app/routes/auth.py:578
+#: app/routes/auth.py:582
 #, python-format
 msgid "User %(username)s deleted"
 msgstr "Käyttäjä %(username)s poistettu"
 
-#: app/routes/auth.py:623
+#: app/routes/auth.py:627
 #, python-format
 msgid "User %(username)s updated successfully"
 msgstr "Käyttäjä %(username)s päivitetty"
 
-#: app/routes/auth.py:646
+#: app/routes/auth.py:650
 msgid "Username, email, and password are required"
 msgstr "Käyttäjänimi, sähköposti ja salasana ovat pakollisia"
 
-#: app/routes/auth.py:667
+#: app/routes/auth.py:671
 msgid "Email already in use"
 msgstr "Sähköposti on jo käytössä"
 
-#: app/routes/auth.py:676
+#: app/routes/auth.py:680
 #, python-format
 msgid "User %(username)s created successfully"
 msgstr "Käyttäjä %(username)s luotu"
@@ -975,11 +983,11 @@ msgstr "Sähköajoneuvoja ei löytynyt. Lisää ensin sähkö- tai hybridiajoneu
 msgid "Charging session logged successfully"
 msgstr "Latausistunto kirjattu"
 
-#: app/routes/charging.py:175
+#: app/routes/charging.py:184
 msgid "Charging session updated successfully"
 msgstr "Latausistunto päivitetty"
 
-#: app/routes/charging.py:198
+#: app/routes/charging.py:207
 msgid "Charging session deleted successfully"
 msgstr "Latausistunto poistettu"
 
@@ -1016,35 +1024,35 @@ msgstr ""
 msgid "Expense added successfully"
 msgstr "Kulu lisätty"
 
-#: app/routes/expenses.py:265
+#: app/routes/expenses.py:274
 msgid "Invalid data submitted. Please check the date and cost fields."
 msgstr "Virheelliset tiedot lähetetty. Tarkista päivämäärä- ja hintakentät."
 
-#: app/routes/expenses.py:277
+#: app/routes/expenses.py:286
 msgid "Expense updated successfully"
 msgstr "Kulu päivitetty"
 
-#: app/routes/expenses.py:313
+#: app/routes/expenses.py:322
 msgid "Expense deleted successfully"
 msgstr "Kulu poistettu"
 
-#: app/routes/expenses.py:343 app/routes/fuel.py:482
+#: app/routes/expenses.py:352 app/routes/fuel.py:524
 msgid "Attachment deleted"
 msgstr "Liite poistettu"
 
-#: app/routes/fuel.py:214
+#: app/routes/fuel.py:256
 msgid "Fuel log added successfully"
 msgstr "Polttoainekirjaus lisätty"
 
-#: app/routes/fuel.py:383
+#: app/routes/fuel.py:425
 msgid "Fuel log updated successfully"
 msgstr "Polttoainekirjaus päivitetty"
 
-#: app/routes/fuel.py:447
+#: app/routes/fuel.py:489
 msgid "Fuel log deleted successfully"
 msgstr "Polttoainekirjaus poistettu"
 
-#: app/routes/fuel.py:580
+#: app/routes/fuel.py:622
 msgid "Fuel log added!"
 msgstr "Polttoainekirjaus lisätty!"
 
@@ -1060,21 +1068,21 @@ msgstr "Polttoaine"
 msgid "Charging"
 msgstr "Lataus"
 
-#: app/routes/main.py:270
+#: app/routes/main.py:273
 #, python-format
 msgid "Fuel: %(volume).1f L"
 msgstr "Polttoaine: %(volume).1f L"
 
-#: app/routes/main.py:271 app/templates/search/index.html:74
+#: app/routes/main.py:274 app/templates/search/index.html:74
 msgid "Fuel Log"
 msgstr "Polttoainekirjaus"
 
-#: app/routes/main.py:295
+#: app/routes/main.py:298
 #, python-format
 msgid "Charging: %(kwh).1f kWh"
 msgstr "Lataus: %(kwh).1f kWh"
 
-#: app/routes/main.py:296 app/templates/search/index.html:160
+#: app/routes/main.py:299 app/templates/search/index.html:160
 msgid "Charging Session"
 msgstr "Latausistunto"
 
@@ -1117,6 +1125,65 @@ msgstr "Muistiinpano päivitetty"
 #: app/routes/notes.py:134
 msgid "Note deleted successfully"
 msgstr "Muistiinpano poistettu"
+
+#: app/routes/oidc.py:110 app/routes/oidc.py:119 app/routes/oidc.py:126
+#: app/routes/oidc.py:154
+msgid "Single sign-on failed. Please try again."
+msgstr "Kertakirjautuminen epäonnistui. Yritä uudelleen."
+
+#: app/routes/oidc.py:158
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Tämä kertakirjautumistunnus on jo yhdistetty toiseen tiliin."
+
+#: app/routes/oidc.py:162
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Tilisi on nyt yhdistetty palveluun %(provider)s."
+
+#: app/routes/oidc.py:168
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "Kirjautumispalveluun ei saatu yhteyttä. Yritä uudelleen."
+
+#: app/routes/oidc.py:207
+msgid ""
+"More than one account uses this email. Ask an administrator to resolve it."
+msgstr ""
+"Tätä sähköpostiosoitetta käyttää useampi tili. Pyydä ylläpitäjää "
+"selvittämään asia."
+
+#: app/routes/oidc.py:211
+msgid ""
+"An account with this email already exists. Sign in with your password and "
+"link single sign-on in Settings."
+msgstr ""
+"Tällä sähköpostiosoitteella on jo tili. Kirjaudu salasanalla ja yhdistä "
+"kertakirjautuminen asetuksissa."
+
+#: app/routes/oidc.py:213
+msgid ""
+"An account with this email exists, but the identity provider has not "
+"verified the address."
+msgstr ""
+"Tällä sähköpostiosoitteella on jo tili, mutta tunnistuspalvelu ei ole "
+"vahvistanut osoitetta."
+
+#: app/routes/oidc.py:215
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "Tämä tili on jo yhdistetty toiseen kertakirjautumistunnukseen."
+
+#: app/routes/oidc.py:220
+msgid ""
+"No account is linked to this identity. Ask an administrator to create one."
+msgstr ""
+"Tähän tunnukseen ei ole yhdistetty tiliä. Pyydä ylläpitäjää luomaan tili."
+
+#: app/routes/oidc.py:222
+msgid "The identity provider did not return an email address."
+msgstr "Tunnistuspalvelu ei palauttanut sähköpostiosoitetta."
+
+#: app/routes/oidc.py:225
+msgid "The identity provider has not verified your email address."
+msgstr "Tunnistuspalvelu ei ole vahvistanut sähköpostiosoitettasi."
 
 #: app/routes/recurring.py:38
 msgid "Please add a vehicle first."
@@ -1338,23 +1405,23 @@ msgstr "Polttoainetason on oltava prosenttiluku väliltä 0–100."
 msgid "Trip logged successfully"
 msgstr "Matka kirjattu"
 
-#: app/routes/trips.py:181
+#: app/routes/trips.py:189
 msgid "Trip updated successfully"
 msgstr "Matka päivitetty"
 
-#: app/routes/trips.py:206
+#: app/routes/trips.py:214
 msgid "Trip deleted successfully"
 msgstr "Matka poistettu"
 
-#: app/routes/trips.py:251
+#: app/routes/trips.py:259
 msgid "Template saved"
 msgstr "Malli tallennettu"
 
-#: app/routes/trips.py:291
+#: app/routes/trips.py:299
 msgid "Template updated"
 msgstr "Malli päivitetty"
 
-#: app/routes/trips.py:311
+#: app/routes/trips.py:319
 msgid "Template deleted"
 msgstr "Malli poistettu"
 
@@ -1466,27 +1533,27 @@ msgstr "Yksittäiset renkaat"
 msgid "Tread depth history"
 msgstr "Urasyvyyden historia"
 
-#: app/templates/auth/settings.html:457 app/templates/base.html:304
+#: app/templates/auth/settings.html:477 app/templates/base.html:304
 #: app/templates/base.html:438 app/templates/dashboard.html:2
 #: app/templates/dashboard.html:11
 msgid "Dashboard"
 msgstr "Kojelauta"
 
-#: app/templates/auth/settings.html:458 app/templates/auth/settings.html:509
+#: app/templates/auth/settings.html:478 app/templates/auth/settings.html:529
 #: app/templates/base.html:308 app/templates/base.html:440
 #: app/templates/dashboard.html:27 app/templates/vehicles/index.html:2
 #: app/templates/vehicles/index.html:7
 msgid "Vehicles"
 msgstr "Ajoneuvot"
 
-#: app/templates/auth/settings.html:459 app/templates/auth/settings.html:514
+#: app/templates/auth/settings.html:479 app/templates/auth/settings.html:534
 #: app/templates/base.html:313 app/templates/base.html:443
 #: app/templates/fuel/index.html:2 app/templates/fuel/index.html:7
 #: app/templates/search/index.html:66 app/templates/vehicles/view.html:956
 msgid "Fuel Logs"
 msgstr "Polttoainekirjaukset"
 
-#: app/templates/auth/settings.html:461 app/templates/auth/settings.html:519
+#: app/templates/auth/settings.html:481 app/templates/auth/settings.html:539
 #: app/templates/base.html:318 app/templates/base.html:446
 #: app/templates/dashboard.html:382 app/templates/expenses/index.html:2
 #: app/templates/expenses/index.html:7 app/templates/expenses/index.html:143
@@ -1495,13 +1562,13 @@ msgstr "Polttoainekirjaukset"
 msgid "Expenses"
 msgstr "Kulut"
 
-#: app/templates/auth/settings.html:462 app/templates/auth/settings.html:524
+#: app/templates/auth/settings.html:482 app/templates/auth/settings.html:544
 #: app/templates/base.html:323 app/templates/base.html:449
 #: app/templates/reminders/index.html:2 app/templates/reminders/index.html:7
 msgid "Reminders"
 msgstr "Muistutukset"
 
-#: app/templates/auth/settings.html:467 app/templates/auth/settings.html:549
+#: app/templates/auth/settings.html:487 app/templates/auth/settings.html:569
 #: app/templates/base.html:328 app/templates/base.html:453
 #: app/templates/search/index.html:130 app/templates/trips/index.html:2
 #: app/templates/trips/index.html:7
@@ -1516,32 +1583,32 @@ msgstr "Lisää"
 msgid "Recurring"
 msgstr "Toistuvat"
 
-#: app/templates/auth/settings.html:465 app/templates/auth/settings.html:539
+#: app/templates/auth/settings.html:485 app/templates/auth/settings.html:559
 #: app/templates/base.html:360 app/templates/base.html:465
 #: app/templates/documents/index.html:2 app/templates/documents/index.html:7
 #: app/templates/search/index.html:89
 msgid "Documents"
 msgstr "Asiakirjat"
 
-#: app/templates/auth/settings.html:466 app/templates/auth/settings.html:544
+#: app/templates/auth/settings.html:486 app/templates/auth/settings.html:564
 #: app/templates/base.html:363 app/templates/base.html:468
 #: app/templates/stations/index.html:2 app/templates/stations/index.html:7
 msgid "Fuel Stations"
 msgstr "Huoltoasemat"
 
-#: app/templates/auth/settings.html:468 app/templates/auth/settings.html:554
+#: app/templates/auth/settings.html:488 app/templates/auth/settings.html:574
 #: app/templates/base.html:366 app/templates/base.html:456
 msgid "EV Charging"
 msgstr "Sähköauton lataus"
 
 #: app/templates/allowance/index.html:2 app/templates/allowance/index.html:7
-#: app/templates/auth/settings.html:469 app/templates/auth/settings.html:559
+#: app/templates/auth/settings.html:489 app/templates/auth/settings.html:579
 #: app/templates/base.html:369 app/templates/base.html:471
 #: app/templates/dashboard.html:181 app/templates/vehicles/view.html:153
 msgid "Mileage Allowance"
 msgstr "Kilometrikorvaus"
 
-#: app/templates/auth/settings.html:470 app/templates/auth/settings.html:569
+#: app/templates/auth/settings.html:490 app/templates/auth/settings.html:589
 #: app/templates/base.html:375 app/templates/base.html:477
 #: app/templates/charging/form.html:149 app/templates/expenses/form.html:111
 #: app/templates/fuel/form.html:190 app/templates/notes/index.html:2
@@ -1554,7 +1621,7 @@ msgstr "Kilometrikorvaus"
 msgid "Notes"
 msgstr "Muistiinpanot"
 
-#: app/templates/auth/settings.html:460 app/templates/base.html:378
+#: app/templates/auth/settings.html:480 app/templates/base.html:378
 #: app/templates/base.html:390 app/templates/base.html:419
 #: app/templates/base.html:480 app/templates/fuel/quick.html:2
 #: app/templates/fuel/quick.html:7
@@ -1714,8 +1781,9 @@ msgstr "Takaisin kilometrikorvauksiin"
 #: app/templates/charging/form.html:19 app/templates/charging/index.html:38
 #: app/templates/documents/form.html:21 app/templates/expenses/form.html:29
 #: app/templates/expenses/index.html:29 app/templates/fuel/form.html:19
-#: app/templates/fuel/index.html:42 app/templates/fuel/index.html:145
-#: app/templates/fuel/quick.html:15 app/templates/maintenance/form.html:30
+#: app/templates/fuel/index.html:42 app/templates/fuel/index.html:90
+#: app/templates/fuel/index.html:197 app/templates/fuel/quick.html:15
+#: app/templates/maintenance/form.html:30
 #: app/templates/maintenance/history.html:6 app/templates/notes/form.html:19
 #: app/templates/notes/index.html:29 app/templates/recurring/form.html:21
 #: app/templates/reminders/form.html:26 app/templates/reminders/index.html:27
@@ -1727,7 +1795,7 @@ msgstr "Ajoneuvo"
 #: app/templates/allowance/form.html:34 app/templates/allowance/index.html:27
 #: app/templates/charging/form.html:37 app/templates/expenses/form.html:44
 #: app/templates/expenses/index.html:28 app/templates/fuel/form.html:43
-#: app/templates/fuel/index.html:41 app/templates/fuel/index.html:144
+#: app/templates/fuel/index.html:89 app/templates/fuel/index.html:196
 #: app/templates/maintenance/form.html:119 app/templates/notes/form.html:34
 #: app/templates/notes/index.html:28 app/templates/tires/_tread_form.html:18
 #: app/templates/tires/index.html:96 app/templates/tires/index.html:119
@@ -1799,14 +1867,14 @@ msgstr ""
 "Kirjaa työkäyttöön saamasi korvaustulot; ne kattavat käyttökustannuksiasi"
 
 #: app/templates/allowance/index.html:32 app/templates/expenses/index.html:34
-#: app/templates/fuel/index.html:49 app/templates/fuel/index.html:150
+#: app/templates/fuel/index.html:97 app/templates/fuel/index.html:202
 #: app/templates/notes/index.html:32 app/templates/tires/index.html:145
 msgid "Actions"
 msgstr "Toiminnot"
 
 #: app/templates/allowance/index.html:51 app/templates/documents/view.html:31
-#: app/templates/expenses/index.html:64 app/templates/fuel/index.html:85
-#: app/templates/fuel/index.html:174 app/templates/maintenance/index.html:86
+#: app/templates/expenses/index.html:64 app/templates/fuel/index.html:133
+#: app/templates/fuel/index.html:226 app/templates/maintenance/index.html:86
 #: app/templates/notes/index.html:55 app/templates/stations/index.html:80
 #: app/templates/tires/_tread_history.html:26
 #: app/templates/tires/index.html:158 app/templates/tires/index.html:176
@@ -1820,7 +1888,7 @@ msgstr "Poistetaanko tämä korvausmerkintä?"
 
 #: app/templates/allowance/index.html:57 app/templates/documents/form.html:114
 #: app/templates/expenses/form.html:125 app/templates/expenses/index.html:70
-#: app/templates/fuel/form.html:204 app/templates/fuel/index.html:92
+#: app/templates/fuel/form.html:204 app/templates/fuel/index.html:140
 #: app/templates/notes/index.html:61 app/templates/recurring/form.html:136
 #: app/templates/stations/form.html:93
 #: app/templates/tires/_tread_history.html:29
@@ -1859,7 +1927,7 @@ msgid "Account Details"
 msgstr "Tilin tiedot"
 
 #: app/templates/auth/create_user.html:27 app/templates/auth/edit_user.html:28
-#: app/templates/auth/login.html:18 app/templates/auth/register.html:18
+#: app/templates/auth/login.html:33 app/templates/auth/register.html:18
 #: app/templates/auth/settings.html:253
 msgid "Username"
 msgstr "Käyttäjänimi"
@@ -1867,11 +1935,11 @@ msgstr "Käyttäjänimi"
 #: app/templates/auth/create_user.html:33 app/templates/auth/edit_user.html:33
 #: app/templates/auth/forgot_password.html:20
 #: app/templates/auth/register.html:24 app/templates/auth/settings.html:270
-#: app/templates/auth/settings.html:1393
+#: app/templates/auth/settings.html:1413
 msgid "Email"
 msgstr "Sähköposti"
 
-#: app/templates/auth/create_user.html:40 app/templates/auth/login.html:24
+#: app/templates/auth/create_user.html:40 app/templates/auth/login.html:39
 #: app/templates/auth/register.html:30
 msgid "Password"
 msgstr "Salasana"
@@ -1910,11 +1978,11 @@ msgstr "Jätä tyhjäksi säilyttääksesi nykyisen salasanan"
 
 #: app/templates/auth/edit_user.html:75
 #: app/templates/auth/reset_password.html:18
-#: app/templates/auth/settings.html:395
+#: app/templates/auth/settings.html:415
 msgid "New Password"
 msgstr "Uusi salasana"
 
-#: app/templates/auth/edit_user.html:80 app/templates/auth/settings.html:401
+#: app/templates/auth/edit_user.html:80 app/templates/auth/settings.html:421
 msgid "Confirm New Password"
 msgstr "Vahvista uusi salasana"
 
@@ -1946,23 +2014,32 @@ msgstr "Takaisin kirjautumiseen"
 msgid "Login"
 msgstr "Kirjaudu sisään"
 
-#: app/templates/auth/login.html:33
+#: app/templates/auth/login.html:18
+#, python-format
+msgid "Sign in with %(provider)s"
+msgstr "Kirjaudu sisään palvelun %(provider)s kautta"
+
+#: app/templates/auth/login.html:23
+msgid "or"
+msgstr "tai"
+
+#: app/templates/auth/login.html:48
 msgid "Remember me"
 msgstr "Muista minut"
 
-#: app/templates/auth/login.html:36
+#: app/templates/auth/login.html:51
 msgid "Forgot password?"
 msgstr "Unohtuiko salasana?"
 
-#: app/templates/auth/login.html:42 app/templates/auth/register.html:49
+#: app/templates/auth/login.html:57 app/templates/auth/register.html:49
 msgid "Sign in"
 msgstr "Kirjaudu sisään"
 
-#: app/templates/auth/login.html:48
+#: app/templates/auth/login.html:64
 msgid "Don't have an account?"
 msgstr "Eikö sinulla ole tiliä?"
 
-#: app/templates/auth/login.html:49 app/templates/auth/register.html:2
+#: app/templates/auth/login.html:65 app/templates/auth/register.html:2
 msgid "Register"
 msgstr "Rekisteröidy"
 
@@ -1994,7 +2071,7 @@ msgstr "Yksiköt ja arvot"
 msgid "Account & Security"
 msgstr "Tili ja turvallisuus"
 
-#: app/templates/auth/settings.html:34 app/templates/auth/settings.html:446
+#: app/templates/auth/settings.html:34 app/templates/auth/settings.html:466
 msgid "Menu & Navigation"
 msgstr "Valikko ja navigointi"
 
@@ -2007,7 +2084,7 @@ msgid "API"
 msgstr "API"
 
 #: app/templates/auth/settings.html:58 app/templates/auth/settings.html:379
-#: app/templates/auth/settings.html:819
+#: app/templates/auth/settings.html:839
 msgid "Integrations"
 msgstr "Integraatiot"
 
@@ -2019,7 +2096,7 @@ msgstr "Ilmoitukset"
 msgid "Branding"
 msgstr "Brändäys"
 
-#: app/templates/auth/settings.html:84 app/templates/auth/settings.html:1852
+#: app/templates/auth/settings.html:84 app/templates/auth/settings.html:1872
 msgid "About"
 msgstr "Tietoja"
 
@@ -2060,7 +2137,7 @@ msgid "US"
 msgstr "Yhdysvallat"
 
 #: app/templates/auth/settings.html:149 app/templates/fuel/form.html:69
-#: app/templates/fuel/index.html:45 app/templates/fuel/quick.html:58
+#: app/templates/fuel/index.html:93 app/templates/fuel/quick.html:58
 msgid "Volume"
 msgstr "Tilavuus"
 
@@ -2238,57 +2315,76 @@ msgstr "SMTP / Ilmoitukset"
 msgid "Branding / Appearance"
 msgstr "Brändäys / Ulkoasu"
 
-#: app/templates/auth/settings.html:388
+#: app/templates/auth/settings.html:390
+msgid "Single sign-on"
+msgstr "Kertakirjautuminen"
+
+#: app/templates/auth/settings.html:392
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Tilisi on yhdistetty palveluun %(provider)s."
+
+#: app/templates/auth/settings.html:392
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Yhdistä %(provider)s, niin voit kirjautua ilman salasanaa."
+
+#: app/templates/auth/settings.html:398
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Yhdistä %(provider)s"
+
+#: app/templates/auth/settings.html:408
 msgid "Change Password"
 msgstr "Vaihda salasana"
 
-#: app/templates/auth/settings.html:389
+#: app/templates/auth/settings.html:409
 msgid "Update your password to keep your account secure"
 msgstr "Päivitä salasanasi pitääksesi tilisi turvassa"
 
-#: app/templates/auth/settings.html:411
+#: app/templates/auth/settings.html:431
 msgid "Update Password"
 msgstr "Päivitä salasana"
 
-#: app/templates/auth/settings.html:419 app/templates/vehicles/view.html:1063
+#: app/templates/auth/settings.html:439 app/templates/vehicles/view.html:1063
 msgid "Danger Zone"
 msgstr "Vaaravyöhyke"
 
-#: app/templates/auth/settings.html:420
+#: app/templates/auth/settings.html:440
 msgid "Irreversible actions"
 msgstr "Peruuttamattomat toiminnot"
 
-#: app/templates/auth/settings.html:426 app/templates/auth/settings.html:431
+#: app/templates/auth/settings.html:446 app/templates/auth/settings.html:451
 msgid "Delete Account"
 msgstr "Poista tili"
 
-#: app/templates/auth/settings.html:427
+#: app/templates/auth/settings.html:447
 msgid "Permanently delete your account and all data"
 msgstr "Poista tilisi ja kaikki tiedot pysyvästi"
 
-#: app/templates/auth/settings.html:447
+#: app/templates/auth/settings.html:467
 msgid "Customize which menu items to show and your start page"
 msgstr "Mukauta näytettäviä valikkokohteita ja aloitussivua"
 
-#: app/templates/auth/settings.html:453
+#: app/templates/auth/settings.html:473
 msgid "Start Page"
 msgstr "Aloitussivu"
 
-#: app/templates/auth/settings.html:454
+#: app/templates/auth/settings.html:474
 msgid "Which page to show when you log in"
 msgstr "Mikä sivu näytetään kirjautuessasi sisään"
 
-#: app/templates/auth/settings.html:464 app/templates/auth/settings.html:534
+#: app/templates/auth/settings.html:484 app/templates/auth/settings.html:554
 #: app/templates/recurring/index.html:2 app/templates/recurring/index.html:7
 msgid "Recurring Expenses"
 msgstr "Toistuvat kulut"
 
-#: app/templates/auth/settings.html:476
+#: app/templates/auth/settings.html:496
 #: app/templates/trips/template_form.html:27
 msgid "Default Vehicle"
 msgstr "Oletusajoneuvo"
 
-#: app/templates/auth/settings.html:477
+#: app/templates/auth/settings.html:497
 msgid ""
 "Pre-selected vehicle when adding fuel logs, expenses, trips, and charging "
 "sessions"
@@ -2296,35 +2392,35 @@ msgstr ""
 "Valmiiksi valittu ajoneuvo lisättäessä polttoainekirjauksia, kuluja, matkoja"
 " ja latausistuntoja"
 
-#: app/templates/auth/settings.html:480
+#: app/templates/auth/settings.html:500
 msgid "No default"
 msgstr "Ei oletusta"
 
-#: app/templates/auth/settings.html:490
+#: app/templates/auth/settings.html:510
 msgid "Quick Entry Button"
 msgstr "Pikakirjauspainike"
 
-#: app/templates/auth/settings.html:491
+#: app/templates/auth/settings.html:511
 msgid "Show a quick fuel entry button in the navigation bar for rapid logging"
 msgstr "Näytä polttoaineen pikakirjauspainike navigointipalkissa"
 
-#: app/templates/auth/settings.html:502
+#: app/templates/auth/settings.html:522
 msgid "Show Menu Items"
 msgstr "Näytä valikkokohteet"
 
-#: app/templates/auth/settings.html:503
+#: app/templates/auth/settings.html:523
 msgid "Choose which items appear in the navigation menu"
 msgstr "Valitse mitkä kohteet näkyvät navigointivalikossa"
 
-#: app/templates/auth/settings.html:578 app/templates/auth/settings.html:1499
+#: app/templates/auth/settings.html:598 app/templates/auth/settings.html:1519
 msgid "Save Preferences"
 msgstr "Tallenna asetukset"
 
-#: app/templates/auth/settings.html:591
+#: app/templates/auth/settings.html:611
 msgid "Import Data"
 msgstr "Tuo tiedot"
 
-#: app/templates/auth/settings.html:592
+#: app/templates/auth/settings.html:612
 msgid ""
 "Restore a May backup, or import your data from other fuel tracking "
 "applications"
@@ -2332,11 +2428,11 @@ msgstr ""
 "Palauta May-varmuuskopio tai tuo tietosi muista polttoaineen "
 "seurantasovelluksista"
 
-#: app/templates/auth/settings.html:598
+#: app/templates/auth/settings.html:618
 msgid "Restore May Backup"
 msgstr "Palauta May-varmuuskopio"
 
-#: app/templates/auth/settings.html:599
+#: app/templates/auth/settings.html:619
 msgid ""
 "Restore a JSON export (.json) or full backup (.zip) from another May "
 "instance"
@@ -2344,59 +2440,59 @@ msgstr ""
 "Palauta JSON-vienti (.json) tai täysi varmuuskopio (.zip) toisesta May-"
 "asennuksesta"
 
-#: app/templates/auth/settings.html:603
+#: app/templates/auth/settings.html:623
 msgid "Restore"
 msgstr "Palauta"
 
-#: app/templates/auth/settings.html:610
+#: app/templates/auth/settings.html:630
 msgid "Import from Hammond SQLite database (.db file)"
 msgstr "Tuo Hammondin SQLite-tietokannasta (.db-tiedosto)"
 
-#: app/templates/auth/settings.html:618 app/templates/auth/settings.html:634
-#: app/templates/auth/settings.html:650 app/templates/auth/settings.html:662
+#: app/templates/auth/settings.html:638 app/templates/auth/settings.html:654
+#: app/templates/auth/settings.html:670 app/templates/auth/settings.html:682
 msgid "Import"
 msgstr "Tuo"
 
-#: app/templates/auth/settings.html:626
+#: app/templates/auth/settings.html:646
 msgid "Import from Clarkson MySQL dump (.sql file)"
 msgstr "Tuo Clarksonin MySQL-vedoksesta (.sql-tiedosto)"
 
-#: app/templates/auth/settings.html:642
+#: app/templates/auth/settings.html:662
 msgid "Import from Fuelly CSV export (.csv file)"
 msgstr "Tuo Fuellyn CSV-viennistä (.csv-tiedosto)"
 
-#: app/templates/auth/settings.html:657 app/templates/import/csv_upload.html:2
+#: app/templates/auth/settings.html:677 app/templates/import/csv_upload.html:2
 msgid "CSV Import"
 msgstr "CSV-tuonti"
 
-#: app/templates/auth/settings.html:658
+#: app/templates/auth/settings.html:678
 msgid ""
 "Import fuel logs, expenses, trips, or charging sessions from any CSV file"
 msgstr ""
 "Tuo tankkaukset, kulut, matkat tai latauskerrat mistä tahansa CSV-"
 "tiedostosta"
 
-#: app/templates/auth/settings.html:669
+#: app/templates/auth/settings.html:689
 msgid "Import from Drivvo backup files"
 msgstr "Tuo Drivvon varmuuskopiotiedostoista"
 
-#: app/templates/auth/settings.html:673
+#: app/templates/auth/settings.html:693
 msgid "Soon"
 msgstr "Pian"
 
-#: app/templates/auth/settings.html:682
+#: app/templates/auth/settings.html:702
 msgid "Export Data"
 msgstr "Vie tiedot"
 
-#: app/templates/auth/settings.html:683
+#: app/templates/auth/settings.html:703
 msgid "Download your data for backup or migration"
 msgstr "Lataa tietosi varmuuskopiointia tai siirtoa varten"
 
-#: app/templates/auth/settings.html:689
+#: app/templates/auth/settings.html:709
 msgid "Export as CSV"
 msgstr "Vie CSV-muodossa"
 
-#: app/templates/auth/settings.html:690
+#: app/templates/auth/settings.html:710
 msgid ""
 "Download all your vehicles, fuel logs, and expenses as CSV files (ZIP "
 "archive)"
@@ -2404,75 +2500,75 @@ msgstr ""
 "Lataa kaikki ajoneuvosi, polttoainekirjaukset ja kulut CSV-tiedostoina (ZIP-"
 "arkisto)"
 
-#: app/templates/auth/settings.html:694
+#: app/templates/auth/settings.html:714
 msgid "Download CSV"
 msgstr "Lataa CSV"
 
-#: app/templates/auth/settings.html:700
+#: app/templates/auth/settings.html:720
 msgid "Export as JSON"
 msgstr "Vie JSON-muodossa"
 
-#: app/templates/auth/settings.html:701
+#: app/templates/auth/settings.html:721
 msgid "Download a complete backup of your data in JSON format"
 msgstr "Lataa täydellinen varmuuskopio tiedoistasi JSON-muodossa"
 
-#: app/templates/auth/settings.html:705
+#: app/templates/auth/settings.html:725
 msgid "Download JSON"
 msgstr "Lataa JSON"
 
-#: app/templates/auth/settings.html:711
+#: app/templates/auth/settings.html:731
 msgid "Full Backup"
 msgstr "Täydellinen varmuuskopio"
 
-#: app/templates/auth/settings.html:712
+#: app/templates/auth/settings.html:732
 msgid ""
 "Download all data and files (images, documents, attachments) as a ZIP "
 "archive"
 msgstr ""
 "Lataa kaikki tiedot ja tiedostot (kuvat, asiakirjat, liitteet) ZIP-arkistona"
 
-#: app/templates/auth/settings.html:716
+#: app/templates/auth/settings.html:736
 msgid "Download ZIP"
 msgstr "Lataa ZIP"
 
-#: app/templates/auth/settings.html:732
+#: app/templates/auth/settings.html:752
 msgid "API Access"
 msgstr "API-käyttöoikeus"
 
-#: app/templates/auth/settings.html:733
+#: app/templates/auth/settings.html:753
 msgid "Generate API keys to connect external applications"
 msgstr "Luo API-avaimia ulkoisten sovellusten yhdistämiseksi"
 
-#: app/templates/auth/settings.html:735
+#: app/templates/auth/settings.html:755
 msgid "View API Docs"
 msgstr "Näytä API-dokumentaatio"
 
-#: app/templates/auth/settings.html:744
+#: app/templates/auth/settings.html:764
 msgid "Your API Key"
 msgstr "API-avaimesi"
 
-#: app/templates/auth/settings.html:763 app/templates/auth/settings.html:800
-#: app/templates/auth/settings.html:976 app/templates/auth/settings.html:990
+#: app/templates/auth/settings.html:783 app/templates/auth/settings.html:820
+#: app/templates/auth/settings.html:996 app/templates/auth/settings.html:1010
 msgid "Copy"
 msgstr "Kopioi"
 
-#: app/templates/auth/settings.html:766
+#: app/templates/auth/settings.html:786
 msgid "Created"
 msgstr "Luotu"
 
-#: app/templates/auth/settings.html:770
+#: app/templates/auth/settings.html:790
 msgid "Regenerate Key"
 msgstr "Luo avain uudelleen"
 
-#: app/templates/auth/settings.html:774
+#: app/templates/auth/settings.html:794
 msgid "Revoke Key"
 msgstr "Peruuta avain"
 
-#: app/templates/auth/settings.html:781
+#: app/templates/auth/settings.html:801
 msgid "API Key"
 msgstr "API-avain"
 
-#: app/templates/auth/settings.html:782
+#: app/templates/auth/settings.html:802
 msgid ""
 "Generate an API key to access May programmatically. You can use it to "
 "integrate with other applications or build your own tools."
@@ -2480,112 +2576,112 @@ msgstr ""
 "Luo API-avain käyttääksesi May-sovellusta ohjelmallisesti. Voit käyttää sitä"
 " integroidaksesi muiden sovellusten kanssa tai rakentaaksesi omia työkaluja."
 
-#: app/templates/auth/settings.html:785
+#: app/templates/auth/settings.html:805
 msgid "Generate API Key"
 msgstr "Luo API-avain"
 
-#: app/templates/auth/settings.html:794
+#: app/templates/auth/settings.html:814
 msgid "API Key Generated"
 msgstr "API-avain luotu"
 
-#: app/templates/auth/settings.html:795
+#: app/templates/auth/settings.html:815
 msgid "Copy your API key now. For security, it won't be shown in full again."
 msgstr ""
 "Kopioi API-avaimesi nyt. Turvallisuussyistä sitä ei näytetä kokonaan "
 "uudelleen."
 
-#: app/templates/auth/settings.html:806
+#: app/templates/auth/settings.html:826
 msgid "Done"
 msgstr "Valmis"
 
-#: app/templates/auth/settings.html:820
+#: app/templates/auth/settings.html:840
 msgid "Connect May with external services and applications"
 msgstr "Yhdistä May ulkoisiin palveluihin ja sovelluksiin"
 
-#: app/templates/auth/settings.html:834
+#: app/templates/auth/settings.html:854
 msgid "Calendar"
 msgstr "Kalenteri"
 
-#: app/templates/auth/settings.html:837
+#: app/templates/auth/settings.html:857
 msgid "Subscribe to reminders in your calendar app"
 msgstr "Tilaa muistutukset kalenterisovellukseesi"
 
-#: app/templates/auth/settings.html:839 app/templates/auth/settings.html:860
+#: app/templates/auth/settings.html:859 app/templates/auth/settings.html:880
 msgid "Ready"
 msgstr "Valmis"
 
-#: app/templates/auth/settings.html:841 app/templates/auth/settings.html:862
+#: app/templates/auth/settings.html:861 app/templates/auth/settings.html:882
 msgid "Requires API key"
 msgstr "Vaatii API-avaimen"
 
-#: app/templates/auth/settings.html:855 app/templates/auth/settings.html:1042
+#: app/templates/auth/settings.html:875 app/templates/auth/settings.html:1062
 msgid "Home Assistant"
 msgstr "Home Assistant"
 
-#: app/templates/auth/settings.html:858 app/templates/auth/settings.html:1043
+#: app/templates/auth/settings.html:878 app/templates/auth/settings.html:1063
 msgid "Create sensors and automations for your vehicles"
 msgstr "Luo antureita ja automaatioita ajoneuvoillesi"
 
-#: app/templates/auth/settings.html:877
+#: app/templates/auth/settings.html:897
 msgid "DVLA"
 msgstr "DVLA"
 
-#: app/templates/auth/settings.html:878 app/templates/auth/settings.html:900
-#: app/templates/auth/settings.html:922 app/templates/auth/settings.html:1515
+#: app/templates/auth/settings.html:898 app/templates/auth/settings.html:920
+#: app/templates/auth/settings.html:942 app/templates/auth/settings.html:1535
 msgid "Admin"
 msgstr "Ylläpitäjä"
 
-#: app/templates/auth/settings.html:881 app/templates/auth/settings.html:1138
+#: app/templates/auth/settings.html:901 app/templates/auth/settings.html:1158
 msgid "Look up UK vehicle MOT and tax status"
 msgstr "Hae Britannian ajoneuvojen MOT- ja verotiedot"
 
-#: app/templates/auth/settings.html:883 app/templates/auth/settings.html:905
+#: app/templates/auth/settings.html:903 app/templates/auth/settings.html:925
 msgid "Configured"
 msgstr "Määritetty"
 
-#: app/templates/auth/settings.html:885 app/templates/auth/settings.html:907
+#: app/templates/auth/settings.html:905 app/templates/auth/settings.html:927
 msgid "Not configured"
 msgstr "Ei määritetty"
 
-#: app/templates/auth/settings.html:899
+#: app/templates/auth/settings.html:919
 msgid "Tessie"
 msgstr "Tessie"
 
-#: app/templates/auth/settings.html:903
+#: app/templates/auth/settings.html:923
 msgid "Sync Tesla vehicle odometer and battery"
 msgstr "Synkronoi Tesla-ajoneuvon mittarilukema ja akku"
 
-#: app/templates/auth/settings.html:921 app/templates/auth/settings.html:1288
+#: app/templates/auth/settings.html:941 app/templates/auth/settings.html:1308
 msgid "UK Fuel Prices"
 msgstr "Ison-Britannian polttoainehinnat"
 
-#: app/templates/auth/settings.html:925 app/templates/auth/settings.html:1289
+#: app/templates/auth/settings.html:945 app/templates/auth/settings.html:1309
 msgid "Pull live forecourt prices for saved stations"
 msgstr "Hae reaaliaikaiset asemahinnat tallennetuille asemille"
 
-#: app/templates/auth/settings.html:927
+#: app/templates/auth/settings.html:947
 msgid "Enabled"
 msgstr "Käytössä"
 
-#: app/templates/auth/settings.html:929
+#: app/templates/auth/settings.html:949
 msgid "Disabled"
 msgstr "Pois käytöstä"
 
-#: app/templates/auth/settings.html:943 app/templates/auth/settings.html:1029
-#: app/templates/auth/settings.html:1124 app/templates/auth/settings.html:1195
-#: app/templates/auth/settings.html:1275
+#: app/templates/auth/settings.html:963 app/templates/auth/settings.html:1049
+#: app/templates/auth/settings.html:1144 app/templates/auth/settings.html:1215
+#: app/templates/auth/settings.html:1295
 msgid "Back to Integrations"
 msgstr "Takaisin integraatioihin"
 
-#: app/templates/auth/settings.html:956
+#: app/templates/auth/settings.html:976
 msgid "Calendar Subscription"
 msgstr "Kalenteritilaus"
 
-#: app/templates/auth/settings.html:957
+#: app/templates/auth/settings.html:977
 msgid "Subscribe to your reminders in any calendar app"
 msgstr "Tilaa muistutuksesi missä tahansa kalenterisovelluksessa"
 
-#: app/templates/auth/settings.html:965
+#: app/templates/auth/settings.html:985
 msgid ""
 "Add this calendar to Apple Calendar, Google Calendar, Outlook, or any other "
 "calendar app that supports iCal subscriptions."
@@ -2593,57 +2689,57 @@ msgstr ""
 "Lisää tämä kalenteri Apple Calendariin, Google Calendariin, Outlookiin tai "
 "mihin tahansa muuhun kalenterisovellukseen, joka tukee iCal-tilauksia."
 
-#: app/templates/auth/settings.html:968
+#: app/templates/auth/settings.html:988
 msgid "Webcal URL"
 msgstr "Webcal-URL"
 
-#: app/templates/auth/settings.html:969
+#: app/templates/auth/settings.html:989
 msgid "Use this URL for most calendar apps (Apple Calendar, Outlook, etc.)"
 msgstr ""
 "Käytä tätä URL-osoitetta useimmissa kalenterisovelluksissa (Apple Calendar, "
 "Outlook jne.)"
 
-#: app/templates/auth/settings.html:982
+#: app/templates/auth/settings.html:1002
 msgid "HTTPS URL"
 msgstr "HTTPS-URL"
 
-#: app/templates/auth/settings.html:983
+#: app/templates/auth/settings.html:1003
 msgid "Use this URL for Google Calendar"
 msgstr "Käytä tätä URL-osoitetta Google Calendarissa"
 
-#: app/templates/auth/settings.html:996
+#: app/templates/auth/settings.html:1016
 msgid "What's included in the calendar?"
 msgstr "Mitä kalenteri sisältää?"
 
-#: app/templates/auth/settings.html:998
+#: app/templates/auth/settings.html:1018
 msgid "Maintenance schedules"
 msgstr "Huoltoaikataulut"
 
-#: app/templates/auth/settings.html:999
+#: app/templates/auth/settings.html:1019
 msgid "Recurring expense due dates"
 msgstr "Toistuvien kulujen eräpäivät"
 
-#: app/templates/auth/settings.html:1000
+#: app/templates/auth/settings.html:1020
 msgid "Document expiry dates"
 msgstr "Asiakirjojen vanhenemispäivät"
 
-#: app/templates/auth/settings.html:1001
+#: app/templates/auth/settings.html:1021
 msgid "Custom reminders"
 msgstr "Mukautetut muistutukset"
 
-#: app/templates/auth/settings.html:1010 app/templates/auth/settings.html:1104
+#: app/templates/auth/settings.html:1030 app/templates/auth/settings.html:1124
 msgid "API Key Required"
 msgstr "API-avain vaaditaan"
 
-#: app/templates/auth/settings.html:1011
+#: app/templates/auth/settings.html:1031
 msgid "Generate an API key in the API section to enable calendar integration."
 msgstr "Luo API-avain API-osiossa ottaaksesi kalenteriintegraation käyttöön."
 
-#: app/templates/auth/settings.html:1014 app/templates/auth/settings.html:1108
+#: app/templates/auth/settings.html:1034 app/templates/auth/settings.html:1128
 msgid "Go to API Settings"
 msgstr "Siirry API-asetuksiin"
 
-#: app/templates/auth/settings.html:1051
+#: app/templates/auth/settings.html:1071
 msgid ""
 "Add the following configuration to your Home Assistant configuration.yaml to"
 " create vehicle sensors."
@@ -2651,49 +2747,49 @@ msgstr ""
 "Lisää seuraava määritys Home Assistantin configuration.yaml-tiedostoon "
 "luodaksesi ajoneuvoanturit."
 
-#: app/templates/auth/settings.html:1054
+#: app/templates/auth/settings.html:1074
 msgid "REST Sensor Configuration"
 msgstr "REST-anturimääritys"
 
-#: app/templates/auth/settings.html:1070
+#: app/templates/auth/settings.html:1090
 msgid "Copy configuration"
 msgstr "Kopioi määritys"
 
-#: app/templates/auth/settings.html:1074
+#: app/templates/auth/settings.html:1094
 msgid "Available API Endpoints"
 msgstr "Käytettävissä olevat API-päätepisteet"
 
-#: app/templates/auth/settings.html:1078
+#: app/templates/auth/settings.html:1098
 msgid "API health check"
 msgstr "API-terveystarkistus"
 
-#: app/templates/auth/settings.html:1082
+#: app/templates/auth/settings.html:1102
 msgid "List all vehicles"
 msgstr "Listaa kaikki ajoneuvot"
 
-#: app/templates/auth/settings.html:1086
+#: app/templates/auth/settings.html:1106
 msgid "Vehicle statistics"
 msgstr "Ajoneuvotilastot"
 
-#: app/templates/auth/settings.html:1090
+#: app/templates/auth/settings.html:1110
 msgid "Upcoming reminders"
 msgstr "Tulevat muistutukset"
 
-#: app/templates/auth/settings.html:1094
+#: app/templates/auth/settings.html:1114
 msgid "Combined summary"
 msgstr "Yhdistetty yhteenveto"
 
-#: app/templates/auth/settings.html:1105
+#: app/templates/auth/settings.html:1125
 msgid ""
 "Generate an API key in the API section to enable Home Assistant integration."
 msgstr ""
 "Luo API-avain API-osiossa ottaaksesi Home Assistant -integraation käyttöön."
 
-#: app/templates/auth/settings.html:1137
+#: app/templates/auth/settings.html:1157
 msgid "DVLA Vehicle Lookup"
 msgstr "DVLA-ajoneuvohaku"
 
-#: app/templates/auth/settings.html:1146
+#: app/templates/auth/settings.html:1166
 msgid ""
 "The DVLA Vehicle Enquiry Service allows you to look up MOT status, tax "
 "status, and vehicle details for UK registered vehicles. This enables "
@@ -2704,52 +2800,52 @@ msgstr ""
 "mahdollistaa ajoneuvotietojen automaattisen täytön uusia ajoneuvoja "
 "lisättäessä."
 
-#: app/templates/auth/settings.html:1150
+#: app/templates/auth/settings.html:1170
 msgid "How to get an API key"
 msgstr "Kuinka hankkia API-avain"
 
-#: app/templates/auth/settings.html:1152
+#: app/templates/auth/settings.html:1172
 msgid "Visit the"
 msgstr "Käy osoitteessa"
 
-#: app/templates/auth/settings.html:1152
+#: app/templates/auth/settings.html:1172
 msgid "DVLA Developer Portal"
 msgstr "DVLA Developer Portal"
 
-#: app/templates/auth/settings.html:1153
+#: app/templates/auth/settings.html:1173
 msgid "Register for a free account"
 msgstr "Rekisteröi ilmainen tili"
 
-#: app/templates/auth/settings.html:1154
+#: app/templates/auth/settings.html:1174
 msgid "Subscribe to the Vehicle Enquiry Service API"
 msgstr "Tilaa Vehicle Enquiry Service API"
 
-#: app/templates/auth/settings.html:1155
+#: app/templates/auth/settings.html:1175
 msgid "Copy your API key and paste it below"
 msgstr "Kopioi API-avaimesi ja liitä se alle"
 
-#: app/templates/auth/settings.html:1162
+#: app/templates/auth/settings.html:1182
 msgid "DVLA API Key"
 msgstr "DVLA API -avain"
 
-#: app/templates/auth/settings.html:1170 app/templates/auth/settings.html:1250
-#: app/templates/auth/settings.html:1658
+#: app/templates/auth/settings.html:1190 app/templates/auth/settings.html:1270
+#: app/templates/auth/settings.html:1678
 msgid "Test"
 msgstr "Testaa"
 
-#: app/templates/auth/settings.html:1179
+#: app/templates/auth/settings.html:1199
 msgid "Save DVLA Settings"
 msgstr "Tallenna DVLA-asetukset"
 
-#: app/templates/auth/settings.html:1208 app/templates/vehicles/form.html:278
+#: app/templates/auth/settings.html:1228 app/templates/vehicles/form.html:278
 msgid "Tessie Integration"
 msgstr "Tessie-integraatio"
 
-#: app/templates/auth/settings.html:1209
+#: app/templates/auth/settings.html:1229
 msgid "Sync Tesla vehicle data via Tessie"
 msgstr "Synkronoi Tesla-ajoneuvotiedot Tessien kautta"
 
-#: app/templates/auth/settings.html:1217
+#: app/templates/auth/settings.html:1237
 msgid ""
 "Tessie allows you to automatically sync odometer readings, battery level, "
 "and range from your Tesla vehicles. When enabled for a vehicle, odometer "
@@ -2759,51 +2855,51 @@ msgstr ""
 "automaattisen synkronoinnin Tesla-ajoneuvoistasi. Kun se on käytössä "
 "ajoneuvolle, mittarilukeman seuranta muuttuu automaattiseksi."
 
-#: app/templates/auth/settings.html:1221
+#: app/templates/auth/settings.html:1241
 msgid "Important"
 msgstr "Tärkeää"
 
-#: app/templates/auth/settings.html:1223
+#: app/templates/auth/settings.html:1243
 msgid "Tessie subscription required ($6.99/month per vehicle)"
 msgstr "Tessie-tilaus vaaditaan (6,99 $/kk per ajoneuvo)"
 
-#: app/templates/auth/settings.html:1224
+#: app/templates/auth/settings.html:1244
 msgid "Your Tesla must be connected to Tessie"
 msgstr "Teslasi täytyy olla yhdistettynä Tessieen"
 
-#: app/templates/auth/settings.html:1225
+#: app/templates/auth/settings.html:1245
 msgid "When enabled, manual odometer entry is disabled"
 msgstr "Kun käytössä, manuaalinen mittarilukeman syöttö on poistettu käytöstä"
 
-#: app/templates/auth/settings.html:1230
+#: app/templates/auth/settings.html:1250
 msgid "How to get an API token"
 msgstr "Kuinka hankkia API-tunnus"
 
-#: app/templates/auth/settings.html:1232
+#: app/templates/auth/settings.html:1252
 msgid "Sign up at"
 msgstr "Rekisteröidy osoitteessa"
 
-#: app/templates/auth/settings.html:1233
+#: app/templates/auth/settings.html:1253
 msgid "Connect your Tesla account"
 msgstr "Yhdistä Tesla-tilisi"
 
-#: app/templates/auth/settings.html:1234
+#: app/templates/auth/settings.html:1254
 msgid "Go to Settings and create an API token"
 msgstr "Siirry Asetuksiin ja luo API-tunnus"
 
-#: app/templates/auth/settings.html:1235
+#: app/templates/auth/settings.html:1255
 msgid "Paste the token below"
 msgstr "Liitä tunnus alle"
 
-#: app/templates/auth/settings.html:1242
+#: app/templates/auth/settings.html:1262
 msgid "Tessie API Token"
 msgstr "Tessie API -tunnus"
 
-#: app/templates/auth/settings.html:1259
+#: app/templates/auth/settings.html:1279
 msgid "Save Tessie Settings"
 msgstr "Tallenna Tessie-asetukset"
 
-#: app/templates/auth/settings.html:1297
+#: app/templates/auth/settings.html:1317
 msgid ""
 "UK retailers publish forecourt prices under the government fuel price "
 "transparency scheme. May matches your saved stations to those forecourts by "
@@ -2815,21 +2911,21 @@ msgstr ""
 "asemiin postinumeron perusteella ja tallentaa hinnat, joten hintahistoria ja"
 " halvin polttoaine pysyvät ajan tasalla ilman käsin syöttöä."
 
-#: app/templates/auth/settings.html:1301
+#: app/templates/auth/settings.html:1321
 msgid "Before you start"
 msgstr "Ennen kuin aloitat"
 
-#: app/templates/auth/settings.html:1303
+#: app/templates/auth/settings.html:1323
 msgid "No API key is needed; the feeds are open data"
 msgstr "API-avainta ei tarvita; syötteet ovat avointa dataa"
 
-#: app/templates/auth/settings.html:1304
+#: app/templates/auth/settings.html:1324
 msgid "Give each station a postcode so it can be matched to a forecourt"
 msgstr ""
 "Anna jokaiselle asemalle postinumero, jotta se voidaan yhdistää "
 "huoltoasemaan"
 
-#: app/templates/auth/settings.html:1305
+#: app/templates/auth/settings.html:1325
 msgid ""
 "Prices refresh automatically every few hours, or on demand from the Fuel "
 "Stations page"
@@ -2837,27 +2933,27 @@ msgstr ""
 "Hinnat päivittyvät automaattisesti muutaman tunnin välein tai pyynnöstä "
 "Huoltoasemat-sivulta"
 
-#: app/templates/auth/settings.html:1306
+#: app/templates/auth/settings.html:1326
 msgid "See the"
 msgstr "Katso"
 
-#: app/templates/auth/settings.html:1306
+#: app/templates/auth/settings.html:1326
 msgid "gov.uk guidance"
 msgstr "gov.uk-ohjeet"
 
-#: app/templates/auth/settings.html:1306
+#: app/templates/auth/settings.html:1326
 msgid "for the current retailer list"
 msgstr "nähdäksesi ajantasaisen jälleenmyyjälistan"
 
-#: app/templates/auth/settings.html:1316
+#: app/templates/auth/settings.html:1336
 msgid "Enable UK fuel price updates"
 msgstr "Ota Ison-Britannian polttoainehintojen päivitykset käyttöön"
 
-#: app/templates/auth/settings.html:1320
+#: app/templates/auth/settings.html:1340
 msgid "Retailer feeds (optional)"
 msgstr "Jälleenmyyjien syötteet (valinnainen)"
 
-#: app/templates/auth/settings.html:1325
+#: app/templates/auth/settings.html:1345
 #, python-format
 msgid ""
 "One feed per line. Leave blank to use the built-in list (%(count)s "
@@ -2866,100 +2962,100 @@ msgstr ""
 "Yksi syöte riviä kohden. Jätä tyhjäksi käyttääksesi sisäänrakennettua listaa"
 " (%(count)s jälleenmyyjää)."
 
-#: app/templates/auth/settings.html:1332
+#: app/templates/auth/settings.html:1352
 msgid "Save UK Fuel Price Settings"
 msgstr "Tallenna Ison-Britannian polttoainehintojen asetukset"
 
-#: app/templates/auth/settings.html:1351
+#: app/templates/auth/settings.html:1371
 msgid "Notification Preferences"
 msgstr "Ilmoitusasetukset"
 
-#: app/templates/auth/settings.html:1352
+#: app/templates/auth/settings.html:1372
 msgid "Configure how you receive reminders about your vehicles"
 msgstr "Määritä miten saat muistutuksia ajoneuvoistasi"
 
-#: app/templates/auth/settings.html:1359
+#: app/templates/auth/settings.html:1379
 msgid "Enable Reminders"
 msgstr "Ota muistutukset käyttöön"
 
-#: app/templates/auth/settings.html:1360
+#: app/templates/auth/settings.html:1380
 msgid "Receive notifications for upcoming reminders"
 msgstr "Vastaanota ilmoituksia tulevista muistutuksista"
 
-#: app/templates/auth/settings.html:1372
+#: app/templates/auth/settings.html:1392
 msgid "Default Reminder Lead Time"
 msgstr "Oletusmuistutuksen ennakkoaika"
 
-#: app/templates/auth/settings.html:1373
+#: app/templates/auth/settings.html:1393
 msgid "How many days before the due date should you be notified?"
 msgstr "Kuinka monta päivää ennen eräpäivää sinulle ilmoitetaan?"
 
-#: app/templates/auth/settings.html:1376 app/templates/reminders/form.html:108
+#: app/templates/auth/settings.html:1396 app/templates/reminders/form.html:108
 msgid "On the due date"
 msgstr "Eräpäivänä"
 
-#: app/templates/auth/settings.html:1377 app/templates/reminders/form.html:109
+#: app/templates/auth/settings.html:1397 app/templates/reminders/form.html:109
 msgid "1 day before"
 msgstr "1 päivä ennen"
 
-#: app/templates/auth/settings.html:1378 app/templates/reminders/form.html:110
+#: app/templates/auth/settings.html:1398 app/templates/reminders/form.html:110
 msgid "3 days before"
 msgstr "3 päivää ennen"
 
-#: app/templates/auth/settings.html:1379 app/templates/reminders/form.html:111
+#: app/templates/auth/settings.html:1399 app/templates/reminders/form.html:111
 msgid "1 week before"
 msgstr "1 viikko ennen"
 
-#: app/templates/auth/settings.html:1380 app/templates/reminders/form.html:112
+#: app/templates/auth/settings.html:1400 app/templates/reminders/form.html:112
 msgid "2 weeks before"
 msgstr "2 viikkoa ennen"
 
-#: app/templates/auth/settings.html:1381 app/templates/reminders/form.html:113
+#: app/templates/auth/settings.html:1401 app/templates/reminders/form.html:113
 msgid "1 month before"
 msgstr "1 kuukausi ennen"
 
-#: app/templates/auth/settings.html:1387
+#: app/templates/auth/settings.html:1407
 msgid "Notification Method"
 msgstr "Ilmoitustapa"
 
-#: app/templates/auth/settings.html:1388
+#: app/templates/auth/settings.html:1408
 msgid "Choose how you want to receive notifications"
 msgstr "Valitse miten haluat vastaanottaa ilmoituksia"
 
-#: app/templates/auth/settings.html:1393 app/templates/auth/settings.html:1397
+#: app/templates/auth/settings.html:1413 app/templates/auth/settings.html:1417
 msgid "not configured"
 msgstr "ei määritetty"
 
-#: app/templates/auth/settings.html:1395
+#: app/templates/auth/settings.html:1415
 msgid "ntfy (Push Notifications)"
 msgstr "ntfy (push-ilmoitukset)"
 
-#: app/templates/auth/settings.html:1397 app/templates/auth/settings.html:1671
+#: app/templates/auth/settings.html:1417 app/templates/auth/settings.html:1691
 msgid "Pushover"
 msgstr "Pushover"
 
-#: app/templates/auth/settings.html:1399
+#: app/templates/auth/settings.html:1419
 msgid "Webhook (HTTP POST)"
 msgstr "Webhook (HTTP POST)"
 
-#: app/templates/auth/settings.html:1409
+#: app/templates/auth/settings.html:1429
 msgid "Notifications will be sent to"
 msgstr "Ilmoitukset lähetetään osoitteeseen"
 
-#: app/templates/auth/settings.html:1416
+#: app/templates/auth/settings.html:1436
 msgid "Email is not set up yet. Ask an administrator to set it up."
 msgstr ""
 "Sähköpostia ei ole vielä määritetty. Pyydä ylläpitäjää määrittämään se."
 
-#: app/templates/auth/settings.html:1425
+#: app/templates/auth/settings.html:1445
 msgid "is a simple pub-sub notification service. Enter your topic below."
 msgstr "on yksinkertainen pub-sub-ilmoituspalvelu. Syötä aiheesi alle."
 
-#: app/templates/auth/settings.html:1428
+#: app/templates/auth/settings.html:1448
 msgid "ntfy Topic or Server URL"
 msgstr "ntfy-aihe tai palvelimen URL"
 
-#: app/templates/auth/settings.html:1433
+#: app/templates/auth/settings.html:1453
 msgid ""
 "For ntfy.sh, just enter your topic name. For self-hosted, enter the full "
 "URL."
@@ -2967,15 +3063,15 @@ msgstr ""
 "ntfy.sh-palvelulle syötä vain aiheen nimi. Itse hostetulle palvelulle syötä "
 "koko URL-osoite."
 
-#: app/templates/auth/settings.html:1436
+#: app/templates/auth/settings.html:1456
 msgid "ntfy Access Token"
 msgstr "ntfy-käyttöoikeustunnus"
 
-#: app/templates/auth/settings.html:1438
+#: app/templates/auth/settings.html:1458
 msgid "Token saved — enter a new one to replace it"
 msgstr "Tunnus tallennettu — anna uusi korvataksesi sen"
 
-#: app/templates/auth/settings.html:1441
+#: app/templates/auth/settings.html:1461
 msgid ""
 "Optional — only needed for self-hosted ntfy servers with authentication "
 "enabled. Leave blank to keep the saved token."
@@ -2983,53 +3079,53 @@ msgstr ""
 "Valinnainen — tarvitaan vain itseisännöidyillä ntfy-palvelimilla, joilla "
 "todennus on käytössä. Jätä tyhjäksi säilyttääksesi tallennetun tunnuksen."
 
-#: app/templates/auth/settings.html:1446
+#: app/templates/auth/settings.html:1466
 msgid "Remove the saved token"
 msgstr "Poista tallennettu tunnus"
 
-#: app/templates/auth/settings.html:1456
+#: app/templates/auth/settings.html:1476
 msgid "sends notifications to your devices. Enter your User Key below."
 msgstr "lähettää ilmoituksia laitteillesi. Syötä käyttäjäavaimesi alle."
 
-#: app/templates/auth/settings.html:1459
+#: app/templates/auth/settings.html:1479
 msgid "Pushover User Key"
 msgstr "Pushover-käyttäjäavain"
 
-#: app/templates/auth/settings.html:1464
+#: app/templates/auth/settings.html:1484
 msgid "Find your User Key on your Pushover dashboard."
 msgstr "Löydät käyttäjäavaimesi Pushover-kojelaudaltasi."
 
-#: app/templates/auth/settings.html:1471
+#: app/templates/auth/settings.html:1491
 msgid "Notifications will be sent as JSON POST requests to your webhook URL."
 msgstr ""
 "Ilmoitukset lähetetään JSON POST -pyyntöinä webhook-URL-osoitteeseesi."
 
-#: app/templates/auth/settings.html:1474
+#: app/templates/auth/settings.html:1494
 msgid "Webhook URL"
 msgstr "Webhook-URL"
 
-#: app/templates/auth/settings.html:1479
+#: app/templates/auth/settings.html:1499
 #, python-brace-format
 msgid "JSON payload: {title, message, reminder_id, vehicle_name, due_date}"
 msgstr "JSON-sisältö: {title, message, reminder_id, vehicle_name, due_date}"
 
-#: app/templates/auth/settings.html:1490
+#: app/templates/auth/settings.html:1510
 msgid "Send Test Notification"
 msgstr "Lähetä testi-ilmoitus"
 
-#: app/templates/auth/settings.html:1514
+#: app/templates/auth/settings.html:1534
 msgid "Notification Services"
 msgstr "Ilmoituspalvelut"
 
-#: app/templates/auth/settings.html:1517
+#: app/templates/auth/settings.html:1537
 msgid "Configure notification services available to all users"
 msgstr "Määritä kaikille käyttäjille saatavilla olevat ilmoituspalvelut"
 
-#: app/templates/auth/settings.html:1526
+#: app/templates/auth/settings.html:1546
 msgid "Email provider"
 msgstr "Sähköpostipalvelu"
 
-#: app/templates/auth/settings.html:1527
+#: app/templates/auth/settings.html:1547
 msgid ""
 "Reminder emails, password resets and test emails are sent with the provider "
 "chosen here."
@@ -3037,15 +3133,15 @@ msgstr ""
 "Muistutukset, salasanan palautukset ja testiviestit lähetetään tässä "
 "valitulla palvelulla."
 
-#: app/templates/auth/settings.html:1529
+#: app/templates/auth/settings.html:1549
 msgid "SMTP server"
 msgstr "SMTP-palvelin"
 
-#: app/templates/auth/settings.html:1546
+#: app/templates/auth/settings.html:1566
 msgid "Email (Resend)"
 msgstr "Sähköposti (Resend)"
 
-#: app/templates/auth/settings.html:1549
+#: app/templates/auth/settings.html:1569
 msgid ""
 "Create an API key with sending access in your Resend dashboard, and send "
 "from an address on a domain you have verified there."
@@ -3053,79 +3149,79 @@ msgstr ""
 "Luo Resendin hallintapaneelissa API-avain, jolla on lähetysoikeus, ja lähetä"
 " osoitteesta, joka kuuluu siellä vahvistamaasi verkkotunnukseen."
 
-#: app/templates/auth/settings.html:1550
+#: app/templates/auth/settings.html:1570
 msgid "Resend documentation"
 msgstr "Resendin dokumentaatio"
 
-#: app/templates/auth/settings.html:1554
+#: app/templates/auth/settings.html:1574
 msgid "API key"
 msgstr "API-avain"
 
-#: app/templates/auth/settings.html:1556
+#: app/templates/auth/settings.html:1576
 msgid "Saved. Leave blank to keep it."
 msgstr "Tallennettu. Jätä tyhjäksi säilyttääksesi sen."
 
-#: app/templates/auth/settings.html:1560 app/templates/auth/settings.html:1628
+#: app/templates/auth/settings.html:1580 app/templates/auth/settings.html:1648
 msgid "Sender Email"
 msgstr "Lähettäjän sähköposti"
 
-#: app/templates/auth/settings.html:1566 app/templates/auth/settings.html:1635
+#: app/templates/auth/settings.html:1586 app/templates/auth/settings.html:1655
 msgid "Sender Name"
 msgstr "Lähettäjän nimi"
 
-#: app/templates/auth/settings.html:1575
+#: app/templates/auth/settings.html:1595
 msgid "Send test email"
 msgstr "Lähetä testiviesti"
 
-#: app/templates/auth/settings.html:1588
+#: app/templates/auth/settings.html:1608
 msgid "Email (SMTP)"
 msgstr "Sähköposti (SMTP)"
 
-#: app/templates/auth/settings.html:1600
+#: app/templates/auth/settings.html:1620
 msgid "SMTP Host"
 msgstr "SMTP-palvelin"
 
-#: app/templates/auth/settings.html:1607
+#: app/templates/auth/settings.html:1627
 msgid "SMTP Port"
 msgstr "SMTP-portti"
 
-#: app/templates/auth/settings.html:1614
+#: app/templates/auth/settings.html:1634
 msgid "SMTP Username"
 msgstr "SMTP-käyttäjänimi"
 
-#: app/templates/auth/settings.html:1621
+#: app/templates/auth/settings.html:1641
 msgid "SMTP Password"
 msgstr "SMTP-salasana"
 
-#: app/templates/auth/settings.html:1648
+#: app/templates/auth/settings.html:1668
 msgid "Use TLS"
 msgstr "Käytä TLS:ää"
 
-#: app/templates/auth/settings.html:1654
+#: app/templates/auth/settings.html:1674
 msgid "Use SSL"
 msgstr "Käytä SSL:ää"
 
-#: app/templates/auth/settings.html:1682
+#: app/templates/auth/settings.html:1702
 msgid "sends push notifications to iOS and Android devices."
 msgstr "lähettää push-ilmoituksia iOS- ja Android-laitteille."
 
-#: app/templates/auth/settings.html:1685
+#: app/templates/auth/settings.html:1705
 msgid "Application Token"
 msgstr "Sovellustunnus"
 
-#: app/templates/auth/settings.html:1690
+#: app/templates/auth/settings.html:1710
 msgid "Create an application at pushover.net to get your token"
 msgstr "Luo sovellus osoitteessa pushover.net saadaksesi tunnuksesi"
 
-#: app/templates/auth/settings.html:1700
+#: app/templates/auth/settings.html:1720
 msgid "ntfy"
 msgstr "ntfy"
 
-#: app/templates/auth/settings.html:1701 app/templates/auth/settings.html:1716
+#: app/templates/auth/settings.html:1721 app/templates/auth/settings.html:1736
 msgid "Always available"
 msgstr "Aina saatavilla"
 
-#: app/templates/auth/settings.html:1705
+#: app/templates/auth/settings.html:1725
 msgid ""
 "is a free, open-source notification service that requires no admin "
 "configuration. Users can set their own topic."
@@ -3133,11 +3229,11 @@ msgstr ""
 "on ilmainen, avoimen lähdekoodin ilmoituspalvelu, joka ei vaadi ylläpitäjän "
 "määrityksiä. Käyttäjät voivat asettaa oman aiheensa."
 
-#: app/templates/auth/settings.html:1715
+#: app/templates/auth/settings.html:1735
 msgid "Webhook"
 msgstr "Webhook"
 
-#: app/templates/auth/settings.html:1719
+#: app/templates/auth/settings.html:1739
 msgid ""
 "Webhooks allow users to integrate with any service that accepts HTTP POST "
 "requests (Home Assistant, Discord, Slack, etc.)"
@@ -3145,160 +3241,160 @@ msgstr ""
 "Webhookit mahdollistavat integroinnin mihin tahansa palveluun, joka hyväksyy"
 " HTTP POST -pyyntöjä (Home Assistant, Discord, Slack jne.)"
 
-#: app/templates/auth/settings.html:1726
+#: app/templates/auth/settings.html:1746
 msgid "Save Notification Settings"
 msgstr "Tallenna ilmoitusasetukset"
 
-#: app/templates/auth/settings.html:1737
+#: app/templates/auth/settings.html:1757
 msgid "Manage Reminders"
 msgstr "Hallitse muistutuksia"
 
-#: app/templates/auth/settings.html:1738
+#: app/templates/auth/settings.html:1758
 msgid "View and manage your upcoming reminders"
 msgstr "Näytä ja hallitse tulevia muistutuksiasi"
 
-#: app/templates/auth/settings.html:1743
+#: app/templates/auth/settings.html:1763
 msgid "View all reminders"
 msgstr "Näytä kaikki muistutukset"
 
-#: app/templates/auth/settings.html:1760
+#: app/templates/auth/settings.html:1780
 msgid "Application Branding"
 msgstr "Sovelluksen brändäys"
 
-#: app/templates/auth/settings.html:1761
+#: app/templates/auth/settings.html:1781
 msgid "Customize how May appears to all users"
 msgstr "Mukauta miten May näkyy kaikille käyttäjille"
 
-#: app/templates/auth/settings.html:1767
+#: app/templates/auth/settings.html:1787
 msgid "Application Name"
 msgstr "Sovelluksen nimi"
 
-#: app/templates/auth/settings.html:1775
+#: app/templates/auth/settings.html:1795
 msgid "Tagline"
 msgstr "Iskulause"
 
-#: app/templates/auth/settings.html:1783
+#: app/templates/auth/settings.html:1803
 msgid "Primary Color"
 msgstr "Pääväri"
 
-#: app/templates/auth/settings.html:1795
+#: app/templates/auth/settings.html:1815
 msgid "Logo"
 msgstr "Logo"
 
-#: app/templates/auth/settings.html:1799 app/templates/auth/settings.html:1800
+#: app/templates/auth/settings.html:1819 app/templates/auth/settings.html:1820
 msgid "Current logo"
 msgstr "Nykyinen logo"
 
-#: app/templates/auth/settings.html:1812
+#: app/templates/auth/settings.html:1832
 msgid "Remove Logo"
 msgstr "Poista logo"
 
-#: app/templates/auth/settings.html:1817
+#: app/templates/auth/settings.html:1837
 msgid "Are you sure you want to remove the logo?"
 msgstr "Haluatko varmasti poistaa logon?"
 
-#: app/templates/auth/settings.html:1840
+#: app/templates/auth/settings.html:1860
 msgid "Save Branding"
 msgstr "Tallenna brändäys"
 
-#: app/templates/auth/settings.html:1853
+#: app/templates/auth/settings.html:1873
 msgid "Version information and updates"
 msgstr "Versiotiedot ja päivitykset"
 
-#: app/templates/auth/settings.html:1860
+#: app/templates/auth/settings.html:1880
 msgid "Current Version"
 msgstr "Nykyinen versio"
 
-#: app/templates/auth/settings.html:1883
+#: app/templates/auth/settings.html:1903
 msgid "Check for Updates"
 msgstr "Tarkista päivitykset"
 
-#: app/templates/auth/settings.html:1884
+#: app/templates/auth/settings.html:1904
 msgid "Click to check for newer versions"
 msgstr "Napsauta tarkistaaksesi uudemmat versiot"
 
-#: app/templates/auth/settings.html:1891
+#: app/templates/auth/settings.html:1911
 msgid "Check Now"
 msgstr "Tarkista nyt"
 
-#: app/templates/auth/settings.html:1902
+#: app/templates/auth/settings.html:1922
 msgid "Update Available"
 msgstr "Päivitys saatavilla"
 
-#: app/templates/auth/settings.html:1904
+#: app/templates/auth/settings.html:1924
 msgid "Version"
 msgstr "Versio"
 
-#: app/templates/auth/settings.html:1904
+#: app/templates/auth/settings.html:1924
 msgid "is available"
 msgstr "on saatavilla"
 
-#: app/templates/auth/settings.html:1908
+#: app/templates/auth/settings.html:1928
 msgid "View Release Notes"
 msgstr "Näytä julkaisutiedot"
 
-#: app/templates/auth/settings.html:1915
+#: app/templates/auth/settings.html:1935
 msgid "To update (Docker):"
 msgstr "Päivittäminen (Docker):"
 
-#: app/templates/auth/settings.html:1918
+#: app/templates/auth/settings.html:1938
 msgid "Or use Watchtower for automatic updates."
 msgstr "Tai käytä Watchtoweria automaattisiin päivityksiin."
 
-#: app/templates/auth/settings.html:1930
+#: app/templates/auth/settings.html:1950
 msgid "You are running the latest version"
 msgstr "Käytössäsi on uusin versio"
 
-#: app/templates/auth/settings.html:1937
+#: app/templates/auth/settings.html:1957
 msgid "Resources"
 msgstr "Resurssit"
 
-#: app/templates/auth/settings.html:1944
+#: app/templates/auth/settings.html:1964
 msgid "Source Code"
 msgstr "Lähdekoodi"
 
-#: app/templates/auth/settings.html:1951
+#: app/templates/auth/settings.html:1971
 msgid "Report an Issue"
 msgstr "Ilmoita ongelmasta"
 
-#: app/templates/auth/settings.html:1958
+#: app/templates/auth/settings.html:1978
 msgid "All Releases"
 msgstr "Kaikki julkaisut"
 
-#: app/templates/auth/settings.html:1965
+#: app/templates/auth/settings.html:1985
 msgid "Documentation"
 msgstr "Dokumentaatio"
 
-#: app/templates/auth/settings.html:2216
+#: app/templates/auth/settings.html:2236
 msgid "Sending..."
 msgstr "Lähetetään…"
 
-#: app/templates/auth/settings.html:2230
+#: app/templates/auth/settings.html:2250
 #, python-format
 msgid "Test email sent to %(email)s"
 msgstr "Testiviesti lähetetty osoitteeseen %(email)s"
 
-#: app/templates/auth/settings.html:2233 app/templates/auth/settings.html:2238
+#: app/templates/auth/settings.html:2253 app/templates/auth/settings.html:2258
 msgid "Failed to send email"
 msgstr "Sähköpostin lähetys epäonnistui"
 
-#: app/templates/auth/settings.html:2413
+#: app/templates/auth/settings.html:2433
 msgid "Checking..."
 msgstr "Tarkistetaan..."
 
-#: app/templates/auth/settings.html:2432
+#: app/templates/auth/settings.html:2452
 msgid "A newer version is available"
 msgstr "Uudempi versio on saatavilla"
 
-#: app/templates/auth/settings.html:2437
+#: app/templates/auth/settings.html:2457
 msgid "Last checked just now"
 msgstr "Viimeksi tarkistettu juuri nyt"
 
-#: app/templates/auth/settings.html:2441
+#: app/templates/auth/settings.html:2461
 msgid "Could not check for updates"
 msgstr "Päivitysten tarkistus epäonnistui"
 
-#: app/templates/auth/settings.html:2446
+#: app/templates/auth/settings.html:2466
 msgid "Error checking for updates"
 msgstr "Virhe päivitysten tarkistuksessa"
 
@@ -3331,7 +3427,7 @@ msgstr "Aloitusaika"
 msgid "End Time"
 msgstr "Lopetusaika"
 
-#: app/templates/charging/form.html:69 app/templates/fuel/index.html:149
+#: app/templates/charging/form.html:69 app/templates/fuel/index.html:201
 msgid "Location"
 msgstr "Sijainti"
 
@@ -3364,8 +3460,8 @@ msgid "End SOC"
 msgstr "Loppu-SOC"
 
 #: app/templates/charging/form.html:130 app/templates/expenses/form.html:69
-#: app/templates/expenses/index.html:33 app/templates/fuel/index.html:47
-#: app/templates/fuel/index.html:148 app/templates/tires/form.html:65
+#: app/templates/expenses/index.html:33 app/templates/fuel/index.html:95
+#: app/templates/fuel/index.html:200 app/templates/tires/form.html:65
 #: app/templates/tires/index.html:62
 msgid "Cost"
 msgstr "Hinta"
@@ -3392,17 +3488,18 @@ msgid "Total Energy"
 msgstr "Kokonaisenergia"
 
 #: app/templates/charging/index.html:40 app/templates/documents/index.html:25
-#: app/templates/maintenance/history.html:8
+#: app/templates/fuel/index.html:44 app/templates/maintenance/history.html:8
 #: app/templates/reminders/index.html:29 app/templates/trips/index.html:55
 msgid "All Vehicles"
 msgstr "Kaikki ajoneuvot"
 
-#: app/templates/charging/index.html:47 app/templates/reminders/index.html:50
-#: app/templates/trips/index.html:80
+#: app/templates/charging/index.html:47 app/templates/fuel/index.html:59
+#: app/templates/reminders/index.html:50 app/templates/trips/index.html:80
 msgid "Filter"
 msgstr "Suodata"
 
-#: app/templates/charging/index.html:51 app/templates/trips/index.html:84
+#: app/templates/charging/index.html:51 app/templates/fuel/index.html:61
+#: app/templates/trips/index.html:84
 msgid "Clear"
 msgstr "Tyhjennä"
 
@@ -3640,7 +3737,7 @@ msgstr "Muokkaa polttoainekirjausta"
 
 #: app/templates/fuel/form.html:2 app/templates/fuel/form.html:11
 #: app/templates/fuel/form.html:227 app/templates/fuel/index.html:16
-#: app/templates/fuel/index.html:116 app/templates/vehicles/view.html:242
+#: app/templates/fuel/index.html:168 app/templates/vehicles/view.html:242
 msgid "Add Fuel Log"
 msgstr "Lisää polttoainekirjaus"
 
@@ -3720,7 +3817,7 @@ msgstr "Lisää tallennettuja asemia"
 msgid "for quick selection and price tracking"
 msgstr "nopeaa valintaa ja hintaseurantaa varten"
 
-#: app/templates/fuel/form.html:138 app/templates/fuel/index.html:44
+#: app/templates/fuel/form.html:138 app/templates/fuel/index.html:92
 #: app/templates/vehicles/form.html:59
 msgid "Fuel Type"
 msgstr "Polttoainetyyppi"
@@ -3774,52 +3871,78 @@ msgstr "Seuraa tankkauksiasi ja kulutustasi"
 msgid "Sales Tax Paid"
 msgstr "Maksettu vero"
 
-#: app/templates/fuel/index.html:46
+#: app/templates/fuel/index.html:52 app/templates/search/index.html:19
+#: app/templates/stations/prices.html:26
+msgid "From"
+msgstr "Alkaen"
+
+#: app/templates/fuel/index.html:56 app/templates/search/index.html:24
+#: app/templates/stations/prices.html:30
+msgid "To"
+msgstr "Päättyen"
+
+#: app/templates/fuel/index.html:67 app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "Tankkaukset"
+
+#: app/templates/fuel/index.html:71 app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "Kokonaismäärä"
+
+#: app/templates/fuel/index.html:75 app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "Kulutettu yhteensä"
+
+#: app/templates/fuel/index.html:94
 msgid "Price/Unit"
 msgstr "Hinta/yksikkö"
 
-#: app/templates/fuel/index.html:48
+#: app/templates/fuel/index.html:96
 msgid "Consumption"
 msgstr "Kulutus"
 
-#: app/templates/fuel/index.html:66
+#: app/templates/fuel/index.html:114
 msgid "Full"
 msgstr "Täysi"
 
-#: app/templates/fuel/index.html:69
+#: app/templates/fuel/index.html:117
 msgid "Missed"
 msgstr "Väliin jäänyt"
 
-#: app/templates/fuel/index.html:76
+#: app/templates/fuel/index.html:124
 #, python-format
 msgid "incl. tax %(amount)s"
 msgstr "sis. veron %(amount)s"
 
-#: app/templates/fuel/index.html:89 app/templates/vehicles/view.html:990
+#: app/templates/fuel/index.html:137 app/templates/vehicles/view.html:990
 msgid "Delete this fuel log?"
 msgstr "Poistetaanko tämä polttoainekirjaus?"
 
-#: app/templates/fuel/index.html:107
+#: app/templates/fuel/index.html:152
+msgid "No fill-ups match these filters."
+msgstr "Mikään tankkaus ei vastaa näitä suodattimia."
+
+#: app/templates/fuel/index.html:159
 msgid "No fuel logs"
 msgstr "Ei polttoainekirjauksia"
 
-#: app/templates/fuel/index.html:108
+#: app/templates/fuel/index.html:160
 msgid "Start tracking your fuel fill-ups."
 msgstr "Aloita tankkausten kirjaaminen."
 
-#: app/templates/fuel/index.html:126
+#: app/templates/fuel/index.html:178
 msgid "Charging History"
 msgstr "Lataushistoria"
 
-#: app/templates/fuel/index.html:127
+#: app/templates/fuel/index.html:179
 msgid "Sessions logged for your electric and plug-in hybrid vehicles"
 msgstr "Sähkö- ja ladattavien hybridiajoneuvojesi kirjatut latausistunnot"
 
-#: app/templates/fuel/index.html:135
+#: app/templates/fuel/index.html:187
 msgid "Add Charging Session"
 msgstr "Lisää latausistunto"
 
-#: app/templates/fuel/index.html:147
+#: app/templates/fuel/index.html:199
 msgid "kWh"
 msgstr "kWh"
 
@@ -4457,14 +4580,6 @@ msgstr "Hakusana"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "esim. jarrupalat, lasku, korjaamon nimi"
 
-#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
-msgid "From"
-msgstr "Alkaen"
-
-#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
-msgid "To"
-msgstr "Päättyen"
-
 #: app/templates/search/index.html:38
 #, python-format
 msgid "%(count)s results"
@@ -4613,18 +4728,6 @@ msgstr "Käytä"
 #: app/templates/stations/prices.html:35
 msgid "All time"
 msgstr "Koko ajalta"
-
-#: app/templates/stations/prices.html:42
-msgid "Fill-ups"
-msgstr "Tankkaukset"
-
-#: app/templates/stations/prices.html:46
-msgid "Total volume"
-msgstr "Kokonaismäärä"
-
-#: app/templates/stations/prices.html:50
-msgid "Total spent"
-msgstr "Kulutettu yhteensä"
 
 #: app/templates/stations/prices.html:54
 msgid "Average price paid"
@@ -5907,77 +6010,3 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Polttoaineen hintoja ei ole vielä kirjattu."
-
-#: app/routes/oidc.py
-msgid "Single sign-on failed. Please try again."
-msgstr "Kertakirjautuminen epäonnistui. Yritä uudelleen."
-
-#: app/routes/oidc.py
-msgid "The sign-in provider could not be reached. Please try again."
-msgstr "Kirjautumispalveluun ei saatu yhteyttä. Yritä uudelleen."
-
-
-#: app/routes/oidc.py
-msgid "An account with this email exists, but the identity provider has not verified the address."
-msgstr "Tällä sähköpostiosoitteella on jo tili, mutta tunnistuspalvelu ei ole vahvistanut osoitetta."
-
-#: app/routes/oidc.py
-msgid "This account is already linked to a different single sign-on identity."
-msgstr "Tämä tili on jo yhdistetty toiseen kertakirjautumistunnukseen."
-
-#: app/routes/oidc.py
-msgid "No account is linked to this identity. Ask an administrator to create one."
-msgstr "Tähän tunnukseen ei ole yhdistetty tiliä. Pyydä ylläpitäjää luomaan tili."
-
-#: app/routes/oidc.py
-msgid "The identity provider did not return an email address."
-msgstr "Tunnistuspalvelu ei palauttanut sähköpostiosoitetta."
-
-#: app/templates/auth/login.html
-#, python-format
-msgid "Sign in with %(provider)s"
-msgstr "Kirjaudu sisään palvelun %(provider)s kautta"
-
-#: app/templates/auth/login.html
-msgid "or"
-msgstr "tai"
-
-#: app/routes/oidc.py
-msgid "More than one account uses this email. Ask an administrator to resolve it."
-msgstr "Tätä sähköpostiosoitetta käyttää useampi tili. Pyydä ylläpitäjää selvittämään asia."
-
-#: app/routes/oidc.py
-msgid "The identity provider has not verified your email address."
-msgstr "Tunnistuspalvelu ei ole vahvistanut sähköpostiosoitettasi."
-
-#: app/routes/oidc.py
-msgid "This single sign-on identity is already linked to another account."
-msgstr "Tämä kertakirjautumistunnus on jo yhdistetty toiseen tiliin."
-
-#: app/routes/oidc.py
-#, python-format
-msgid "Your account is now linked to %(provider)s."
-msgstr "Tilisi on nyt yhdistetty palveluun %(provider)s."
-
-#: app/routes/oidc.py
-msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
-msgstr "Tällä sähköpostiosoitteella on jo tili. Kirjaudu salasanalla ja yhdistä kertakirjautuminen asetuksissa."
-
-#: app/templates/auth/settings.html
-msgid "Single sign-on"
-msgstr "Kertakirjautuminen"
-
-#: app/templates/auth/settings.html
-#, python-format
-msgid "Your account is linked to %(provider)s."
-msgstr "Tilisi on yhdistetty palveluun %(provider)s."
-
-#: app/templates/auth/settings.html
-#, python-format
-msgid "Link %(provider)s to sign in without a password."
-msgstr "Yhdistä %(provider)s, niin voit kirjautua ilman salasanaa."
-
-#: app/templates/auth/settings.html
-#, python-format
-msgid "Link %(provider)s"
-msgstr "Yhdistä %(provider)s"

@@ -1119,7 +1119,7 @@ class FuelLog(db.Model):
 
     fuel_type = db.Column(db.String(20), nullable=True)  # overrides vehicle primary; set when vehicle has secondary fuel type
     # Fuel grade for this fill-up: 'e10' or 'e5' for petrol (#268),
-    # 'standard' or 'premium' for diesel (#445). Consumption ignores it.
+    # 'standard', 'premium' or 'hvo100' for diesel (#445, #443). Consumption ignores it.
     fuel_grade = db.Column(db.String(10), nullable=True)
     # Distance run on this fuel since the previous fill-up of the same fuel,
     # in the vehicle's odometer unit. Only bi-fuel vehicles need it (#221).
@@ -1517,6 +1517,7 @@ VEHICLE_SPEC_TYPES = [
 EXPENSE_CATEGORIES = [
     ('maintenance', _l('Maintenance')),
     ('repairs', _l('Repairs')),
+    ('parts', _l('Spare Parts')),  # #441
     ('tires', _l('Tires')),  # #446
     ('inspection', _l('Inspection')),
     ('insurance', _l('Insurance')),
@@ -1625,9 +1626,12 @@ PETROL_GRADES = [
 ]
 
 #: Diesel grades (#445). Codes stay short: fuel_logs.fuel_grade is 10 wide.
+#: HVO100 is renewable diesel (hydrotreated vegetable oil) sold for diesel
+#: engines approved to run on it (#443).
 DIESEL_GRADES = [
     ('standard', _l('Standard diesel')),
     ('premium', _l('Premium diesel')),
+    ('hvo100', _l('HVO100 (renewable diesel)')),
 ]
 
 #: The grades each fuel can record; a fill-up of any other fuel has none.
@@ -1639,13 +1643,14 @@ FUEL_GRADES = PETROL_GRADES + DIESEL_GRADES
 #: Compact grade names for lists, where the fuel is already shown beside it.
 FUEL_GRADE_SHORT_LABELS = {
     'e10': 'E10', 'e5': 'E5',
-    'standard': _l('Standard'), 'premium': _l('Premium'),
+    'standard': _l('Standard'), 'premium': _l('Premium'), 'hvo100': 'HVO100',
 }
 
 #: Grade -> the station price series it is filed under, when not the base fuel.
 PREMIUM_PRICE_SERIES = {
     ('petrol', 'e5'): 'petrol_premium',
     ('diesel', 'premium'): 'diesel_premium',
+    ('diesel', 'hvo100'): 'diesel_hvo100',
 }
 
 #: Station price series that are a grade of a fuel rather than a fuel. The UK
@@ -1653,6 +1658,7 @@ PREMIUM_PRICE_SERIES = {
 PRICE_SERIES_LABELS = {
     'petrol_premium': _l('E5 (super unleaded)'),
     'diesel_premium': _l('Premium diesel'),
+    'diesel_hvo100': _l('HVO100 (renewable diesel)'),
 }
 
 
