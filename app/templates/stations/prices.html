@@ -44,7 +44,9 @@
         </div>
         <div>
             <dt class="text-sm text-gray-500 dark:text-gray-400">{{ _('Total volume') }}</dt>
-            <dd class="text-lg font-semibold text-gray-900 dark:text-white">{{ stats.volume|groupnum(1) }} {{ current_user.volume_unit }}</dd>
+            {% for group in stats.groups %}
+            <dd class="text-lg font-semibold text-gray-900 dark:text-white">{{ group.volume|groupnum(1) }} {{ current_user.volume_unit }}{% if stats.groups|length > 1 %} <span class="block text-xs font-normal text-gray-500 dark:text-gray-400">{{ group.fuel_type|fuel_type_label }}</span>{% endif %}</dd>
+            {% endfor %}
         </div>
         <div>
             <dt class="text-sm text-gray-500 dark:text-gray-400">{{ _('Total spent') }}</dt>
@@ -52,7 +54,9 @@
         </div>
         <div>
             <dt class="text-sm text-gray-500 dark:text-gray-400">{{ _('Average price paid') }}</dt>
-            <dd class="text-lg font-semibold text-gray-900 dark:text-white">{% if stats.average_price is not none %}{{ "%.3f"|format(stats.average_price) }} {{ current_user.currency }}/{{ current_user.volume_unit }}{% else %}-{% endif %}</dd>
+            {% for group in stats.groups %}
+            <dd class="text-lg font-semibold text-gray-900 dark:text-white">{% if group.average_price is not none %}{{ "%.3f"|format(group.average_price) }} {{ current_user.currency }}/{{ current_user.volume_unit }}{% else %}-{% endif %}{% if stats.groups|length > 1 %} <span class="block text-xs font-normal text-gray-500 dark:text-gray-400">{{ group.fuel_type|fuel_type_label }}</span>{% endif %}</dd>
+            {% endfor %}
         </div>
     </dl>
     <p class="px-6 pb-4 -mt-2 text-xs text-gray-500 dark:text-gray-400">
@@ -94,12 +98,13 @@
     <ul class="divide-y divide-gray-200 dark:divide-gray-700">
         {% for price in prices %}
         <li class="px-6 py-4 flex items-center justify-between gap-4">
-            <div>
+            <div class="min-w-0">
                 <p class="text-sm font-medium text-gray-900 dark:text-white">{{ price.date|format_date }}</p>
                 <p class="text-sm text-gray-500 dark:text-gray-400">{{ price.fuel_type|fuel_type_label }}</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400 break-words">{{ station.name }}{% set log = visible_logs.get(price.fuel_log_id) %}{% if log and log.volume is not none %} &middot; {{ log.volume|groupnum(1) }} {{ current_user.volume_unit }}{% endif %}</p>
             </div>
-            <div class="flex items-center gap-4">
-                <p class="text-lg font-semibold text-gray-900 dark:text-white">{{ "%.3f"|format(price.price_per_unit) }} {{ current_user.currency }}/{{ current_user.volume_unit }}</p>
+            <div class="flex items-center gap-4 shrink-0">
+                <p class="text-base sm:text-lg font-semibold text-gray-900 dark:text-white">{{ "%.3f"|format(price.price_per_unit) }} {{ current_user.currency }}/{{ current_user.volume_unit }}</p>
                 {% if price.user_id == current_user.id %}
                 <form method="post" action="{{ url_for('stations.delete_price', price_id=price.id) }}"
                       onsubmit="return confirm('{{ _('Delete this price entry? This cannot be undone.') }}');">

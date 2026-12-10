@@ -1,7 +1,6 @@
 flask>=3.1.3
 flask-sqlalchemy>=3.1.1
-# SQLAlchemy 2.1 resolves postgresql:// to psycopg 3, which the image does not
-# ship; stay on 2.0 until the driver is switched deliberately.
+# config.py pins plain PostgreSQL URLs to the bundled psycopg2 driver.
 sqlalchemy>=2.1.10,<2.2
 flask-migrate>=4.1.0
 flask-login>=0.6.3

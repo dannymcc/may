@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Fuel Logs') }}{% endblock %}
 
+{% set list_url = url_for('fuel.index', vehicle=vehicle_filter, **{'from': period_from.isoformat() if period_from else none, 'to': period_to.isoformat() if period_to else none}) %}
 {% block content %}
 <div class="sm:flex sm:items-center sm:justify-between mb-6">
     <div>
@@ -99,7 +100,7 @@
             </thead>
             <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                 {% for log in logs %}
-                <tr class="hover:bg-gray-50 dark:bg-gray-700">
+                <tr id="fuel-log-{{ log.id }}" class="hover:bg-gray-50 dark:bg-gray-700">
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{{ log.date|format_date }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
                         <a href="{{ url_for('vehicles.view', vehicle_id=log.vehicle_id) }}" class="text-primary-600 hover:text-primary-500">
@@ -130,13 +131,13 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         {% if can_write('fuel') %}
-                        <a href="{{ url_for('fuel.edit', log_id=log.id) }}" class="text-primary-600 hover:text-primary-900 mr-3">{{ _('Edit') }}</a>
+                        <a href="{{ url_for('fuel.edit', log_id=log.id, next=list_url ~ '#fuel-log-' ~ log.id) }}" class="text-primary-600 hover:text-primary-900 mr-3">{{ _('Edit') }}</a>
                         {% endif %}
                         {% if can_write('fuel') %}
                         <form method="POST" action="{{ url_for('fuel.delete', log_id=log.id) }}" class="inline"
                               onsubmit="return confirm('{{ _('Delete this fuel log?') }}');">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <input type="hidden" name="next" value="{{ url_for('fuel.index') }}">
+                            <input type="hidden" name="next" value="{{ list_url }}#fuel-log-{{ log.id }}">
                             <button type="submit" class="text-red-600 hover:text-red-900">{{ _('Delete') }}</button>
                         </form>
                         {% endif %}
@@ -204,7 +205,7 @@
             </thead>
             <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                 {% for session in charging_sessions %}
-                <tr class="hover:bg-gray-50 dark:bg-gray-700">
+                <tr id="charging-session-{{ session.id }}" class="hover:bg-gray-50 dark:bg-gray-700">
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{{ session.date|format_date }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
                         <a href="{{ url_for('vehicles.view', vehicle_id=session.vehicle_id) }}" class="text-primary-600 hover:text-primary-500">
@@ -223,7 +224,7 @@
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{{ session.location or '-' }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         {% if can_write('charging') %}
-                        <a href="{{ url_for('charging.edit', session_id=session.id) }}" class="text-primary-600 hover:text-primary-900">{{ _('Edit') }}</a>
+                        <a href="{{ url_for('charging.edit', session_id=session.id, next=list_url ~ '#charging-session-' ~ session.id) }}" class="text-primary-600 hover:text-primary-900">{{ _('Edit') }}</a>
                         {% endif %}
                     </td>
                 </tr>
@@ -233,4 +234,8 @@
     </div>
 </div>
 {% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/fuel-list-context.js') }}" data-fuel-list-url="{{ list_url }}" defer></script>
 {% endblock %}

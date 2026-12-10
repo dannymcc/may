@@ -145,6 +145,13 @@ def price_history(station_id):
     ).limit(50).all()
 
     prices = price_records
+    # Station prices are public within the instance; linked fill-up volumes
+    # are personal vehicle data. Never traverse another user's log in Jinja.
+    visible_ids = [v.id for v in current_user.get_all_vehicles()]
+    linked_ids = [p.fuel_log_id for p in price_records if p.fuel_log_id]
+    visible_logs = {log.id: log for log in FuelLog.query.filter(
+        FuelLog.id.in_(linked_ids), FuelLog.vehicle_id.in_(visible_ids)
+    ).all()}
     prices_json = [
         {
             'date': p.date.isoformat() if p.date else None,
@@ -163,6 +170,7 @@ def price_history(station_id):
         'stations/prices.html',
         station=station,
         prices=prices,
+        visible_logs=visible_logs,
         prices_json=prices_json,
         uk_fuel_enabled=UKFuelPriceService.is_enabled(),
         stats=_station_fill_up_stats(station, period_from, period_to),
@@ -200,7 +208,17 @@ def _station_fill_up_stats(station, period_from=None, period_to=None):
 
     volume = sum(log.volume or 0 for log in logs)
     spent = sum(log.total_cost or 0 for log in logs)
+    by_fuel = {}
+    for log in logs:
+        # Keep grades in their station price series too (e.g. HVO100).
+        group = by_fuel.setdefault(log.price_fuel_type, {'volume': 0, 'spent': 0})
+        group['volume'] += log.volume or 0
+        group['spent'] += log.total_cost or 0
+    groups = [dict(fuel_type=fuel_type, **group,
+                   average_price=group['spent'] / group['volume'] if group['volume'] else None)
+              for fuel_type, group in sorted(by_fuel.items())]
     return {
+        'groups': groups,
         'count': len(logs),
         'volume': volume,
         'spent': spent,

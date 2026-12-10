@@ -7,11 +7,12 @@
 {% set form_vehicle = preselected[0] if preselected else (vehicles[0] if vehicles else None) %}
 <div class="max-w-2xl mx-auto">
     <div class="mb-6">
-        <a href="{{ url_for('fuel.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300">&larr; {{ _('Back to fuel logs') }}</a>
+        <a href="{{ next_url or url_for('fuel.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300">&larr; {{ _('Back to fuel logs') }}</a>
         <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{% if log %}{{ _('Edit Fuel Log') }}{% else %}{{ _('Add Fuel Log') }}{% endif %}</h1>
     </div>
 
     <form method="POST" enctype="multipart/form-data" class="space-y-6">
+        {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -213,12 +214,12 @@
         </div>
 
         <!-- Hidden field for return redirect -->
-        {% if request.args.get('return_to') == 'vehicle' or (request.referrer and '/vehicles/' in request.referrer) %}
+        {% if not next_url and (request.args.get('return_to') == 'vehicle' or (request.referrer and '/vehicles/' in request.referrer)) %}
         <input type="hidden" name="return_to" value="vehicle">
         {% endif %}
 
         <div class="flex justify-end space-x-3">
-            <a href="{{ url_for('fuel.index') }}"
+            <a href="{{ next_url or url_for('fuel.index') }}"
                class="px-4 py-2 border border-gray-300 dark:border-gray-500 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                 {{ _('Cancel') }}
             </a>

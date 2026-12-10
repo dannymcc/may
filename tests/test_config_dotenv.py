@@ -67,7 +67,7 @@ class TestDotenvLoading:
             tmp_path,
             dotenv='DATABASE_URL=postgres://user:pw@host:5432/may\n',
         )
-        assert settings['SQLALCHEMY_DATABASE_URI'] == 'postgresql://user:pw@host:5432/may'
+        assert settings['SQLALCHEMY_DATABASE_URI'] == 'postgresql+psycopg2://user:pw@host:5432/may'
 
     def test_defaults_used_when_no_dotenv(self, tmp_path):
         settings = run_config(tmp_path, dotenv=None)
@@ -86,3 +86,22 @@ class TestEnvironmentPrecedence:
     def test_environment_overrides_dotenv(self, tmp_path, key, value, setting):
         settings = run_config(tmp_path, env={key: value})
         assert settings[setting] == value
+
+
+@pytest.mark.parametrize('url, driver', [
+    ('postgres://user:pw@host:5432/may', 'psycopg2'),
+    ('postgresql://user:pw@host:5432/may', 'psycopg2'),
+    ('postgresql+psycopg2://user:pw@host:5432/may', 'psycopg2'),
+])
+def test_postgres_engine_loads_bundled_driver(tmp_path, url, driver):
+    from sqlalchemy import create_engine
+    settings = run_config(tmp_path, env={'DATABASE_URL': url})
+    # Engine construction imports the DBAPI without needing a live database.
+    engine = create_engine(settings['SQLALCHEMY_DATABASE_URI'])
+    assert engine.dialect.driver == driver
+    engine.dispose()
+
+
+def test_explicit_postgres_driver_is_preserved(tmp_path):
+    url = 'postgresql+psycopg://user:pw@host:5432/may'
+    assert run_config(tmp_path, env={'DATABASE_URL': url})['SQLALCHEMY_DATABASE_URI'] == url
