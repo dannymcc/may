@@ -7,7 +7,7 @@
 {% set form_vehicle = preselected[0] if preselected else (vehicles[0] if vehicles else None) %}
 <div class="max-w-2xl mx-auto">
     <div class="mb-6">
-        <a href="{{ next_url or url_for('charging.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">&larr; {{ _('Back to charging sessions') }}</a>
+        <a href="{{ next_url or url_for('charging.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">&larr; {{ _('Back to fuel logs') if next_url else _('Back to charging sessions') }}</a>
         <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{% if session %}{{ _('Edit Charging Session') }}{% else %}{{ _('Log Charging Session') }}{% endif %}</h1>
     </div>
 

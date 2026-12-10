@@ -3,12 +3,17 @@
 document.addEventListener('DOMContentLoaded', () => {
     const key = 'may:fuel-list-return';
     const list = document.querySelector('script[data-fuel-list-url]').dataset.fuelListUrl;
+    const tables = document.querySelectorAll('[data-fuel-list-scroll]');
     try {
         const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
         sessionStorage.removeItem(key);
         const returning = /^#(?:fuel-log|charging-session)-\d+$/.test(location.hash);
         if (returning && saved && saved.url === list && Date.now() - saved.at < 30 * 60 * 1000) {
             window.addEventListener('load', () => {
+                tables.forEach(table => {
+                    const left = saved.tables && saved.tables[table.dataset.fuelListScroll];
+                    if (Number.isFinite(left)) table.scrollLeft = left;
+                });
                 window.scrollTo(saved.x, saved.y);
             }, {once: true});
         }
@@ -17,7 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function remember() {
         try {
             sessionStorage.setItem(key, JSON.stringify({
-                url: list, x: window.scrollX, y: window.scrollY, at: Date.now()
+                url: list, x: window.scrollX, y: window.scrollY, at: Date.now(),
+                tables: Object.fromEntries(Array.from(tables, table =>
+                    [table.dataset.fuelListScroll, table.scrollLeft]))
             }));
         } catch (_) { /* Storage is optional. */ }
     }

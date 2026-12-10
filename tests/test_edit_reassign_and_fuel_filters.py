@@ -237,6 +237,9 @@ class TestFuelListReturnContext:
         from urllib.parse import urlencode
         form = auth_client.get(f'/charging/{session.id}/edit?' + urlencode({'next': target}))
         assert 'name="next"' in form.get_data(as_text=True)
+        assert 'Back to fuel logs' in form.get_data(as_text=True)
+        assert 'Back to charging sessions' in auth_client.get(
+            f'/charging/{session.id}/edit').get_data(as_text=True)
         response = auth_client.post(f'/charging/{session.id}/edit', data={
             'next': target, 'date': '2026-12-01', 'kwh_added': '25'})
         assert response.location == target
