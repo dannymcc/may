@@ -5729,3 +5729,77 @@ msgstr "数据不足，无法显示消耗趋势。请添加更多满箱加油记
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "尚未记录任何燃油价格。"
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "单点登录失败，请重试。"
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "无法连接登录提供方，请重试。"
+
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "已存在使用此邮箱的账户，但身份提供方尚未验证该地址。"
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "此账户已关联到另一个单点登录身份。"
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "没有账户关联到此身份。请联系管理员创建账户。"
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "身份提供方未返回邮箱地址。"
+
+#: app/templates/auth/login.html
+#, python-format
+msgid "Sign in with %(provider)s"
+msgstr "使用 %(provider)s 登录"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "或"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "有多个账户使用此邮箱。请联系管理员处理。"
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "身份提供方尚未验证您的邮箱地址。"
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "此单点登录身份已关联到另一个账户。"
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "您的账户现已关联到 %(provider)s。"
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "已存在使用此邮箱的账户。请使用密码登录，然后在设置中关联单点登录。"
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "单点登录"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "您的账户已关联到 %(provider)s。"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "关联 %(provider)s 后即可免密码登录。"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "关联 %(provider)s"

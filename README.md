@@ -38,6 +38,7 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 - **⛽ Favorite Stations**: Save and quickly select your preferred fuel stations
 - **👥 Multi-User**: Share vehicles between family members or team members
 - **🔐 User Roles**: Give each account full access, fuel-and-charging only, or read-only
+- **🔑 Single Sign-On**: Sign in through any OpenID Connect provider (Pocket ID, Authelia, Authentik, Keycloak), with optional admin rights from a provider group
 - **📊 Analytics Dashboard**: View spending trends and consumption statistics with interactive charts
 - **📎 Attachment Support**: Upload receipts and documents to fuel logs and expenses
 - **📄 PDF Reports**: Generate comprehensive vehicle reports for record-keeping, optionally with receipt images attached
@@ -179,6 +180,20 @@ in `.env` has no effect — edit `docker-compose.yml` instead.
 | `TAILWIND_CDN_URL` | Tailwind CDN fallback URL | `https://cdn.tailwindcss.com` |
 | `HTMX_CDN_URL` | HTMX CDN URL | `https://unpkg.com/htmx.org@1.9.10` |
 | `ALLOW_SELFHOSTED_WEBHOOK` | Allow application to send webhooks in the same network | `0` (`Disabled`) |
+| `OIDC_ISSUER` | OpenID Connect issuer URL; with client id and secret set, enables "Sign in with SSO" | unset |
+| `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | Client credentials registered at the provider | unset |
+| `OIDC_SCOPES` | Scopes requested | `openid email profile` |
+| `OIDC_PROVIDER_NAME` | Button label: "Sign in with …" | `SSO` |
+| `OIDC_REDIRECT_URI` | Exact callback URL, needed behind a TLS-terminating proxy | `<host>/auth/oidc/callback` |
+| `OIDC_AUTO_CREATE` | Create an account on first SSO sign-in | `true` |
+| `OIDC_LINK_BY_EMAIL` | Link an existing account on its first SSO sign-in by verified email. Only safe when you trust every account holder (see below) | `false` |
+| `OIDC_ADMIN_GROUP` | Group that makes a user admin (synced every sign-in); add `groups` to `OIDC_SCOPES` | unset |
+| `OIDC_GROUPS_CLAIM` | Claim holding the user's groups | `groups` |
+| `OIDC_DISABLE_PASSWORD_LOGIN` | Hide and refuse username/password sign-in and self-registration; SSO sign-in still creates accounts while `OIDC_AUTO_CREATE` is on. Have existing users link SSO in Settings first: once it's on, unlinked accounts can't sign in unless `OIDC_LINK_BY_EMAIL` is on | `false` |
+
+The other `OIDC_*` settings only take effect when `OIDC_ISSUER`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` are all set; without them SSO is off and `OIDC_DISABLE_PASSWORD_LOGIN` does nothing.
+
+SSO accounts are matched on the provider's `sub`. To link an existing account, sign in with your password and use **Settings → Account & Security → Link**. An SSO sign-in whose email matches an unlinked account is refused, because with self-registration open someone could register that address first and keep its password. `OIDC_LINK_BY_EMAIL=true` links on first sign-in instead, and only when the provider marks the email as verified. May does not verify the email on an account: anyone who can register, or any existing user (who can change their own email in Settings), can put someone else's address on an account they control and keep its password after the link. Turn it on only for an instance where you trust every account holder, such as a household, and keep self-registration off.
 
 By default, Tailwind loads from `app/static/vendor/tailwindcss.js` and falls back to the CDN URL if the local asset is missing.
 

@@ -5935,3 +5935,77 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Ainda não há preços de combustível registrados."
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "O início de sessão único falhou. Tente novamente."
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "Não foi possível contactar o fornecedor de início de sessão. Tente novamente."
+
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "Existe uma conta com este email, mas o fornecedor de identidade não verificou o endereço."
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "Esta conta já está associada a outra identidade de início de sessão único."
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "Nenhuma conta está associada a esta identidade. Peça a um administrador para criar uma."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "O fornecedor de identidade não devolveu um endereço de email."
+
+#: app/templates/auth/login.html
+#, python-format
+msgid "Sign in with %(provider)s"
+msgstr "Iniciar sessão com %(provider)s"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "ou"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Mais de uma conta usa este email. Peça a um administrador para resolver."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "O fornecedor de identidade não verificou o seu endereço de email."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Esta identidade de início de sessão único já está associada a outra conta."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "A sua conta está agora associada a %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Já existe uma conta com este email. Inicie sessão com a sua palavra-passe e associe o início de sessão único nas Definições."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Início de sessão único"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "A sua conta está associada a %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Associe %(provider)s para iniciar sessão sem palavra-passe."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Associar %(provider)s"

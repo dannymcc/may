@@ -5924,3 +5924,77 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Henüz kaydedilmiş yakıt fiyatı yok."
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "Çoklu oturum açma başarısız oldu. Lütfen tekrar deneyin."
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "Oturum açma sağlayıcısına ulaşılamadı. Lütfen tekrar deneyin."
+
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "Bu e-posta ile bir hesap var, ancak kimlik sağlayıcı adresi doğrulamadı."
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "Bu hesap zaten farklı bir çoklu oturum açma kimliğine bağlı."
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "Bu kimliğe bağlı bir hesap yok. Bir yöneticiden hesap oluşturmasını isteyin."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "Kimlik sağlayıcı bir e-posta adresi döndürmedi."
+
+#: app/templates/auth/login.html
+#, python-format
+msgid "Sign in with %(provider)s"
+msgstr "%(provider)s ile oturum aç"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "veya"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Bu e-postayı birden fazla hesap kullanıyor. Bir yöneticiden sorunu çözmesini isteyin."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Kimlik sağlayıcı e-posta adresinizi doğrulamadı."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Bu çoklu oturum açma kimliği zaten başka bir hesaba bağlı."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Hesabınız artık %(provider)s ile bağlı."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Bu e-posta ile zaten bir hesap var. Parolanızla oturum açın ve çoklu oturum açmayı Ayarlar'dan bağlayın."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Çoklu oturum açma"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Hesabınız %(provider)s ile bağlı."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Parolasız oturum açmak için %(provider)s bağlayın."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "%(provider)s bağla"

@@ -5925,3 +5925,77 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Цены на топливо пока не записаны."
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "Ошибка единого входа. Попробуйте ещё раз."
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "Не удалось связаться с провайдером входа. Попробуйте ещё раз."
+
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "Учётная запись с этим адресом существует, но провайдер удостоверений не подтвердил адрес."
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "Эта учётная запись уже связана с другой учётной записью единого входа."
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "С этой учётной записью не связан ни один аккаунт. Попросите администратора создать его."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "Провайдер удостоверений не вернул адрес электронной почты."
+
+#: app/templates/auth/login.html
+#, python-format
+msgid "Sign in with %(provider)s"
+msgstr "Войти через %(provider)s"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "или"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Этот адрес электронной почты используют несколько учётных записей. Обратитесь к администратору."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Провайдер удостоверений не подтвердил ваш адрес электронной почты."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Эта учётная запись единого входа уже связана с другим аккаунтом."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Ваш аккаунт теперь связан с %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Аккаунт с этим адресом уже существует. Войдите с паролем и свяжите единый вход в настройках."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Единый вход"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Ваш аккаунт связан с %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Свяжите %(provider)s, чтобы входить без пароля."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Связать %(provider)s"

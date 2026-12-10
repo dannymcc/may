@@ -5903,3 +5903,77 @@ msgstr ""
 #: app/templates/vehicles/view.html:1290
 msgid "No fuel prices recorded yet."
 msgstr "Ingen drivstoffpriser registrert ennå."
+
+#: app/routes/oidc.py
+msgid "Single sign-on failed. Please try again."
+msgstr "Enkel pålogging mislyktes. Prøv igjen."
+
+#: app/routes/oidc.py
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "Påloggingstjenesten kunne ikke nås. Prøv igjen."
+
+
+#: app/routes/oidc.py
+msgid "An account with this email exists, but the identity provider has not verified the address."
+msgstr "Det finnes en konto med denne e-postadressen, men identitetsleverandøren har ikke bekreftet adressen."
+
+#: app/routes/oidc.py
+msgid "This account is already linked to a different single sign-on identity."
+msgstr "Denne kontoen er allerede koblet til en annen identitet for enkel pålogging."
+
+#: app/routes/oidc.py
+msgid "No account is linked to this identity. Ask an administrator to create one."
+msgstr "Ingen konto er koblet til denne identiteten. Be en administrator om å opprette en."
+
+#: app/routes/oidc.py
+msgid "The identity provider did not return an email address."
+msgstr "Identitetsleverandøren returnerte ingen e-postadresse."
+
+#: app/templates/auth/login.html
+#, python-format
+msgid "Sign in with %(provider)s"
+msgstr "Logg inn med %(provider)s"
+
+#: app/templates/auth/login.html
+msgid "or"
+msgstr "eller"
+
+#: app/routes/oidc.py
+msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgstr "Mer enn én konto bruker denne e-postadressen. Be en administrator om å løse det."
+
+#: app/routes/oidc.py
+msgid "The identity provider has not verified your email address."
+msgstr "Identitetsleverandøren har ikke bekreftet e-postadressen din."
+
+#: app/routes/oidc.py
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Denne identiteten for enkel pålogging er allerede koblet til en annen konto."
+
+#: app/routes/oidc.py
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Kontoen din er nå koblet til %(provider)s."
+
+#: app/routes/oidc.py
+msgid "An account with this email already exists. Sign in with your password and link single sign-on in Settings."
+msgstr "Det finnes allerede en konto med denne e-postadressen. Logg inn med passordet ditt og koble enkel pålogging under Innstillinger."
+
+#: app/templates/auth/settings.html
+msgid "Single sign-on"
+msgstr "Enkel pålogging"
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Kontoen din er koblet til %(provider)s."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Koble til %(provider)s for å logge inn uten passord."
+
+#: app/templates/auth/settings.html
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Koble til %(provider)s"
