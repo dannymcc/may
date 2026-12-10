@@ -6,7 +6,7 @@
     <a href="{{ url_for('documents.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 dark:text-gray-400 dark:hover:text-gray-300">&larr; {{ _('Back to Documents') }}</a>
 </div>
 
-<div class="max-w-2xl mx-auto">
+<div class="{% if document.file_type and document.file_type.lower() in iframe_preview_extensions %}max-w-5xl{% else %}max-w-2xl{% endif %} mx-auto">
     <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
         <div class="p-6 border-b border-gray-200 dark:border-gray-700">
             <div class="flex flex-wrap items-start justify-between gap-4">
@@ -18,6 +18,16 @@
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2">
+                    {% if document.file_type and document.file_type.lower() in previewable_extensions %}
+                    <a href="{{ url_for('documents.preview', document_id=document.id) }}" target="_blank" rel="noopener"
+                       class="inline-flex items-center px-3 py-2 border border-transparent rounded-md text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">
+                        <svg class="-ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        {{ _('View') }}
+                    </a>
+                    {% endif %}
                     <a href="{{ url_for('documents.download', document_id=document.id) }}"
                        class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 dark:bg-gray-700 hover:bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-600">
                         <svg class="-ml-1 mr-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -100,13 +110,27 @@
             </div>
             {% endif %}
 
-            <!-- Preview for images -->
-            {% if document.file_type in ['png', 'jpg', 'jpeg', 'gif', 'webp'] %}
+            <!-- Preview for images and inline documents (PDF, text, CSV) -->
+            {% if document.file_type and document.file_type.lower() in image_preview_extensions %}
             <div>
                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">{{ _('Preview') }}</dt>
-                <img src="{{ url_for('api.uploaded_file', filename=document.filename) }}"
+                <img src="{{ url_for('documents.preview', document_id=document.id) }}"
                      alt="{{ document.title }}"
                      class="max-w-full rounded-lg border border-gray-200 dark:border-gray-700">
+            </div>
+            {% elif document.file_type and document.file_type.lower() in iframe_preview_extensions %}
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ _('Preview') }}</dt>
+                    <a href="{{ url_for('documents.preview', document_id=document.id) }}" target="_blank" rel="noopener"
+                       class="text-xs font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400">
+                        {{ _('Open in new tab') }} &nearr;
+                    </a>
+                </div>
+                <iframe src="{{ url_for('documents.preview', document_id=document.id) }}"
+                        title="{{ document.title }}"
+                        class="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-white"
+                        style="height: 75vh; min-height: 520px;"></iframe>
             </div>
             {% endif %}
         </div>
