@@ -252,6 +252,136 @@ def _tread_distances(tire_set):
     return distances
 
 
+AXLES = ('all', 'front', 'rear')
+
+
+def _axles_overlap(a, b):
+    """Whether two fittings occupy a common axle ('all' covers both)."""
+    return a == 'all' or b == 'all' or a == b
+
+
+def fit_tire_set(tire_set, axle, fitted_date, fitted_odometer):
+    """Record ``tire_set`` going on to its vehicle (shared by the web and the API).
+
+    Any set still fitted to an overlapping axle is taken off at the same date
+    and reading; a set fitted to both axles keeps the untouched pair fitted.
+    Returns ``(error, displaced)``: ``error`` is None or one of
+    ``'already_fitted'``, ``'retired'``, ``'invalid_axle'`` and
+    ``'out_of_order'``; ``displaced`` lists the sets taken fully off. Nothing
+    is committed.
+    """
+    if tire_set.is_fitted:
+        return 'already_fitted', []
+    if tire_set.is_retired:
+        return 'retired', []
+    if axle not in AXLES:
+        return 'invalid_axle', []
+
+    previous = TireFitment.query.join(TireSet).filter(
+        TireSet.vehicle_id == tire_set.vehicle_id,
+        TireFitment.removed_odometer.is_(None),
+    ).all()
+    overlapping = [f for f in previous if axle == 'all' or f.axle in ('all', axle)]
+    if (not math.isfinite(fitted_odometer) or fitted_odometer < 0
+            or any(fitted_odometer < f.fitted_odometer or fitted_date < f.fitted_date
+                   for f in overlapping)):
+        return 'out_of_order', []
+
+    displaced = []
+    for old in overlapping:
+        old.removed_date = fitted_date
+        old.removed_odometer = fitted_odometer
+        if old.axle == 'all' and axle != 'all':
+            # The unaffected pair stays fitted, continuing its distance history.
+            db.session.add(TireFitment(
+                tire_set_id=old.tire_set_id, axle='rear' if axle == 'front' else 'front',
+                fitted_date=fitted_date, fitted_odometer=fitted_odometer,
+            ))
+        else:
+            displaced.append(old.tire_set)
+
+    db.session.add(TireFitment(
+        tire_set_id=tire_set.id,
+        axle=axle,
+        fitted_date=fitted_date,
+        fitted_odometer=fitted_odometer,
+    ))
+    return None, displaced
+
+
+def remove_tire_set(tire_set, removed_date, removed_odometer):
+    """Close the set's open fitting. Returns None, ``'not_fitted'`` or ``'out_of_order'``."""
+    fitment = tire_set.current_fitment
+    if fitment is None:
+        return 'not_fitted'
+    if (not math.isfinite(removed_odometer) or removed_odometer < fitment.fitted_odometer
+            or removed_date < fitment.fitted_date):
+        return 'out_of_order'
+    fitment.removed_date = removed_date
+    fitment.removed_odometer = removed_odometer
+    return None
+
+
+def fitment_update_error(fitment, axle, fitted_date, fitted_odometer,
+                         removed_date=None, removed_odometer=None):
+    """Why a corrected fitting period would be invalid, or None (#448).
+
+    Returns one of ``'invalid_axle'``, ``'fitted_missing'``,
+    ``'removed_missing'``, ``'out_of_order'`` and ``'axle_occupied'``. The
+    removal values are ignored for a fitting that is still open.
+    """
+    is_open = fitment.removed_odometer is None
+    if axle not in AXLES:
+        return 'invalid_axle'
+    if (fitted_date is None or fitted_odometer is None
+            or not math.isfinite(fitted_odometer) or fitted_odometer < 0):
+        return 'fitted_missing'
+    if not is_open and (removed_date is None or removed_odometer is None
+                        or not math.isfinite(removed_odometer)):
+        return 'removed_missing'
+    if not is_open and (removed_odometer < fitted_odometer or removed_date < fitted_date):
+        return 'out_of_order'
+    if is_open and any(
+            other.id != fitment.id and other.removed_odometer is None
+            and _axles_overlap(axle, other.axle)
+            for other in TireFitment.query.join(TireSet).filter(
+                TireSet.vehicle_id == fitment.tire_set.vehicle_id)):
+        return 'axle_occupied'
+    return None
+
+
+def check_reading(depth, position):
+    """Raise ValueError unless a tread reading has a depth and a known position."""
+    if depth is None or position not in dict(TIRE_POSITIONS):
+        raise ValueError
+
+
+def new_tire(tire_set, label):
+    """A new, uniquely labelled tire in ``tire_set``; ValueError for a bad label."""
+    label = (label or '').strip()
+    if not label or len(label) > 100 or any(t.label == label for t in tire_set.tires):
+        raise ValueError
+    tire = Tire(tire_set=tire_set, label=label)
+    db.session.add(tire)
+    return tire
+
+
+def store_measurement(tire_set, measurement, tire, measured_date, depth, odometer, position):
+    """Save a new (``measurement`` None) or corrected tread reading, uncommitted."""
+    if measurement is None:
+        tire_set.tread_tracking = True
+        measurement = TireMeasurement()
+    if measurement.measured_date != measured_date:
+        measurement.day_order = TireMeasurement.next_day_order(tire_set.id, measured_date)
+    measurement.tire = tire
+    measurement.measured_date = measured_date
+    measurement.depth_mm = depth
+    measurement.odometer = odometer
+    measurement.position = position
+    db.session.add(measurement)
+    return measurement
+
+
 def _render_tire_set_form(tire_set, vehicles, selected_vehicle_id):
     latest_at_wheel, _unassigned = _tread_positions(tire_set) if tire_set else ({}, [])
     suggested_odometer = None
@@ -415,42 +545,19 @@ def fit(set_id):
         flash(_('That tire set is retired. Reinstate it before fitting it again.'), 'error')
         return redirect(url_for('tires.index'))
 
-    vehicle = tire_set.vehicle
     fitted_date = _parse_date(request.form.get('fitted_date'), date.today())
-    fitted_odometer = _odometer_from_form('fitted_odometer', vehicle)
-
+    fitted_odometer = _odometer_from_form('fitted_odometer', tire_set.vehicle)
     axle = request.form.get('axle', 'all')
-    if axle not in ('all', 'front', 'rear'):
+
+    error, displaced = fit_tire_set(tire_set, axle, fitted_date, fitted_odometer)
+    if error == 'invalid_axle':
         flash(_('Invalid axle'), 'error')
         return redirect(url_for('tires.index'))
-    previous = TireFitment.query.join(TireSet).filter(
-        TireSet.vehicle_id == vehicle.id,
-        TireFitment.removed_odometer.is_(None),
-    ).all()
-    overlapping = [f for f in previous if axle == 'all' or f.axle in ('all', axle)]
-    if (not math.isfinite(fitted_odometer) or fitted_odometer < 0
-            or any(fitted_odometer < f.fitted_odometer or fitted_date < f.fitted_date
-                   for f in overlapping)):
+    if error:
         flash(_('The fitting date and reading cannot precede the current fitting.'), 'error')
         return redirect(url_for('tires.index'))
-    for old in overlapping:
-        old.removed_date = fitted_date
-        old.removed_odometer = fitted_odometer
-        if old.axle == 'all' and axle != 'all':
-            # The unaffected pair stays fitted, continuing its distance history.
-            db.session.add(TireFitment(
-                tire_set_id=old.tire_set_id, axle='rear' if axle == 'front' else 'front',
-                fitted_date=fitted_date, fitted_odometer=fitted_odometer,
-            ))
-        else:
-            flash(_('Took "%(name)s" off the vehicle', name=old.tire_set.name), 'info')
-
-    db.session.add(TireFitment(
-        tire_set_id=tire_set.id,
-        axle=axle,
-        fitted_date=fitted_date,
-        fitted_odometer=fitted_odometer,
-    ))
+    for old_set in displaced:
+        flash(_('Took "%(name)s" off the vehicle', name=old_set.name), 'info')
     db.session.commit()
 
     flash(_('Fitted "%(name)s"', name=tire_set.name), 'success')
@@ -467,30 +574,20 @@ def remove(set_id):
         flash(_('Access denied'), 'error')
         return redirect(url_for('tires.index'))
 
-    fitment = tire_set.current_fitment
-    if fitment is None:
+    if tire_set.current_fitment is None:
         flash(_('That tire set is not on the vehicle'), 'info')
         return redirect(url_for('tires.index'))
 
     removed_date = _parse_date(request.form.get('removed_date'), date.today())
     removed_odometer = _odometer_from_form('removed_odometer', tire_set.vehicle)
 
-    if (not math.isfinite(removed_odometer) or removed_odometer < fitment.fitted_odometer
-            or removed_date < fitment.fitted_date):
+    if remove_tire_set(tire_set, removed_date, removed_odometer):
         flash(_('The odometer reading cannot be lower than the one the set was fitted at'), 'error')
         return redirect(url_for('tires.index'))
-
-    fitment.removed_date = removed_date
-    fitment.removed_odometer = removed_odometer
     db.session.commit()
 
     flash(_('Took "%(name)s" off the vehicle', name=tire_set.name), 'success')
     return redirect(url_for('tires.index'))
-
-
-def _axles_overlap(a, b):
-    """Whether two fittings occupy a common axle ('all' covers both)."""
-    return a == 'all' or b == 'all' or a == b
 
 
 @bp.route('/fitments/<int:fitment_id>/edit', methods=['GET', 'POST'])
@@ -520,26 +617,16 @@ def edit_fitment(fitment_id):
         except ValueError:
             fitted_odometer = removed_odometer = None
 
-        error = None
-        if axle not in ('all', 'front', 'rear'):
-            error = _('Invalid axle')
-        elif (fitted_date is None or fitted_odometer is None
-              or not math.isfinite(fitted_odometer) or fitted_odometer < 0):
-            error = _('Enter the date and reading the set was fitted at.')
-        elif not is_open and (removed_date is None or removed_odometer is None
-                              or not math.isfinite(removed_odometer)):
-            error = _('Enter the date and reading the set was taken off at.')
-        elif not is_open and (removed_odometer < fitted_odometer or removed_date < fitted_date):
-            error = _('The odometer reading cannot be lower than the one the set was fitted at')
-        elif is_open and any(
-                other.id != fitment.id and other.removed_odometer is None
-                and _axles_overlap(axle, other.axle)
-                for other in TireFitment.query.join(TireSet).filter(
-                    TireSet.vehicle_id == fitment.tire_set.vehicle_id)):
-            error = _('Another tire set is still fitted to that axle. Take it off first.')
-
+        error = fitment_update_error(fitment, axle, fitted_date, fitted_odometer,
+                                     removed_date, removed_odometer)
         if error:
-            flash(error, 'error')
+            flash({
+                'invalid_axle': _('Invalid axle'),
+                'fitted_missing': _('Enter the date and reading the set was fitted at.'),
+                'removed_missing': _('Enter the date and reading the set was taken off at.'),
+                'out_of_order': _('The odometer reading cannot be lower than the one the set was fitted at'),
+                'axle_occupied': _('Another tire set is still fitted to that axle. Take it off first.'),
+            }[error], 'error')
         else:
             fitment.axle = axle
             fitment.fitted_date = fitted_date
@@ -613,8 +700,7 @@ def tread(set_id, measurement_id=None):
                                                            request.form.get('odometer'))
             depth = _depth(request.form.get('depth_mm'), unit)
             position = request.form.get('position', '')
-            if depth is None or position not in dict(TIRE_POSITIONS):
-                raise ValueError
+            check_reading(depth, position)
             tire_id = request.form.get('tire_id', type=int)
             if request.form.get('tire_id') not in (None, '', '0') and tire_id is None:
                 raise ValueError
@@ -623,22 +709,8 @@ def tread(set_id, measurement_id=None):
                 if tire.tire_set_id != tire_set.id:
                     raise ValueError
             else:
-                label = (request.form.get('label') or '').strip()
-                if not label or len(label) > 100 or any(t.label == label for t in tire_set.tires):
-                    raise ValueError
-                tire = Tire(tire_set=tire_set, label=label)
-                db.session.add(tire)
-            if editing is None:
-                tire_set.tread_tracking = True
-            measurement = editing or TireMeasurement()
-            if measurement.measured_date != measured_date:
-                measurement.day_order = TireMeasurement.next_day_order(tire_set.id, measured_date)
-            measurement.tire = tire
-            measurement.measured_date = measured_date
-            measurement.depth_mm = depth
-            measurement.odometer = odometer
-            measurement.position = position
-            db.session.add(measurement)
+                tire = new_tire(tire_set, request.form.get('label'))
+            store_measurement(tire_set, editing, tire, measured_date, depth, odometer, position)
             db.session.commit()
             return redirect(url_for('tires.tread', set_id=set_id))
         except (ValueError, TypeError, IntegrityError):

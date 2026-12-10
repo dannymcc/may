@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-29 17:03+0000\n"
+"POT-Creation-Date: 2026-12-10 10:13+0000\n"
 "PO-Revision-Date: 2026-08-03 16:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: ru <LL@li.org>\n"
@@ -46,19 +46,19 @@ msgstr ""
 msgid "Read-only. Can see the data but cannot change anything."
 msgstr "Только чтение. Видит данные, но не может ничего изменить."
 
-#: app/models.py:193 app/templates/auth/create_user.html:71
+#: app/models.py:196 app/templates/auth/create_user.html:71
 #: app/templates/auth/edit_user.html:59
 msgid "Administrator"
 msgstr "Администратор"
 
-#: app/models.py:407 app/templates/maintenance/form.html:126
+#: app/models.py:410 app/templates/maintenance/form.html:126
 msgid "Engine hours"
 msgstr "Моточасы"
 
-#: app/models.py:408 app/templates/charging/form.html:86
+#: app/models.py:411 app/templates/charging/form.html:86
 #: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
-#: app/templates/fuel/form.html:51 app/templates/fuel/index.html:43
-#: app/templates/fuel/index.html:146 app/templates/fuel/quick.html:36
+#: app/templates/fuel/form.html:51 app/templates/fuel/index.html:91
+#: app/templates/fuel/index.html:198 app/templates/fuel/quick.html:36
 #: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
@@ -66,587 +66,595 @@ msgstr "Моточасы"
 msgid "Odometer"
 msgstr "Пробег"
 
-#: app/models.py:413 app/models.py:1550 app/templates/trips/form.html:189
+#: app/models.py:416 app/models.py:1554 app/templates/trips/form.html:189
 msgid "Hours"
 msgstr "Часы"
 
-#: app/models.py:414 app/templates/allowance/form.html:48
+#: app/models.py:417 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
 #: app/templates/tires/index.html:144 app/templates/trips/form.html:97
 #: app/templates/trips/form.html:188 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "Расстояние"
 
-#: app/models.py:1495
+#: app/models.py:1498
 msgid "Front Tire Size"
 msgstr "Размер передней шины"
 
-#: app/models.py:1496
+#: app/models.py:1499
 msgid "Rear Tire Size"
 msgstr "Размер задней шины"
 
-#: app/models.py:1497
+#: app/models.py:1500
 msgid "Wheel Size"
 msgstr "Размер колеса"
 
-#: app/models.py:1498
+#: app/models.py:1501
 msgid "Engine Oil Type"
 msgstr "Тип моторного масла"
 
-#: app/models.py:1499
+#: app/models.py:1502
 msgid "Oil Capacity"
 msgstr "Объём масла"
 
-#: app/models.py:1500
+#: app/models.py:1503
 msgid "Coolant Type"
 msgstr "Тип охлаждающей жидкости"
 
-#: app/models.py:1501
+#: app/models.py:1504
 msgid "Front Wiper Size"
 msgstr "Размер переднего дворника"
 
-#: app/models.py:1502
+#: app/models.py:1505
 msgid "Rear Wiper Size"
 msgstr "Размер заднего дворника"
 
-#: app/models.py:1503
+#: app/models.py:1506
 msgid "Battery Type"
 msgstr "Тип аккумулятора"
 
-#: app/models.py:1504
+#: app/models.py:1507
 msgid "Spark Plug Type"
 msgstr "Тип свечей зажигания"
 
-#: app/models.py:1505
+#: app/models.py:1508
 msgid "Air Filter Part #"
 msgstr "Артикул воздушного фильтра"
 
-#: app/models.py:1506
+#: app/models.py:1509
 msgid "Cabin Filter Part #"
 msgstr "Артикул салонного фильтра"
 
-#: app/models.py:1507
+#: app/models.py:1510
 msgid "Front Brake Pads"
 msgstr "Передние тормозные колодки"
 
-#: app/models.py:1508
+#: app/models.py:1511
 msgid "Rear Brake Pads"
 msgstr "Задние тормозные колодки"
 
-#: app/models.py:1509 app/models.py:2413
+#: app/models.py:1512 app/models.py:2422
 msgid "Transmission Fluid"
 msgstr "Трансмиссионное масло"
 
-#: app/models.py:1510 app/models.py:1690 app/models.py:1759
+#: app/models.py:1513 app/models.py:1699 app/models.py:1768
 #: app/templates/auth/settings.html:218
 msgid "Custom"
 msgstr "Пользовательский"
 
-#: app/models.py:1515 app/routes/maintenance.py:54
-#: app/templates/auth/settings.html:463 app/templates/auth/settings.html:529
+#: app/models.py:1518 app/routes/maintenance.py:54
+#: app/templates/auth/settings.html:483 app/templates/auth/settings.html:549
 #: app/templates/base.html:354 app/templates/base.html:459
 msgid "Maintenance"
 msgstr "Техобслуживание"
 
-#: app/models.py:1516
+#: app/models.py:1519
 msgid "Repairs"
 msgstr "Ремонт"
 
-#: app/models.py:1517 app/templates/auth/settings.html:564
+#: app/models.py:1520
+msgid "Spare Parts"
+msgstr "Запчасти"
+
+#: app/models.py:1521 app/templates/auth/settings.html:584
 #: app/templates/base.html:372 app/templates/base.html:474
 #: app/templates/tires/index.html:2 app/templates/tires/index.html:7
 msgid "Tires"
 msgstr "Шины"
 
-#: app/models.py:1518
+#: app/models.py:1522
 msgid "Inspection"
 msgstr "Техосмотр"
 
-#: app/models.py:1519
+#: app/models.py:1523
 msgid "Insurance"
 msgstr "Страховка"
 
-#: app/models.py:1520
+#: app/models.py:1524
 msgid "Loan Payment"
 msgstr "Платёж по кредиту"
 
-#: app/models.py:1521 app/models.py:1685
+#: app/models.py:1525 app/models.py:1694
 msgid "Road Tax"
 msgstr "Транспортный налог"
 
-#: app/models.py:1522
+#: app/models.py:1526
 msgid "Registration"
 msgstr "Регистрация"
 
-#: app/models.py:1523
+#: app/models.py:1527
 msgid "Parking"
 msgstr "Парковка"
 
-#: app/models.py:1524
+#: app/models.py:1528
 msgid "Tolls"
 msgstr "Платные дороги"
 
-#: app/models.py:1525
+#: app/models.py:1529
 msgid "Cleaning"
 msgstr "Мойка"
 
-#: app/models.py:1526
+#: app/models.py:1530
 msgid "Accessories"
 msgstr "Аксессуары"
 
-#: app/models.py:1527 app/models.py:1544 app/models.py:1573 app/models.py:1723
-#: app/models.py:1733 app/models.py:1771 app/models.py:1779 app/models.py:2419
+#: app/models.py:1531 app/models.py:1548 app/models.py:1577 app/models.py:1732
+#: app/models.py:1742 app/models.py:1780 app/models.py:1788 app/models.py:2428
 msgid "Other"
 msgstr "Другое"
 
-#: app/models.py:1532
+#: app/models.py:1536
 msgid "Car"
 msgstr "Автомобиль"
 
-#: app/models.py:1533
+#: app/models.py:1537
 msgid "Van"
 msgstr "Фургон"
 
-#: app/models.py:1534
+#: app/models.py:1538
 msgid "Motorbike"
 msgstr "Мотоцикл"
 
-#: app/models.py:1535
+#: app/models.py:1539
 msgid "Scooter"
 msgstr "Скутер"
 
-#: app/models.py:1536
+#: app/models.py:1540
 msgid "Truck"
 msgstr "Грузовик"
 
-#: app/models.py:1537
+#: app/models.py:1541
 msgid "SUV"
 msgstr "Внедорожник"
 
-#: app/models.py:1538
+#: app/models.py:1542
 msgid "Hatchback"
 msgstr "Хэтчбек"
 
-#: app/models.py:1539
+#: app/models.py:1543
 msgid "Station Wagon / Estate"
 msgstr "Универсал"
 
-#: app/models.py:1540
+#: app/models.py:1544
 msgid "Pickup / Ute"
 msgstr "Пикап"
 
-#: app/models.py:1541
+#: app/models.py:1545
 msgid "Tractor"
 msgstr "Трактор"
 
-#: app/models.py:1542
+#: app/models.py:1546
 msgid "ATV/UTV"
 msgstr "Квадроцикл/UTV"
 
-#: app/models.py:1543
+#: app/models.py:1547
 msgid "Boat"
 msgstr "Лодка"
 
-#: app/models.py:1549
+#: app/models.py:1553
 msgid "Mileage (km/mi)"
 msgstr "Пробег (км/мили)"
 
-#: app/models.py:1555 app/templates/auth/settings.html:129
+#: app/models.py:1559 app/templates/auth/settings.html:129
 msgid "Kilometres (km)"
 msgstr "Километры (км)"
 
-#: app/models.py:1556 app/templates/auth/settings.html:130
+#: app/models.py:1560 app/templates/auth/settings.html:130
 msgid "Miles (mi)"
 msgstr "Мили (mi)"
 
-#: app/models.py:1561
+#: app/models.py:1565
 msgid "Petrol/Gasoline"
 msgstr "Бензин"
 
-#: app/models.py:1562
+#: app/models.py:1566
 msgid "Diesel"
 msgstr "Дизель"
 
-#: app/models.py:1563
+#: app/models.py:1567
 msgid "Electric"
 msgstr "Электро"
 
-#: app/models.py:1564
+#: app/models.py:1568
 msgid "Hybrid"
 msgstr "Гибрид"
 
-#: app/models.py:1565
+#: app/models.py:1569
 msgid "Plug-in Hybrid"
 msgstr "Подключаемый гибрид"
 
-#: app/models.py:1566
+#: app/models.py:1570
 msgid "LPG"
 msgstr "Газ (LPG)"
 
-#: app/models.py:1567
+#: app/models.py:1571
 msgid "CNG"
 msgstr "Природный газ (CNG)"
 
-#: app/models.py:1568
+#: app/models.py:1572
 msgid "Hydrogen"
 msgstr "Водород"
 
-#: app/models.py:1569
+#: app/models.py:1573
 msgid "E85/Flex Fuel"
 msgstr "E85/Флекс-топливо"
 
-#: app/models.py:1572
+#: app/models.py:1576
 msgid "AdBlue/DEF"
 msgstr "AdBlue/DEF"
 
-#: app/models.py:1620
+#: app/models.py:1624
 msgid "E10 (standard unleaded)"
 msgstr "E10 (стандартный неэтилированный)"
 
-#: app/models.py:1621 app/models.py:1651
+#: app/models.py:1625 app/models.py:1659
 msgid "E5 (super unleaded)"
 msgstr "E5 (неэтилированный супер)"
 
-#: app/models.py:1626
+#: app/models.py:1632
 msgid "Standard diesel"
 msgstr "Стандартное дизельное топливо"
 
-#: app/models.py:1627 app/models.py:1652
+#: app/models.py:1633 app/models.py:1660
 msgid "Premium diesel"
 msgstr "Премиальное дизельное топливо"
 
-#: app/models.py:1639
+#: app/models.py:1634 app/models.py:1661
+msgid "HVO100 (renewable diesel)"
+msgstr "HVO100 (возобновляемое дизельное топливо)"
+
+#: app/models.py:1646
 msgid "Standard"
 msgstr "Стандартное"
 
-#: app/models.py:1639
+#: app/models.py:1646
 msgid "Premium"
 msgstr "Премиальное"
 
-#: app/models.py:1682
+#: app/models.py:1691
 msgid "MOT/Inspection"
 msgstr "Техосмотр"
 
-#: app/models.py:1683
+#: app/models.py:1692
 msgid "Service Due"
 msgstr "Срок ТО"
 
-#: app/models.py:1684
+#: app/models.py:1693
 msgid "Insurance Renewal"
 msgstr "Продление страховки"
 
-#: app/models.py:1686
+#: app/models.py:1695
 msgid "Registration Renewal"
 msgstr "Продление регистрации"
 
-#: app/models.py:1687
+#: app/models.py:1696
 msgid "Warranty Expiry"
 msgstr "Окончание гарантии"
 
-#: app/models.py:1688
+#: app/models.py:1697
 msgid "Tire Change"
 msgstr "Замена шин"
 
-#: app/models.py:1689 app/models.py:1738
+#: app/models.py:1698 app/models.py:1747
 msgid "Oil Change"
 msgstr "Замена масла"
 
-#: app/models.py:1709
+#: app/models.py:1718
 msgid "No Repeat"
 msgstr "Без повтора"
 
-#: app/models.py:1710
+#: app/models.py:1719
 msgid "Day(s)"
 msgstr "День(дни)"
 
-#: app/models.py:1711
+#: app/models.py:1720
 msgid "Week(s)"
 msgstr "Неделя(и)"
 
-#: app/models.py:1712
+#: app/models.py:1721
 msgid "Month(s)"
 msgstr "Месяц(ы)"
 
-#: app/models.py:1713
+#: app/models.py:1722
 msgid "Year(s)"
 msgstr "Год(ы)"
 
-#: app/models.py:1718
+#: app/models.py:1727
 msgid "Business"
 msgstr "Деловая"
 
-#: app/models.py:1719
+#: app/models.py:1728
 msgid "Personal"
 msgstr "Личная"
 
-#: app/models.py:1720
+#: app/models.py:1729
 msgid "Commute"
 msgstr "Поездка на работу"
 
-#: app/models.py:1721
+#: app/models.py:1730
 msgid "Medical"
 msgstr "Медицинская"
 
-#: app/models.py:1722
+#: app/models.py:1731
 msgid "Charity"
 msgstr "Благотворительная"
 
-#: app/models.py:1728
+#: app/models.py:1737
 msgid "Home Charging"
 msgstr "Зарядка дома"
 
-#: app/models.py:1729
+#: app/models.py:1738
 msgid "Level 1"
 msgstr "Уровень 1"
 
-#: app/models.py:1730
+#: app/models.py:1739
 msgid "Level 2"
 msgstr "Уровень 2"
 
-#: app/models.py:1731
+#: app/models.py:1740
 msgid "DC Fast Charge"
 msgstr "Быстрая зарядка DC"
 
-#: app/models.py:1732
+#: app/models.py:1741
 msgid "Tesla Supercharger"
 msgstr "Tesla Supercharger"
 
-#: app/models.py:1739 app/models.py:2405
+#: app/models.py:1748 app/models.py:2414
 msgid "Oil Filter"
 msgstr "Масляный фильтр"
 
-#: app/models.py:1740 app/models.py:2406
+#: app/models.py:1749 app/models.py:2415
 msgid "Air Filter"
 msgstr "Воздушный фильтр"
 
-#: app/models.py:1741
+#: app/models.py:1750
 msgid "Cabin/Pollen Filter"
 msgstr "Салонный фильтр"
 
-#: app/models.py:1742
+#: app/models.py:1751
 msgid "Air-conditioning service"
 msgstr "Обслуживание кондиционера"
 
-#: app/models.py:1743 app/models.py:2407
+#: app/models.py:1752 app/models.py:2416
 msgid "Fuel Filter"
 msgstr "Топливный фильтр"
 
-#: app/models.py:1744
+#: app/models.py:1753
 msgid "Spark Plugs"
 msgstr "Свечи зажигания"
 
-#: app/models.py:1745
+#: app/models.py:1754
 msgid "Brake Pads"
 msgstr "Тормозные колодки"
 
-#: app/models.py:1746 app/models.py:2411
+#: app/models.py:1755 app/models.py:2420
 msgid "Brake Fluid"
 msgstr "Тормозная жидкость"
 
-#: app/models.py:1747
+#: app/models.py:1756
 msgid "Brake Rotors/Discs"
 msgstr "Тормозные диски"
 
-#: app/models.py:1748
+#: app/models.py:1757
 msgid "Brake Drums"
 msgstr "Тормозные барабаны"
 
-#: app/models.py:1749
+#: app/models.py:1758
 msgid "Brake Shoes"
 msgstr "Тормозные колодки (барабанные)"
 
-#: app/models.py:1750
+#: app/models.py:1759
 msgid "Coolant Flush"
 msgstr "Замена охлаждающей жидкости"
 
-#: app/models.py:1751
+#: app/models.py:1760
 msgid "Transmission Service"
 msgstr "Обслуживание трансмиссии"
 
-#: app/models.py:1752
+#: app/models.py:1761
 msgid "Timing Belt"
 msgstr "Ремень ГРМ"
 
-#: app/models.py:1753
+#: app/models.py:1762
 msgid "Serpentine Belt"
 msgstr "Приводной ремень"
 
-#: app/models.py:1754
+#: app/models.py:1763
 msgid "Tire Rotation"
 msgstr "Перестановка шин"
 
-#: app/models.py:1755
+#: app/models.py:1764
 msgid "Wheel Alignment"
 msgstr "Развал-схождение"
 
-#: app/models.py:1756
+#: app/models.py:1765
 msgid "Battery Check/Replace"
 msgstr "Проверка/замена аккумулятора"
 
-#: app/models.py:1757
+#: app/models.py:1766
 msgid "Wiper Blades"
 msgstr "Щётки стеклоочистителя"
 
-#: app/models.py:1758
+#: app/models.py:1767
 msgid "Full Service"
 msgstr "Полное ТО"
 
-#: app/models.py:1764
+#: app/models.py:1773
 msgid "Insurance Policy"
 msgstr "Страховой полис"
 
-#: app/models.py:1765
+#: app/models.py:1774
 msgid "Registration/V5C"
 msgstr "Регистрация/ПТС"
 
-#: app/models.py:1766
+#: app/models.py:1775
 msgid "MOT Certificate"
 msgstr "Сертификат техосмотра (MOT)"
 
-#: app/models.py:1767
+#: app/models.py:1776
 msgid "Service Record"
 msgstr "История обслуживания"
 
-#: app/models.py:1768
+#: app/models.py:1777
 msgid "Purchase Invoice"
 msgstr "Счёт на покупку"
 
-#: app/models.py:1769
+#: app/models.py:1778
 msgid "Warranty Document"
 msgstr "Гарантийный документ"
 
-#: app/models.py:1770
+#: app/models.py:1779
 msgid "Owner's Manual"
 msgstr "Руководство пользователя"
 
-#: app/models.py:1776
+#: app/models.py:1785
 msgid "Summer"
 msgstr "Летние"
 
-#: app/models.py:1777
+#: app/models.py:1786
 msgid "Winter"
 msgstr "Зимние"
 
-#: app/models.py:1778
+#: app/models.py:1787
 msgid "All Season"
 msgstr "Всесезонные"
 
-#: app/models.py:2404
+#: app/models.py:2413
 msgid "Engine Oil"
 msgstr "Моторное масло"
 
-#: app/models.py:2408
+#: app/models.py:2417
 msgid "Cabin Filter"
 msgstr "Салонный фильтр"
 
-#: app/models.py:2409
+#: app/models.py:2418
 msgid "Spark Plug"
 msgstr "Свеча зажигания"
 
-#: app/models.py:2410
+#: app/models.py:2419
 msgid "Brake Pad"
 msgstr "Тормозная колодка"
 
-#: app/models.py:2412
+#: app/models.py:2421
 msgid "Coolant"
 msgstr "Охлаждающая жидкость"
 
-#: app/models.py:2414
+#: app/models.py:2423
 msgid "Battery"
 msgstr "Аккумулятор"
 
-#: app/models.py:2415 app/templates/tires/_tread_form.html:72
+#: app/models.py:2424 app/templates/tires/_tread_form.html:72
 #: app/templates/tires/tread.html:15
 msgid "Tire"
 msgstr "Шина"
 
-#: app/models.py:2416
+#: app/models.py:2425
 msgid "Belt"
 msgstr "Ремень"
 
-#: app/models.py:2417
+#: app/models.py:2426
 msgid "Wiper Blade"
 msgstr "Щётка стеклоочистителя"
 
-#: app/models.py:2418
+#: app/models.py:2427
 msgid "Light Bulb"
 msgstr "Лампочка"
 
-#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/models.py:2714 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:113
 msgid "All axles"
 msgstr "Все оси"
 
-#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/models.py:2714 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:114
 msgid "Front axle"
 msgstr "Передняя ось"
 
-#: app/models.py:2705 app/templates/tires/fitment_form.html:20
+#: app/models.py:2714 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:115
 msgid "Rear axle"
 msgstr "Задняя ось"
 
-#: app/models.py:2734 app/templates/fuel/form.html:151
+#: app/models.py:2743 app/templates/fuel/form.html:151
 msgid "Not recorded"
 msgstr "Не указано"
 
-#: app/models.py:2735
+#: app/models.py:2744
 msgid "Front left"
 msgstr "Переднее левое"
 
-#: app/models.py:2735
+#: app/models.py:2744
 msgid "Front right"
 msgstr "Переднее правое"
 
-#: app/models.py:2736
+#: app/models.py:2745
 msgid "Rear left"
 msgstr "Заднее левое"
 
-#: app/models.py:2736
+#: app/models.py:2745
 msgid "Rear right"
 msgstr "Заднее правое"
 
-#: app/models.py:2737
+#: app/models.py:2746
 msgid "Front"
 msgstr "Переднее"
 
-#: app/models.py:2737
+#: app/models.py:2746
 msgid "Rear"
 msgstr "Заднее"
 
-#: app/models.py:2737
+#: app/models.py:2746
 msgid "Spare"
 msgstr "Запасное"
 
-#: app/models.py:2764
+#: app/models.py:2773
 msgid "Replacement threshold reached"
 msgstr "Достигнут порог замены"
 
-#: app/models.py:2766
+#: app/models.py:2775
 msgid "Warning threshold reached"
 msgstr "Достигнут порог предупреждения"
 
-#: app/permissions.py:134
+#: app/permissions.py:135
 msgid "Your account does not have permission to change this data."
 msgstr "У вашей учётной записи нет прав на изменение этих данных."
 
-#: app/routes/allowance.py:31 app/routes/expenses.py:155 app/routes/fuel.py:78
-#: app/routes/fuel.py:507 app/routes/notes.py:31 app/routes/reminders.py:64
-#: app/routes/tires.py:309 app/routes/trips.py:76
+#: app/routes/allowance.py:31 app/routes/expenses.py:155
+#: app/routes/fuel.py:120 app/routes/fuel.py:549 app/routes/notes.py:31
+#: app/routes/reminders.py:64 app/routes/tires.py:309 app/routes/trips.py:76
 msgid "Please add a vehicle first"
 msgstr "Сначала добавьте автомобиль"
 
 #: app/routes/allowance.py:40 app/routes/allowance.py:78
 #: app/routes/allowance.py:110 app/routes/charging.py:83
-#: app/routes/charging.py:143 app/routes/charging.py:193
+#: app/routes/charging.py:143 app/routes/charging.py:202
 #: app/routes/documents.py:130 app/routes/documents.py:146
 #: app/routes/documents.py:165 app/routes/documents.py:205
 #: app/routes/expenses.py:164 app/routes/expenses.py:251
-#: app/routes/expenses.py:300 app/routes/expenses.py:329
-#: app/routes/expenses.py:334 app/routes/fuel.py:87 app/routes/fuel.py:247
-#: app/routes/fuel.py:413 app/routes/fuel.py:468 app/routes/fuel.py:473
-#: app/routes/fuel.py:521 app/routes/maintenance.py:157
+#: app/routes/expenses.py:309 app/routes/expenses.py:338
+#: app/routes/expenses.py:343 app/routes/fuel.py:129 app/routes/fuel.py:289
+#: app/routes/fuel.py:455 app/routes/fuel.py:510 app/routes/fuel.py:515
+#: app/routes/fuel.py:563 app/routes/maintenance.py:157
 #: app/routes/maintenance.py:202 app/routes/maintenance.py:259
 #: app/routes/notes.py:40 app/routes/notes.py:87 app/routes/notes.py:128
 #: app/routes/reminders.py:72 app/routes/reminders.py:127
@@ -655,8 +663,8 @@ msgstr "Сначала добавьте автомобиль"
 #: app/routes/tires.py:408 app/routes/tires.py:467 app/routes/tires.py:509
 #: app/routes/tires.py:566 app/routes/tires.py:581 app/routes/tires.py:598
 #: app/routes/tires.py:659 app/routes/trips.py:84 app/routes/trips.py:157
-#: app/routes/trips.py:201 app/routes/trips.py:234 app/routes/trips.py:266
-#: app/routes/trips.py:277 app/routes/trips.py:306 app/routes/vehicles.py:187
+#: app/routes/trips.py:209 app/routes/trips.py:242 app/routes/trips.py:274
+#: app/routes/trips.py:285 app/routes/trips.py:314 app/routes/vehicles.py:187
 #: app/routes/vehicles.py:293 app/routes/vehicles.py:394
 #: app/routes/vehicles.py:420 app/routes/vehicles.py:471
 #: app/routes/vehicles.py:476 app/routes/vehicles.py:508
@@ -832,136 +840,136 @@ msgstr ""
 msgid "Restore failed: %(error)s"
 msgstr "Не удалось восстановить: %(error)s"
 
-#: app/routes/auth.py:40
+#: app/routes/auth.py:44
 msgid "Invalid username or password"
 msgstr "Неверное имя пользователя или пароль"
 
-#: app/routes/auth.py:55
+#: app/routes/auth.py:59
 msgid ""
 "Password reset by email is not available. Please contact an administrator."
 msgstr "Сброс пароля по email недоступен. Обратитесь к администратору."
 
-#: app/routes/auth.py:84
+#: app/routes/auth.py:88
 msgid ""
 "If an account with that email exists, a password reset link has been sent."
 msgstr ""
 "Если учётная запись с таким email существует, на неё отправлена ссылка для "
 "сброса пароля."
 
-#: app/routes/auth.py:97
+#: app/routes/auth.py:101
 msgid "Invalid or expired reset link. Please request a new one."
 msgstr "Ссылка для сброса недействительна или устарела. Запросите новую."
 
-#: app/routes/auth.py:105 app/routes/auth.py:163 app/routes/auth.py:249
-#: app/routes/auth.py:604 app/routes/auth.py:651
+#: app/routes/auth.py:109 app/routes/auth.py:167 app/routes/auth.py:253
+#: app/routes/auth.py:608 app/routes/auth.py:655
 msgid "Passwords do not match"
 msgstr "Пароли не совпадают"
 
-#: app/routes/auth.py:117
+#: app/routes/auth.py:121
 msgid "Your password has been reset. Please log in."
 msgstr "Ваш пароль сброшен. Пожалуйста, войдите."
 
-#: app/routes/auth.py:153
+#: app/routes/auth.py:157
 msgid "New account registration is currently disabled."
 msgstr "Регистрация новых учётных записей сейчас отключена."
 
-#: app/routes/auth.py:173 app/routes/auth.py:662
+#: app/routes/auth.py:177 app/routes/auth.py:666
 msgid "Username already exists"
 msgstr "Такое имя пользователя уже занято"
 
-#: app/routes/auth.py:177
+#: app/routes/auth.py:181
 msgid "Email already registered"
 msgstr "Этот email уже зарегистрирован"
 
-#: app/routes/auth.py:185
+#: app/routes/auth.py:189
 msgid "Registration successful! Please log in."
 msgstr "Регистрация прошла успешно! Пожалуйста, войдите."
 
-#: app/routes/auth.py:195
+#: app/routes/auth.py:199
 msgid "You have been logged out."
 msgstr "Вы вышли из системы."
 
-#: app/routes/auth.py:240 app/routes/auth.py:595
+#: app/routes/auth.py:244 app/routes/auth.py:599
 msgid "Email already in use by another account"
 msgstr "Этот email уже используется другой учётной записью"
 
-#: app/routes/auth.py:259
+#: app/routes/auth.py:263
 msgid "Settings updated successfully"
 msgstr "Настройки успешно обновлены"
 
-#: app/routes/auth.py:350
+#: app/routes/auth.py:354
 #, python-format
 msgid "Invalid webhook URL: %(error)s"
 msgstr "Неверный URL вебхука: %(error)s"
 
-#: app/routes/auth.py:365
+#: app/routes/auth.py:369
 msgid "Notification preferences updated"
 msgstr "Настройки уведомлений обновлены"
 
-#: app/routes/auth.py:391
+#: app/routes/auth.py:395
 msgid "Menu preferences updated"
 msgstr "Настройки меню обновлены"
 
-#: app/routes/auth.py:423
+#: app/routes/auth.py:427
 msgid "Enter a valid sender email address for Resend."
 msgstr "Введите действительный адрес отправителя для Resend."
 
-#: app/routes/auth.py:437
+#: app/routes/auth.py:441
 msgid "Notification settings updated"
 msgstr "Настройки уведомлений обновлены"
 
-#: app/routes/auth.py:466
+#: app/routes/auth.py:470
 msgid "Branding settings updated successfully"
 msgstr "Настройки брендинга успешно обновлены"
 
-#: app/routes/auth.py:482
+#: app/routes/auth.py:486
 msgid "Logo removed successfully"
 msgstr "Логотип успешно удалён"
 
-#: app/routes/auth.py:495
+#: app/routes/auth.py:499
 msgid "DVLA settings updated"
 msgstr "Настройки DVLA обновлены"
 
-#: app/routes/auth.py:510
+#: app/routes/auth.py:514
 msgid "UK fuel price settings updated"
 msgstr "Настройки цен на топливо в Великобритании обновлены"
 
-#: app/routes/auth.py:523
+#: app/routes/auth.py:527
 msgid "Tessie settings updated"
 msgstr "Настройки Tessie обновлены"
 
-#: app/routes/auth.py:536
+#: app/routes/auth.py:540
 msgid "Registration settings updated"
 msgstr "Настройки регистрации обновлены"
 
-#: app/routes/auth.py:560
+#: app/routes/auth.py:564
 msgid "Cannot remove admin status from the last administrator."
 msgstr "Нельзя снять права администратора с последнего администратора."
 
-#: app/routes/auth.py:565
+#: app/routes/auth.py:569
 #, python-format
 msgid "Admin status updated for %(username)s"
 msgstr "Права администратора обновлены для %(username)s"
 
-#: app/routes/auth.py:578
+#: app/routes/auth.py:582
 #, python-format
 msgid "User %(username)s deleted"
 msgstr "Пользователь %(username)s удалён"
 
-#: app/routes/auth.py:623
+#: app/routes/auth.py:627
 #, python-format
 msgid "User %(username)s updated successfully"
 msgstr "Пользователь %(username)s успешно обновлён"
 
-#: app/routes/auth.py:646
+#: app/routes/auth.py:650
 msgid "Username, email, and password are required"
 msgstr "Требуются имя пользователя, email и пароль"
 
-#: app/routes/auth.py:667
+#: app/routes/auth.py:671
 msgid "Email already in use"
 msgstr "Этот email уже используется"
 
-#: app/routes/auth.py:676
+#: app/routes/auth.py:680
 #, python-format
 msgid "User %(username)s created successfully"
 msgstr "Пользователь %(username)s успешно создан"
@@ -974,11 +982,11 @@ msgstr "Электромобили не найдены. Сначала доба�
 msgid "Charging session logged successfully"
 msgstr "Сеанс зарядки успешно записан"
 
-#: app/routes/charging.py:175
+#: app/routes/charging.py:184
 msgid "Charging session updated successfully"
 msgstr "Сеанс зарядки успешно обновлён"
 
-#: app/routes/charging.py:198
+#: app/routes/charging.py:207
 msgid "Charging session deleted successfully"
 msgstr "Сеанс зарядки успешно удалён"
 
@@ -1015,35 +1023,35 @@ msgstr ""
 msgid "Expense added successfully"
 msgstr "Расход успешно добавлен"
 
-#: app/routes/expenses.py:265
+#: app/routes/expenses.py:274
 msgid "Invalid data submitted. Please check the date and cost fields."
 msgstr "Отправлены неверные данные. Проверьте поля даты и стоимости."
 
-#: app/routes/expenses.py:277
+#: app/routes/expenses.py:286
 msgid "Expense updated successfully"
 msgstr "Расход успешно обновлён"
 
-#: app/routes/expenses.py:313
+#: app/routes/expenses.py:322
 msgid "Expense deleted successfully"
 msgstr "Расход успешно удалён"
 
-#: app/routes/expenses.py:343 app/routes/fuel.py:482
+#: app/routes/expenses.py:352 app/routes/fuel.py:524
 msgid "Attachment deleted"
 msgstr "Вложение удалено"
 
-#: app/routes/fuel.py:214
+#: app/routes/fuel.py:256
 msgid "Fuel log added successfully"
 msgstr "Запись о заправке успешно добавлена"
 
-#: app/routes/fuel.py:383
+#: app/routes/fuel.py:425
 msgid "Fuel log updated successfully"
 msgstr "Запись о заправке успешно обновлена"
 
-#: app/routes/fuel.py:447
+#: app/routes/fuel.py:489
 msgid "Fuel log deleted successfully"
 msgstr "Запись о заправке успешно удалена"
 
-#: app/routes/fuel.py:580
+#: app/routes/fuel.py:622
 msgid "Fuel log added!"
 msgstr "Запись о заправке добавлена!"
 
@@ -1059,21 +1067,21 @@ msgstr "Топливо"
 msgid "Charging"
 msgstr "Зарядка"
 
-#: app/routes/main.py:270
+#: app/routes/main.py:273
 #, python-format
 msgid "Fuel: %(volume).1f L"
 msgstr "Топливо: %(volume).1f L"
 
-#: app/routes/main.py:271 app/templates/search/index.html:74
+#: app/routes/main.py:274 app/templates/search/index.html:74
 msgid "Fuel Log"
 msgstr "Заправка"
 
-#: app/routes/main.py:295
+#: app/routes/main.py:298
 #, python-format
 msgid "Charging: %(kwh).1f kWh"
 msgstr "Зарядка: %(kwh).1f kWh"
 
-#: app/routes/main.py:296 app/templates/search/index.html:160
+#: app/routes/main.py:299 app/templates/search/index.html:160
 msgid "Charging Session"
 msgstr "Сеанс зарядки"
 
@@ -1115,6 +1123,67 @@ msgstr "Заметка успешно обновлена"
 #: app/routes/notes.py:134
 msgid "Note deleted successfully"
 msgstr "Заметка успешно удалена"
+
+#: app/routes/oidc.py:110 app/routes/oidc.py:119 app/routes/oidc.py:126
+#: app/routes/oidc.py:154
+msgid "Single sign-on failed. Please try again."
+msgstr "Ошибка единого входа. Попробуйте ещё раз."
+
+#: app/routes/oidc.py:158
+msgid "This single sign-on identity is already linked to another account."
+msgstr "Эта учётная запись единого входа уже связана с другим аккаунтом."
+
+#: app/routes/oidc.py:162
+#, python-format
+msgid "Your account is now linked to %(provider)s."
+msgstr "Ваш аккаунт теперь связан с %(provider)s."
+
+#: app/routes/oidc.py:168
+msgid "The sign-in provider could not be reached. Please try again."
+msgstr "Не удалось связаться с провайдером входа. Попробуйте ещё раз."
+
+#: app/routes/oidc.py:207
+msgid ""
+"More than one account uses this email. Ask an administrator to resolve it."
+msgstr ""
+"Этот адрес электронной почты используют несколько учётных записей. "
+"Обратитесь к администратору."
+
+#: app/routes/oidc.py:211
+msgid ""
+"An account with this email already exists. Sign in with your password and "
+"link single sign-on in Settings."
+msgstr ""
+"Аккаунт с этим адресом уже существует. Войдите с паролем и свяжите единый "
+"вход в настройках."
+
+#: app/routes/oidc.py:213
+msgid ""
+"An account with this email exists, but the identity provider has not "
+"verified the address."
+msgstr ""
+"Учётная запись с этим адресом существует, но провайдер удостоверений не "
+"подтвердил адрес."
+
+#: app/routes/oidc.py:215
+msgid "This account is already linked to a different single sign-on identity."
+msgstr ""
+"Эта учётная запись уже связана с другой учётной записью единого входа."
+
+#: app/routes/oidc.py:220
+msgid ""
+"No account is linked to this identity. Ask an administrator to create one."
+msgstr ""
+"С этой учётной записью не связан ни один аккаунт. Попросите администратора "
+"создать его."
+
+#: app/routes/oidc.py:222
+msgid "The identity provider did not return an email address."
+msgstr "Провайдер удостоверений не вернул адрес электронной почты."
+
+#: app/routes/oidc.py:225
+msgid "The identity provider has not verified your email address."
+msgstr "Провайдер удостоверений не подтвердил ваш адрес электронной почты."
 
 #: app/routes/recurring.py:38
 msgid "Please add a vehicle first."
@@ -1338,23 +1407,23 @@ msgstr "Уровень топлива должен быть в процента�
 msgid "Trip logged successfully"
 msgstr "Поездка успешно записана"
 
-#: app/routes/trips.py:181
+#: app/routes/trips.py:189
 msgid "Trip updated successfully"
 msgstr "Поездка успешно обновлена"
 
-#: app/routes/trips.py:206
+#: app/routes/trips.py:214
 msgid "Trip deleted successfully"
 msgstr "Поездка успешно удалена"
 
-#: app/routes/trips.py:251
+#: app/routes/trips.py:259
 msgid "Template saved"
 msgstr "Шаблон сохранён"
 
-#: app/routes/trips.py:291
+#: app/routes/trips.py:299
 msgid "Template updated"
 msgstr "Шаблон обновлён"
 
-#: app/routes/trips.py:311
+#: app/routes/trips.py:319
 msgid "Template deleted"
 msgstr "Шаблон удалён"
 
@@ -1466,27 +1535,27 @@ msgstr "Отдельные шины"
 msgid "Tread depth history"
 msgstr "История глубины протектора"
 
-#: app/templates/auth/settings.html:457 app/templates/base.html:304
+#: app/templates/auth/settings.html:477 app/templates/base.html:304
 #: app/templates/base.html:438 app/templates/dashboard.html:2
 #: app/templates/dashboard.html:11
 msgid "Dashboard"
 msgstr "Панель управления"
 
-#: app/templates/auth/settings.html:458 app/templates/auth/settings.html:509
+#: app/templates/auth/settings.html:478 app/templates/auth/settings.html:529
 #: app/templates/base.html:308 app/templates/base.html:440
 #: app/templates/dashboard.html:27 app/templates/vehicles/index.html:2
 #: app/templates/vehicles/index.html:7
 msgid "Vehicles"
 msgstr "Автомобили"
 
-#: app/templates/auth/settings.html:459 app/templates/auth/settings.html:514
+#: app/templates/auth/settings.html:479 app/templates/auth/settings.html:534
 #: app/templates/base.html:313 app/templates/base.html:443
 #: app/templates/fuel/index.html:2 app/templates/fuel/index.html:7
 #: app/templates/search/index.html:66 app/templates/vehicles/view.html:956
 msgid "Fuel Logs"
 msgstr "Заправки"
 
-#: app/templates/auth/settings.html:461 app/templates/auth/settings.html:519
+#: app/templates/auth/settings.html:481 app/templates/auth/settings.html:539
 #: app/templates/base.html:318 app/templates/base.html:446
 #: app/templates/dashboard.html:382 app/templates/expenses/index.html:2
 #: app/templates/expenses/index.html:7 app/templates/expenses/index.html:143
@@ -1495,13 +1564,13 @@ msgstr "Заправки"
 msgid "Expenses"
 msgstr "Расходы"
 
-#: app/templates/auth/settings.html:462 app/templates/auth/settings.html:524
+#: app/templates/auth/settings.html:482 app/templates/auth/settings.html:544
 #: app/templates/base.html:323 app/templates/base.html:449
 #: app/templates/reminders/index.html:2 app/templates/reminders/index.html:7
 msgid "Reminders"
 msgstr "Напоминания"
 
-#: app/templates/auth/settings.html:467 app/templates/auth/settings.html:549
+#: app/templates/auth/settings.html:487 app/templates/auth/settings.html:569
 #: app/templates/base.html:328 app/templates/base.html:453
 #: app/templates/search/index.html:130 app/templates/trips/index.html:2
 #: app/templates/trips/index.html:7
@@ -1516,32 +1585,32 @@ msgstr "Ещё"
 msgid "Recurring"
 msgstr "Регулярные"
 
-#: app/templates/auth/settings.html:465 app/templates/auth/settings.html:539
+#: app/templates/auth/settings.html:485 app/templates/auth/settings.html:559
 #: app/templates/base.html:360 app/templates/base.html:465
 #: app/templates/documents/index.html:2 app/templates/documents/index.html:7
 #: app/templates/search/index.html:89
 msgid "Documents"
 msgstr "Документы"
 
-#: app/templates/auth/settings.html:466 app/templates/auth/settings.html:544
+#: app/templates/auth/settings.html:486 app/templates/auth/settings.html:564
 #: app/templates/base.html:363 app/templates/base.html:468
 #: app/templates/stations/index.html:2 app/templates/stations/index.html:7
 msgid "Fuel Stations"
 msgstr "Заправочные станции"
 
-#: app/templates/auth/settings.html:468 app/templates/auth/settings.html:554
+#: app/templates/auth/settings.html:488 app/templates/auth/settings.html:574
 #: app/templates/base.html:366 app/templates/base.html:456
 msgid "EV Charging"
 msgstr "Зарядка электромобиля"
 
 #: app/templates/allowance/index.html:2 app/templates/allowance/index.html:7
-#: app/templates/auth/settings.html:469 app/templates/auth/settings.html:559
+#: app/templates/auth/settings.html:489 app/templates/auth/settings.html:579
 #: app/templates/base.html:369 app/templates/base.html:471
 #: app/templates/dashboard.html:181 app/templates/vehicles/view.html:153
 msgid "Mileage Allowance"
 msgstr "Компенсация за пробег"
 
-#: app/templates/auth/settings.html:470 app/templates/auth/settings.html:569
+#: app/templates/auth/settings.html:490 app/templates/auth/settings.html:589
 #: app/templates/base.html:375 app/templates/base.html:477
 #: app/templates/charging/form.html:149 app/templates/expenses/form.html:111
 #: app/templates/fuel/form.html:190 app/templates/notes/index.html:2
@@ -1554,7 +1623,7 @@ msgstr "Компенсация за пробег"
 msgid "Notes"
 msgstr "Заметки"
 
-#: app/templates/auth/settings.html:460 app/templates/base.html:378
+#: app/templates/auth/settings.html:480 app/templates/base.html:378
 #: app/templates/base.html:390 app/templates/base.html:419
 #: app/templates/base.html:480 app/templates/fuel/quick.html:2
 #: app/templates/fuel/quick.html:7
@@ -1713,8 +1782,9 @@ msgstr "Назад к компенсации за пробег"
 #: app/templates/charging/form.html:19 app/templates/charging/index.html:38
 #: app/templates/documents/form.html:21 app/templates/expenses/form.html:29
 #: app/templates/expenses/index.html:29 app/templates/fuel/form.html:19
-#: app/templates/fuel/index.html:42 app/templates/fuel/index.html:145
-#: app/templates/fuel/quick.html:15 app/templates/maintenance/form.html:30
+#: app/templates/fuel/index.html:42 app/templates/fuel/index.html:90
+#: app/templates/fuel/index.html:197 app/templates/fuel/quick.html:15
+#: app/templates/maintenance/form.html:30
 #: app/templates/maintenance/history.html:6 app/templates/notes/form.html:19
 #: app/templates/notes/index.html:29 app/templates/recurring/form.html:21
 #: app/templates/reminders/form.html:26 app/templates/reminders/index.html:27
@@ -1726,7 +1796,7 @@ msgstr "Автомобиль"
 #: app/templates/allowance/form.html:34 app/templates/allowance/index.html:27
 #: app/templates/charging/form.html:37 app/templates/expenses/form.html:44
 #: app/templates/expenses/index.html:28 app/templates/fuel/form.html:43
-#: app/templates/fuel/index.html:41 app/templates/fuel/index.html:144
+#: app/templates/fuel/index.html:89 app/templates/fuel/index.html:196
 #: app/templates/maintenance/form.html:119 app/templates/notes/form.html:34
 #: app/templates/notes/index.html:28 app/templates/tires/_tread_form.html:18
 #: app/templates/tires/index.html:96 app/templates/tires/index.html:119
@@ -1800,14 +1870,14 @@ msgstr ""
 "текущие расходы"
 
 #: app/templates/allowance/index.html:32 app/templates/expenses/index.html:34
-#: app/templates/fuel/index.html:49 app/templates/fuel/index.html:150
+#: app/templates/fuel/index.html:97 app/templates/fuel/index.html:202
 #: app/templates/notes/index.html:32 app/templates/tires/index.html:145
 msgid "Actions"
 msgstr "Действия"
 
 #: app/templates/allowance/index.html:51 app/templates/documents/view.html:31
-#: app/templates/expenses/index.html:64 app/templates/fuel/index.html:85
-#: app/templates/fuel/index.html:174 app/templates/maintenance/index.html:86
+#: app/templates/expenses/index.html:64 app/templates/fuel/index.html:133
+#: app/templates/fuel/index.html:226 app/templates/maintenance/index.html:86
 #: app/templates/notes/index.html:55 app/templates/stations/index.html:80
 #: app/templates/tires/_tread_history.html:26
 #: app/templates/tires/index.html:158 app/templates/tires/index.html:176
@@ -1821,7 +1891,7 @@ msgstr "Удалить эту запись о компенсации?"
 
 #: app/templates/allowance/index.html:57 app/templates/documents/form.html:114
 #: app/templates/expenses/form.html:125 app/templates/expenses/index.html:70
-#: app/templates/fuel/form.html:204 app/templates/fuel/index.html:92
+#: app/templates/fuel/form.html:204 app/templates/fuel/index.html:140
 #: app/templates/notes/index.html:61 app/templates/recurring/form.html:136
 #: app/templates/stations/form.html:93
 #: app/templates/tires/_tread_history.html:29
@@ -1861,7 +1931,7 @@ msgid "Account Details"
 msgstr "Данные учётной записи"
 
 #: app/templates/auth/create_user.html:27 app/templates/auth/edit_user.html:28
-#: app/templates/auth/login.html:18 app/templates/auth/register.html:18
+#: app/templates/auth/login.html:33 app/templates/auth/register.html:18
 #: app/templates/auth/settings.html:253
 msgid "Username"
 msgstr "Имя пользователя"
@@ -1869,11 +1939,11 @@ msgstr "Имя пользователя"
 #: app/templates/auth/create_user.html:33 app/templates/auth/edit_user.html:33
 #: app/templates/auth/forgot_password.html:20
 #: app/templates/auth/register.html:24 app/templates/auth/settings.html:270
-#: app/templates/auth/settings.html:1393
+#: app/templates/auth/settings.html:1413
 msgid "Email"
 msgstr "Email"
 
-#: app/templates/auth/create_user.html:40 app/templates/auth/login.html:24
+#: app/templates/auth/create_user.html:40 app/templates/auth/login.html:39
 #: app/templates/auth/register.html:30
 msgid "Password"
 msgstr "Пароль"
@@ -1913,11 +1983,11 @@ msgstr "Оставьте пустым, чтобы сохранить текущ�
 
 #: app/templates/auth/edit_user.html:75
 #: app/templates/auth/reset_password.html:18
-#: app/templates/auth/settings.html:395
+#: app/templates/auth/settings.html:415
 msgid "New Password"
 msgstr "Новый пароль"
 
-#: app/templates/auth/edit_user.html:80 app/templates/auth/settings.html:401
+#: app/templates/auth/edit_user.html:80 app/templates/auth/settings.html:421
 msgid "Confirm New Password"
 msgstr "Подтвердите новый пароль"
 
@@ -1947,23 +2017,32 @@ msgstr "Назад ко входу"
 msgid "Login"
 msgstr "Вход"
 
-#: app/templates/auth/login.html:33
+#: app/templates/auth/login.html:18
+#, python-format
+msgid "Sign in with %(provider)s"
+msgstr "Войти через %(provider)s"
+
+#: app/templates/auth/login.html:23
+msgid "or"
+msgstr "или"
+
+#: app/templates/auth/login.html:48
 msgid "Remember me"
 msgstr "Запомнить меня"
 
-#: app/templates/auth/login.html:36
+#: app/templates/auth/login.html:51
 msgid "Forgot password?"
 msgstr "Забыли пароль?"
 
-#: app/templates/auth/login.html:42 app/templates/auth/register.html:49
+#: app/templates/auth/login.html:57 app/templates/auth/register.html:49
 msgid "Sign in"
 msgstr "Войти"
 
-#: app/templates/auth/login.html:48
+#: app/templates/auth/login.html:64
 msgid "Don't have an account?"
 msgstr "Нет учётной записи?"
 
-#: app/templates/auth/login.html:49 app/templates/auth/register.html:2
+#: app/templates/auth/login.html:65 app/templates/auth/register.html:2
 msgid "Register"
 msgstr "Зарегистрироваться"
 
@@ -1995,7 +2074,7 @@ msgstr "Единицы измерения"
 msgid "Account & Security"
 msgstr "Учётная запись и безопасность"
 
-#: app/templates/auth/settings.html:34 app/templates/auth/settings.html:446
+#: app/templates/auth/settings.html:34 app/templates/auth/settings.html:466
 msgid "Menu & Navigation"
 msgstr "Меню и навигация"
 
@@ -2008,7 +2087,7 @@ msgid "API"
 msgstr "API"
 
 #: app/templates/auth/settings.html:58 app/templates/auth/settings.html:379
-#: app/templates/auth/settings.html:819
+#: app/templates/auth/settings.html:839
 msgid "Integrations"
 msgstr "Интеграции"
 
@@ -2020,7 +2099,7 @@ msgstr "Уведомления"
 msgid "Branding"
 msgstr "Брендинг"
 
-#: app/templates/auth/settings.html:84 app/templates/auth/settings.html:1852
+#: app/templates/auth/settings.html:84 app/templates/auth/settings.html:1872
 msgid "About"
 msgstr "О программе"
 
@@ -2061,7 +2140,7 @@ msgid "US"
 msgstr "США"
 
 #: app/templates/auth/settings.html:149 app/templates/fuel/form.html:69
-#: app/templates/fuel/index.html:45 app/templates/fuel/quick.html:58
+#: app/templates/fuel/index.html:93 app/templates/fuel/quick.html:58
 msgid "Volume"
 msgstr "Объём"
 
@@ -2239,57 +2318,76 @@ msgstr "SMTP / уведомления"
 msgid "Branding / Appearance"
 msgstr "Брендинг / внешний вид"
 
-#: app/templates/auth/settings.html:388
+#: app/templates/auth/settings.html:390
+msgid "Single sign-on"
+msgstr "Единый вход"
+
+#: app/templates/auth/settings.html:392
+#, python-format
+msgid "Your account is linked to %(provider)s."
+msgstr "Ваш аккаунт связан с %(provider)s."
+
+#: app/templates/auth/settings.html:392
+#, python-format
+msgid "Link %(provider)s to sign in without a password."
+msgstr "Свяжите %(provider)s, чтобы входить без пароля."
+
+#: app/templates/auth/settings.html:398
+#, python-format
+msgid "Link %(provider)s"
+msgstr "Связать %(provider)s"
+
+#: app/templates/auth/settings.html:408
 msgid "Change Password"
 msgstr "Смена пароля"
 
-#: app/templates/auth/settings.html:389
+#: app/templates/auth/settings.html:409
 msgid "Update your password to keep your account secure"
 msgstr "Обновите пароль, чтобы обеспечить безопасность учётной записи"
 
-#: app/templates/auth/settings.html:411
+#: app/templates/auth/settings.html:431
 msgid "Update Password"
 msgstr "Обновить пароль"
 
-#: app/templates/auth/settings.html:419 app/templates/vehicles/view.html:1063
+#: app/templates/auth/settings.html:439 app/templates/vehicles/view.html:1063
 msgid "Danger Zone"
 msgstr "Опасная зона"
 
-#: app/templates/auth/settings.html:420
+#: app/templates/auth/settings.html:440
 msgid "Irreversible actions"
 msgstr "Необратимые действия"
 
-#: app/templates/auth/settings.html:426 app/templates/auth/settings.html:431
+#: app/templates/auth/settings.html:446 app/templates/auth/settings.html:451
 msgid "Delete Account"
 msgstr "Удалить учётную запись"
 
-#: app/templates/auth/settings.html:427
+#: app/templates/auth/settings.html:447
 msgid "Permanently delete your account and all data"
 msgstr "Безвозвратно удалить учётную запись и все данные"
 
-#: app/templates/auth/settings.html:447
+#: app/templates/auth/settings.html:467
 msgid "Customize which menu items to show and your start page"
 msgstr "Настройте отображаемые пункты меню и стартовую страницу"
 
-#: app/templates/auth/settings.html:453
+#: app/templates/auth/settings.html:473
 msgid "Start Page"
 msgstr "Стартовая страница"
 
-#: app/templates/auth/settings.html:454
+#: app/templates/auth/settings.html:474
 msgid "Which page to show when you log in"
 msgstr "Какую страницу показывать при входе"
 
-#: app/templates/auth/settings.html:464 app/templates/auth/settings.html:534
+#: app/templates/auth/settings.html:484 app/templates/auth/settings.html:554
 #: app/templates/recurring/index.html:2 app/templates/recurring/index.html:7
 msgid "Recurring Expenses"
 msgstr "Регулярные расходы"
 
-#: app/templates/auth/settings.html:476
+#: app/templates/auth/settings.html:496
 #: app/templates/trips/template_form.html:27
 msgid "Default Vehicle"
 msgstr "Автомобиль по умолчанию"
 
-#: app/templates/auth/settings.html:477
+#: app/templates/auth/settings.html:497
 msgid ""
 "Pre-selected vehicle when adding fuel logs, expenses, trips, and charging "
 "sessions"
@@ -2297,37 +2395,37 @@ msgstr ""
 "Автомобиль, выбираемый по умолчанию при добавлении заправок, расходов, "
 "поездок и сеансов зарядки"
 
-#: app/templates/auth/settings.html:480
+#: app/templates/auth/settings.html:500
 msgid "No default"
 msgstr "Нет значения по умолчанию"
 
-#: app/templates/auth/settings.html:490
+#: app/templates/auth/settings.html:510
 msgid "Quick Entry Button"
 msgstr "Кнопка быстрого добавления"
 
-#: app/templates/auth/settings.html:491
+#: app/templates/auth/settings.html:511
 msgid "Show a quick fuel entry button in the navigation bar for rapid logging"
 msgstr ""
 "Показывать кнопку быстрого добавления заправки на панели навигации для "
 "ускоренного ввода"
 
-#: app/templates/auth/settings.html:502
+#: app/templates/auth/settings.html:522
 msgid "Show Menu Items"
 msgstr "Отображаемые пункты меню"
 
-#: app/templates/auth/settings.html:503
+#: app/templates/auth/settings.html:523
 msgid "Choose which items appear in the navigation menu"
 msgstr "Выберите, какие пункты отображать в меню навигации"
 
-#: app/templates/auth/settings.html:578 app/templates/auth/settings.html:1499
+#: app/templates/auth/settings.html:598 app/templates/auth/settings.html:1519
 msgid "Save Preferences"
 msgstr "Сохранить настройки"
 
-#: app/templates/auth/settings.html:591
+#: app/templates/auth/settings.html:611
 msgid "Import Data"
 msgstr "Импорт данных"
 
-#: app/templates/auth/settings.html:592
+#: app/templates/auth/settings.html:612
 msgid ""
 "Restore a May backup, or import your data from other fuel tracking "
 "applications"
@@ -2335,11 +2433,11 @@ msgstr ""
 "Восстановите резервную копию May или импортируйте данные из других "
 "приложений учёта топлива"
 
-#: app/templates/auth/settings.html:598
+#: app/templates/auth/settings.html:618
 msgid "Restore May Backup"
 msgstr "Восстановить резервную копию May"
 
-#: app/templates/auth/settings.html:599
+#: app/templates/auth/settings.html:619
 msgid ""
 "Restore a JSON export (.json) or full backup (.zip) from another May "
 "instance"
@@ -2347,58 +2445,58 @@ msgstr ""
 "Восстановить экспорт JSON (.json) или полную резервную копию (.zip) из "
 "другого экземпляра May"
 
-#: app/templates/auth/settings.html:603
+#: app/templates/auth/settings.html:623
 msgid "Restore"
 msgstr "Восстановить"
 
-#: app/templates/auth/settings.html:610
+#: app/templates/auth/settings.html:630
 msgid "Import from Hammond SQLite database (.db file)"
 msgstr "Импорт из базы SQLite приложения Hammond (файл .db)"
 
-#: app/templates/auth/settings.html:618 app/templates/auth/settings.html:634
-#: app/templates/auth/settings.html:650 app/templates/auth/settings.html:662
+#: app/templates/auth/settings.html:638 app/templates/auth/settings.html:654
+#: app/templates/auth/settings.html:670 app/templates/auth/settings.html:682
 msgid "Import"
 msgstr "Импорт"
 
-#: app/templates/auth/settings.html:626
+#: app/templates/auth/settings.html:646
 msgid "Import from Clarkson MySQL dump (.sql file)"
 msgstr "Импорт из дампа MySQL приложения Clarkson (файл .sql)"
 
-#: app/templates/auth/settings.html:642
+#: app/templates/auth/settings.html:662
 msgid "Import from Fuelly CSV export (.csv file)"
 msgstr "Импорт из экспорта CSV сервиса Fuelly (файл .csv)"
 
-#: app/templates/auth/settings.html:657 app/templates/import/csv_upload.html:2
+#: app/templates/auth/settings.html:677 app/templates/import/csv_upload.html:2
 msgid "CSV Import"
 msgstr "Импорт CSV"
 
-#: app/templates/auth/settings.html:658
+#: app/templates/auth/settings.html:678
 msgid ""
 "Import fuel logs, expenses, trips, or charging sessions from any CSV file"
 msgstr ""
 "Импорт заправок, расходов, поездок или зарядных сессий из любого файла CSV"
 
-#: app/templates/auth/settings.html:669
+#: app/templates/auth/settings.html:689
 msgid "Import from Drivvo backup files"
 msgstr "Импорт из файлов резервных копий Drivvo"
 
-#: app/templates/auth/settings.html:673
+#: app/templates/auth/settings.html:693
 msgid "Soon"
 msgstr "Скоро"
 
-#: app/templates/auth/settings.html:682
+#: app/templates/auth/settings.html:702
 msgid "Export Data"
 msgstr "Экспорт данных"
 
-#: app/templates/auth/settings.html:683
+#: app/templates/auth/settings.html:703
 msgid "Download your data for backup or migration"
 msgstr "Скачайте свои данные для резервного копирования или переноса"
 
-#: app/templates/auth/settings.html:689
+#: app/templates/auth/settings.html:709
 msgid "Export as CSV"
 msgstr "Экспорт в CSV"
 
-#: app/templates/auth/settings.html:690
+#: app/templates/auth/settings.html:710
 msgid ""
 "Download all your vehicles, fuel logs, and expenses as CSV files (ZIP "
 "archive)"
@@ -2406,27 +2504,27 @@ msgstr ""
 "Скачайте все свои автомобили, заправки и расходы в виде файлов CSV (архив "
 "ZIP)"
 
-#: app/templates/auth/settings.html:694
+#: app/templates/auth/settings.html:714
 msgid "Download CSV"
 msgstr "Скачать CSV"
 
-#: app/templates/auth/settings.html:700
+#: app/templates/auth/settings.html:720
 msgid "Export as JSON"
 msgstr "Экспорт в JSON"
 
-#: app/templates/auth/settings.html:701
+#: app/templates/auth/settings.html:721
 msgid "Download a complete backup of your data in JSON format"
 msgstr "Скачайте полную резервную копию данных в формате JSON"
 
-#: app/templates/auth/settings.html:705
+#: app/templates/auth/settings.html:725
 msgid "Download JSON"
 msgstr "Скачать JSON"
 
-#: app/templates/auth/settings.html:711
+#: app/templates/auth/settings.html:731
 msgid "Full Backup"
 msgstr "Полная резервная копия"
 
-#: app/templates/auth/settings.html:712
+#: app/templates/auth/settings.html:732
 msgid ""
 "Download all data and files (images, documents, attachments) as a ZIP "
 "archive"
@@ -2434,48 +2532,48 @@ msgstr ""
 "Скачайте все данные и файлы (изображения, документы, вложения) в виде архива"
 " ZIP"
 
-#: app/templates/auth/settings.html:716
+#: app/templates/auth/settings.html:736
 msgid "Download ZIP"
 msgstr "Скачать ZIP"
 
-#: app/templates/auth/settings.html:732
+#: app/templates/auth/settings.html:752
 msgid "API Access"
 msgstr "Доступ к API"
 
-#: app/templates/auth/settings.html:733
+#: app/templates/auth/settings.html:753
 msgid "Generate API keys to connect external applications"
 msgstr "Создавайте ключи API для подключения внешних приложений"
 
-#: app/templates/auth/settings.html:735
+#: app/templates/auth/settings.html:755
 msgid "View API Docs"
 msgstr "Открыть документацию API"
 
-#: app/templates/auth/settings.html:744
+#: app/templates/auth/settings.html:764
 msgid "Your API Key"
 msgstr "Ваш ключ API"
 
-#: app/templates/auth/settings.html:763 app/templates/auth/settings.html:800
-#: app/templates/auth/settings.html:976 app/templates/auth/settings.html:990
+#: app/templates/auth/settings.html:783 app/templates/auth/settings.html:820
+#: app/templates/auth/settings.html:996 app/templates/auth/settings.html:1010
 msgid "Copy"
 msgstr "Копировать"
 
-#: app/templates/auth/settings.html:766
+#: app/templates/auth/settings.html:786
 msgid "Created"
 msgstr "Создан"
 
-#: app/templates/auth/settings.html:770
+#: app/templates/auth/settings.html:790
 msgid "Regenerate Key"
 msgstr "Пересоздать ключ"
 
-#: app/templates/auth/settings.html:774
+#: app/templates/auth/settings.html:794
 msgid "Revoke Key"
 msgstr "Отозвать ключ"
 
-#: app/templates/auth/settings.html:781
+#: app/templates/auth/settings.html:801
 msgid "API Key"
 msgstr "Ключ API"
 
-#: app/templates/auth/settings.html:782
+#: app/templates/auth/settings.html:802
 msgid ""
 "Generate an API key to access May programmatically. You can use it to "
 "integrate with other applications or build your own tools."
@@ -2483,113 +2581,113 @@ msgstr ""
 "Создайте ключ API для программного доступа к May. Его можно использовать для"
 " интеграции с другими приложениями или создания собственных инструментов."
 
-#: app/templates/auth/settings.html:785
+#: app/templates/auth/settings.html:805
 msgid "Generate API Key"
 msgstr "Создать ключ API"
 
-#: app/templates/auth/settings.html:794
+#: app/templates/auth/settings.html:814
 msgid "API Key Generated"
 msgstr "Ключ API создан"
 
-#: app/templates/auth/settings.html:795
+#: app/templates/auth/settings.html:815
 msgid "Copy your API key now. For security, it won't be shown in full again."
 msgstr ""
 "Скопируйте ключ API сейчас. В целях безопасности он больше не будет показан "
 "полностью."
 
-#: app/templates/auth/settings.html:806
+#: app/templates/auth/settings.html:826
 msgid "Done"
 msgstr "Готово"
 
-#: app/templates/auth/settings.html:820
+#: app/templates/auth/settings.html:840
 msgid "Connect May with external services and applications"
 msgstr "Подключите May к внешним сервисам и приложениям"
 
-#: app/templates/auth/settings.html:834
+#: app/templates/auth/settings.html:854
 msgid "Calendar"
 msgstr "Календарь"
 
-#: app/templates/auth/settings.html:837
+#: app/templates/auth/settings.html:857
 msgid "Subscribe to reminders in your calendar app"
 msgstr "Подпишитесь на напоминания в своём календаре"
 
-#: app/templates/auth/settings.html:839 app/templates/auth/settings.html:860
+#: app/templates/auth/settings.html:859 app/templates/auth/settings.html:880
 msgid "Ready"
 msgstr "Готово"
 
-#: app/templates/auth/settings.html:841 app/templates/auth/settings.html:862
+#: app/templates/auth/settings.html:861 app/templates/auth/settings.html:882
 msgid "Requires API key"
 msgstr "Требуется ключ API"
 
-#: app/templates/auth/settings.html:855 app/templates/auth/settings.html:1042
+#: app/templates/auth/settings.html:875 app/templates/auth/settings.html:1062
 msgid "Home Assistant"
 msgstr "Home Assistant"
 
-#: app/templates/auth/settings.html:858 app/templates/auth/settings.html:1043
+#: app/templates/auth/settings.html:878 app/templates/auth/settings.html:1063
 msgid "Create sensors and automations for your vehicles"
 msgstr "Создавайте датчики и автоматизации для своих автомобилей"
 
-#: app/templates/auth/settings.html:877
+#: app/templates/auth/settings.html:897
 msgid "DVLA"
 msgstr "DVLA"
 
-#: app/templates/auth/settings.html:878 app/templates/auth/settings.html:900
-#: app/templates/auth/settings.html:922 app/templates/auth/settings.html:1515
+#: app/templates/auth/settings.html:898 app/templates/auth/settings.html:920
+#: app/templates/auth/settings.html:942 app/templates/auth/settings.html:1535
 msgid "Admin"
 msgstr "Администратор"
 
-#: app/templates/auth/settings.html:881 app/templates/auth/settings.html:1138
+#: app/templates/auth/settings.html:901 app/templates/auth/settings.html:1158
 msgid "Look up UK vehicle MOT and tax status"
 msgstr ""
 "Проверка статуса техосмотра (MOT) и налога для автомобилей Великобритании"
 
-#: app/templates/auth/settings.html:883 app/templates/auth/settings.html:905
+#: app/templates/auth/settings.html:903 app/templates/auth/settings.html:925
 msgid "Configured"
 msgstr "Настроено"
 
-#: app/templates/auth/settings.html:885 app/templates/auth/settings.html:907
+#: app/templates/auth/settings.html:905 app/templates/auth/settings.html:927
 msgid "Not configured"
 msgstr "Не настроено"
 
-#: app/templates/auth/settings.html:899
+#: app/templates/auth/settings.html:919
 msgid "Tessie"
 msgstr "Tessie"
 
-#: app/templates/auth/settings.html:903
+#: app/templates/auth/settings.html:923
 msgid "Sync Tesla vehicle odometer and battery"
 msgstr "Синхронизация пробега и заряда батареи автомобиля Tesla"
 
-#: app/templates/auth/settings.html:921 app/templates/auth/settings.html:1288
+#: app/templates/auth/settings.html:941 app/templates/auth/settings.html:1308
 msgid "UK Fuel Prices"
 msgstr "Цены на топливо в Великобритании"
 
-#: app/templates/auth/settings.html:925 app/templates/auth/settings.html:1289
+#: app/templates/auth/settings.html:945 app/templates/auth/settings.html:1309
 msgid "Pull live forecourt prices for saved stations"
 msgstr "Получать актуальные цены заправок для сохранённых станций"
 
-#: app/templates/auth/settings.html:927
+#: app/templates/auth/settings.html:947
 msgid "Enabled"
 msgstr "Включено"
 
-#: app/templates/auth/settings.html:929
+#: app/templates/auth/settings.html:949
 msgid "Disabled"
 msgstr "Отключено"
 
-#: app/templates/auth/settings.html:943 app/templates/auth/settings.html:1029
-#: app/templates/auth/settings.html:1124 app/templates/auth/settings.html:1195
-#: app/templates/auth/settings.html:1275
+#: app/templates/auth/settings.html:963 app/templates/auth/settings.html:1049
+#: app/templates/auth/settings.html:1144 app/templates/auth/settings.html:1215
+#: app/templates/auth/settings.html:1295
 msgid "Back to Integrations"
 msgstr "Назад к интеграциям"
 
-#: app/templates/auth/settings.html:956
+#: app/templates/auth/settings.html:976
 msgid "Calendar Subscription"
 msgstr "Подписка на календарь"
 
-#: app/templates/auth/settings.html:957
+#: app/templates/auth/settings.html:977
 msgid "Subscribe to your reminders in any calendar app"
 msgstr "Подпишитесь на свои напоминания в любом приложении-календаре"
 
-#: app/templates/auth/settings.html:965
+#: app/templates/auth/settings.html:985
 msgid ""
 "Add this calendar to Apple Calendar, Google Calendar, Outlook, or any other "
 "calendar app that supports iCal subscriptions."
@@ -2597,58 +2695,58 @@ msgstr ""
 "Добавьте этот календарь в Apple Calendar, Google Calendar, Outlook или любое"
 " другое приложение, поддерживающее подписки iCal."
 
-#: app/templates/auth/settings.html:968
+#: app/templates/auth/settings.html:988
 msgid "Webcal URL"
 msgstr "URL webcal"
 
-#: app/templates/auth/settings.html:969
+#: app/templates/auth/settings.html:989
 msgid "Use this URL for most calendar apps (Apple Calendar, Outlook, etc.)"
 msgstr ""
 "Используйте этот URL для большинства календарных приложений (Apple Calendar,"
 " Outlook и др.)"
 
-#: app/templates/auth/settings.html:982
+#: app/templates/auth/settings.html:1002
 msgid "HTTPS URL"
 msgstr "URL HTTPS"
 
-#: app/templates/auth/settings.html:983
+#: app/templates/auth/settings.html:1003
 msgid "Use this URL for Google Calendar"
 msgstr "Используйте этот URL для Google Calendar"
 
-#: app/templates/auth/settings.html:996
+#: app/templates/auth/settings.html:1016
 msgid "What's included in the calendar?"
 msgstr "Что включено в календарь?"
 
-#: app/templates/auth/settings.html:998
+#: app/templates/auth/settings.html:1018
 msgid "Maintenance schedules"
 msgstr "Графики обслуживания"
 
-#: app/templates/auth/settings.html:999
+#: app/templates/auth/settings.html:1019
 msgid "Recurring expense due dates"
 msgstr "Даты регулярных расходов"
 
-#: app/templates/auth/settings.html:1000
+#: app/templates/auth/settings.html:1020
 msgid "Document expiry dates"
 msgstr "Сроки действия документов"
 
-#: app/templates/auth/settings.html:1001
+#: app/templates/auth/settings.html:1021
 msgid "Custom reminders"
 msgstr "Пользовательские напоминания"
 
-#: app/templates/auth/settings.html:1010 app/templates/auth/settings.html:1104
+#: app/templates/auth/settings.html:1030 app/templates/auth/settings.html:1124
 msgid "API Key Required"
 msgstr "Требуется ключ API"
 
-#: app/templates/auth/settings.html:1011
+#: app/templates/auth/settings.html:1031
 msgid "Generate an API key in the API section to enable calendar integration."
 msgstr ""
 "Создайте ключ API в разделе API, чтобы включить интеграцию с календарём."
 
-#: app/templates/auth/settings.html:1014 app/templates/auth/settings.html:1108
+#: app/templates/auth/settings.html:1034 app/templates/auth/settings.html:1128
 msgid "Go to API Settings"
 msgstr "Перейти к настройкам API"
 
-#: app/templates/auth/settings.html:1051
+#: app/templates/auth/settings.html:1071
 msgid ""
 "Add the following configuration to your Home Assistant configuration.yaml to"
 " create vehicle sensors."
@@ -2656,49 +2754,49 @@ msgstr ""
 "Добавьте следующую конфигурацию в файл configuration.yaml Home Assistant, "
 "чтобы создать датчики автомобилей."
 
-#: app/templates/auth/settings.html:1054
+#: app/templates/auth/settings.html:1074
 msgid "REST Sensor Configuration"
 msgstr "Конфигурация REST-датчика"
 
-#: app/templates/auth/settings.html:1070
+#: app/templates/auth/settings.html:1090
 msgid "Copy configuration"
 msgstr "Скопировать конфигурацию"
 
-#: app/templates/auth/settings.html:1074
+#: app/templates/auth/settings.html:1094
 msgid "Available API Endpoints"
 msgstr "Доступные конечные точки API"
 
-#: app/templates/auth/settings.html:1078
+#: app/templates/auth/settings.html:1098
 msgid "API health check"
 msgstr "Проверка работоспособности API"
 
-#: app/templates/auth/settings.html:1082
+#: app/templates/auth/settings.html:1102
 msgid "List all vehicles"
 msgstr "Список всех автомобилей"
 
-#: app/templates/auth/settings.html:1086
+#: app/templates/auth/settings.html:1106
 msgid "Vehicle statistics"
 msgstr "Статистика по автомобилю"
 
-#: app/templates/auth/settings.html:1090
+#: app/templates/auth/settings.html:1110
 msgid "Upcoming reminders"
 msgstr "Предстоящие напоминания"
 
-#: app/templates/auth/settings.html:1094
+#: app/templates/auth/settings.html:1114
 msgid "Combined summary"
 msgstr "Сводная информация"
 
-#: app/templates/auth/settings.html:1105
+#: app/templates/auth/settings.html:1125
 msgid ""
 "Generate an API key in the API section to enable Home Assistant integration."
 msgstr ""
 "Создайте ключ API в разделе API, чтобы включить интеграцию с Home Assistant."
 
-#: app/templates/auth/settings.html:1137
+#: app/templates/auth/settings.html:1157
 msgid "DVLA Vehicle Lookup"
 msgstr "Проверка автомобиля через DVLA"
 
-#: app/templates/auth/settings.html:1146
+#: app/templates/auth/settings.html:1166
 msgid ""
 "The DVLA Vehicle Enquiry Service allows you to look up MOT status, tax "
 "status, and vehicle details for UK registered vehicles. This enables "
@@ -2709,52 +2807,52 @@ msgstr ""
 "Это позволяет автоматически заполнять информацию при добавлении новых "
 "автомобилей."
 
-#: app/templates/auth/settings.html:1150
+#: app/templates/auth/settings.html:1170
 msgid "How to get an API key"
 msgstr "Как получить ключ API"
 
-#: app/templates/auth/settings.html:1152
+#: app/templates/auth/settings.html:1172
 msgid "Visit the"
 msgstr "Перейдите на"
 
-#: app/templates/auth/settings.html:1152
+#: app/templates/auth/settings.html:1172
 msgid "DVLA Developer Portal"
 msgstr "портал разработчиков DVLA"
 
-#: app/templates/auth/settings.html:1153
+#: app/templates/auth/settings.html:1173
 msgid "Register for a free account"
 msgstr "Зарегистрируйте бесплатную учётную запись"
 
-#: app/templates/auth/settings.html:1154
+#: app/templates/auth/settings.html:1174
 msgid "Subscribe to the Vehicle Enquiry Service API"
 msgstr "Подпишитесь на API Vehicle Enquiry Service"
 
-#: app/templates/auth/settings.html:1155
+#: app/templates/auth/settings.html:1175
 msgid "Copy your API key and paste it below"
 msgstr "Скопируйте ключ API и вставьте его ниже"
 
-#: app/templates/auth/settings.html:1162
+#: app/templates/auth/settings.html:1182
 msgid "DVLA API Key"
 msgstr "Ключ API DVLA"
 
-#: app/templates/auth/settings.html:1170 app/templates/auth/settings.html:1250
-#: app/templates/auth/settings.html:1658
+#: app/templates/auth/settings.html:1190 app/templates/auth/settings.html:1270
+#: app/templates/auth/settings.html:1678
 msgid "Test"
 msgstr "Проверить"
 
-#: app/templates/auth/settings.html:1179
+#: app/templates/auth/settings.html:1199
 msgid "Save DVLA Settings"
 msgstr "Сохранить настройки DVLA"
 
-#: app/templates/auth/settings.html:1208 app/templates/vehicles/form.html:278
+#: app/templates/auth/settings.html:1228 app/templates/vehicles/form.html:278
 msgid "Tessie Integration"
 msgstr "Интеграция с Tessie"
 
-#: app/templates/auth/settings.html:1209
+#: app/templates/auth/settings.html:1229
 msgid "Sync Tesla vehicle data via Tessie"
 msgstr "Синхронизация данных Tesla через Tessie"
 
-#: app/templates/auth/settings.html:1217
+#: app/templates/auth/settings.html:1237
 msgid ""
 "Tessie allows you to automatically sync odometer readings, battery level, "
 "and range from your Tesla vehicles. When enabled for a vehicle, odometer "
@@ -2764,51 +2862,51 @@ msgstr ""
 "заряда и запас хода ваших автомобилей Tesla. Когда эта функция включена для "
 "автомобиля, учёт пробега становится автоматическим."
 
-#: app/templates/auth/settings.html:1221
+#: app/templates/auth/settings.html:1241
 msgid "Important"
 msgstr "Важно"
 
-#: app/templates/auth/settings.html:1223
+#: app/templates/auth/settings.html:1243
 msgid "Tessie subscription required ($6.99/month per vehicle)"
 msgstr "Требуется подписка Tessie ($6,99/мес за автомобиль)"
 
-#: app/templates/auth/settings.html:1224
+#: app/templates/auth/settings.html:1244
 msgid "Your Tesla must be connected to Tessie"
 msgstr "Ваш автомобиль Tesla должен быть подключён к Tessie"
 
-#: app/templates/auth/settings.html:1225
+#: app/templates/auth/settings.html:1245
 msgid "When enabled, manual odometer entry is disabled"
 msgstr "При включении ручной ввод пробега отключается"
 
-#: app/templates/auth/settings.html:1230
+#: app/templates/auth/settings.html:1250
 msgid "How to get an API token"
 msgstr "Как получить токен API"
 
-#: app/templates/auth/settings.html:1232
+#: app/templates/auth/settings.html:1252
 msgid "Sign up at"
 msgstr "Зарегистрируйтесь на"
 
-#: app/templates/auth/settings.html:1233
+#: app/templates/auth/settings.html:1253
 msgid "Connect your Tesla account"
 msgstr "Подключите свою учётную запись Tesla"
 
-#: app/templates/auth/settings.html:1234
+#: app/templates/auth/settings.html:1254
 msgid "Go to Settings and create an API token"
 msgstr "Перейдите в настройки и создайте токен API"
 
-#: app/templates/auth/settings.html:1235
+#: app/templates/auth/settings.html:1255
 msgid "Paste the token below"
 msgstr "Вставьте токен ниже"
 
-#: app/templates/auth/settings.html:1242
+#: app/templates/auth/settings.html:1262
 msgid "Tessie API Token"
 msgstr "Токен API Tessie"
 
-#: app/templates/auth/settings.html:1259
+#: app/templates/auth/settings.html:1279
 msgid "Save Tessie Settings"
 msgstr "Сохранить настройки Tessie"
 
-#: app/templates/auth/settings.html:1297
+#: app/templates/auth/settings.html:1317
 msgid ""
 "UK retailers publish forecourt prices under the government fuel price "
 "transparency scheme. May matches your saved stations to those forecourts by "
@@ -2820,21 +2918,21 @@ msgstr ""
 "этими заправками по почтовому индексу и записывает цены, поэтому история цен"
 " и самое дешёвое топливо остаются актуальными без ручного ввода."
 
-#: app/templates/auth/settings.html:1301
+#: app/templates/auth/settings.html:1321
 msgid "Before you start"
 msgstr "Прежде чем начать"
 
-#: app/templates/auth/settings.html:1303
+#: app/templates/auth/settings.html:1323
 msgid "No API key is needed; the feeds are open data"
 msgstr "Ключ API не нужен; источники — открытые данные"
 
-#: app/templates/auth/settings.html:1304
+#: app/templates/auth/settings.html:1324
 msgid "Give each station a postcode so it can be matched to a forecourt"
 msgstr ""
 "Укажите почтовый индекс для каждой станции, чтобы её можно было сопоставить "
 "с заправкой"
 
-#: app/templates/auth/settings.html:1305
+#: app/templates/auth/settings.html:1325
 msgid ""
 "Prices refresh automatically every few hours, or on demand from the Fuel "
 "Stations page"
@@ -2842,27 +2940,27 @@ msgstr ""
 "Цены обновляются автоматически каждые несколько часов или по запросу со "
 "страницы «Заправки»"
 
-#: app/templates/auth/settings.html:1306
+#: app/templates/auth/settings.html:1326
 msgid "See the"
 msgstr "См."
 
-#: app/templates/auth/settings.html:1306
+#: app/templates/auth/settings.html:1326
 msgid "gov.uk guidance"
 msgstr "руководство gov.uk"
 
-#: app/templates/auth/settings.html:1306
+#: app/templates/auth/settings.html:1326
 msgid "for the current retailer list"
 msgstr "для актуального списка продавцов"
 
-#: app/templates/auth/settings.html:1316
+#: app/templates/auth/settings.html:1336
 msgid "Enable UK fuel price updates"
 msgstr "Включить обновление цен на топливо в Великобритании"
 
-#: app/templates/auth/settings.html:1320
+#: app/templates/auth/settings.html:1340
 msgid "Retailer feeds (optional)"
 msgstr "Источники продавцов (необязательно)"
 
-#: app/templates/auth/settings.html:1325
+#: app/templates/auth/settings.html:1345
 #, python-format
 msgid ""
 "One feed per line. Leave blank to use the built-in list (%(count)s "
@@ -2871,101 +2969,101 @@ msgstr ""
 "По одному источнику в строке. Оставьте пустым, чтобы использовать встроенный"
 " список (%(count)s продавцов)."
 
-#: app/templates/auth/settings.html:1332
+#: app/templates/auth/settings.html:1352
 msgid "Save UK Fuel Price Settings"
 msgstr "Сохранить настройки цен на топливо"
 
-#: app/templates/auth/settings.html:1351
+#: app/templates/auth/settings.html:1371
 msgid "Notification Preferences"
 msgstr "Настройки уведомлений"
 
-#: app/templates/auth/settings.html:1352
+#: app/templates/auth/settings.html:1372
 msgid "Configure how you receive reminders about your vehicles"
 msgstr "Настройте способ получения напоминаний об автомобилях"
 
-#: app/templates/auth/settings.html:1359
+#: app/templates/auth/settings.html:1379
 msgid "Enable Reminders"
 msgstr "Включить напоминания"
 
-#: app/templates/auth/settings.html:1360
+#: app/templates/auth/settings.html:1380
 msgid "Receive notifications for upcoming reminders"
 msgstr "Получать уведомления о предстоящих напоминаниях"
 
-#: app/templates/auth/settings.html:1372
+#: app/templates/auth/settings.html:1392
 msgid "Default Reminder Lead Time"
 msgstr "Время предупреждения по умолчанию"
 
-#: app/templates/auth/settings.html:1373
+#: app/templates/auth/settings.html:1393
 msgid "How many days before the due date should you be notified?"
 msgstr "За сколько дней до срока вас нужно уведомить?"
 
-#: app/templates/auth/settings.html:1376 app/templates/reminders/form.html:108
+#: app/templates/auth/settings.html:1396 app/templates/reminders/form.html:108
 msgid "On the due date"
 msgstr "В день срока"
 
-#: app/templates/auth/settings.html:1377 app/templates/reminders/form.html:109
+#: app/templates/auth/settings.html:1397 app/templates/reminders/form.html:109
 msgid "1 day before"
 msgstr "За 1 день"
 
-#: app/templates/auth/settings.html:1378 app/templates/reminders/form.html:110
+#: app/templates/auth/settings.html:1398 app/templates/reminders/form.html:110
 msgid "3 days before"
 msgstr "За 3 дня"
 
-#: app/templates/auth/settings.html:1379 app/templates/reminders/form.html:111
+#: app/templates/auth/settings.html:1399 app/templates/reminders/form.html:111
 msgid "1 week before"
 msgstr "За 1 неделю"
 
-#: app/templates/auth/settings.html:1380 app/templates/reminders/form.html:112
+#: app/templates/auth/settings.html:1400 app/templates/reminders/form.html:112
 msgid "2 weeks before"
 msgstr "За 2 недели"
 
-#: app/templates/auth/settings.html:1381 app/templates/reminders/form.html:113
+#: app/templates/auth/settings.html:1401 app/templates/reminders/form.html:113
 msgid "1 month before"
 msgstr "За 1 месяц"
 
-#: app/templates/auth/settings.html:1387
+#: app/templates/auth/settings.html:1407
 msgid "Notification Method"
 msgstr "Способ уведомления"
 
-#: app/templates/auth/settings.html:1388
+#: app/templates/auth/settings.html:1408
 msgid "Choose how you want to receive notifications"
 msgstr "Выберите, как вы хотите получать уведомления"
 
-#: app/templates/auth/settings.html:1393 app/templates/auth/settings.html:1397
+#: app/templates/auth/settings.html:1413 app/templates/auth/settings.html:1417
 msgid "not configured"
 msgstr "не настроено"
 
-#: app/templates/auth/settings.html:1395
+#: app/templates/auth/settings.html:1415
 msgid "ntfy (Push Notifications)"
 msgstr "ntfy (push-уведомления)"
 
-#: app/templates/auth/settings.html:1397 app/templates/auth/settings.html:1671
+#: app/templates/auth/settings.html:1417 app/templates/auth/settings.html:1691
 msgid "Pushover"
 msgstr "Pushover"
 
-#: app/templates/auth/settings.html:1399
+#: app/templates/auth/settings.html:1419
 msgid "Webhook (HTTP POST)"
 msgstr "Вебхук (HTTP POST)"
 
-#: app/templates/auth/settings.html:1409
+#: app/templates/auth/settings.html:1429
 msgid "Notifications will be sent to"
 msgstr "Уведомления будут отправляться на"
 
-#: app/templates/auth/settings.html:1416
+#: app/templates/auth/settings.html:1436
 msgid "Email is not set up yet. Ask an administrator to set it up."
 msgstr "Почта ещё не настроена. Попросите администратора её настроить."
 
-#: app/templates/auth/settings.html:1425
+#: app/templates/auth/settings.html:1445
 msgid "is a simple pub-sub notification service. Enter your topic below."
 msgstr ""
 "— простой сервис уведомлений по модели publish-subscribe. Введите свою тему "
 "ниже."
 
-#: app/templates/auth/settings.html:1428
+#: app/templates/auth/settings.html:1448
 msgid "ntfy Topic or Server URL"
 msgstr "Тема ntfy или URL сервера"
 
-#: app/templates/auth/settings.html:1433
+#: app/templates/auth/settings.html:1453
 msgid ""
 "For ntfy.sh, just enter your topic name. For self-hosted, enter the full "
 "URL."
@@ -2973,15 +3071,15 @@ msgstr ""
 "Для ntfy.sh просто введите название темы. Для самостоятельно размещённого "
 "сервера введите полный URL."
 
-#: app/templates/auth/settings.html:1436
+#: app/templates/auth/settings.html:1456
 msgid "ntfy Access Token"
 msgstr "Токен доступа ntfy"
 
-#: app/templates/auth/settings.html:1438
+#: app/templates/auth/settings.html:1458
 msgid "Token saved — enter a new one to replace it"
 msgstr "Токен сохранён — введите новый, чтобы заменить его"
 
-#: app/templates/auth/settings.html:1441
+#: app/templates/auth/settings.html:1461
 msgid ""
 "Optional — only needed for self-hosted ntfy servers with authentication "
 "enabled. Leave blank to keep the saved token."
@@ -2989,57 +3087,57 @@ msgstr ""
 "Необязательно — нужно только для самостоятельно размещённых серверов ntfy с "
 "включённой аутентификацией. Оставьте пустым, чтобы сохранить текущий токен."
 
-#: app/templates/auth/settings.html:1446
+#: app/templates/auth/settings.html:1466
 msgid "Remove the saved token"
 msgstr "Удалить сохранённый токен"
 
-#: app/templates/auth/settings.html:1456
+#: app/templates/auth/settings.html:1476
 msgid "sends notifications to your devices. Enter your User Key below."
 msgstr ""
 "отправляет уведомления на ваши устройства. Введите свой User Key ниже."
 
-#: app/templates/auth/settings.html:1459
+#: app/templates/auth/settings.html:1479
 msgid "Pushover User Key"
 msgstr "User Key Pushover"
 
-#: app/templates/auth/settings.html:1464
+#: app/templates/auth/settings.html:1484
 msgid "Find your User Key on your Pushover dashboard."
 msgstr "Найдите свой User Key на панели управления Pushover."
 
-#: app/templates/auth/settings.html:1471
+#: app/templates/auth/settings.html:1491
 msgid "Notifications will be sent as JSON POST requests to your webhook URL."
 msgstr ""
 "Уведомления будут отправляться в виде JSON POST-запросов на URL вашего "
 "вебхука."
 
-#: app/templates/auth/settings.html:1474
+#: app/templates/auth/settings.html:1494
 msgid "Webhook URL"
 msgstr "URL вебхука"
 
-#: app/templates/auth/settings.html:1479
+#: app/templates/auth/settings.html:1499
 #, python-brace-format
 msgid "JSON payload: {title, message, reminder_id, vehicle_name, due_date}"
 msgstr ""
 "Полезная нагрузка JSON: {title, message, reminder_id, vehicle_name, "
 "due_date}"
 
-#: app/templates/auth/settings.html:1490
+#: app/templates/auth/settings.html:1510
 msgid "Send Test Notification"
 msgstr "Отправить тестовое уведомление"
 
-#: app/templates/auth/settings.html:1514
+#: app/templates/auth/settings.html:1534
 msgid "Notification Services"
 msgstr "Сервисы уведомлений"
 
-#: app/templates/auth/settings.html:1517
+#: app/templates/auth/settings.html:1537
 msgid "Configure notification services available to all users"
 msgstr "Настройте сервисы уведомлений, доступные всем пользователям"
 
-#: app/templates/auth/settings.html:1526
+#: app/templates/auth/settings.html:1546
 msgid "Email provider"
 msgstr "Почтовый провайдер"
 
-#: app/templates/auth/settings.html:1527
+#: app/templates/auth/settings.html:1547
 msgid ""
 "Reminder emails, password resets and test emails are sent with the provider "
 "chosen here."
@@ -3047,15 +3145,15 @@ msgstr ""
 "Напоминания, сброс пароля и тестовые письма отправляются через выбранного "
 "здесь провайдера."
 
-#: app/templates/auth/settings.html:1529
+#: app/templates/auth/settings.html:1549
 msgid "SMTP server"
 msgstr "SMTP-сервер"
 
-#: app/templates/auth/settings.html:1546
+#: app/templates/auth/settings.html:1566
 msgid "Email (Resend)"
 msgstr "Почта (Resend)"
 
-#: app/templates/auth/settings.html:1549
+#: app/templates/auth/settings.html:1569
 msgid ""
 "Create an API key with sending access in your Resend dashboard, and send "
 "from an address on a domain you have verified there."
@@ -3063,79 +3161,79 @@ msgstr ""
 "Создайте в панели Resend ключ API с правом отправки и отправляйте с адреса "
 "на домене, который вы там подтвердили."
 
-#: app/templates/auth/settings.html:1550
+#: app/templates/auth/settings.html:1570
 msgid "Resend documentation"
 msgstr "Документация Resend"
 
-#: app/templates/auth/settings.html:1554
+#: app/templates/auth/settings.html:1574
 msgid "API key"
 msgstr "Ключ API"
 
-#: app/templates/auth/settings.html:1556
+#: app/templates/auth/settings.html:1576
 msgid "Saved. Leave blank to keep it."
 msgstr "Сохранён. Оставьте пустым, чтобы сохранить его."
 
-#: app/templates/auth/settings.html:1560 app/templates/auth/settings.html:1628
+#: app/templates/auth/settings.html:1580 app/templates/auth/settings.html:1648
 msgid "Sender Email"
 msgstr "Email отправителя"
 
-#: app/templates/auth/settings.html:1566 app/templates/auth/settings.html:1635
+#: app/templates/auth/settings.html:1586 app/templates/auth/settings.html:1655
 msgid "Sender Name"
 msgstr "Имя отправителя"
 
-#: app/templates/auth/settings.html:1575
+#: app/templates/auth/settings.html:1595
 msgid "Send test email"
 msgstr "Отправить тестовое письмо"
 
-#: app/templates/auth/settings.html:1588
+#: app/templates/auth/settings.html:1608
 msgid "Email (SMTP)"
 msgstr "Email (SMTP)"
 
-#: app/templates/auth/settings.html:1600
+#: app/templates/auth/settings.html:1620
 msgid "SMTP Host"
 msgstr "Хост SMTP"
 
-#: app/templates/auth/settings.html:1607
+#: app/templates/auth/settings.html:1627
 msgid "SMTP Port"
 msgstr "Порт SMTP"
 
-#: app/templates/auth/settings.html:1614
+#: app/templates/auth/settings.html:1634
 msgid "SMTP Username"
 msgstr "Имя пользователя SMTP"
 
-#: app/templates/auth/settings.html:1621
+#: app/templates/auth/settings.html:1641
 msgid "SMTP Password"
 msgstr "Пароль SMTP"
 
-#: app/templates/auth/settings.html:1648
+#: app/templates/auth/settings.html:1668
 msgid "Use TLS"
 msgstr "Использовать TLS"
 
-#: app/templates/auth/settings.html:1654
+#: app/templates/auth/settings.html:1674
 msgid "Use SSL"
 msgstr "Использовать SSL"
 
-#: app/templates/auth/settings.html:1682
+#: app/templates/auth/settings.html:1702
 msgid "sends push notifications to iOS and Android devices."
 msgstr "отправляет push-уведомления на устройства iOS и Android."
 
-#: app/templates/auth/settings.html:1685
+#: app/templates/auth/settings.html:1705
 msgid "Application Token"
 msgstr "Токен приложения"
 
-#: app/templates/auth/settings.html:1690
+#: app/templates/auth/settings.html:1710
 msgid "Create an application at pushover.net to get your token"
 msgstr "Создайте приложение на pushover.net, чтобы получить токен"
 
-#: app/templates/auth/settings.html:1700
+#: app/templates/auth/settings.html:1720
 msgid "ntfy"
 msgstr "ntfy"
 
-#: app/templates/auth/settings.html:1701 app/templates/auth/settings.html:1716
+#: app/templates/auth/settings.html:1721 app/templates/auth/settings.html:1736
 msgid "Always available"
 msgstr "Всегда доступно"
 
-#: app/templates/auth/settings.html:1705
+#: app/templates/auth/settings.html:1725
 msgid ""
 "is a free, open-source notification service that requires no admin "
 "configuration. Users can set their own topic."
@@ -3143,11 +3241,11 @@ msgstr ""
 "— бесплатный сервис уведомлений с открытым исходным кодом, не требующий "
 "настройки администратором. Пользователи могут задать свою собственную тему."
 
-#: app/templates/auth/settings.html:1715
+#: app/templates/auth/settings.html:1735
 msgid "Webhook"
 msgstr "Вебхук"
 
-#: app/templates/auth/settings.html:1719
+#: app/templates/auth/settings.html:1739
 msgid ""
 "Webhooks allow users to integrate with any service that accepts HTTP POST "
 "requests (Home Assistant, Discord, Slack, etc.)"
@@ -3155,160 +3253,160 @@ msgstr ""
 "Вебхуки позволяют пользователям интегрироваться с любым сервисом, "
 "принимающим HTTP POST-запросы (Home Assistant, Discord, Slack и т. д.)"
 
-#: app/templates/auth/settings.html:1726
+#: app/templates/auth/settings.html:1746
 msgid "Save Notification Settings"
 msgstr "Сохранить настройки уведомлений"
 
-#: app/templates/auth/settings.html:1737
+#: app/templates/auth/settings.html:1757
 msgid "Manage Reminders"
 msgstr "Управление напоминаниями"
 
-#: app/templates/auth/settings.html:1738
+#: app/templates/auth/settings.html:1758
 msgid "View and manage your upcoming reminders"
 msgstr "Просмотр и управление предстоящими напоминаниями"
 
-#: app/templates/auth/settings.html:1743
+#: app/templates/auth/settings.html:1763
 msgid "View all reminders"
 msgstr "Смотреть все напоминания"
 
-#: app/templates/auth/settings.html:1760
+#: app/templates/auth/settings.html:1780
 msgid "Application Branding"
 msgstr "Брендинг приложения"
 
-#: app/templates/auth/settings.html:1761
+#: app/templates/auth/settings.html:1781
 msgid "Customize how May appears to all users"
 msgstr "Настройте, как May отображается всем пользователям"
 
-#: app/templates/auth/settings.html:1767
+#: app/templates/auth/settings.html:1787
 msgid "Application Name"
 msgstr "Название приложения"
 
-#: app/templates/auth/settings.html:1775
+#: app/templates/auth/settings.html:1795
 msgid "Tagline"
 msgstr "Слоган"
 
-#: app/templates/auth/settings.html:1783
+#: app/templates/auth/settings.html:1803
 msgid "Primary Color"
 msgstr "Основной цвет"
 
-#: app/templates/auth/settings.html:1795
+#: app/templates/auth/settings.html:1815
 msgid "Logo"
 msgstr "Логотип"
 
-#: app/templates/auth/settings.html:1799 app/templates/auth/settings.html:1800
+#: app/templates/auth/settings.html:1819 app/templates/auth/settings.html:1820
 msgid "Current logo"
 msgstr "Текущий логотип"
 
-#: app/templates/auth/settings.html:1812
+#: app/templates/auth/settings.html:1832
 msgid "Remove Logo"
 msgstr "Удалить логотип"
 
-#: app/templates/auth/settings.html:1817
+#: app/templates/auth/settings.html:1837
 msgid "Are you sure you want to remove the logo?"
 msgstr "Вы уверены, что хотите удалить логотип?"
 
-#: app/templates/auth/settings.html:1840
+#: app/templates/auth/settings.html:1860
 msgid "Save Branding"
 msgstr "Сохранить брендинг"
 
-#: app/templates/auth/settings.html:1853
+#: app/templates/auth/settings.html:1873
 msgid "Version information and updates"
 msgstr "Информация о версии и обновлениях"
 
-#: app/templates/auth/settings.html:1860
+#: app/templates/auth/settings.html:1880
 msgid "Current Version"
 msgstr "Текущая версия"
 
-#: app/templates/auth/settings.html:1883
+#: app/templates/auth/settings.html:1903
 msgid "Check for Updates"
 msgstr "Проверить наличие обновлений"
 
-#: app/templates/auth/settings.html:1884
+#: app/templates/auth/settings.html:1904
 msgid "Click to check for newer versions"
 msgstr "Нажмите, чтобы проверить наличие новых версий"
 
-#: app/templates/auth/settings.html:1891
+#: app/templates/auth/settings.html:1911
 msgid "Check Now"
 msgstr "Проверить сейчас"
 
-#: app/templates/auth/settings.html:1902
+#: app/templates/auth/settings.html:1922
 msgid "Update Available"
 msgstr "Доступно обновление"
 
-#: app/templates/auth/settings.html:1904
+#: app/templates/auth/settings.html:1924
 msgid "Version"
 msgstr "Версия"
 
-#: app/templates/auth/settings.html:1904
+#: app/templates/auth/settings.html:1924
 msgid "is available"
 msgstr "доступна"
 
-#: app/templates/auth/settings.html:1908
+#: app/templates/auth/settings.html:1928
 msgid "View Release Notes"
 msgstr "Посмотреть заметки о выпуске"
 
-#: app/templates/auth/settings.html:1915
+#: app/templates/auth/settings.html:1935
 msgid "To update (Docker):"
 msgstr "Чтобы обновить (Docker):"
 
-#: app/templates/auth/settings.html:1918
+#: app/templates/auth/settings.html:1938
 msgid "Or use Watchtower for automatic updates."
 msgstr "Или используйте Watchtower для автоматических обновлений."
 
-#: app/templates/auth/settings.html:1930
+#: app/templates/auth/settings.html:1950
 msgid "You are running the latest version"
 msgstr "Вы используете последнюю версию"
 
-#: app/templates/auth/settings.html:1937
+#: app/templates/auth/settings.html:1957
 msgid "Resources"
 msgstr "Ресурсы"
 
-#: app/templates/auth/settings.html:1944
+#: app/templates/auth/settings.html:1964
 msgid "Source Code"
 msgstr "Исходный код"
 
-#: app/templates/auth/settings.html:1951
+#: app/templates/auth/settings.html:1971
 msgid "Report an Issue"
 msgstr "Сообщить о проблеме"
 
-#: app/templates/auth/settings.html:1958
+#: app/templates/auth/settings.html:1978
 msgid "All Releases"
 msgstr "Все выпуски"
 
-#: app/templates/auth/settings.html:1965
+#: app/templates/auth/settings.html:1985
 msgid "Documentation"
 msgstr "Документация"
 
-#: app/templates/auth/settings.html:2216
+#: app/templates/auth/settings.html:2236
 msgid "Sending..."
 msgstr "Отправка…"
 
-#: app/templates/auth/settings.html:2230
+#: app/templates/auth/settings.html:2250
 #, python-format
 msgid "Test email sent to %(email)s"
 msgstr "Тестовое письмо отправлено на %(email)s"
 
-#: app/templates/auth/settings.html:2233 app/templates/auth/settings.html:2238
+#: app/templates/auth/settings.html:2253 app/templates/auth/settings.html:2258
 msgid "Failed to send email"
 msgstr "Не удалось отправить письмо"
 
-#: app/templates/auth/settings.html:2413
+#: app/templates/auth/settings.html:2433
 msgid "Checking..."
 msgstr "Проверка…"
 
-#: app/templates/auth/settings.html:2432
+#: app/templates/auth/settings.html:2452
 msgid "A newer version is available"
 msgstr "Доступна более новая версия"
 
-#: app/templates/auth/settings.html:2437
+#: app/templates/auth/settings.html:2457
 msgid "Last checked just now"
 msgstr "Последняя проверка только что"
 
-#: app/templates/auth/settings.html:2441
+#: app/templates/auth/settings.html:2461
 msgid "Could not check for updates"
 msgstr "Не удалось проверить наличие обновлений"
 
-#: app/templates/auth/settings.html:2446
+#: app/templates/auth/settings.html:2466
 msgid "Error checking for updates"
 msgstr "Ошибка при проверке обновлений"
 
@@ -3341,7 +3439,7 @@ msgstr "Время начала"
 msgid "End Time"
 msgstr "Время окончания"
 
-#: app/templates/charging/form.html:69 app/templates/fuel/index.html:149
+#: app/templates/charging/form.html:69 app/templates/fuel/index.html:201
 msgid "Location"
 msgstr "Местоположение"
 
@@ -3374,8 +3472,8 @@ msgid "End SOC"
 msgstr "Заряд в конце"
 
 #: app/templates/charging/form.html:130 app/templates/expenses/form.html:69
-#: app/templates/expenses/index.html:33 app/templates/fuel/index.html:47
-#: app/templates/fuel/index.html:148 app/templates/tires/form.html:65
+#: app/templates/expenses/index.html:33 app/templates/fuel/index.html:95
+#: app/templates/fuel/index.html:200 app/templates/tires/form.html:65
 #: app/templates/tires/index.html:62
 msgid "Cost"
 msgstr "Стоимость"
@@ -3402,17 +3500,18 @@ msgid "Total Energy"
 msgstr "Общая энергия"
 
 #: app/templates/charging/index.html:40 app/templates/documents/index.html:25
-#: app/templates/maintenance/history.html:8
+#: app/templates/fuel/index.html:44 app/templates/maintenance/history.html:8
 #: app/templates/reminders/index.html:29 app/templates/trips/index.html:55
 msgid "All Vehicles"
 msgstr "Все автомобили"
 
-#: app/templates/charging/index.html:47 app/templates/reminders/index.html:50
-#: app/templates/trips/index.html:80
+#: app/templates/charging/index.html:47 app/templates/fuel/index.html:59
+#: app/templates/reminders/index.html:50 app/templates/trips/index.html:80
 msgid "Filter"
 msgstr "Фильтр"
 
-#: app/templates/charging/index.html:51 app/templates/trips/index.html:84
+#: app/templates/charging/index.html:51 app/templates/fuel/index.html:61
+#: app/templates/trips/index.html:84
 msgid "Clear"
 msgstr "Очистить"
 
@@ -3651,7 +3750,7 @@ msgstr "Изменить запись о заправке"
 
 #: app/templates/fuel/form.html:2 app/templates/fuel/form.html:11
 #: app/templates/fuel/form.html:227 app/templates/fuel/index.html:16
-#: app/templates/fuel/index.html:116 app/templates/vehicles/view.html:242
+#: app/templates/fuel/index.html:168 app/templates/vehicles/view.html:242
 msgid "Add Fuel Log"
 msgstr "Добавить запись о заправке"
 
@@ -3732,7 +3831,7 @@ msgstr "Добавьте сохранённые заправки"
 msgid "for quick selection and price tracking"
 msgstr "для быстрого выбора и отслеживания цен"
 
-#: app/templates/fuel/form.html:138 app/templates/fuel/index.html:44
+#: app/templates/fuel/form.html:138 app/templates/fuel/index.html:92
 #: app/templates/vehicles/form.html:59
 msgid "Fuel Type"
 msgstr "Вид топлива"
@@ -3786,53 +3885,79 @@ msgstr "Отслеживайте заправки и расход топлива
 msgid "Sales Tax Paid"
 msgstr "Уплаченный налог"
 
-#: app/templates/fuel/index.html:46
+#: app/templates/fuel/index.html:52 app/templates/search/index.html:19
+#: app/templates/stations/prices.html:26
+msgid "From"
+msgstr "С"
+
+#: app/templates/fuel/index.html:56 app/templates/search/index.html:24
+#: app/templates/stations/prices.html:30
+msgid "To"
+msgstr "По"
+
+#: app/templates/fuel/index.html:67 app/templates/stations/prices.html:42
+msgid "Fill-ups"
+msgstr "Заправки"
+
+#: app/templates/fuel/index.html:71 app/templates/stations/prices.html:46
+msgid "Total volume"
+msgstr "Общий объём"
+
+#: app/templates/fuel/index.html:75 app/templates/stations/prices.html:50
+msgid "Total spent"
+msgstr "Всего потрачено"
+
+#: app/templates/fuel/index.html:94
 msgid "Price/Unit"
 msgstr "Цена/единица"
 
-#: app/templates/fuel/index.html:48
+#: app/templates/fuel/index.html:96
 msgid "Consumption"
 msgstr "Расход"
 
-#: app/templates/fuel/index.html:66
+#: app/templates/fuel/index.html:114
 msgid "Full"
 msgstr "Полная"
 
-#: app/templates/fuel/index.html:69
+#: app/templates/fuel/index.html:117
 msgid "Missed"
 msgstr "Пропущена"
 
-#: app/templates/fuel/index.html:76
+#: app/templates/fuel/index.html:124
 #, python-format
 msgid "incl. tax %(amount)s"
 msgstr "с налогом %(amount)s"
 
-#: app/templates/fuel/index.html:89 app/templates/vehicles/view.html:990
+#: app/templates/fuel/index.html:137 app/templates/vehicles/view.html:990
 msgid "Delete this fuel log?"
 msgstr "Удалить эту запись о заправке?"
 
-#: app/templates/fuel/index.html:107
+#: app/templates/fuel/index.html:152
+msgid "No fill-ups match these filters."
+msgstr "Нет заправок, соответствующих этим фильтрам."
+
+#: app/templates/fuel/index.html:159
 msgid "No fuel logs"
 msgstr "Записей о заправках нет"
 
-#: app/templates/fuel/index.html:108
+#: app/templates/fuel/index.html:160
 msgid "Start tracking your fuel fill-ups."
 msgstr "Начните отслеживать заправки."
 
-#: app/templates/fuel/index.html:126
+#: app/templates/fuel/index.html:178
 msgid "Charging History"
 msgstr "История зарядки"
 
-#: app/templates/fuel/index.html:127
+#: app/templates/fuel/index.html:179
 msgid "Sessions logged for your electric and plug-in hybrid vehicles"
 msgstr ""
 "Сеансы зарядки, записанные для ваших электромобилей и подключаемых гибридов"
 
-#: app/templates/fuel/index.html:135
+#: app/templates/fuel/index.html:187
 msgid "Add Charging Session"
 msgstr "Добавить сеанс зарядки"
 
-#: app/templates/fuel/index.html:147
+#: app/templates/fuel/index.html:199
 msgid "kWh"
 msgstr "кВт·ч"
 
@@ -4475,14 +4600,6 @@ msgstr "Поисковый запрос"
 msgid "e.g. brake pads, invoice, garage name"
 msgstr "напр. тормозные колодки, счёт, название автосервиса"
 
-#: app/templates/search/index.html:19 app/templates/stations/prices.html:26
-msgid "From"
-msgstr "С"
-
-#: app/templates/search/index.html:24 app/templates/stations/prices.html:30
-msgid "To"
-msgstr "По"
-
 #: app/templates/search/index.html:38
 #, python-format
 msgid "%(count)s results"
@@ -4630,18 +4747,6 @@ msgstr "Применить"
 #: app/templates/stations/prices.html:35
 msgid "All time"
 msgstr "За всё время"
-
-#: app/templates/stations/prices.html:42
-msgid "Fill-ups"
-msgstr "Заправки"
-
-#: app/templates/stations/prices.html:46
-msgid "Total volume"
-msgstr "Общий объём"
-
-#: app/templates/stations/prices.html:50
-msgid "Total spent"
-msgstr "Всего потрачено"
 
 #: app/templates/stations/prices.html:54
 msgid "Average price paid"

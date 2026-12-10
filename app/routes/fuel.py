@@ -33,22 +33,59 @@ def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 
+def _parse_iso_date(value):
+    """A yyyy-mm-dd query value as a date, or None if missing or malformed."""
+    try:
+        return datetime.strptime(value, '%Y-%m-%d').date() if value else None
+    except ValueError:
+        return None
+
+
 @bp.route('/')
 @login_required
 def index():
     vehicles = current_user.get_all_vehicles()
     vehicle_ids = [v.id for v in vehicles]
 
-    # Get all fuel logs for user's vehicles
-    logs = FuelLog.query.filter(
-        FuelLog.vehicle_id.in_(vehicle_ids)
-    ).order_by(FuelLog.date.desc(), FuelLog.odometer.desc()).all()
+    # Optional filters (#452): one vehicle and/or a date range. A vehicle the
+    # user cannot see is ignored rather than revealing anything about it.
+    vehicle_filter = request.args.get('vehicle', type=int)
+    if vehicle_filter not in vehicle_ids:
+        vehicle_filter = None
+    period_from = _parse_iso_date(request.args.get('from'))
+    period_to = _parse_iso_date(request.args.get('to'))
+    if period_from and period_to and period_from > period_to:
+        period_from, period_to = period_to, period_from
+    shown_ids = [vehicle_filter] if vehicle_filter else vehicle_ids
+    filtered = bool(vehicle_filter or period_from or period_to)
 
-    # #175 — also surface charging sessions on this page when the user has EVs
+    def _in_period(query, column):
+        if period_from:
+            query = query.filter(column >= period_from)
+        if period_to:
+            query = query.filter(column <= period_to)
+        return query
+
+    # Get all fuel logs for user's vehicles
+    logs = _in_period(FuelLog.query.filter(
+        FuelLog.vehicle_id.in_(shown_ids)
+    ), FuelLog.date).order_by(FuelLog.date.desc(), FuelLog.odometer.desc()).all()
+
+    # #175 — also surface charging sessions on this page when the user has EVs.
+    # Same-day sessions are ordered by odometer, as on the charging page (#457).
     from app.models import ChargingSession
-    charging_sessions = ChargingSession.query.filter(
-        ChargingSession.vehicle_id.in_(vehicle_ids)
-    ).order_by(ChargingSession.date.desc()).all() if vehicle_ids else []
+    charging_sessions = _in_period(ChargingSession.query.filter(
+        ChargingSession.vehicle_id.in_(shown_ids)
+    ), ChargingSession.date).order_by(
+        ChargingSession.date.desc(), ChargingSession.odometer.desc()
+    ).all() if shown_ids else []
+
+    # Totals for what is listed (#452)
+    totals = {
+        'count': len(logs),
+        'volume': sum(log.volume or 0 for log in logs),
+        'cost': sum(log.total_cost or 0 for log in logs),
+    }
 
     # Sales tax paid per calendar year (#225): businesses reclaim it annually,
     # so the yearly total is what the page needs to show. Only years with tax
@@ -65,6 +102,11 @@ def index():
     return render_template('fuel/index.html',
                            logs=logs,
                            vehicles=vehicles,
+                           vehicle_filter=vehicle_filter,
+                           period_from=period_from,
+                           period_to=period_to,
+                           filtered=filtered,
+                           totals=totals,
                            sales_tax_by_year=sales_tax_by_year,
                            charging_sessions=charging_sessions)
 

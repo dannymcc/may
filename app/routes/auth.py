@@ -2,7 +2,7 @@ import os
 import re
 import uuid
 import requests
-from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, jsonify
+from flask import Blueprint, abort, render_template, redirect, url_for, flash, request, current_app, jsonify
 from flask_login import login_user, logout_user, login_required, current_user
 from flask_babel import gettext as _
 from werkzeug.utils import secure_filename
@@ -12,6 +12,7 @@ from app.security import (
     get_safe_redirect_url, validate_password_strength,
     validate_webhook_url, admin_required
 )
+from app.routes.oidc import password_login_disabled
 from app.services.notifications import EMAIL_PROVIDERS, NotificationService
 from config import APP_VERSION, DISPLAY_VERSION, RELEASE_CHANNEL, GITHUB_REPO
 
@@ -22,6 +23,9 @@ bp = Blueprint('auth', __name__, url_prefix='/auth')
 def login():
     if current_user.is_authenticated:
         return redirect(get_start_page_url(current_user))
+
+    if request.method == 'POST' and password_login_disabled():
+        abort(403)
 
     if request.method == 'POST':
         username = request.form.get('username')
@@ -149,7 +153,7 @@ def register():
         return redirect(url_for('main.dashboard'))
 
     # Check if registration is enabled
-    if AppSettings.get('registration_enabled', 'true') != 'true':
+    if AppSettings.get('registration_enabled', 'true') != 'true' or password_login_disabled():
         flash(_('New account registration is currently disabled.'), 'error')
         return redirect(url_for('auth.login'))
 

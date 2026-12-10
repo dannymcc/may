@@ -8,6 +8,59 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.48.0] - 2026-12-10
+
+### Added
+
+- **Single sign-on** through any OpenID Connect provider, such as Pocket ID,
+  Authelia, Authentik or Keycloak. It is off unless `OIDC_ISSUER`,
+  `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` are set. Existing accounts are
+  linked from Settings → Account & Security; options cover creating accounts
+  on first sign-in, admin rights from a provider group and turning off
+  password sign-in. See the README for every `OIDC_*` setting. Contributed by
+  [@osmoossi](https://github.com/osmoossi).
+  ([#467](https://github.com/dannymcc/may/pull/467))
+- **Fuel Logs** can be filtered by vehicle and by date range, and show the
+  number of fill-ups, total volume and total spent for what is listed.
+  ([#452](https://github.com/dannymcc/may/issues/452))
+- A **Spare Parts** expense category.
+  ([#441](https://github.com/dannymcc/may/issues/441))
+- Diesel fill-ups can record **HVO100** (renewable diesel) as their grade.
+  HVO100 prices are filed under their own station price series, and
+  consumption still counts them as diesel.
+  ([#443](https://github.com/dannymcc/may/issues/443))
+- The REST API can manage **tire sets**: create, update and delete sets, fit
+  them to an axle and take them off, correct or delete fitting records, and
+  record or correct tread readings. Writes follow the same rules as the Tires
+  page and need an account allowed to change tires. A new `409 conflict` error
+  covers requests that clash with a record's state, such as fitting a set
+  that is already fitted. See `/api/docs`.
+  ([#458](https://github.com/dannymcc/may/issues/458))
+### Fixed
+
+- Changing the vehicle when editing an expense, trip or charging session is
+  now saved. Previously the choice was ignored.
+  ([#460](https://github.com/dannymcc/may/issues/460))
+- Records dated on the 1st of a month are counted in that month, not the one
+  before, on the dashboard's Monthly Spending chart and the vehicle timeline's
+  Monthly Costs chart. Contributed by
+  [@mccalpink](https://github.com/mccalpink).
+  ([#462](https://github.com/dannymcc/may/issues/462))
+- Charging sessions on the Fuel Logs page that share a date are ordered by
+  odometer. ([#457](https://github.com/dannymcc/may/issues/457))
+
+### Security
+
+- CSV import checks that the chosen vehicle is one you can access before
+  previewing or importing. Reported and fixed by Peter Wilfahrt
+  ([@p-w](https://github.com/p-w)).
+  ([#459](https://github.com/dannymcc/may/pull/459))
+
+### Changed
+
+- SQLAlchemy 2.1 is now supported and required.
+- New interface text is translated in all 19 locales.
+
 ## [0.47.3] - 2026-12-01
 
 ### Added

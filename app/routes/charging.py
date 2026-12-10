@@ -144,6 +144,15 @@ def edit(session_id):
         return redirect(url_for('charging.index'))
 
     if request.method == 'POST':
+        # Move a session logged against the wrong vehicle (#460); only to
+        # another vehicle that can charge, as the form offers.
+        new_vehicle_id = request.form.get('vehicle_id', type=int)
+        if new_vehicle_id and new_vehicle_id != session.vehicle_id:
+            new_vehicle = db.session.get(Vehicle, new_vehicle_id)
+            if new_vehicle in ev_vehicles:
+                session.vehicle_id = new_vehicle_id
+                session.vehicle = new_vehicle
+
         date_str = request.form.get('date')
         session.date = datetime.strptime(date_str, '%Y-%m-%d').date() if date_str else session.date
 

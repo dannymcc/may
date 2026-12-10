@@ -11,7 +11,7 @@ basedir = Path(__file__).parent.absolute()
 load_dotenv(basedir / '.env')
 
 
-APP_VERSION = '0.47.3'
+APP_VERSION = '0.48.0'
 RELEASE_CHANNEL = os.environ.get('RELEASE_CHANNEL', 'stable')
 GIT_SHA = os.environ.get('GIT_SHA', '')[:7]  # Short SHA
 GITHUB_REPO = 'dannymcc/may'
@@ -33,12 +33,19 @@ else:
     DISPLAY_VERSION = APP_VERSION
 
 
+def _env_flag(name, default):
+    value = os.environ.get(name)
+    if value is None or not value.strip():
+        return default
+    return value.strip().lower() in ('1', 'true', 'yes', 'on')
+
+
 SECRET_KEY_FILE = basedir / 'data' / '.secret_key'
+
 # Opt-in for self-hosters whose webhook receiver (n8n, Home Assistant, ...)
 # lives on a private address. Loopback, link-local and reserved ranges stay
 # blocked either way.
-ALLOW_SELFHOSTED_WEBHOOK = os.environ.get(
-    'ALLOW_SELFHOSTED_WEBHOOK', '').strip().lower() in ('1', 'true', 'yes', 'on')
+ALLOW_SELFHOSTED_WEBHOOK = _env_flag('ALLOW_SELFHOSTED_WEBHOOK', False)
 
 
 def _read_secret_key(path):
@@ -170,3 +177,22 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER') or str(basedir / 'data' / 'uploads')
     MAX_CONTENT_LENGTH = 300 * 1024 * 1024  # 300MB max upload
+
+    # OpenID Connect sign-in. Enabled when issuer, client id and secret are all set.
+    OIDC_ISSUER = os.environ.get('OIDC_ISSUER', '').rstrip('/')
+    OIDC_CLIENT_ID = os.environ.get('OIDC_CLIENT_ID', '')
+    OIDC_CLIENT_SECRET = os.environ.get('OIDC_CLIENT_SECRET', '')
+    OIDC_SCOPES = os.environ.get('OIDC_SCOPES', 'openid email profile')
+    OIDC_PROVIDER_NAME = os.environ.get('OIDC_PROVIDER_NAME', 'SSO')
+    # Behind a TLS-terminating proxy url_for() builds an http:// callback; set
+    # the exact URL registered with the provider instead.
+    OIDC_REDIRECT_URI = os.environ.get('OIDC_REDIRECT_URI', '')
+    OIDC_AUTO_CREATE = _env_flag('OIDC_AUTO_CREATE', True)
+    # Link an existing account on first sign-in by verified email. May never
+    # verifies account emails, so anyone who can register or edit their own
+    # email could claim someone else's address: only for instances where every
+    # account holder is trusted. Otherwise users link from Settings.
+    OIDC_LINK_BY_EMAIL = _env_flag('OIDC_LINK_BY_EMAIL', False)
+    OIDC_GROUPS_CLAIM = os.environ.get('OIDC_GROUPS_CLAIM', 'groups')
+    OIDC_ADMIN_GROUP = os.environ.get('OIDC_ADMIN_GROUP', '')
+    OIDC_DISABLE_PASSWORD_LOGIN = _env_flag('OIDC_DISABLE_PASSWORD_LOGIN', False)

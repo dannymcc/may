@@ -252,6 +252,15 @@ def edit(expense_id):
         return redirect(url_for('expenses.index'))
 
     if request.method == 'POST':
+        # The form offers every vehicle, so a wrongly assigned expense can be
+        # moved to the right one (#460). An inaccessible vehicle is ignored.
+        new_vehicle_id = request.form.get('vehicle_id', type=int)
+        if new_vehicle_id and new_vehicle_id != expense.vehicle_id:
+            new_vehicle = db.session.get(Vehicle, new_vehicle_id)
+            if new_vehicle in vehicles:
+                expense.vehicle_id = new_vehicle_id
+                expense.vehicle = new_vehicle
+
         try:
             date_str = request.form.get('date')
             expense.date = datetime.strptime(date_str, '%Y-%m-%d').date() if date_str else expense.date
