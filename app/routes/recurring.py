@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 from flask import Blueprint, render_template, request, redirect, url_for, flash
 from flask_login import login_required, current_user
 from flask_babel import gettext as _
@@ -15,7 +16,7 @@ bp = Blueprint('recurring', __name__, url_prefix='/recurring')
 @login_required
 def index():
     """List all recurring expenses."""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     recurring = RecurringExpense.query.filter(
@@ -32,7 +33,7 @@ def index():
 @login_required
 def new():
     """Create a new recurring expense."""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if not vehicles:
         flash(_('Please add a vehicle first.'), 'warning')
@@ -86,7 +87,7 @@ def new():
 @login_required
 def edit(recurring_id):
     """Edit a recurring expense."""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
     vehicle_ids = [v.id for v in vehicles]
     recurring = RecurringExpense.query.filter(
         RecurringExpense.id == recurring_id,

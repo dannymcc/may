@@ -3,7 +3,7 @@
         <div class="flex items-center space-x-4 min-w-0">
             <!-- Complete checkbox / status -->
             {% if not reminder.is_completed %}
-            {% if can_write('reminders') %}
+            {% if can_write('reminders', reminder.vehicle) %}
             <form method="POST" action="{{ url_for('reminders.complete', reminder_id=reminder.id) }}">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit" class="h-6 w-6 rounded-full border-2 border-gray-300 dark:border-gray-600 hover:border-green-500 hover:bg-green-50 flex items-center justify-center transition-colors"
@@ -12,7 +12,7 @@
             </form>
             {% endif %}
             {% else %}
-            {% if can_write('reminders') %}
+            {% if can_write('reminders', reminder.vehicle) %}
             <form method="POST" action="{{ url_for('reminders.uncomplete', reminder_id=reminder.id) }}">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit" class="h-6 w-6 rounded-full bg-green-500 flex items-center justify-center"
@@ -79,7 +79,7 @@
 
             <!-- Actions -->
             <div class="flex items-center space-x-2">
-                {% if not reminder.is_completed and can_write('reminders') and can_write('expenses') %}
+                {% if not reminder.is_completed and can_write('reminders', reminder.vehicle) and can_write('expenses') %}
                 <!-- Record what this reminder cost, and complete it (#296) -->
                 <a href="{{ url_for('expenses.new', reminder_id=reminder.id) }}"
                    class="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-400" title="{{ _('Log expense') }}">
@@ -88,7 +88,7 @@
                     </svg>
                 </a>
                 {% endif %}
-                {% if can_write('reminders') %}
+                {% if can_write('reminders', reminder.vehicle) %}
                 <a href="{{ url_for('reminders.edit', reminder_id=reminder.id) }}"
                    class="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-400" title="Edit">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -96,7 +96,7 @@
                     </svg>
                 </a>
                 {% endif %}
-                {% if can_write('reminders') %}
+                {% if can_write('reminders', reminder.vehicle) %}
                 <form method="POST" action="{{ url_for('reminders.delete', reminder_id=reminder.id) }}" class="inline"
                       onsubmit="return confirm('Delete this reminder?');">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

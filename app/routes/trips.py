@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 from datetime import datetime
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_required, current_user
@@ -14,7 +15,7 @@ bp = Blueprint('trips', __name__, url_prefix='/trips')
 @login_required
 def index():
     """List all trips with filters"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     # Get filter parameters
@@ -70,7 +71,7 @@ def index():
 @login_required
 def new():
     """Create a new trip"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if not vehicles:
         flash(_('Please add a vehicle first'), 'info')
@@ -151,7 +152,7 @@ def new():
 def edit(trip_id):
     """Edit an existing trip"""
     trip = db.get_or_404(Trip, trip_id)
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if trip.vehicle not in vehicles:
         flash(_('Access denied'), 'error')

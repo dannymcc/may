@@ -26,6 +26,8 @@ WRITE_METHODS = {'POST', 'PUT', 'PATCH', 'DELETE'}
 # data belonging to that area.
 BLUEPRINT_SCOPES = {
     'vehicles': 'vehicles',
+    'garages': 'vehicles',
+    'odometer': 'vehicles',
     'fuel': 'fuel',
     'charging': 'charging',
     'expenses': 'expenses',
@@ -84,6 +86,7 @@ ENDPOINT_SCOPES = {
 # Writes that concern the account itself rather than vehicle data, and so are
 # open to every signed-in user whatever their role.
 ACCOUNT_ENDPOINTS = {
+    'garages.select',
     'auth.login',
     'auth.logout',
     'auth.register',
@@ -103,6 +106,8 @@ ACCOUNT_ENDPOINTS = {
 # restricted users. Writes to these endpoints remain subject to the normal guard.
 READABLE_FORM_ENDPOINTS = {
     'tires.edit',
+    'odometer.index',
+    'garages.index',
 }
 
 
@@ -149,6 +154,64 @@ def _refuse():
     return redirect(url_for('main.dashboard'))
 
 
+def request_vehicles():
+    """Resolve both source records and a posted destination before a write.
+
+    This is also used for API-key requests, so garage viewers cannot bypass
+    their role by calling the REST API or by moving a record to another car.
+    """
+    from app import db
+    from app import models
+    mapping = {
+        'vehicle_id': 'Vehicle', 'log_id': 'FuelLog', 'expense_id': 'Expense',
+        'trip_id': 'Trip', 'session_id': 'ChargingSession', 'reminder_id': 'Reminder',
+        'schedule_id': 'MaintenanceSchedule', 'recurring_id': 'RecurringExpense',
+        'document_id': 'Document', 'note_id': 'Note', 'allowance_id': 'MileageAllowance',
+        'tire_set_id': 'TireSet', 'set_id': 'TireSet', 'fitment_id': 'TireFitment',
+        'measurement_id': 'TireMeasurement', 'tire_id': 'Tire', 'attachment_id': 'Attachment',
+        'part_id': 'VehiclePart', 'reading_id': 'OdometerReading',
+    }
+    def vehicle_for(row):
+        if isinstance(row, models.Vehicle):
+            return row
+        if hasattr(row, 'vehicle'):
+            return row.vehicle
+        if isinstance(row, models.TireMeasurement):
+            return row.tire.tire_set.vehicle
+        if isinstance(row, (models.Tire, models.TireFitment)):
+            return row.tire_set.vehicle
+        if isinstance(row, models.Attachment):
+            if row.vehicle_id:
+                return db.session.get(models.Vehicle, row.vehicle_id)
+            if row.fuel_log_id:
+                return row.fuel_log.vehicle
+            if row.expense_id:
+                return row.expense.vehicle
+    values = dict(request.view_args or {})
+    # Only view arguments identify existing records. Accepting arbitrary form
+    # keys here would let an unrelated key influence permission checks.
+    rows = []
+    for key, model in mapping.items():
+        if key in values:
+            row = db.session.get(getattr(models, model), values[key])
+            if row is not None:
+                vehicle = vehicle_for(row)
+                if vehicle is not None:
+                    rows.append(vehicle)
+    payload = request.get_json(silent=True) if request.is_json else request.form
+    payload = payload if isinstance(payload, dict) or hasattr(payload, 'get') else {}
+    raw_id = payload.get('vehicle_id') or request.args.get('vehicle_id')
+    try:
+        vehicle_id = int(raw_id) if raw_id else None
+    except (ValueError, TypeError):
+        vehicle_id = None
+    if vehicle_id:
+        vehicle = db.session.get(models.Vehicle, vehicle_id)
+        if vehicle is not None:
+            rows.append(vehicle)
+    return rows
+
+
 def check_request_permission():
     """``before_request`` hook enforcing the acting user's role."""
     endpoint = request.endpoint
@@ -177,6 +240,12 @@ def check_request_permission():
     if user.is_admin:
         return None
 
+    if scope == 'import' and any(v.garage_id and not user.can_write_vehicle(v) for v in user.owned_vehicles.all()):
+        return _refuse()
+
+    if any(vehicle.garage_id and not user.can_write_vehicle(vehicle) for vehicle in request_vehicles()):
+        return _refuse()
+
     if scope is None:
         # An unmapped write endpoint: allow it only for accounts that may
         # write everywhere anyway, so new routes fail closed.
@@ -191,9 +260,16 @@ def register_permission_hooks(app):
 
     @app.context_processor
     def inject_permissions():
-        def can_write(scope):
+        def can_write(scope, vehicle=None):
             if not (current_user and current_user.is_authenticated):
                 return False
-            return current_user.can_write(scope)
+            vehicles = [vehicle] if vehicle is not None else request_vehicles()
+            if not vehicles and scope != 'stations':
+                from app.services.garage_access import selection
+                value, garages = selection(current_user)
+                active = next((garage for garage in garages if str(garage.id) == value), None)
+                if active and active.role_for(current_user) == 'viewer':
+                    return False
+            return current_user.can_write(scope) and all(current_user.can_write_vehicle(v) for v in vehicles)
 
         return {'can_write': can_write}

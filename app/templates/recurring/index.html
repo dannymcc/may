@@ -71,7 +71,7 @@
                     {% endif %}
                     <div class="flex items-center gap-2">
                         {% if item.is_due() or item.is_due_soon() %}
-                        {% if can_write('recurring') %}
+                        {% if can_write('recurring', item.vehicle) %}
                         <form method="POST" action="{{ url_for('recurring.generate', recurring_id=item.id) }}" class="inline">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit"
@@ -84,7 +84,7 @@
                         </form>
                         {% endif %}
                         {% endif %}
-                        {% if can_write('recurring') %}
+                        {% if can_write('recurring', item.vehicle) %}
                         <form method="POST" action="{{ url_for('recurring.toggle_active', recurring_id=item.id) }}" class="inline">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit"
@@ -103,7 +103,7 @@
                             </button>
                         </form>
                         {% endif %}
-                        {% if can_write('recurring') %}
+                        {% if can_write('recurring', item.vehicle) %}
                         <a href="{{ url_for('recurring.edit', recurring_id=item.id) }}"
                            class="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

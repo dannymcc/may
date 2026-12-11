@@ -47,10 +47,10 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">{{ allowance.amount|money }} {{ current_user.currency }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        {% if can_write('allowance') %}
+                        {% if can_write('allowance', allowance.vehicle) %}
                         <a href="{{ url_for('allowance.edit', allowance_id=allowance.id) }}" class="text-primary-600 hover:text-primary-900 mr-3">{{ _('Edit') }}</a>
                         {% endif %}
-                        {% if can_write('allowance') %}
+                        {% if can_write('allowance', allowance.vehicle) %}
                         <form method="POST" action="{{ url_for('allowance.delete', allowance_id=allowance.id) }}" class="inline"
                               onsubmit="return confirm('{{ _('Delete this allowance entry?') }}');">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

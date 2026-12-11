@@ -236,10 +236,11 @@ def vehicle_stats(vehicle_id, user):
 def alerts(user):
     """Get all active alerts for Home Assistant binary sensors."""
     alerts = []
+    vehicle_ids = [v.id for v in user.get_all_vehicles()]
 
     # Check maintenance schedules
     schedules = MaintenanceSchedule.query.join(Vehicle).filter(
-        Vehicle.owner_id == user.id,
+        Vehicle.id.in_(vehicle_ids),
         MaintenanceSchedule.is_active == True
     ).all()
 
@@ -265,7 +266,7 @@ def alerts(user):
 
     # Check recurring expenses
     recurring = RecurringExpense.query.join(Vehicle).filter(
-        Vehicle.owner_id == user.id,
+        Vehicle.id.in_(vehicle_ids),
         RecurringExpense.is_active == True
     ).all()
 
@@ -282,7 +283,7 @@ def alerts(user):
 
     # Check expiring documents
     documents = Document.query.join(Vehicle).filter(
-        Vehicle.owner_id == user.id
+        Vehicle.id.in_(vehicle_ids)
     ).all()
 
     for doc in documents:
@@ -305,7 +306,7 @@ def alerts(user):
 
     # Check reminders
     reminders = Reminder.query.join(Vehicle).filter(
-        Vehicle.owner_id == user.id,
+        Vehicle.id.in_(vehicle_ids),
         Reminder.is_completed == False
     ).all()
 

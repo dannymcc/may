@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 from datetime import datetime, date
 from types import SimpleNamespace
 from flask import Blueprint, render_template, redirect, url_for, flash, request
@@ -64,7 +65,7 @@ def history():
 @login_required
 def index():
     """List all maintenance schedules"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     schedules = MaintenanceSchedule.query.filter(
@@ -88,7 +89,7 @@ def index():
 @login_required
 def new():
     """Create a new maintenance schedule"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if request.method == 'POST':
         vehicle_id = request.form.get('vehicle_id')
@@ -151,7 +152,7 @@ def new():
 def edit(schedule_id):
     """Edit a maintenance schedule"""
     schedule = db.get_or_404(MaintenanceSchedule, schedule_id)
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if schedule.vehicle not in vehicles:
         flash(_('Access denied'), 'error')

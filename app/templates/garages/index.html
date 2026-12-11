@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ _('Garages') }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ _('Garages') }}</h1>
+<p class="mt-2 mb-6 text-sm text-gray-500 dark:text-gray-400">{{ _('Separate household and work vehicles, costs and access.') }}</p>
+<div class="grid gap-4 md:grid-cols-2 mb-8">
+{% for garage in garages %}
+<a href="{{ url_for('garages.view', garage_id=garage.id) }}" class="block p-5 bg-white dark:bg-gray-800 shadow rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary-500">
+<h2 class="font-semibold text-gray-900 dark:text-white">{{ garage.name }}</h2>
+<p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ garage.owner.username }} &middot; {{ _('Vehicles') }}: {{ garage.vehicles.count() }}</p>
+</a>
+{% else %}<p class="text-gray-500 dark:text-gray-400">{{ _('No garages yet. Existing vehicles remain ungrouped.') }}</p>{% endfor %}
+</div>
+{% if can_write('vehicles') %}
+<form method="post" class="max-w-lg p-5 bg-white dark:bg-gray-800 rounded-lg shadow space-y-3">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="garage-name" class="block font-medium text-gray-900 dark:text-white">{{ _('Create garage') }}</label>
+<input id="garage-name" name="name" required maxlength="100" class="block w-full border rounded-md px-3 py-2 dark:bg-gray-700 dark:text-white" placeholder="{{ _('Garage name') }}">
+<button class="px-4 py-2 bg-primary-600 text-white rounded-md">{{ _('Create garage') }}</button>
+</form>
+{% endif %}
+{% endblock %}

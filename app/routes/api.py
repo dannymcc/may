@@ -1,3 +1,4 @@
+from app.services.garage_access import garage_record
 import csv
 import hashlib
 import io
@@ -321,8 +322,29 @@ def process_reminders():
 
 @bp.route('/uploads/<filename>')
 def uploaded_file(filename):
-    """Serve uploaded files (public for branding assets like logo)"""
-    return send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+    """Public branding, otherwise the same access checks as the owning vehicle."""
+    from flask import abort
+    from app.models import Document, AppSettings, Attachment
+    branding = AppSettings.get_all_branding()
+    if filename in {branding.get('logo_filename'), branding.get('favicon_filename')}:
+        return send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+    from app.permissions import _acting_user
+    user = _acting_user()
+    if user is None:
+        abort(404)
+    ids = [v.id for v in user.get_all_vehicles()]
+    allowed = (Vehicle.query.filter(Vehicle.id.in_(ids), Vehicle.image_filename == filename).first()
+               or Document.query.filter(Document.vehicle_id.in_(ids), Document.filename == filename).first()
+               or Attachment.query.filter(Attachment.filename == filename, db.or_(
+                   Attachment.vehicle_id.in_(ids),
+                   Attachment.fuel_log.has(FuelLog.vehicle_id.in_(ids)),
+                   Attachment.expense.has(Expense.vehicle_id.in_(ids)))).first())
+    if not allowed:
+        abort(404)
+    response = send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+    response.headers['Cache-Control'] = 'private, no-store'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    return response
 
 
 # =============================================================================
@@ -486,7 +508,7 @@ def api_update_vehicle(vehicle_id):
     user = get_api_user()
     vehicle = db.get_or_404(Vehicle, vehicle_id)
 
-    if vehicle.owner_id != user.id:
+    if vehicle.owner_id != user.id and not (vehicle.garage_id and user.can_write_vehicle(vehicle)):
         return jsonify({'error': 'Only the owner can update this vehicle', 'code': 'forbidden'}), 403
 
     data = request.get_json()
@@ -2525,6 +2547,7 @@ def export_json():
             'consumption_unit': current_user.consumption_unit,
             'currency': current_user.currency
         },
+        'garages': [garage_record(g, current_user) for g in current_user.get_garages()],
         'vehicles': [],
         'fuel_stations': [],
         'fuel_price_history': []
@@ -2543,6 +2566,9 @@ def export_json():
             'fuel_type': vehicle.fuel_type,
             'tank_capacity': vehicle.tank_capacity,
             'starting_odometer': vehicle.starting_odometer,
+            'custodian': vehicle.custodian,
+            'garage': garage_record(vehicle.garage, current_user) if vehicle.garage else None,
+            'odometer_readings': [r.to_dict() for r in vehicle.odometer_readings.all()],
             'odometer_unit': vehicle.odometer_unit,
             'tracking_unit': vehicle.tracking_unit,
             'battery_capacity': vehicle.battery_capacity,
@@ -2816,6 +2842,7 @@ def export_full_backup():
             'consumption_unit': current_user.consumption_unit,
             'currency': current_user.currency
         },
+        'garages': [garage_record(g, current_user) for g in current_user.get_garages()],
         'vehicles': [],
         'fuel_stations': [],
         'fuel_price_history': []
@@ -2837,6 +2864,9 @@ def export_full_backup():
             'fuel_type': vehicle.fuel_type,
             'tank_capacity': vehicle.tank_capacity,
             'starting_odometer': vehicle.starting_odometer,
+            'custodian': vehicle.custodian,
+            'garage': garage_record(vehicle.garage, current_user) if vehicle.garage else None,
+            'odometer_readings': [r.to_dict() for r in vehicle.odometer_readings.all()],
             'odometer_unit': vehicle.odometer_unit,
             'tracking_unit': vehicle.tracking_unit,
             'battery_capacity': vehicle.battery_capacity,
@@ -4474,6 +4504,8 @@ def backup_restore_execute():
         )
         logger.info("Backup restore finished for user %s: %s added, %s already present",
                     current_user.id, summary['total_added'], summary['total_skipped'])
+        for warning in summary.get('warnings', []):
+            flash(warning, 'warning')
         flash(_('Backup restored: %(added)s records added, %(skipped)s already present and left alone.') % {
             'added': summary['total_added'], 'skipped': summary['total_skipped']}, 'success')
     except BackupError as e:

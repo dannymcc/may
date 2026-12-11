@@ -7,6 +7,8 @@ WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     gcc \
     libffi-dev \
+    fonts-dejavu-core \
+    fonts-noto-cjk \
     gir1.2-pango-1.0 \
     gir1.2-gdkpixbuf-2.0 \
     gosu \

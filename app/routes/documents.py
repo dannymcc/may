@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 import os
 import uuid
 from datetime import datetime
@@ -21,7 +22,7 @@ def allowed_file(filename):
 @login_required
 def index():
     """List all documents"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     # Filter by vehicle if specified
@@ -52,7 +53,7 @@ def index():
 @login_required
 def new():
     """Upload a new document"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if request.method == 'POST':
         vehicle_id = request.form.get('vehicle_id')
@@ -159,7 +160,7 @@ def download(document_id):
 def edit(document_id):
     """Edit document metadata"""
     document = db.get_or_404(Document, document_id)
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if document.vehicle not in vehicles:
         flash(_('Access denied'), 'error')

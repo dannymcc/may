@@ -130,10 +130,10 @@
                         {% if consumption %}{{ "%.1f"|format(consumption) }} {{ log.vehicle.get_consumption_unit() or current_user.consumption_unit }}{% else %}-{% endif %}
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        {% if can_write('fuel') %}
+                        {% if can_write('fuel', log.vehicle) %}
                         <a href="{{ url_for('fuel.edit', log_id=log.id, next=list_url ~ '#fuel-log-' ~ log.id) }}" class="text-primary-600 hover:text-primary-900 mr-3">{{ _('Edit') }}</a>
                         {% endif %}
-                        {% if can_write('fuel') %}
+                        {% if can_write('fuel', log.vehicle) %}
                         <form method="POST" action="{{ url_for('fuel.delete', log_id=log.id) }}" class="inline"
                               onsubmit="return confirm('{{ _('Delete this fuel log?') }}');">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

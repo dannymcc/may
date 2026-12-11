@@ -60,10 +60,10 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">{{ expense.cost|money }} {{ current_user.currency }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium" onclick="event.stopPropagation()">
-                        {% if can_write('expenses') %}
+                        {% if can_write('expenses', expense.vehicle) %}
                         <a href="{{ url_for('expenses.edit', expense_id=expense.id) }}" class="text-primary-600 hover:text-primary-900 mr-3">{{ _('Edit') }}</a>
                         {% endif %}
-                        {% if can_write('expenses') %}
+                        {% if can_write('expenses', expense.vehicle) %}
                         <form method="POST" action="{{ url_for('expenses.delete', expense_id=expense.id) }}" class="inline"
                               onsubmit="return confirm('{{ _('Delete this expense?') }}');">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

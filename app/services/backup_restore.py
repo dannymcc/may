@@ -19,14 +19,14 @@ from bisect import bisect_left
 from collections import defaultdict
 from datetime import datetime, date, time
 
-from flask_babel import lazy_gettext as _l
+from flask_babel import lazy_gettext as _l, gettext as _
 
 from app import db
 from app.models import (
     Vehicle, FuelLog, Expense, Trip, ChargingSession, Reminder,
     MaintenanceSchedule, MaintenanceEvent, RecurringExpense, Document, VehicleSpec,
     VehiclePart, FuelStation, FuelPriceHistory, Attachment, TireSet, TireFitment,
-    Tire, TireMeasurement, TIRE_POSITIONS,
+    Tire, TireMeasurement, TIRE_POSITIONS, Garage, OdometerReading,
 )
 
 logger = logging.getLogger(__name__)
@@ -34,6 +34,8 @@ logger = logging.getLogger(__name__)
 # Sections we know how to restore, in the order they are shown in the summary
 SECTION_LABELS = {
     'vehicles': 'Vehicles',
+    'garages': _l('Garages'),
+    'odometer_readings': _l('Standalone readings'),
     'specifications': 'Specifications',
     'fuel_logs': 'Fuel logs',
     'expenses': 'Expenses',
@@ -207,6 +209,7 @@ VEHICLE_SECTION = Section(
         'tracking_unit': 'str', 'odometer_unit': 'str', 'fuel_type': 'str',
         'secondary_fuel_type': 'str', 'tank_capacity': 'float',
         'starting_odometer': 'starting_odometer',
+        'custodian': 'str',
         'battery_capacity': 'float', 'is_active': 'bool', 'notes': 'str',
         'image_filename': 'str', 'mot_status': 'str', 'mot_expiry': 'date',
         'tax_status': 'str', 'tax_due': 'date', 'created_at': 'datetime',
@@ -216,6 +219,9 @@ VEHICLE_SECTION = Section(
 
 # Child records, keyed by the section name used in the backup's vehicle blocks
 VEHICLE_SECTIONS = [
+    Section('odometer_readings', OdometerReading,
+            {'date': 'date', 'reading': 'float', 'notes': 'str'},
+            key_fields=('date', 'reading', 'notes')),
     Section('specifications', VehicleSpec,
             {'spec_type': 'str', 'label': 'str', 'value': 'str',
              'created_at': 'datetime'},
@@ -423,6 +429,7 @@ def restore_backup(data, user, zip_path=None, upload_folder=None, dry_run=False)
     """
     summary = _new_summary()
     summary['vehicle_details'] = []
+    summary['warnings'] = []
     available_files = _zip_upload_names(zip_path)
 
     try:
@@ -468,7 +475,44 @@ def _vehicle_match(vehicle_values, existing):
     return None
 
 
+def _restore_garage(raw, user, garage_map, summary):
+    from uuid import uuid5, NAMESPACE_URL
+    name = str(raw.get('name') or '').strip()[:100]
+    if not name:
+        return None
+    identity = str(raw.get('identity') or '')[:36]
+    key = identity or name
+    if key in garage_map:
+        return garage_map[key]
+    garage = Garage.query.filter_by(identity=identity, owner_id=user.id).first() if identity else None
+    target_identity = identity
+    if garage is None and identity and Garage.query.filter_by(identity=identity).first():
+        # A copied garage must belong to the importing account. A deterministic
+        # derived identity keeps subsequent restores idempotent on this instance.
+        target_identity = uuid5(NAMESPACE_URL, f'may-restore:{user.id}:{identity}').hex
+        garage = Garage.query.filter_by(identity=target_identity, owner_id=user.id).first()
+    if garage is None:
+        garage = Garage(owner_id=user.id, name=name)
+        if target_identity and Garage.query.filter_by(identity=target_identity).first() is None:
+            garage.identity = target_identity
+        db.session.add(garage)
+        db.session.flush()
+        summary['garages']['added'] += 1
+    else:
+        summary['garages']['skipped'] += 1
+    garage_map[key] = garage
+    if raw.get('members'):
+        warning = _('Review garage members after restore. Access is not granted automatically.')
+        if warning not in summary['warnings']:
+            summary['warnings'].append(warning)
+    return garage
+
+
 def _restore_vehicles(data, user, summary, available_files):
+    garage_map = {}
+    for raw_garage in data.get('garages') or []:
+        if isinstance(raw_garage, dict):
+            _restore_garage(raw_garage, user, garage_map, summary)
     existing_vehicles = list(
         Vehicle.query.filter_by(owner_id=user.id).all()
     )
@@ -495,9 +539,14 @@ def _restore_vehicles(data, user, summary, available_files):
             summary['vehicles']['added'] += 1
             detail['status'] = 'new'
         else:
+            if not user.can_write_vehicle(vehicle):
+                raise BackupError('Cannot restore records into a read-only garage vehicle.')
             summary['vehicles']['skipped'] += 1
             detail['status'] = 'existing'
 
+        # Existing vehicles retain their grouping and memberships on merge.
+        if detail['status'] == 'new' and isinstance(raw_vehicle.get('garage'), dict):
+            vehicle.garage = _restore_garage(raw_vehicle['garage'], user, garage_map, summary)
         for section in VEHICLE_SECTIONS:
             added, skipped, (attach_added, attach_skipped) = _restore_child_records(
                 section, raw_vehicle.get(section.name) or [], vehicle, user,
@@ -582,6 +631,10 @@ def _restore_child_records(section, records, vehicle, user, available_files, fit
         if not isinstance(record, dict):
             continue
         values = section.parse(record)
+        if section.name == 'odometer_readings':
+            reading = values.get('reading')
+            if values.get('date') is None or reading is None or not math.isfinite(reading) or not 0 <= reading <= 99999999:
+                raise BackupError('Invalid standalone meter reading in backup.')
         if section.name == 'tire_sets':
             warning, replace = values.get('tread_warning_mm'), values.get('tread_replace_mm')
             if (any(v is not None and (not math.isfinite(v) or not 0 <= v <= 100)

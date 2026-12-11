@@ -949,6 +949,13 @@
 </div>
 {% endif %}
 
+<div class="mb-6 flex flex-wrap gap-4 text-sm">
+<a class="text-primary-600" href="{{ url_for('odometer.index', vehicle_id=vehicle.id) }}">{{ _('Mileage history') }}</a>
+<a class="text-primary-600" href="{{ url_for('vehicles.summary_image', vehicle_id=vehicle.id, image_format='png') }}">{{ _('Export summary as PNG') }}</a>
+<a class="text-primary-600" href="{{ url_for('vehicles.summary_image', vehicle_id=vehicle.id, image_format='jpeg') }}">{{ _('Export summary as JPEG') }}</a>
+{% if vehicle.custodian %}<span class="text-gray-500">{{ _('Custodian') }}: {{ vehicle.custodian }}</span>{% endif %}
+{% if vehicle.garage %}<a class="text-primary-600" href="{{ url_for('garages.view', garage_id=vehicle.garage_id) }}">{{ vehicle.garage.name }}</a>{% endif %}
+</div>
 <!-- Recent Activity -->
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
     <div class="bg-white dark:bg-gray-800 shadow rounded-lg">

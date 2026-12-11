@@ -95,6 +95,8 @@ def process_due_reminders():
 
         # Get the user who owns this reminder
         user = db.session.get(User, reminder.user_id)
+        if user and reminder.vehicle not in user.get_all_vehicles():
+            continue
         if not user:
             stats['skipped'] += 1
             continue

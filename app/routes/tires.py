@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 """Tire sets and the distance each one has covered (issue #293).
 
 A vehicle can own several sets — summer, winter, a spare set of alloys — and
@@ -404,7 +405,7 @@ def _render_tire_set_form(tire_set, vehicles, selected_vehicle_id):
 @bp.route('/')
 @login_required
 def index():
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     tire_sets = TireSet.query.filter(
