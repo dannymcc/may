@@ -143,3 +143,36 @@ def test_backwards_partial_reading_excludes_affected_span(app,test_user,car):
     end=charge(car,test_user,3,10400,20);db.session.commit()
     assert interrupted.get_consumption() is None
     assert end.get_consumption()==10
+
+
+def test_same_day_recorded_times_expose_backwards_reading(app,test_user,car):
+    from datetime import time
+    charge(car,test_user,0,1000,60)
+    partial=charge(car,test_user,1,1100,10,partial=True)
+    partial.start_time=time(9)
+    backwards=charge(car,test_user,1,1050,20)
+    backwards.start_time=time(10)
+    recovered=charge(car,test_user,2,1200,20);db.session.commit()
+    assert backwards.get_consumption() is None
+    assert recovered.get_consumption()==pytest.approx(20/150*100)
+    assert car.get_charging_consumption_by_id()=={recovered.id:pytest.approx(20/150*100)}
+
+
+def test_same_day_date_only_records_keep_odometer_fallback(app,test_user,car):
+    charge(car,test_user,0,1000,60)
+    end=charge(car,test_user,1,1200,20)
+    charge(car,test_user,1,1100,10,partial=True);db.session.commit()
+    assert end.get_consumption()==15
+
+
+@pytest.mark.parametrize('tied_times',[False,True])
+def test_mixed_or_tied_same_day_times_exclude_ambiguous_intervals(app,test_user,car,tied_times):
+    from datetime import time
+    charge(car,test_user,0,1000,60)
+    partial=charge(car,test_user,1,1100,10,partial=True);partial.start_time=time(9)
+    unknown=charge(car,test_user,1,1200,20)
+    if tied_times:unknown.start_time=time(9)
+    touching=charge(car,test_user,2,1300,20)
+    good=charge(car,test_user,3,1500,20);db.session.commit()
+    assert unknown.get_consumption() is None and touching.get_consumption() is None
+    assert good.get_consumption()==10

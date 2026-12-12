@@ -897,14 +897,35 @@ class Vehicle(db.Model):
         """
         import math
         from bisect import bisect_left
+        from itertools import groupby
         rows = self.charging_sessions.order_by(
-            ChargingSession.date, ChargingSession.odometer, ChargingSession.id).all()
+            ChargingSession.date, ChargingSession.id).all()
+
         def has_reading(row):
             return row.odometer is not None and math.isfinite(row.odometer) and row.odometer >= 0
+
+        ordered = []
+        ambiguous_dates = set()
+        for day, entries in groupby(rows, key=lambda row: row.date):
+            entries = list(entries)
+            timed = [row for row in entries if row.start_time is not None]
+            if timed and len(timed) == len(entries):
+                entries.sort(key=lambda row: (row.start_time, row.id))
+                if len({row.start_time for row in entries}) != len(entries):
+                    ambiguous_dates.add(day)
+            else:
+                # Preserve odometer ordering for legacy date-only records.
+                # Mixing timed and untimed sessions cannot establish their
+                # chronology, so every interval touching that day is unsafe.
+                if timed:
+                    ambiguous_dates.add(day)
+                entries.sort(key=lambda row: (row.odometer if has_reading(row) else math.inf, row.id))
+            ordered.extend(entries)
+        rows = ordered
         known = [row for row in rows if has_reading(row)]
         if sum(not row.is_partial for row in known) < 2:
             return None
-        unknown_dates = sorted(row.date for row in rows if not has_reading(row))
+        unknown_dates = sorted(ambiguous_dates | {row.date for row in rows if not has_reading(row)})
         segments = []
         start = None
         energy = 0.0

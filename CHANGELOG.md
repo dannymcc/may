@@ -15,6 +15,7 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ### Fixed
 - EV consumption now uses completed intervals between reference charges. Partial energy accumulates until the next reference; trailing partials leave the completed average unchanged. Missed charges and incomplete readings exclude the affected interval, while valid intervals before and after remain usable.
+- Use recorded start times for same-day charging chronology; mixed timed/untimed sessions and tied times exclude ambiguous intervals. Date-only history retains odometer ordering.
 - Exclude the opening charge's energy from the measured driving interval. Derived consumption figures can change to correct this error; recorded energy, costs, readings and history are preserved.
 
 ### Upgrade compatibility
