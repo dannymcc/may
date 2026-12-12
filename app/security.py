@@ -157,7 +157,7 @@ def validate_webhook_url(url):
         except ValueError:
             # Not an IP address, it's a hostname - that's OK
             # But check for common internal hostnames
-            if hostname.endswith('.local') or hostname.endswith('.internal'):
+            if not ALLOW_SELFHOSTED_WEBHOOK and (hostname.endswith('.local') or hostname.endswith('.internal')):
                 return False, "Webhook URL cannot point to internal hostnames"
 
         return True, None

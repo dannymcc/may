@@ -11,7 +11,7 @@ basedir = Path(__file__).parent.absolute()
 load_dotenv(basedir / '.env')
 
 
-APP_VERSION = '0.49.0'
+APP_VERSION = '0.49.1'
 RELEASE_CHANNEL = os.environ.get('RELEASE_CHANNEL', 'stable')
 GIT_SHA = os.environ.get('GIT_SHA', '')[:7]  # Short SHA
 GITHUB_REPO = 'dannymcc/may'
@@ -42,7 +42,7 @@ def _env_flag(name, default):
 
 SECRET_KEY_FILE = basedir / 'data' / '.secret_key'
 
-# Opt-in for self-hosters whose webhook receiver (n8n, Home Assistant, ...)
+# Opt-in for self-hosters whose ntfy/webhook receiver (n8n, Home Assistant, ...)
 # lives on a private address. Loopback, link-local and reserved ranges stay
 # blocked either way.
 ALLOW_SELFHOSTED_WEBHOOK = _env_flag('ALLOW_SELFHOSTED_WEBHOOK', False)

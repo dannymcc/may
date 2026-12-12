@@ -14,18 +14,18 @@ class TestSendNtfy:
         assert 'plain HTTP' in error
 
     def test_plain_http_without_token_still_allowed(self, app):
-        """Existing tokenless self-hosted HTTP setups keep working."""
-        with patch('app.services.notifications.urlopen') as mock_open:
+        """Public tokenless HTTP endpoints remain supported."""
+        with patch('app.services.notifications.open_notification_url') as mock_open:
             mock_open.return_value.__enter__.return_value = object()
             success, error = NotificationService.send_ntfy(
-                'http://ntfy.lan/topic', 'Title', 'Message'
+                'http://ntfy.example.com/topic', 'Title', 'Message'
             )
         assert success is True
         req = mock_open.call_args[0][0]
         assert not req.has_header('Authorization')
 
     def test_token_sent_as_bearer_over_https(self, app):
-        with patch('app.services.notifications.urlopen') as mock_open:
+        with patch('app.services.notifications.open_notification_url') as mock_open:
             mock_open.return_value.__enter__.return_value = object()
             success, error = NotificationService.send_ntfy(
                 'https://ntfy.example.com/topic', 'Title', 'Message', token='tk_secret'
@@ -35,7 +35,7 @@ class TestSendNtfy:
         assert req.get_header('Authorization') == 'Bearer tk_secret'
 
     def test_bare_topic_gets_no_header_without_token(self, app):
-        with patch('app.services.notifications.urlopen') as mock_open:
+        with patch('app.services.notifications.open_notification_url') as mock_open:
             mock_open.return_value.__enter__.return_value = object()
             success, error = NotificationService.send_ntfy(
                 'my-topic', 'Title', 'Message'

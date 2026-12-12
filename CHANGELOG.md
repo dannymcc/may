@@ -8,6 +8,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.49.1] - 2026-12-12
+
+### Security
+
+- Fixed authenticated SSRF through user-selected ntfy URLs, including test
+  notifications and saved reminder settings. Notification delivery now checks
+  DNS answers, connects only to checked addresses and does not follow redirects.
+  The same transport protects user-configured webhooks. (#474)
+- Public ntfy topics, public HTTP(S) receivers and HTTPS bearer tokens remain
+  supported. Private LAN receivers require the existing administrator opt-in,
+  `ALLOW_SELFHOSTED_WEBHOOK=1`. Loopback, link-local and reserved destinations
+  remain blocked. Configure the final receiver URL directly; notification
+  requests do not use environment HTTP(S) proxies.
+- Added `SECURITY.md` and README instructions for reporting vulnerabilities via
+  GitHub issues, without personal contact details.
+
+### Upgrade
+
+- No database migration or changes to stored vehicle data, files or notification
+  preferences. Existing unsafe destinations remain stored but are refused when
+  sending. Operators of trusted LAN receivers should review the opt-in above.
+
 ## [0.49.0] - 2026-12-11
 
 ### Added
