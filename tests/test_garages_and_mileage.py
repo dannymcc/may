@@ -368,3 +368,16 @@ def test_restored_garage_identity_survives_transfer_and_source_deletion(app,test
     db.session.delete(source);db.session.commit()
     restore_backup(data,receiver)
     assert Garage.query.filter_by(owner_id=receiver.id).count()==1 and transferred.owner_id==third.id
+
+
+def test_restore_finds_owned_copy_after_earlier_copy_deleted(app,test_user):
+    source=Garage(owner_id=test_user.id,name='Source');db.session.add(source);db.session.commit()
+    receiver=account('gap-receiver');third=account('gap-recipient');db.session.commit()
+    data={'garages':[{'name':source.name,'identity':source.identity}]}
+    restore_backup(data,receiver)
+    earlier=Garage.query.filter_by(owner_id=receiver.id).one();earlier.owner_id=third.id;db.session.commit()
+    restore_backup(data,receiver)
+    retained=Garage.query.filter_by(owner_id=receiver.id).one()
+    db.session.delete(earlier);db.session.commit()
+    restore_backup(data,receiver)
+    assert Garage.query.filter_by(owner_id=receiver.id).one().id==retained.id

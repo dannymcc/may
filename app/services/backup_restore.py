@@ -488,21 +488,18 @@ def _restore_garage(raw, user, garage_map, summary):
     garage = Garage.query.filter_by(identity=identity, owner_id=user.id).first() if identity else None
     target_identity = identity
     if garage is None and identity:
-        original_exists = Garage.query.filter_by(identity=identity).first() is not None
-        suffix = 0
-        while True:
-            seed = f'may-restore:{user.id}:{identity}' + (f':{suffix}' if suffix else '')
-            candidate = uuid5(NAMESPACE_URL, seed).hex
-            existing = Garage.query.filter_by(identity=candidate).first()
-            if existing is None:
-                target_identity = candidate if original_exists or suffix else identity
-                break
-            if existing.owner_id == user.id:
-                garage = existing
-                break
-            # A previously restored copy may have been transferred. Preserve
-            # that owner's access and find the next stable identity instead.
-            suffix += 1
+        # A stable namespace records the source/recipient association in the
+        # opaque identity itself. Find an owned copy before allocating: earlier
+        # copies may have been transferred and then deleted, leaving gaps.
+        prefix = uuid5(NAMESPACE_URL, f'may-restore:{user.id}:{identity}').hex[:24] + '-'
+        copies = Garage.query.filter(Garage.identity.startswith(prefix)).all()
+        garage = next((copy for copy in copies if copy.owner_id == user.id), None)
+        if garage is None and (copies or Garage.query.filter_by(identity=identity).first()):
+            occupied = {copy.identity for copy in copies}
+            suffix = 0
+            while prefix + format(suffix, '011x') in occupied:
+                suffix += 1
+            target_identity = prefix + format(suffix, '011x')
     if garage is None:
         garage = Garage(owner_id=user.id, name=name)
         if target_identity and Garage.query.filter_by(identity=target_identity).first() is None:
