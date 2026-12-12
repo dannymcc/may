@@ -6207,3 +6207,31 @@ msgstr ""
 #: app/templates/vehicles/view.html:1297
 msgid "No fuel prices recorded yet."
 msgstr "Zatím nejsou zaznamenány žádné ceny paliva."
+
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+msgid "Partial charge"
+msgstr "Částečné nabití"
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
+" are optional."
+msgstr ""
+"Pod obvyklou referenční úrovní. Energie se sčítá do dalšího referenčního nabití; procenta jsou "
+"volitelná."
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+msgid "Missed charge"
+msgstr "Vynechané nabití"
+
+#: app/templates/charging/form.html:141
+msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
+msgstr "Před tímto nabitím proběhlo nezaznamenané nabití. Dotčený interval se nezapočítá do spotřeby."
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
+"charged."
+msgstr ""
+"Při dosažení obvyklé referenční úrovně ponechte částečné nabití nezaškrtnuté. Nemusí jít o úplné "
+"nabití."

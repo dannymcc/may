@@ -6029,3 +6029,27 @@ msgstr "数据不足，无法显示消耗趋势。请添加更多满箱加油记
 #: app/templates/vehicles/view.html:1297
 msgid "No fuel prices recorded yet."
 msgstr "尚未记录任何燃油价格。"
+
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+msgid "Partial charge"
+msgstr "部分充电"
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
+" are optional."
+msgstr "低于平常的参考电量。电能累计至下一次参考充电；百分比可选。"
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+msgid "Missed charge"
+msgstr "漏记充电"
+
+#: app/templates/charging/form.html:141
+msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
+msgstr "本次充电之前有一次未记录的充电。受影响的区间不计入能耗。"
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
+"charged."
+msgstr "达到平常的参考电量时，请勿勾选部分充电。无需充满。"

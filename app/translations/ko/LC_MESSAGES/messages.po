@@ -6047,3 +6047,27 @@ msgstr "소비 추이를 표시할 데이터가 충분하지 않습니다. 완�
 #: app/templates/vehicles/view.html:1297
 msgid "No fuel prices recorded yet."
 msgstr "아직 기록된 연료 가격이 없습니다."
+
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+msgid "Partial charge"
+msgstr "부분 충전"
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
+" are optional."
+msgstr "평소 기준 수준 미만입니다. 다음 기준 충전까지 에너지를 합산하며 백분율 입력은 선택 사항입니다."
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+msgid "Missed charge"
+msgstr "누락된 충전"
+
+#: app/templates/charging/form.html:141
+msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
+msgstr "이 충전 전에 기록되지 않은 충전이 있었습니다. 해당 구간은 소비량 계산에서 제외됩니다."
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
+"charged."
+msgstr "평소 기준 수준에 도달하면 부분 충전을 선택하지 마세요. 완전히 충전할 필요는 없습니다."

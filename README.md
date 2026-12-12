@@ -319,6 +319,10 @@ Log charging sessions for electric and plug-in hybrid vehicles:
 - Charger type, location and network, so home and public charging can be told apart
 - The list is ordered by date, most recent first; sessions sharing a date are ordered by their odometer reading, so the most recent charge sits at the top. This matters most on a plug-in hybrid, which may be charged several times in a day
 
+Consumption uses completed intervals between charges at your usual reference level, which does not need to be a full battery. Mark lower charges as **Partial charge**: their energy accumulates until the next reference charge. A run of partial charges does not extend the completed average. Mark **Missed charge** on the first recorded session after an unrecorded charge; the affected interval is excluded, and subsequent complete intervals can count again. State-of-charge percentages are optional.
+
+The first charge establishes the starting reading; its energy belongs before the measured interval. Consumption figures may therefore change after upgrading to v0.50.0, correcting earlier averages that included this opening energy. All recorded kWh, costs, readings and files remain intact. Historical sessions start with both annotations unchecked; edit partial or missed sessions where needed. Existing API clients and old backups can omit the new flags.
+
 ### Expenses
 Categorize all vehicle-related costs:
 - Maintenance & Repairs

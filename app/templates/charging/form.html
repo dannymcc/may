@@ -126,6 +126,23 @@
                     </div>
                 </div>
 
+                <div class="sm:col-span-2 space-y-4">
+                    <input type="hidden" name="charge_flags_present" value="1">
+                    <label class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
+                        <input type="checkbox" name="is_partial" id="is_partial" {% if session and session.is_partial %}checked{% endif %}
+                               class="mt-1 h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500" aria-describedby="partial-charge-help">
+                        <span><span class="font-medium">{{ _('Partial charge') }}</span>
+                        <span id="partial-charge-help" class="mt-1 block text-gray-500 dark:text-gray-400">{{ _('Below your usual reference level. Energy accumulates until the next reference charge; percentages are optional.') }}</span></span>
+                    </label>
+                    <label class="flex items-start gap-3 text-sm text-gray-700 dark:text-gray-300">
+                        <input type="checkbox" name="is_missed" id="is_missed" {% if session and session.is_missed %}checked{% endif %}
+                               class="mt-1 h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500" aria-describedby="missed-charge-help">
+                        <span><span class="font-medium">{{ _('Missed charge') }}</span>
+                        <span id="missed-charge-help" class="mt-1 block text-gray-500 dark:text-gray-400">{{ _('An unrecorded charge occurred before this one. Exclude the affected interval from consumption.') }}</span></span>
+                    </label>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">{{ _('Leave partial unchecked when you reach your usual reference level. It does not have to be fully charged.') }}</p>
+                </div>
+
                 <!-- Cost Section -->
                 <div class="sm:col-span-2 border-t border-gray-200 dark:border-gray-700 pt-6 mt-2">
                     <h3 class="text-sm font-medium text-gray-900 dark:text-white mb-4">{{ _('Cost') }}</h3>

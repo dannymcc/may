@@ -171,9 +171,8 @@ class TestHoursTractorFigures:
                             date=date(2026, 1, 15), odometer=50, kwh_added=10.0),
         ])
         db.session.commit()
-        # 20 kWh over 50 hours = 40 kWh per 100 hours; as miles it would
-        # have been converted to 80.47 km and read 24.9.
-        assert abs(v.get_average_charging_consumption() - 40.0) < 0.0001
+        # Exclude the opening charge: 10 kWh over 50 hours = 20 per 100 hours.
+        assert abs(v.get_average_charging_consumption() - 20.0) < 0.0001
 
 
 class TestMileageRegression:
@@ -225,8 +224,8 @@ class TestMileageRegression:
                             date=date(2024, 1, 15), odometer=10500.0, kwh_added=10.0),
         ])
         db.session.commit()
-        assert car.get_average_charging_consumption() == (20.0 / 500.0) * 100
-        assert car.get_average_charging_consumption('km') == (20.0 / (500.0 * 1.609344)) * 100
+        assert car.get_average_charging_consumption() == (10.0 / 500.0) * 100
+        assert car.get_average_charging_consumption('km') == (10.0 / (500.0 * 1.609344)) * 100
 
 
 class TestTrackingUnitChangeGuard:

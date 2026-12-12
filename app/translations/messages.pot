@@ -6027,3 +6027,26 @@ msgstr ""
 msgid "No fuel prices recorded yet."
 msgstr ""
 
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+msgid "Partial charge"
+msgstr ""
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
+" are optional."
+msgstr ""
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+msgid "Missed charge"
+msgstr ""
+
+#: app/templates/charging/form.html:141
+msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
+msgstr ""
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
+"charged."
+msgstr ""

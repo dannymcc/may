@@ -1224,7 +1224,7 @@ def api_create_charging_session(vehicle_id):
 
     Required fields: date
     Optional fields: start_time, end_time, odometer, kwh_added, start_soc, end_soc,
-    cost_per_kwh, total_cost, charger_type, location, network, notes
+    cost_per_kwh, total_cost, charger_type, location, network, notes, is_partial, is_missed
     """
     user = get_api_user()
     vehicle = db.get_or_404(Vehicle, vehicle_id)
@@ -1235,6 +1235,10 @@ def api_create_charging_session(vehicle_id):
     data = request.get_json()
     if not data:
         return jsonify({'error': 'JSON body required', 'code': 'invalid_request'}), 400
+
+    for flag in ('is_partial', 'is_missed'):
+        if flag in data and not isinstance(data[flag], bool):
+            return jsonify({'error': f'{flag} must be a boolean', 'code': 'validation_error'}), 400
 
     if not data.get('date'):
         return jsonify({'error': 'date is required (YYYY-MM-DD)', 'code': 'validation_error'}), 400
@@ -1267,6 +1271,8 @@ def api_create_charging_session(vehicle_id):
             end_time=end_time,
             odometer=parse_decimal(data.get('odometer')),
             kwh_added=parse_decimal(data.get('kwh_added')),
+            is_partial=data.get('is_partial', False),
+            is_missed=data.get('is_missed', False),
             start_soc=int(data['start_soc']) if data.get('start_soc') is not None else None,
             end_soc=int(data['end_soc']) if data.get('end_soc') is not None else None,
             cost_per_kwh=parse_decimal(data.get('cost_per_kwh')),
@@ -1316,6 +1322,10 @@ def api_update_charging_session(session_id):
     if not data:
         return jsonify({'error': 'JSON body required', 'code': 'invalid_request'}), 400
 
+    for flag in ('is_partial', 'is_missed'):
+        if flag in data and not isinstance(data[flag], bool):
+            return jsonify({'error': f'{flag} must be a boolean', 'code': 'validation_error'}), 400
+
     if 'date' in data:
         try:
             charge.date = datetime.strptime(data['date'], '%Y-%m-%d').date()
@@ -1355,6 +1365,10 @@ def api_update_charging_session(session_id):
         charge.network = data['network']
     if 'notes' in data:
         charge.notes = data['notes']
+
+    for flag in ('is_partial', 'is_missed'):
+        if flag in data:
+            setattr(charge, flag, data[flag])
 
     db.session.commit()
     return jsonify(charge.to_dict())
@@ -2444,7 +2458,7 @@ def export_csv():
             'id', 'vehicle_id', 'vehicle_name', 'date', 'start_time', 'end_time',
             'odometer', 'kwh_added', 'start_soc', 'end_soc',
             'cost_per_kwh', 'total_cost', 'charger_type', 'location', 'network',
-            'notes', 'created_at'
+            'notes', 'created_at', 'is_partial', 'is_missed'
         ])
         for vehicle in current_user.get_all_vehicles():
             for session in vehicle.charging_sessions.order_by(ChargingSession.date.desc()).all():
@@ -2457,7 +2471,8 @@ def export_csv():
                     session.cost_per_kwh, session.total_cost,
                     session.charger_type, session.location, session.network,
                     session.notes,
-                    session.created_at.isoformat() if session.created_at else ''
+                    session.created_at.isoformat() if session.created_at else '',
+                    session.is_partial, session.is_missed
                 ])
         zip_file.writestr('charging_sessions.csv', charging_csv.getvalue())
 
@@ -2747,6 +2762,8 @@ def export_json():
                 'end_time': session.end_time.isoformat() if session.end_time else None,
                 'odometer': session.odometer,
                 'kwh_added': session.kwh_added,
+                'is_partial': session.is_partial,
+                'is_missed': session.is_missed,
                 'start_soc': session.start_soc,
                 'end_soc': session.end_soc,
                 'cost_per_kwh': session.cost_per_kwh,
@@ -3092,6 +3109,8 @@ def export_full_backup():
                 'end_time': session.end_time.isoformat() if session.end_time else None,
                 'odometer': session.odometer,
                 'kwh_added': session.kwh_added,
+                'is_partial': session.is_partial,
+                'is_missed': session.is_missed,
                 'start_soc': session.start_soc,
                 'end_soc': session.end_soc,
                 'cost_per_kwh': session.cost_per_kwh,
@@ -3908,6 +3927,8 @@ def get_import_fields(data_type):
             {'name': 'location', 'label': 'Location', 'required': False, 'type': 'str'},
             {'name': 'network', 'label': 'Network', 'required': False, 'type': 'str'},
             {'name': 'notes', 'label': 'Notes', 'required': False, 'type': 'str'},
+            {'name': 'is_partial', 'label': 'Partial charge', 'required': False, 'type': 'bool'},
+            {'name': 'is_missed', 'label': 'Missed charge', 'required': False, 'type': 'bool'},
         ],
     }
     return fields.get(data_type, [])
@@ -3927,7 +3948,8 @@ _COLUMN_ALIASES = {
     'sales_tax': ['sales tax', 'sales taxes', 'tax', 'taxes', 'vat', 'gst', 'hst', 'pst', 'qst'],
     'is_full_tank': ['full tank', 'full', 'complete', 'full fill',
                      'tankart'],
-    'is_missed': ['missed', 'missed fill', 'skipped'],
+    'is_missed': ['missed', 'missed fill', 'skipped', 'missed charge'],
+    'is_partial': ['is partial', 'partial', 'partial charge'],
     'station': ['station', 'gas station', 'fuel station',
                 'tankstelle'],
     'notes': ['notes', 'note', 'comments', 'comment', 'remarks', 'memo',
@@ -4230,6 +4252,8 @@ def create_record(data_type, mapped_row, vehicle_id, user_id, date_format, user_
             end_time=parse_time_value(mapped_row.get('end_time')),
             odometer=parse_float_value(mapped_row.get('odometer')),
             kwh_added=parse_float_value(mapped_row.get('kwh_added')),
+            is_partial=parse_bool_value(mapped_row.get('is_partial')),
+            is_missed=parse_bool_value(mapped_row.get('is_missed')),
             start_soc=parse_int_value(mapped_row.get('start_soc')),
             end_soc=parse_int_value(mapped_row.get('end_soc')),
             cost_per_kwh=parse_float_value(mapped_row.get('cost_per_kwh')),

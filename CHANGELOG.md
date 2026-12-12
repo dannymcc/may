@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.50.0] - 2026-12-12
+
+### Added
+- Partial and missed charge flags for EV sessions, including optional API fields and JSON/ZIP/CSV backup and import support (#413). State-of-charge percentages remain optional; the usual reference level need not mean a full battery.
+
+### Fixed
+- EV consumption now uses completed intervals between reference charges. Partial energy accumulates until the next reference; trailing partials leave the completed average unchanged. Missed charges and incomplete readings exclude the affected interval, while valid intervals before and after remain usable.
+- Exclude the opening charge's energy from the measured driving interval. Derived consumption figures can change to correct this error; recorded energy, costs, readings and history are preserved.
+
+### Upgrade compatibility
+- Automatic additive migration adds two false-by-default annotations; no existing values or files are rewritten. Legacy API requests and old backups remain accepted. Existing annotations are preserved when an old backup is merged or an older form/API client edits other fields.
+
 ## [0.49.2] - 2026-12-12
 
 ### Fixed
