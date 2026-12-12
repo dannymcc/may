@@ -1,0 +1,40 @@
+# Security policy
+
+## Reporting a vulnerability
+
+Please [open a GitHub issue](https://github.com/dannymcc/may/issues/new) to report
+a suspected vulnerability. Use a title beginning with **Security:** and include:
+
+- The May version or image tag and the affected feature.
+- A short description of the suspected impact and any required permissions.
+- A minimal reproduction using a disposable local instance and synthetic data,
+  if it is safe to share publicly.
+
+**GitHub issues are public.** Do not include passwords, API keys, access tokens,
+private instance URLs, personal information, production data or live exploit
+payloads. Start with a high-level report if the details could put users at risk;
+follow-up and remediation will be coordinated in the GitHub issue. Do not send
+reports to personal contact addresses.
+
+## Supported versions
+
+Security fixes target the latest stable release. Update to the latest patch
+release before checking whether a problem remains. Older releases do not receive
+separate security backports unless a release notice explicitly says otherwise.
+Confirmed fixes and any required configuration changes are documented in
+[releases](https://github.com/dannymcc/may/releases) and [CHANGELOG.md](CHANGELOG.md).
+
+## Notification destinations
+
+User-configured ntfy and webhook destinations are restricted to public HTTP(S)
+addresses by default. DNS answers are checked before connecting, connections use
+only those checked addresses, and HTTP redirects are not followed. Configure the
+final receiver URL directly. These requests connect directly rather than using
+`HTTP_PROXY` or `HTTPS_PROXY` environment settings.
+
+An operator who deliberately uses a receiver on a private LAN can opt in with
+`ALLOW_SELFHOSTED_WEBHOOK=1`. This applies to ntfy and webhooks, including names
+that resolve to private addresses. Enable it only on an instance whose account
+holders you trust: it permits users to send notifications into that network.
+Loopback, link-local, multicast, unspecified and reserved destinations remain
+blocked. ntfy access tokens still require HTTPS.

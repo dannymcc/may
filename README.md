@@ -215,7 +215,7 @@ in `.env` has no effect — edit `docker-compose.yml` instead.
 | `TAILWIND_ASSET_URL` | Local Tailwind Play CDN JS path | `/static/vendor/tailwindcss.js` |
 | `TAILWIND_CDN_URL` | Tailwind CDN fallback URL | `https://cdn.tailwindcss.com` |
 | `HTMX_CDN_URL` | HTMX CDN URL | `https://unpkg.com/htmx.org@1.9.10` |
-| `ALLOW_SELFHOSTED_WEBHOOK` | Allow application to send webhooks in the same network | `0` (`Disabled`) |
+| `ALLOW_SELFHOSTED_WEBHOOK` | Allow ntfy/webhook receivers on a trusted private LAN; see [Security](SECURITY.md) | `0` (`Disabled`) |
 | `OIDC_ISSUER` | OpenID Connect issuer URL; with client id and secret set, enables "Sign in with SSO" | unset |
 | `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | Client credentials registered at the provider | unset |
 | `OIDC_SCOPES` | Scopes requested | `openid email profile` |
@@ -634,6 +634,21 @@ A new catalogue is not offered until the language is registered:
 - WeasyPrint requires system dependencies on some platforms
 - On Ubuntu/Debian: `apt-get install libpango-1.0-0 libpangocairo-1.0-0`
 - On macOS: `brew install pango`
+
+## Security and vulnerability reports
+
+Report suspected vulnerabilities through a [GitHub issue](https://github.com/dannymcc/may/issues/new),
+using a title beginning with **Security:**. Issues are public: include the May
+version, affected feature and a high-level impact description, and omit secrets,
+private contact details, production data and live exploit payloads.
+See [SECURITY.md](SECURITY.md) for reporting guidance and the support policy.
+
+ntfy and webhook URLs must point directly to their receiver; redirects are not
+followed. Public receivers work with the default configuration. For a trusted
+private LAN receiver, explicitly set `ALLOW_SELFHOSTED_WEBHOOK=1`; loopback and
+link-local addresses remain blocked. These notifications connect directly,
+without environment HTTP(S) proxies. ntfy tokens require HTTPS. Existing settings
+are preserved when updating; see [SECURITY.md](SECURITY.md) for the network policy.
 
 ## 🤝 Contributing
 

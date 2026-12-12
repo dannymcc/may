@@ -8,6 +8,7 @@ from urllib.error import URLError, HTTPError
 from app.models import AppSettings
 from app.security import validate_webhook_url
 from app.utils import utcnow
+from app.services.notification_http import open_notification_url
 
 
 #: How outgoing email is delivered. Chosen by an administrator; SMTP remains
@@ -170,7 +171,7 @@ class NotificationService:
                 'Content-Type': 'application/json',
                 'User-Agent': 'May-Vehicle-Manager/1.0'
             })
-            with urlopen(req, timeout=10) as response:
+            with open_notification_url(req, timeout=10) as response:
                 return True, None
         except HTTPError as e:
             return False, f"HTTP {e.code}: {e.reason}"
@@ -186,19 +187,23 @@ class NotificationService:
         ``token`` is an optional ntfy access token for self-hosted servers
         with authentication enabled (#90), sent as a Bearer header.
         """
+        topic = topic.strip() if topic else ''
         if not topic:
             return False, "ntfy topic not configured"
-
         # Never leak the access token over an unencrypted connection.
-        if token and topic.startswith('http://'):
+        if token and topic.lower().startswith('http://'):
             return False, "Refusing to send the ntfy access token over plain HTTP - use an https:// server URL"
 
         try:
             # Determine URL - if it looks like a URL, use it directly
-            if topic.startswith('http://') or topic.startswith('https://'):
+            if topic.lower().startswith(('http://', 'https://')):
                 url = topic
             else:
                 url = f"https://ntfy.sh/{topic}"
+
+            is_valid, error_msg = validate_webhook_url(url)
+            if not is_valid:
+                return False, error_msg
 
             data = message.encode('utf-8')
             headers = {
@@ -210,7 +215,7 @@ class NotificationService:
             if token:
                 headers['Authorization'] = f'Bearer {token}'
             req = Request(url, data=data, headers=headers)
-            with urlopen(req, timeout=10) as response:
+            with open_notification_url(req, timeout=10) as response:
                 return True, None
         except HTTPError as e:
             return False, f"HTTP {e.code}: {e.reason}"
