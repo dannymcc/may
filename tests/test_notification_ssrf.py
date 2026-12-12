@@ -27,7 +27,8 @@ def wire(status='200 OK', headers=''):
     'http://169.254.169.254/latest/meta-data/','http://192.168.1.20/topic',
     'http://[::1]/topic','https://service.internal/topic',
 ])
-def test_ntfy_blocks_literal_internal_destinations(app,url):
+def test_ntfy_blocks_literal_internal_destinations(app,url,monkeypatch):
+    monkeypatch.setattr('app.security.ALLOW_SELFHOSTED_WEBHOOK',False)
     with patch('app.services.notifications.open_notification_url') as outgoing:
         success,error=NotificationService.send_ntfy(url,'Title','Message')
     assert not success and error
