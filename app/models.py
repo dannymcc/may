@@ -1,6 +1,8 @@
 from uuid import uuid4
+import calendar
 import secrets
 from datetime import date, datetime, timedelta
+from dateutil.relativedelta import relativedelta
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
 from flask_babel import lazy_gettext as _l
@@ -29,6 +31,26 @@ CURRENCY_SYMBOLS = {
     'ARS': '$',
     'CLP': '$',
 }
+
+
+def _add_months_keeping_month_end(base_date, months, anchor=None):
+    """Advance ``base_date`` by ``months`` without letting the day slide.
+
+    ``relativedelta(months=n)`` clamps to the target month's last day, which is
+    right for the short month but wrong for the ones after it: a schedule on the
+    31st lands on the 28th in February and then stays on the 28th for every
+    later month. ``anchor`` is the date that carries the intended day of month
+    (the schedule's start, or the base date itself when that is all there is).
+    A schedule anchored on a month's last day keeps landing on the last day, so
+    the 31st goes 28/31/30/31 rather than 28/28/28/28, and a yearly schedule
+    started on 29 February returns to the 29th in a leap year.
+    """
+    anchor = anchor or base_date
+    target = base_date + relativedelta(months=months)
+    target_last_day = calendar.monthrange(target.year, target.month)[1]
+    if anchor.day == calendar.monthrange(anchor.year, anchor.month)[1]:
+        return target.replace(day=target_last_day)
+    return target.replace(day=min(anchor.day, target_last_day))
 
 
 def get_currency_symbol(currency_code):
@@ -1871,7 +1893,8 @@ class MaintenanceSchedule(db.Model):
         from dateutil.relativedelta import relativedelta
 
         if self.last_performed_date and self.interval_months:
-            self.next_due_date = self.last_performed_date + relativedelta(months=self.interval_months)
+            self.next_due_date = _add_months_keeping_month_end(
+                self.last_performed_date, self.interval_months)
 
         if self.last_performed_odometer:
             if self.tracks_hours():
@@ -2088,13 +2111,13 @@ class RecurringExpense(db.Model):
         elif self.frequency == 'biweekly':
             self.next_due = base_date + relativedelta(weeks=2)
         elif self.frequency == 'monthly':
-            self.next_due = base_date + relativedelta(months=1)
+            self.next_due = _add_months_keeping_month_end(base_date, 1, self.start_date)
         elif self.frequency == 'quarterly':
-            self.next_due = base_date + relativedelta(months=3)
+            self.next_due = _add_months_keeping_month_end(base_date, 3, self.start_date)
         elif self.frequency == 'biannual':
-            self.next_due = base_date + relativedelta(months=6)
+            self.next_due = _add_months_keeping_month_end(base_date, 6, self.start_date)
         elif self.frequency == 'yearly':
-            self.next_due = base_date + relativedelta(years=1)
+            self.next_due = _add_months_keeping_month_end(base_date, 12, self.start_date)
 
         # Check if past end date
         if self.end_date and self.next_due > self.end_date:
