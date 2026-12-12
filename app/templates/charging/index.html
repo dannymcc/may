@@ -85,6 +85,12 @@
                         {% if session.location %}&middot; {{ session.location }}{% endif %}
                         {% if session.network %}<span class="text-gray-400 dark:text-gray-500">({{ session.network }})</span>{% endif %}
                     </p>
+                    {% if session.is_partial or session.is_missed %}
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{% if session.is_partial %}{{ _('Partial charge') }}{% endif %}{% if session.is_partial and session.is_missed %} &middot; {% endif %}{% if session.is_missed %}{{ _('Missed charge') }}{% endif %}</p>
+                    {% endif %}
+                    {% if consumption_by_id.get(session.id) is not none %}
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ _('Consumption') }}: {{ '%.1f'|format(consumption_by_id[session.id]) }} kWh/100 {{ 'h' if session.vehicle.tracks_hours() else session.vehicle.get_effective_odometer_unit() }}</p>
+                    {% endif %}
                     {% if session.start_soc is not none and session.end_soc is not none %}
                     <div class="mt-2 flex items-center gap-2">
                         <div class="flex-1 max-w-xs">

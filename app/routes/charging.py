@@ -59,6 +59,8 @@ def index():
 
     return render_template('charging/index.html',
                            sessions=sessions,
+                           consumption_by_id={key: value for vehicle in vehicles
+                                              for key, value in vehicle.get_charging_consumption_by_id().items()},
                            vehicles=ev_vehicles,
                            charger_types=CHARGER_TYPES,
                            vehicle_filter=vehicle_filter,
@@ -103,6 +105,8 @@ def new():
             end_time=end_time,
             odometer=parse_decimal(request.form.get('odometer')) if request.form.get('odometer') else None,
             kwh_added=parse_decimal(request.form.get('kwh_added')) if request.form.get('kwh_added') else None,
+            is_partial=request.form.get('is_partial') == 'on',
+            is_missed=request.form.get('is_missed') == 'on',
             start_soc=_soc_input('start_soc'),
             end_soc=_soc_input('end_soc'),
             cost_per_kwh=parse_decimal(request.form.get('cost_per_kwh')) if request.form.get('cost_per_kwh') else None,
@@ -170,6 +174,9 @@ def edit(session_id):
 
         session.odometer = parse_decimal(request.form.get('odometer')) if request.form.get('odometer') else None
         session.kwh_added = parse_decimal(request.form.get('kwh_added')) if request.form.get('kwh_added') else None
+        for flag in ('is_partial', 'is_missed'):
+            if 'charge_flags_present' in request.form or flag in request.form:
+                setattr(session, flag, request.form.get(flag) == 'on')
         session.start_soc = _soc_input('start_soc')
         session.end_soc = _soc_input('end_soc')
         session.cost_per_kwh = parse_decimal(request.form.get('cost_per_kwh')) if request.form.get('cost_per_kwh') else None

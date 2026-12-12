@@ -61,10 +61,10 @@ class TestEVStats:
                             date=date(2026, 4, 15), odometer=10500, kwh_added=40),
         ])
         db.session.commit()
-        # 70 kWh over 500 km = 14 kWh / 100 km
+        # Opening charge is excluded: 40 kWh over 500 km = 8 kWh / 100 km
         consumption = ev_vehicle.get_average_charging_consumption()
         assert consumption is not None
-        assert abs(consumption - 14.0) < 0.01
+        assert abs(consumption - 8.0) < 0.01
 
     def test_average_charging_consumption_mi_to_km(self, app, test_user, ev_vehicle):
         """Vehicle in miles, asked for kWh/100km — must convert."""
@@ -77,10 +77,10 @@ class TestEVStats:
                             date=date(2026, 4, 15), odometer=10500, kwh_added=40),
         ])
         db.session.commit()
-        # 70 kWh over 500 mi = 804.672 km → ~8.70 kWh/100km
+        # Opening charge is excluded: 40 kWh over 804.672 km → ~4.97 kWh/100km
         consumption = ev_vehicle.get_average_charging_consumption('km')
         assert consumption is not None
-        assert abs(consumption - 8.70) < 0.05
+        assert abs(consumption - 4.97) < 0.05
 
     def test_cost_per_kwh(self, app, test_user, ev_vehicle):
         db.session.add_all([

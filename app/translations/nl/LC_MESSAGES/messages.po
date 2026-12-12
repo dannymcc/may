@@ -6250,3 +6250,33 @@ msgstr ""
 #: app/templates/vehicles/view.html:1297
 msgid "No fuel prices recorded yet."
 msgstr "Nog geen brandstofprijzen geregistreerd."
+
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+msgid "Partial charge"
+msgstr "Gedeeltelijk opladen"
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
+" are optional."
+msgstr ""
+"Onder uw gebruikelijke referentieniveau. Energie wordt opgeteld tot de volgende referentielading;"
+" percentages zijn optioneel."
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+msgid "Missed charge"
+msgstr "Ontbrekende laadbeurt"
+
+#: app/templates/charging/form.html:141
+msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
+msgstr ""
+"Voor deze laadbeurt was er een niet-geregistreerde laadbeurt. Het betreffende interval telt niet "
+"mee voor het verbruik."
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
+"charged."
+msgstr ""
+"Vink gedeeltelijk opladen niet aan bij uw gebruikelijke referentieniveau. De accu hoeft niet "
+"volledig opgeladen te zijn."

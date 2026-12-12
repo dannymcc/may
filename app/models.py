@@ -886,38 +886,102 @@ class Vehicle(db.Model):
         """Total energy delivered across all charging sessions (kWh)."""
         return sum(s.kwh_added for s in self.charging_sessions.all() if s.kwh_added) or 0
 
-    def get_average_charging_consumption(self, distance_unit=None):
-        """Mean energy consumption between the first and last charging sessions
-        that have odometer readings.
+    def _charging_consumption_segments(self):
+        """Completed reference-charge spans, with partial energy accumulated.
 
-        Returns kWh per 100 distance units in ``distance_unit`` (falls back to
-        the vehicle's odometer unit). Mirrors the fill-to-fill approach used
-        for fuel: needs at least two anchor sessions with odometers, and sums
-        every charge in between.
-
-        Charging is rare on hours-tracked machinery but not impossible —
-        electric plant exists — so the same rule applies as for fuel: an
-        hours-tracked vehicle gets kWh per 100 engine hours and
-        ``distance_unit`` is ignored (issue #323).
+        The opening purchase predates the driving span and is excluded. Missed
+        charges, unknown energy/readings and non-increasing spans cannot yield
+        a trustworthy consumption figure. Other completed spans remain usable.
+        As with fuel, a missing reading on an endpoint day is ambiguous, so
+        every span touching that date is excluded rather than guessed.
         """
-        sessions = (self.charging_sessions
-                    .filter(ChargingSession.odometer.isnot(None))
-                    .order_by(ChargingSession.odometer)
-                    .all())
-        if len(sessions) < 2:
+        import math
+        from bisect import bisect_left
+        from itertools import groupby
+        rows = self.charging_sessions.order_by(
+            ChargingSession.date, ChargingSession.id).all()
+
+        def has_reading(row):
+            return row.odometer is not None and math.isfinite(row.odometer) and row.odometer >= 0
+
+        ordered = []
+        ambiguous_dates = set()
+        for day, entries in groupby(rows, key=lambda row: row.date):
+            entries = list(entries)
+            timed = [row for row in entries if row.start_time is not None]
+            if timed and len(timed) == len(entries):
+                entries.sort(key=lambda row: (row.start_time, row.id))
+                if len({row.start_time for row in entries}) != len(entries):
+                    ambiguous_dates.add(day)
+            else:
+                # Preserve odometer ordering for legacy date-only records.
+                # Mixing timed and untimed sessions cannot establish their
+                # chronology, so every interval touching that day is unsafe.
+                if timed:
+                    ambiguous_dates.add(day)
+                entries.sort(key=lambda row: (row.odometer if has_reading(row) else math.inf, row.id))
+            ordered.extend(entries)
+        rows = ordered
+        known = [row for row in rows if has_reading(row)]
+        if sum(not row.is_partial for row in known) < 2:
             return None
-        first_odo, last_odo = sessions[0].odometer, sessions[-1].odometer
-        raw_distance = last_odo - first_odo
-        if raw_distance <= 0:
+        unknown_dates = sorted(ambiguous_dates | {row.date for row in rows if not has_reading(row)})
+        segments = []
+        start = None
+        energy = 0.0
+        invalid = False
+        previous_reading = None
+        for row in known:
+            if start is None:
+                if not row.is_partial:
+                    start = row
+                    previous_reading = row.odometer
+                continue
+            if row.odometer < previous_reading:
+                invalid = True
+            previous_reading = row.odometer
+            if row.is_missed:
+                invalid = True
+            if row.kwh_added is None or not math.isfinite(row.kwh_added) or row.kwh_added < 0:
+                invalid = True
+            else:
+                energy += row.kwh_added
+            if not row.is_partial:
+                index = bisect_left(unknown_dates, start.date)
+                unknown = index < len(unknown_dates) and unknown_dates[index] <= row.date
+                distance = row.odometer - start.odometer
+                if not invalid and not unknown and distance > 0 and energy > 0:
+                    segments.append((row.id, distance, energy))
+                # A completed reference starts a clean future span even if the
+                # one ending here contained an unrecorded charge.
+                start, energy, invalid = row, 0.0, False
+        return segments
+
+    def _charging_consumption_value(self, distance, energy, distance_unit=None):
+        if not self.tracks_hours():
+            distance = _distance_in(distance, self.get_effective_odometer_unit(),
+                                    distance_unit or self.get_effective_odometer_unit())
+        return energy / distance * 100 if distance > 0 else None
+
+    def get_charging_consumption_by_id(self, distance_unit=None):
+        """Consumption for each valid closing reference charge, computed once."""
+        return {end_id: self._charging_consumption_value(distance, energy, distance_unit)
+                for end_id, distance, energy in (self._charging_consumption_segments() or [])}
+
+    def get_average_charging_consumption(self, distance_unit=None):
+        """Distance-weighted kWh/100 units across completed, valid spans.
+
+        Partial charges after the last reference do not change this figure.
+        Cost and energy totals, latest readings and cost-distance denominators
+        still use all records. SoC percentages are never required or inferred.
+        Hours-tracked machinery retains kWh per 100 engine hours.
+        """
+        segments = self._charging_consumption_segments()
+        if not segments:
             return None
-        total_kwh = sum(s.kwh_added for s in sessions if s.kwh_added) or 0
-        if total_kwh <= 0:
-            return None
-        if self.tracks_hours():
-            return (total_kwh / raw_distance) * 100
-        target = distance_unit or self.get_effective_odometer_unit()
-        distance = _distance_in(raw_distance, self.get_effective_odometer_unit(), target)
-        return (total_kwh / distance) * 100 if distance > 0 else None
+        return self._charging_consumption_value(
+            sum(distance for _, distance, _ in segments),
+            sum(energy for _, _, energy in segments), distance_unit)
 
     def get_cost_per_kwh(self):
         """Average cost per kWh across all charging sessions with data."""
@@ -2390,6 +2454,8 @@ class ChargingSession(db.Model):
     odometer = db.Column(db.Float)
 
     kwh_added = db.Column(db.Float)  # Energy added in kWh
+    is_partial = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+    is_missed = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
     start_soc = db.Column(db.Integer)  # Start state of charge (%)
     end_soc = db.Column(db.Integer)  # End state of charge (%)
 
@@ -2409,6 +2475,12 @@ class ChargingSession(db.Model):
     # Relationships
     user = db.relationship('User', backref=db.backref('charging_sessions', lazy='dynamic'))
 
+    def get_consumption(self, distance_unit=None):
+        """kWh/100 units for this completed interval, otherwise unavailable."""
+        if self.is_partial:
+            return None
+        return self.vehicle.get_charging_consumption_by_id(distance_unit).get(self.id)
+
     def to_dict(self):
         """Serialize charging session to dictionary for API"""
         return {
@@ -2419,6 +2491,8 @@ class ChargingSession(db.Model):
             'end_time': self.end_time.isoformat() if self.end_time else None,
             'odometer': self.odometer,
             'kwh_added': self.kwh_added,
+            'is_partial': self.is_partial,
+            'is_missed': self.is_missed,
             'start_soc': self.start_soc,
             'end_soc': self.end_soc,
             'cost_per_kwh': self.cost_per_kwh,

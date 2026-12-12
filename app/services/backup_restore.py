@@ -249,6 +249,7 @@ VEHICLE_SECTIONS = [
     Section('charging_sessions', ChargingSession,
             {'date': 'date', 'start_time': 'time', 'end_time': 'time',
              'odometer': 'float', 'kwh_added': 'float', 'start_soc': 'int',
+             'is_partial': 'bool', 'is_missed': 'bool',
              'end_soc': 'int', 'cost_per_kwh': 'float', 'total_cost': 'float',
              'charger_type': 'str', 'location': 'str', 'network': 'str',
              'notes': 'str', 'created_at': 'datetime'},

@@ -206,7 +206,9 @@
             <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                 {% for session in charging_sessions %}
                 <tr id="charging-session-{{ session.id }}" class="hover:bg-gray-50 dark:bg-gray-700">
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{{ session.date|format_date }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{{ session.date|format_date }}
+                        {% if session.is_partial %}<span class="block text-xs text-gray-500 dark:text-gray-400">{{ _('Partial charge') }}</span>{% endif %}
+                        {% if session.is_missed %}<span class="block text-xs text-gray-500 dark:text-gray-400">{{ _('Missed charge') }}</span>{% endif %}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
                         <a href="{{ url_for('vehicles.view', vehicle_id=session.vehicle_id) }}" class="text-primary-600 hover:text-primary-500">
                             {{ session.vehicle.name }}

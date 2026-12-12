@@ -6130,3 +6130,27 @@ msgstr ""
 #: app/templates/vehicles/view.html:1297
 msgid "No fuel prices recorded yet."
 msgstr "لم يتم تسجيل أي أسعار وقود بعد."
+
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+msgid "Partial charge"
+msgstr "شحن جزئي"
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
+" are optional."
+msgstr "أقل من المستوى المرجعي المعتاد. تتراكم الطاقة حتى الشحن المرجعي التالي؛ النسب المئوية اختيارية."
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+msgid "Missed charge"
+msgstr "شحن غير مسجل"
+
+#: app/templates/charging/form.html:141
+msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
+msgstr "حدث شحن غير مسجل قبل هذا الشحن. تُستبعد الفترة المتأثرة من حساب الاستهلاك."
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
+"charged."
+msgstr "اترك خيار الشحن الجزئي غير محدد عند بلوغ المستوى المرجعي المعتاد. لا يلزم الشحن الكامل."

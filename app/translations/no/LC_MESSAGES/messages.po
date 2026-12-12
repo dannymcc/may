@@ -6216,3 +6216,31 @@ msgstr ""
 #: app/templates/vehicles/view.html:1297
 msgid "No fuel prices recorded yet."
 msgstr "Ingen drivstoffpriser registrert ennå."
+
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+msgid "Partial charge"
+msgstr "Delvis lading"
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
+" are optional."
+msgstr ""
+"Under ditt vanlige referansenivå. Energien summeres frem til neste referanselading; prosenter er "
+"valgfrie."
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+msgid "Missed charge"
+msgstr "Manglende lading"
+
+#: app/templates/charging/form.html:141
+msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
+msgstr "Det var en uregistrert lading før denne. Det berørte intervallet utelates fra forbruket."
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
+"charged."
+msgstr ""
+"La delvis lading være umarkert ved ditt vanlige referansenivå. Batteriet trenger ikke være "
+"fulladet."

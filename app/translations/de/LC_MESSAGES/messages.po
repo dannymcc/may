@@ -6302,3 +6302,33 @@ msgstr ""
 #: app/templates/vehicles/view.html:1297
 msgid "No fuel prices recorded yet."
 msgstr "Noch keine Kraftstoffpreise erfasst."
+
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+msgid "Partial charge"
+msgstr "Teilladung"
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
+" are optional."
+msgstr ""
+"Unter dem üblichen Referenzniveau. Die Energie wird bis zur nächsten Referenzladung summiert; "
+"Prozentangaben sind optional."
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+msgid "Missed charge"
+msgstr "Fehlende Ladung"
+
+#: app/templates/charging/form.html:141
+msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
+msgstr ""
+"Vor dieser Ladung gab es eine nicht erfasste Ladung. Das betroffene Intervall wird vom Verbrauch "
+"ausgeschlossen."
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
+"charged."
+msgstr ""
+"Teilladung nicht markieren, wenn das übliche Referenzniveau erreicht ist. Der Akku muss nicht "
+"vollständig geladen sein."
