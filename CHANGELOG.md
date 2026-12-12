@@ -8,6 +8,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.49.2] - 2026-12-12
+
+### Fixed
+
+- Cumulative mileage charts now space readings by elapsed time, so multi-year
+  gaps and readings clustered within a few days have the correct proportions.
+  Date labels and tooltips use UTC dates consistently across timezones. (#461)
+- An empty cumulative view now displays the existing no-readings message when
+  weekly/monthly estimates are available. Single-reading views retain a useful
+  date range. Weekly/monthly calculations and all recorded data are unchanged.
+
+### Upgrade
+
+- Chart rendering only: no database migration, data conversion or new chart
+  dependencies. Includes the v0.49.1 notification SSRF fix and security policy.
+
 ## [0.49.1] - 2026-12-12
 
 ### Security

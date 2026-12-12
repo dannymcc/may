@@ -13,7 +13,8 @@
 <div><label for="mileage-mode" class="block text-xs text-gray-500">{{ _('View') }}</label><select id="mileage-mode" class="border rounded-md p-2 dark:bg-gray-700 dark:text-white"><option value="readings">{{ vehicle.get_reading_label() }}</option><option value="weekly">{{ _('Weekly hours') if vehicle.tracks_hours() else _('Weekly distance') }}</option><option value="monthly">{{ _('Monthly hours') if vehicle.tracks_hours() else _('Monthly distance') }}</option></select></div>
 </form>
 {% if chart.labels or chart.weekly.labels or chart.monthly.labels %}
-<div style="position:relative;height:300px"><canvas id="mileage-chart" aria-label="{{ _('Mileage history') }}" role="img"></canvas></div>
+<div id="mileage-chart-container" style="position:relative;height:300px"><canvas id="mileage-chart" aria-label="{{ _('Mileage history') }}" role="img"></canvas></div>
+<p id="mileage-chart-empty" hidden class="py-10 text-center text-sm text-gray-500">{{ _('No meter readings in this period.') }}</p>
 {% else %}<p class="py-10 text-center text-sm text-gray-500">{{ _('No meter readings in this period.') }}</p>{% endif %}
 <p class="mt-4 text-xs text-gray-500">{{ _('Period distances are estimates spread evenly between readings. Decreases are excluded.') }}</p>
 {% if chart.decreases %}<p class="mt-2 text-sm text-amber-700 dark:text-amber-400">{{ _('Readings decrease. Check for a reset or an incorrect entry.') }}</p>{% endif %}
@@ -38,7 +39,41 @@
 document.addEventListener('DOMContentLoaded',()=>{
 const canvas=document.getElementById('mileage-chart');if(!canvas || typeof Chart==='undefined')return;
 const data={{ chart|tojson }},unit={{ vehicle.get_reading_unit()|tojson }},select=document.getElementById('mileage-mode');let chart;
-function render(){const mode=select.value,isReading=mode==='readings',series=isReading?{labels:data.labels,values:data.readings}:data[mode];if(chart)chart.destroy();chart=new Chart(canvas,{type:isReading?'line':'bar',data:{labels:series.labels,datasets:[{label:unit,data:series.values,borderColor:'#0284c7',backgroundColor:'rgba(2,132,199,0.2)',tension:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:!isReading,title:{display:true,text:unit}}},plugins:{legend:{display:false}}}});}
+// UTC days give irregular observations proportional spacing without a date adapter.
+const dayMillis=86400000;
+const formatDay=value=>new Date(Number(value)*dayMillis).toISOString().slice(0,10);
+function render(){
+    const mode=select.value,isReading=mode==='readings';
+    const series=isReading?{labels:data.labels,values:data.readings}:data[mode];
+    if(chart){chart.destroy();chart=null;}
+    const empty=isReading && !series.labels.length;
+    document.getElementById('mileage-chart-container').hidden=empty;
+    document.getElementById('mileage-chart-empty').hidden=!empty;
+    if(empty)return;
+    const values=isReading?series.labels.map((day,index)=>({
+        x:Date.parse(day+'T00:00:00Z')/dayMillis,y:series.values[index]
+    })):series.values;
+    const padding=isReading && values.length===1?1:0;
+    const xAxis=isReading?{
+        type:'linear',min:values[0].x-padding,max:values[values.length-1].x+padding,
+        ticks:{precision:0,maxTicksLimit:6,callback:formatDay},
+        title:{display:true,text:{{ _('Date')|tojson }}}
+    }:{type:'category'};
+    chart=new Chart(canvas,{
+        type:isReading?'line':'bar',
+        data:{labels:series.labels,datasets:[{
+            label:unit,data:values,borderColor:'#0284c7',
+            backgroundColor:'rgba(2,132,199,0.2)',tension:0,fill:false
+        }]},
+        options:{
+            responsive:true,maintainAspectRatio:false,
+            scales:{x:xAxis,y:{beginAtZero:!isReading,title:{display:true,text:unit}}},
+            plugins:{legend:{display:false},tooltip:isReading?{
+                callbacks:{title:items=>items.length?formatDay(items[0].parsed.x):''}
+            }:{} }
+        }
+    });
+}
 if(!data.labels.length && data.weekly.labels.length)select.value='weekly';
 select.addEventListener('change',render);render();
 });
