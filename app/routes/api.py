@@ -3758,6 +3758,8 @@ def import_fuelly():
                     ).first()
 
                     if existing:
+                        if not current_user.can_write_vehicle(existing):
+                            raise PermissionError('Cannot import records into a read-only garage vehicle.')
                         vehicle_cache[vehicle_key] = existing
                     else:
                         vehicle = Vehicle(

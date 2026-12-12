@@ -39,8 +39,11 @@ def select():
     session['garage_selection'] = value
     target = request.form.get('next', '')
     allowed = {'/dashboard', '/vehicles/', '/fuel/', '/expenses/', '/charging/', '/trips/', '/maintenance/', '/reminders/', '/recurring/', '/documents/', '/notes/', '/allowance/', '/tires/'}
-    parsed = urlsplit(target)
-    safe = not parsed.scheme and not parsed.netloc and not target.startswith('//') and '\\' not in target and parsed.path in allowed
+    try:
+        parsed = urlsplit(target)
+        safe = not parsed.scheme and not parsed.netloc and not target.startswith('//') and '\\' not in target and parsed.path in allowed
+    except ValueError:
+        safe = False
     return redirect(target if safe else url_for('main.dashboard'))
 
 

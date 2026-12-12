@@ -299,6 +299,7 @@ def test_copied_empty_garage_remains_idempotent_after_source_deleted(app,test_us
     ('/reminders/?completed=true&type=service','/reminders/?completed=true&type=service'),
     ('https://evil.example/vehicles/','/dashboard'),
     ('//evil.example/vehicles/','/dashboard'),
+    ('http://[','/dashboard'),
 ])
 def test_selection_preserves_only_local_collection_filters(auth_client,target,expected):
     response=auth_client.post('/garages/select',data={'garage':'all','next':target})
@@ -332,3 +333,38 @@ def test_future_readings_do_not_inflate_current_annual_usage(app,test_user,sampl
                        OdometerReading(vehicle_id=sample_vehicle.id,user_id=test_user.id,date=today+timedelta(days=30),reading=2000)])
     db.session.commit()
     assert sample_vehicle.get_annual_mileage_stats()['driven']==100
+
+
+def test_fuelly_resolves_write_permissions_per_target(client,garage_data,test_user):
+    garage,owner,viewer,editor,outsider,vehicle=garage_data
+    assert client.post('/auth/login',data={'username':test_user.username,'password':'TestPass123!'}).status_code==302
+    before=vehicle.fuel_logs.count()
+    def upload(name):
+        return client.post('/api/import/fuelly',data={'file':(BytesIO(f'Name,Odometer\n{name},123\n'.encode()),'fuelly.csv')})
+    assert upload(vehicle.name).status_code==302
+    assert vehicle.fuel_logs.count()==before
+    other=Vehicle(owner_id=test_user.id,name='Writable import',vehicle_type='car');db.session.add(other);db.session.commit()
+    assert upload(other.name).status_code==302 and other.fuel_logs.count()==1
+    db.session.delete(db.session.get(GarageMember,(garage.id,test_user.id)));db.session.commit()
+    upload(vehicle.name)
+    assert vehicle.fuel_logs.count()==before
+
+
+def test_restore_rejects_incompatible_units_without_mutating_existing(app,test_user,sample_vehicle):
+    sample_vehicle.odometer_unit='mi';db.session.commit()
+    data={'user_preferences':{'distance_unit':'km'},'vehicles':[{'name':sample_vehicle.name,'make':sample_vehicle.make,'model':sample_vehicle.model,'year':sample_vehicle.year,'odometer_readings':[{'date':'2026-01-01','reading':1000}]}]}
+    with pytest.raises(BackupError,match='incompatible meter units'):
+        restore_backup(data,test_user)
+    assert sample_vehicle.get_effective_odometer_unit()=='mi' and sample_vehicle.odometer_readings.count()==0
+
+
+def test_restored_garage_identity_survives_transfer_and_source_deletion(app,test_user):
+    source=Garage(owner_id=test_user.id,name='Source');db.session.add(source);db.session.commit()
+    receiver=account('repeat-receiver');third=account('transfer-recipient');db.session.commit()
+    data={'garages':[{'name':source.name,'identity':source.identity}]}
+    restore_backup(data,receiver)
+    transferred=Garage.query.filter_by(owner_id=receiver.id).one();transferred.owner_id=third.id;db.session.commit()
+    restore_backup(data,receiver);restore_backup(data,receiver)
+    db.session.delete(source);db.session.commit()
+    restore_backup(data,receiver)
+    assert Garage.query.filter_by(owner_id=receiver.id).count()==1 and transferred.owner_id==third.id

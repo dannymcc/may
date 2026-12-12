@@ -487,14 +487,22 @@ def _restore_garage(raw, user, garage_map, summary):
         return garage_map[key]
     garage = Garage.query.filter_by(identity=identity, owner_id=user.id).first() if identity else None
     target_identity = identity
-    derived_identity = uuid5(NAMESPACE_URL, f'may-restore:{user.id}:{identity}').hex if identity else None
-    if garage is None and derived_identity:
-        garage = Garage.query.filter_by(identity=derived_identity, owner_id=user.id).first()
-    if garage is None and identity and Garage.query.filter_by(identity=identity).first():
-        # A copied garage must belong to the importing account. A deterministic
-        # derived identity keeps subsequent restores idempotent on this instance.
-        target_identity = uuid5(NAMESPACE_URL, f'may-restore:{user.id}:{identity}').hex
-        garage = Garage.query.filter_by(identity=target_identity, owner_id=user.id).first()
+    if garage is None and identity:
+        original_exists = Garage.query.filter_by(identity=identity).first() is not None
+        suffix = 0
+        while True:
+            seed = f'may-restore:{user.id}:{identity}' + (f':{suffix}' if suffix else '')
+            candidate = uuid5(NAMESPACE_URL, seed).hex
+            existing = Garage.query.filter_by(identity=candidate).first()
+            if existing is None:
+                target_identity = candidate if original_exists or suffix else identity
+                break
+            if existing.owner_id == user.id:
+                garage = existing
+                break
+            # A previously restored copy may have been transferred. Preserve
+            # that owner's access and find the next stable identity instead.
+            suffix += 1
     if garage is None:
         garage = Garage(owner_id=user.id, name=name)
         if target_identity and Garage.query.filter_by(identity=target_identity).first() is None:
@@ -547,6 +555,11 @@ def _restore_vehicles(data, user, summary, available_files):
             summary['vehicles']['added'] += 1
             detail['status'] = 'new'
         else:
+            if raw_vehicle.get('odometer_readings'):
+                source_unit = raw_vehicle.get('odometer_unit') or raw_vehicle.get('effective_odometer_unit') or (data.get('user_preferences') or {}).get('distance_unit')
+                source_hours = raw_vehicle.get('tracking_unit') == 'hours'
+                if source_hours != vehicle.tracks_hours() or (not source_hours and source_unit in ('km', 'mi') and source_unit != vehicle.get_effective_odometer_unit()):
+                    raise BackupError('Cannot merge standalone readings with incompatible meter units. Restore into a separate vehicle or use matching units.')
             if not user.can_write_vehicle(vehicle):
                 raise BackupError('Cannot restore records into a read-only garage vehicle.')
             summary['vehicles']['skipped'] += 1

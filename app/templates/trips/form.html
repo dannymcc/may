@@ -38,6 +38,7 @@
                     <select name="vehicle_id" id="vehicle_id" required
                             onchange="updateVehicleOdometer(this.value)"
                             class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                        <option value="" disabled>{{ _('Vehicle') }}…</option>
                         {% for vehicle in vehicles %}
                         <option value="{{ vehicle.id }}"
                                 {% if (trip and trip.vehicle_id == vehicle.id) or (selected_vehicle_id == vehicle.id) %}selected{% endif %}
@@ -170,6 +171,9 @@ function loadTemplate(templateId) {
                 if (Array.from(vehicleSelect.options).some(option => option.value === String(data.vehicle_id))) {
                     vehicleSelect.value = data.vehicle_id;
                     updateVehicleOdometer(data.vehicle_id);
+                } else {
+                    vehicleSelect.value = '';
+                    vehicleSelect.reportValidity();
                 }
             }
             const purpose = document.getElementById('purpose');
@@ -193,6 +197,7 @@ const T_HOURS = {{ _('Hours')|tojson }};
 function updateVehicleOdometer(vehicleId) {
     const select = document.getElementById('vehicle_id');
     const selectedOption = select.options[select.selectedIndex];
+    if (!selectedOption || !selectedOption.value) return;
     const tessieBadge = document.getElementById('tessie-odometer-badge');
 
     const usesTessie = selectedOption.getAttribute('data-uses-tessie') === 'true';
