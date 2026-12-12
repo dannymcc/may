@@ -81,8 +81,9 @@ unit. Manual readings update the latest reading and annual mileage tracking;
 they do not change fill-to-fill consumption or running-cost distance rules.
 
 **Export summary as PNG/JPEG** downloads a shareable image from the vehicle page.
-Anyone using May to download the image or an uploaded vehicle file must have
-access to that vehicle. You can send a downloaded summary image to relatives
+Image summaries require vehicle access. Uploaded files for garage vehicles also
+follow garage membership. Existing upload URLs for ungrouped vehicles retain
+their previous behaviour. You can send a downloaded summary image to relatives
 without giving them an account. Existing PDF reports remain available.
 
 JSON and full ZIP backups include garages, custodians and manual readings.

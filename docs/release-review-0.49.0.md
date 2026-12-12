@@ -27,8 +27,10 @@ not rewritten, when a vehicle moves into a garage.
 
 A garage selector filters collection views only. Direct-link authorisation and
 backups use the complete accessible set. Revocation applies to reads, exports,
-files, API writes, calendar subscriptions and notifications. Upload URLs now
-require vehicle access, except configured branding logos.
+files, API writes, calendar subscriptions and notifications. Garage upload URLs
+require vehicle access. Existing ungrouped upload URLs retain their previous
+behaviour; branding remains public. This avoids changing old integrations during
+the default upgrade.
 
 ## Data compatibility
 

@@ -381,3 +381,24 @@ def test_restore_finds_owned_copy_after_earlier_copy_deleted(app,test_user):
     db.session.delete(earlier);db.session.commit()
     restore_backup(data,receiver)
     assert Garage.query.filter_by(owner_id=receiver.id).one().id==retained.id
+
+
+def test_upgrade_preserves_ungrouped_upload_urls_and_assignment_protects_them(app,client,test_user,sample_vehicle,tmp_path):
+    from app.models import Attachment,Document
+    app.config['UPLOAD_FOLDER']=str(tmp_path)
+    for name in ('legacy.png','receipt.png','legacy.pdf','unlinked.png'):
+        (tmp_path/name).write_bytes(name.encode())
+    sample_vehicle.image_filename='legacy.png'
+    test_user.api_key='may_legacy-upload-rehearsal'
+    db.session.add(Document(vehicle_id=sample_vehicle.id,user_id=test_user.id,title='Legacy document',document_type='other',filename='legacy.pdf',original_filename='legacy.pdf',file_type='pdf'))
+    db.session.add(Attachment(vehicle_id=sample_vehicle.id,filename='receipt.png',file_type='png',original_filename='receipt.png'))
+    db.session.commit()
+    for name in ('legacy.png','receipt.png','legacy.pdf','unlinked.png'):
+        assert client.get('/api/uploads/'+name).status_code==200
+    garage=Garage(owner_id=test_user.id,name='New private garage');db.session.add(garage)
+    sample_vehicle.garage=garage;db.session.commit()
+    for name in ('legacy.png','receipt.png','legacy.pdf'):
+        assert client.get('/api/uploads/'+name).status_code==404
+        assert client.get('/api/uploads/'+name,headers={'Authorization':'Bearer '+test_user.api_key}).status_code==200
+    sample_vehicle.garage=None;db.session.commit()
+    assert client.get('/api/uploads/legacy.png').status_code==200

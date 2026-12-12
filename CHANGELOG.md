@@ -37,9 +37,10 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 - Garage read-only access is enforced for web and REST writes, including
   source/destination vehicle moves, imports, photos and tread records. Garage
   membership takes precedence over stored per-vehicle sharing while assigned.
-- Uploaded vehicle files now require access to their owning vehicle. Branding
-  logos remain public. Previously a known upload URL could be fetched without
-  signing in; integrations fetching private uploads must authenticate.
+- Uploaded files for garage vehicles require current garage access, including
+  when using a previously known URL. Existing upload URLs for ungrouped vehicles
+  retain their previous behaviour, so the default upgrade does not break file
+  integrations. Configured branding remains public.
 - Calendar feeds, Home Assistant alerts and reminder notifications honour
   current vehicle access after garage membership changes.
 

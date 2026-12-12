@@ -322,25 +322,28 @@ def process_reminders():
 
 @bp.route('/uploads/<filename>')
 def uploaded_file(filename):
-    """Public branding, otherwise the same access checks as the owning vehicle."""
+    """Keep legacy URLs working; garage files follow current membership."""
     from flask import abort
     from app.models import Document, AppSettings, Attachment
     branding = AppSettings.get_all_branding()
     if filename in {branding.get('logo_filename'), branding.get('favicon_filename')}:
         return send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
-    from app.permissions import _acting_user
-    user = _acting_user()
-    if user is None:
-        abort(404)
-    ids = [v.id for v in user.get_all_vehicles()]
-    allowed = (Vehicle.query.filter(Vehicle.id.in_(ids), Vehicle.image_filename == filename).first()
-               or Document.query.filter(Document.vehicle_id.in_(ids), Document.filename == filename).first()
-               or Attachment.query.filter(Attachment.filename == filename, db.or_(
-                   Attachment.vehicle_id.in_(ids),
-                   Attachment.fuel_log.has(FuelLog.vehicle_id.in_(ids)),
-                   Attachment.expense.has(Expense.vehicle_id.in_(ids)))).first())
-    if not allowed:
-        abort(404)
+    linked_ids = {row.id for row in Vehicle.query.filter_by(image_filename=filename).all()}
+    linked_ids.update(row.vehicle_id for row in Document.query.filter_by(filename=filename).all())
+    for attachment in Attachment.query.filter_by(filename=filename).all():
+        if attachment.vehicle_id:
+            linked_ids.add(attachment.vehicle_id)
+        if attachment.fuel_log:
+            linked_ids.add(attachment.fuel_log.vehicle_id)
+        if attachment.expense:
+            linked_ids.add(attachment.expense.vehicle_id)
+    grouped_ids = {row.id for row in Vehicle.query.filter(
+        Vehicle.id.in_(linked_ids), Vehicle.garage_id.isnot(None)).all()}
+    if grouped_ids:
+        from app.permissions import _acting_user
+        user = _acting_user()
+        if user is None or not grouped_ids.issubset({v.id for v in user.get_all_vehicles()}):
+            abort(404)
     response = send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
     response.headers['Cache-Control'] = 'private, no-store'
     response.headers['X-Content-Type-Options'] = 'nosniff'
