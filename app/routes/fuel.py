@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 import os
 import uuid
 from urllib.parse import urlsplit, parse_qs
@@ -65,7 +66,7 @@ def fuel_return_url():
 @bp.route('/')
 @login_required
 def index():
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     # Optional filters (#452): one vehicle and/or a date range. A vehicle the
@@ -135,7 +136,7 @@ def index():
 @bp.route('/new', methods=['GET', 'POST'])
 @login_required
 def new():
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if not vehicles:
         flash(_('Please add a vehicle first'), 'info')
@@ -303,7 +304,7 @@ def new():
 @login_required
 def edit(log_id):
     log = db.get_or_404(FuelLog, log_id)
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
     next_url = fuel_return_url()
 
     # Check access
@@ -569,7 +570,7 @@ def quick():
     """Quick entry mode - simplified single-screen fuel entry for mobile"""
     from app.models import FuelStation
 
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if not vehicles:
         flash(_('Please add a vehicle first'), 'info')

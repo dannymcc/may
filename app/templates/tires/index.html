@@ -75,7 +75,7 @@
         </dl>
 
         {% if tire_set.tracks_tread %}
-        <p class="mt-4 text-sm"><a class="text-primary-600 hover:text-primary-500" href="{{ url_for('tires.edit', set_id=tire_set.id, _anchor='tread-heading') if can_write('tires') else url_for('tires.edit', set_id=tire_set.id, _anchor='tread-history') }}">{{ _('Tread depth history') }}</a></p>
+        <p class="mt-4 text-sm"><a class="text-primary-600 hover:text-primary-500" href="{{ url_for('tires.edit', set_id=tire_set.id, _anchor='tread-heading') if can_write('tires', tire_set.vehicle) else url_for('tires.edit', set_id=tire_set.id, _anchor='tread-history') }}">{{ _('Tread depth history') }}</a></p>
         <div class="mt-2 flex flex-wrap gap-3 text-sm text-gray-900 dark:text-white">
         {% for latest in tread_latest_by_set[tire_set.id] %}
             {% set tire = latest.tire %}
@@ -87,7 +87,7 @@
         <p class="mt-4 text-sm text-gray-600 dark:text-gray-300 whitespace-pre-line">{{ tire_set.notes }}</p>
         {% endif %}
 
-        {% if can_write('tires') %}
+        {% if can_write('tires', tire_set.vehicle) %}
         <div class="mt-4 border-t border-gray-200 dark:border-gray-700 pt-4">
             {% if fitment %}
             <form method="POST" action="{{ url_for('tires.remove', set_id=tire_set.id) }}" class="flex flex-wrap items-end gap-3">
@@ -154,7 +154,7 @@
                             </td>
                             <td class="px-3 py-2 whitespace-nowrap text-gray-500 dark:text-gray-400">{{ f.get_distance(current_odometer)|groupnum }} {{ unit }}</td>
                             <td class="px-3 py-2 whitespace-nowrap text-right">
-                                {% if can_write('tires') %}
+                                {% if can_write('tires', tire_set.vehicle) %}
                                 <a href="{{ url_for('tires.edit_fitment', fitment_id=f.id) }}" class="text-primary-600 hover:text-primary-900 mr-3">{{ _('Edit') }}</a>
                                 <form method="POST" action="{{ url_for('tires.delete_fitment', fitment_id=f.id) }}" class="inline"
                                       onsubmit="return confirm('{{ _('Delete this fitting record?') }}');">
@@ -171,7 +171,7 @@
         </details>
         {% endif %}
 
-        {% if can_write('tires') %}
+        {% if can_write('tires', tire_set.vehicle) %}
         <div class="mt-4 flex justify-end space-x-4 text-sm font-medium">
             <a href="{{ url_for('tires.edit', set_id=tire_set.id) }}" class="text-primary-600 hover:text-primary-900">{{ _('Edit') }}</a>
             <form method="POST" action="{{ url_for('tires.delete', set_id=tire_set.id) }}" class="inline"

@@ -576,6 +576,10 @@ def toggle_admin(user_id):
 @admin_required
 def delete_user(user_id):
     user = db.get_or_404(User, user_id)
+    from app.models import Garage
+    if Garage.query.filter_by(owner_id=user.id).first():
+        flash(_('Transfer garage ownership before deleting this account.'), 'error')
+        return redirect(url_for('auth.users'))
     if user.id != current_user.id:
         db.session.delete(user)
         db.session.commit()

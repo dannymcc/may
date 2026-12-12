@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 from flask import Blueprint, render_template, redirect, url_for, send_from_directory, current_app
 from flask_login import login_required, current_user
 from flask_babel import gettext
@@ -54,7 +55,7 @@ def service_worker():
 @bp.route('/dashboard')
 @login_required
 def dashboard():
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
 
     # Calculate statistics
     total_fuel_cost = 0

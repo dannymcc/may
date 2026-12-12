@@ -8,6 +8,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.49.0] - 2026-12-11
+
+### Added
+
+- **Garages** for shared household and work groups. Owners and app admins
+  manage membership, with read-only or editor access. The garage selector
+  filters dashboard totals, charts and vehicle-data lists. Existing account
+  roles remain an upper limit on writes. Ownership can be transferred, and
+  only an empty garage can be deleted. (#470)
+- An optional **Custodian** label on a vehicle for people without a May account.
+- **Mileage history** with a cumulative meter chart and weekly/monthly usage
+  estimates, date filters and standalone dated readings. Daily history uses
+  the highest reading across fuel, charging, trips, expenses, tires and manual
+  entries. Period estimates spread observed increases evenly over the days
+  between readings and exclude decreases. Manual readings contribute to the
+  latest meter reading and annual mileage tracker, without altering the
+  fill-to-fill consumption or running-cost distance rules. (#461)
+- Download a vehicle summary as **PNG or JPEG**, alongside existing PDF reports.
+  Image exports require vehicle access and are never public guest links. (#470)
+- Garage grouping, custodian labels and standalone readings in JSON and ZIP
+  backups. Restoring to another account creates owned garages; membership
+  metadata is exported but access must be reviewed and granted manually after
+  restore, preventing unintended access grants to matching local usernames.
+
+### Security
+
+- Garage read-only access is enforced for web and REST writes, including
+  source/destination vehicle moves, imports, photos and tread records. Garage
+  membership takes precedence over stored per-vehicle sharing while assigned.
+- Uploaded files for garage vehicles require current garage access, including
+  when using a previously known URL. Existing upload URLs for ungrouped vehicles
+  retain their previous behaviour, so the default upgrade does not break file
+  integrations. Configured branding remains public.
+- Calendar feeds, Home Assistant alerts and reminder notifications honour
+  current vehicle access after garage membership changes.
+
+### Upgrade
+
+- An automatic additive migration creates garage/membership/reading tables and
+  adds nullable garage and custodian fields to vehicles. Existing records,
+  ownership and sharing are preserved. Existing vehicles stay ungrouped and
+  **All accessible vehicles** remains the default view. Moving a vehicle back
+  to Ungrouped restores its stored individual sharing settings.
+- No new environment variables, ports or volume mounts are required. Back up
+  the data volume and any external database before updating; keep the same
+  volume mounts and `SECRET_KEY`.
+- Interface text is translated in all 19 locales. The image includes fonts for
+  Latin, Arabic and CJK summary text.
+
 ## [0.48.1] - 2026-12-10
 
 ### Fixed

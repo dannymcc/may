@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{{ garage.name }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('garages.index') }}" class="text-primary-600 text-sm">&larr; {{ _('Garages') }}</a>
+<h1 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white">{{ garage.name }}</h1>
+<p class="mt-2 mb-6 text-sm text-gray-500 dark:text-gray-400">{{ _('Garage members can access these vehicles. Account roles still apply.') }}</p>
+<div class="grid gap-6 lg:grid-cols-2">
+<section class="bg-white dark:bg-gray-800 rounded-lg shadow p-5 space-y-4">
+<h2 class="font-semibold text-lg text-gray-900 dark:text-white">{{ _('Vehicles') }}</h2>
+{% for vehicle in vehicles %}
+<div class="flex flex-wrap justify-between gap-2 border-b pb-3 dark:border-gray-700">
+<a class="text-primary-600" href="{{ url_for('vehicles.view', vehicle_id=vehicle.id) }}">{{ vehicle.name }}{% if vehicle.custodian %}<span class="block text-xs text-gray-500">{{ vehicle.custodian }}</span>{% endif %}</a>
+{% if manage %}<form method="post" action="{{ url_for('garages.assign', garage_id=garage.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="vehicle_id" value="{{ vehicle.id }}"><input type="hidden" name="remove" value="1"><button class="text-sm text-red-600">{{ _('Move to ungrouped') }}</button></form>{% endif %}
+</div>
+{% else %}<p class="text-sm text-gray-500">{{ _('No vehicles in this garage.') }}</p>{% endfor %}
+{% if manage and assignable %}
+<form method="post" action="{{ url_for('garages.assign', garage_id=garage.id) }}" class="space-y-3">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="assign-vehicle" class="block text-sm font-medium dark:text-white">{{ _('Add existing vehicle') }}</label>
+<select id="assign-vehicle" name="vehicle_id" class="w-full rounded-md border px-3 py-2 dark:bg-gray-700 dark:text-white">{% for vehicle in assignable %}<option value="{{ vehicle.id }}">{{ vehicle.name }}</option>{% endfor %}</select>
+<p class="text-xs text-gray-500">{{ _('Sharing follows garage membership. Previous sharing returns when ungrouped.') }}</p>
+<button class="rounded-md px-3 py-2 bg-primary-600 text-white">{{ _('Add vehicle') }}</button>
+</form>
+{% endif %}
+</section>
+<section class="bg-white dark:bg-gray-800 rounded-lg shadow p-5 space-y-4">
+<h2 class="font-semibold text-lg text-gray-900 dark:text-white">{{ _('Members') }}</h2>
+<p class="text-sm dark:text-white">{{ garage.owner.username }} <span class="text-gray-500">&middot; {{ _('Owner') }}</span></p>
+{% for member in garage.members %}
+{% if manage %}<form method="post" action="{{ url_for('garages.member', garage_id=garage.id) }}" class="flex flex-wrap gap-2 items-center justify-between">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="username" value="{{ member.user.username }}">
+<span class="text-sm dark:text-white">{{ member.user.username }}</span>
+<select name="role" aria-label="{{ _('Role') }}: {{ member.user.username }}" class="border rounded-md p-2 text-sm dark:bg-gray-700 dark:text-white"><option value="viewer" {% if member.role=='viewer' %}selected{% endif %}>{{ _('Read-only') }}</option><option value="editor" {% if member.role=='editor' %}selected{% endif %}>{{ _('Editor') }}</option><option value="remove">{{ _('Remove') }}</option></select><button class="text-sm text-primary-600">{{ _('Save') }}</button>
+</form>{% else %}<p class="text-sm dark:text-white">{{ member.user.username }} &middot; {{ _('Read-only') if member.role=='viewer' else _('Editor') }}</p>{% endif %}
+{% endfor %}
+{% if manage %}
+<form method="post" action="{{ url_for('garages.member', garage_id=garage.id) }}" class="border-t pt-4 space-y-3 dark:border-gray-700">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="member-user" class="block text-sm font-medium dark:text-white">{{ _('Add member') }}</label><input id="member-user" name="username" required class="w-full border rounded-md px-3 py-2 dark:bg-gray-700 dark:text-white" placeholder="{{ _('Username') }}">
+<p class="text-xs text-gray-500">{{ _('Members need an existing May account.') }}</p>
+<label for="member-role" class="block text-sm dark:text-white">{{ _('Role') }}</label><select id="member-role" name="role" class="border rounded-md p-2 dark:bg-gray-700 dark:text-white"><option value="viewer">{{ _('Read-only') }}</option><option value="editor">{{ _('Editor') }}</option></select>
+<button class="px-3 py-2 rounded-md bg-primary-600 text-white">{{ _('Add member') }}</button>
+</form>
+<form method="post" action="{{ url_for('garages.rename', garage_id=garage.id) }}" class="border-t pt-4 space-y-3 dark:border-gray-700"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="rename-garage" class="block text-sm dark:text-white">{{ _('Garage name') }}</label><input id="rename-garage" name="name" maxlength="100" required value="{{ garage.name }}" class="w-full border rounded-md px-3 py-2 dark:bg-gray-700 dark:text-white"><button class="text-sm text-primary-600">{{ _('Rename') }}</button></form>
+<form method="post" action="{{ url_for('garages.transfer', garage_id=garage.id) }}" class="border-t pt-4 space-y-3 dark:border-gray-700"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="new-owner" class="block text-sm dark:text-white">{{ _('Transfer ownership') }}</label><input id="new-owner" name="username" required class="w-full border rounded-md px-3 py-2 dark:bg-gray-700 dark:text-white" placeholder="{{ _('Username') }}"><button class="text-sm text-primary-600">{{ _('Transfer ownership') }}</button></form>
+{% if not vehicles %}<form method="post" action="{{ url_for('garages.delete', garage_id=garage.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-sm text-red-600">{{ _('Delete empty garage') }}</button></form>{% endif %}
+{% endif %}
+</section>
+</div>
+{% endblock %}

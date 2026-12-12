@@ -475,7 +475,7 @@ def create_app(config_class=Config):
         fmt = formats.get(style, formats['default'])
         return value.strftime(fmt)
 
-    from app.routes import main, auth, vehicles, fuel, expenses, api, reminders, maintenance, documents, stations, recurring, homeassistant, calendar, trips, charging, notes, allowance, search, tires, oidc
+    from app.routes import main, auth, vehicles, fuel, expenses, api, reminders, maintenance, documents, stations, recurring, homeassistant, calendar, trips, charging, notes, allowance, search, tires, oidc, garages, odometer
     app.register_blueprint(main.bp)
     app.register_blueprint(auth.bp)
     app.register_blueprint(vehicles.bp)
@@ -496,6 +496,16 @@ def create_app(config_class=Config):
     app.register_blueprint(search.bp)
     app.register_blueprint(tires.bp)
     app.register_blueprint(oidc.bp)
+    app.register_blueprint(garages.bp)
+    app.register_blueprint(odometer.bp)
+
+    @app.context_processor
+    def garage_context():
+        from app.services.garage_access import selection
+        if current_user.is_authenticated:
+            value, available = selection(current_user)
+            return {"garage_selection": value, "available_garages": available}
+        return {"garage_selection": "all", "available_garages": []}
     oidc.init_app(app)
 
     # Per-user permissions (#285) — refuse writes the account's role does not

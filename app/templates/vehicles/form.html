@@ -10,6 +10,8 @@
 
     <form method="POST" enctype="multipart/form-data" class="space-y-6">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if not vehicle %}<div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6"><label for="new-vehicle-garage" class="block text-sm font-medium dark:text-white">{{ _('Garage') }}</label><select id="new-vehicle-garage" name="garage_id" class="mt-1 w-full border rounded-md px-3 py-2 dark:bg-gray-700 dark:text-white"><option value="">{{ _('Ungrouped vehicles') }}</option>{% for garage in available_garages %}{% if garage.role_for(current_user) in ('owner', 'editor') %}<option value="{{ garage.id }}" {% if garage_selection==garage.id|string %}selected{% endif %}>{{ garage.name }}</option>{% endif %}{% endfor %}</select></div>{% endif %}
+        <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6"><label for="custodian" class="block text-sm font-medium dark:text-white">{{ _('Custodian') }}</label><input id="custodian" name="custodian" maxlength="100" value="{{ vehicle.custodian or '' if vehicle else '' }}" class="mt-1 w-full border rounded-md px-3 py-2 dark:bg-gray-700 dark:text-white"><p class="mt-1 text-xs text-gray-500">{{ _('Optional name; no account needed.') }}</p></div>
         <div class="bg-white dark:bg-gray-800 shadow rounded-lg p-6">
             <h2 class="text-lg font-medium text-gray-900 dark:text-white mb-4">{{ _('Basic Information') }}</h2>
 
@@ -260,7 +262,7 @@
                 <label for="is_active" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">{{ _('Active (show in lists and calculations)') }}</label>
             </div>
             <div class="flex items-center mt-3">
-                <input type="checkbox" name="is_shared" id="is_shared"
+                <input type="checkbox" name="is_shared" id="is_shared" {% if vehicle and vehicle.garage_id %}disabled{% endif %}
                        {% if vehicle.is_shared %}checked{% endif %}
                        class="h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-primary-600 focus:ring-primary-500">
                 <label for="is_shared" class="ml-2 block text-sm text-gray-700 dark:text-gray-300">{{ _('Shared — all users on this instance can view and log against this vehicle') }}</label>

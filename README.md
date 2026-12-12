@@ -56,6 +56,42 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 - **📆 Calendar Subscription**: Subscribe to reminders in Apple Calendar, Google Calendar, Outlook
 - **🐳 Docker Ready**: Easy self-hosting via Docker
 
+## Garages and mileage history
+
+Use **Manage garages** above the dashboard to create a household or work garage.
+Add existing May users as **Read-only** or **Editor**, then assign vehicles.
+Garage owners and app admins manage members and vehicle assignments. Account
+roles still apply: a read-only account cannot gain editing rights through a
+garage. Select a garage to filter dashboard totals, charts and vehicle-data
+lists; backups continue to include all vehicles you can access.
+
+Existing vehicles stay **Ungrouped** after upgrading. Their ownership and sharing
+are unchanged. Once assigned, garage membership controls access instead of the
+stored vehicle sharing settings. Moving a vehicle back to Ungrouped restores
+those settings. A garage must be empty before deletion, and ownership must be
+transferred before its owner's account can be deleted. An optional **Custodian**
+name on a vehicle can identify a family member who does not use May.
+
+On a vehicle page, open **Mileage history** to record a dated meter reading
+without making up a fill-up or trip. The cumulative chart combines recorded
+sources, using each day's highest reading. Weekly and monthly views are
+**estimates**, distributing each observed increase evenly between reading dates;
+decreasing spans are excluded. Values use the vehicle's distance or engine-hour
+unit. Manual readings update the latest reading and annual mileage tracking;
+they do not change fill-to-fill consumption or running-cost distance rules.
+
+**Export summary as PNG/JPEG** downloads a shareable image from the vehicle page.
+Image summaries require vehicle access. Uploaded files for garage vehicles also
+follow garage membership. Existing upload URLs for ungrouped vehicles retain
+their previous behaviour. You can send a downloaded summary image to relatives
+without giving them an account. Existing PDF reports remain available.
+
+JSON and full ZIP backups include garages, custodians and manual readings.
+When restoring into another account or instance, garage membership metadata is
+retained in the export but is **not automatically granted** to local accounts:
+review and add members after restoration. Existing garage memberships are not
+rewritten when merging into an already present vehicle.
+
 ## 📦 Installation
 
 ### Quick Start with Docker

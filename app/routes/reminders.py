@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 from datetime import datetime, date, timedelta
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_required, current_user
@@ -13,7 +14,7 @@ bp = Blueprint('reminders', __name__, url_prefix='/reminders')
 @login_required
 def index():
     """List all reminders for the user's vehicles"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     # Get filter parameters
@@ -58,7 +59,7 @@ def index():
 @login_required
 def new(vehicle_id=None):
     """Create a new reminder"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if not vehicles:
         flash(_('Please add a vehicle first'), 'error')
@@ -121,7 +122,7 @@ def new(vehicle_id=None):
 def edit(reminder_id):
     """Edit an existing reminder"""
     reminder = db.get_or_404(Reminder, reminder_id)
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if reminder.vehicle not in vehicles:
         flash(_('Access denied'), 'error')

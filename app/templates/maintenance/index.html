@@ -80,7 +80,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                         </svg>
                     </button>
-                    {% if can_write('maintenance') %}
+                    {% if can_write('maintenance', schedule.vehicle) %}
                     <a href="{{ url_for('maintenance.edit', schedule_id=schedule.id) }}"
                        class="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
                        title="{{ _('Edit') }}">

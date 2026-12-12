@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 from datetime import datetime
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_required, current_user
@@ -12,7 +13,7 @@ bp = Blueprint('notes', __name__, url_prefix='/notes')
 @bp.route('/')
 @login_required
 def index():
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     notes = Note.query.filter(
@@ -25,7 +26,7 @@ def index():
 @bp.route('/new', methods=['GET', 'POST'])
 @login_required
 def new():
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if not vehicles:
         flash(_('Please add a vehicle first'), 'info')
@@ -80,7 +81,7 @@ def new():
 @login_required
 def edit(note_id):
     note = db.get_or_404(Note, note_id)
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     # Check access
     if note.vehicle not in vehicles:

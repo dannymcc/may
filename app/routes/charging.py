@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 from datetime import datetime
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from flask_login import login_required, current_user
@@ -34,7 +35,7 @@ bp = Blueprint('charging', __name__, url_prefix='/charging')
 @login_required
 def index():
     """List all charging sessions"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     # Only show vehicles that can charge (EVs, hybrids, plug-in hybrids)
@@ -69,7 +70,7 @@ def index():
 @login_required
 def new():
     """Create a new charging session"""
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
     ev_vehicles = [v for v in vehicles if v.is_electric()]
 
     if not ev_vehicles:
@@ -138,7 +139,7 @@ def edit(session_id):
     """Edit an existing charging session"""
     session = db.get_or_404(ChargingSession, session_id)
     next_url = fuel_return_url()
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
     ev_vehicles = [v for v in vehicles if v.is_electric()]
 
     if session.vehicle not in vehicles:

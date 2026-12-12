@@ -1,3 +1,4 @@
+from app.services.garage_access import garage_record
 import csv
 import hashlib
 import io
@@ -321,8 +322,32 @@ def process_reminders():
 
 @bp.route('/uploads/<filename>')
 def uploaded_file(filename):
-    """Serve uploaded files (public for branding assets like logo)"""
-    return send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+    """Keep legacy URLs working; garage files follow current membership."""
+    from flask import abort
+    from app.models import Document, AppSettings, Attachment
+    branding = AppSettings.get_all_branding()
+    if filename in {branding.get('logo_filename'), branding.get('favicon_filename')}:
+        return send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+    linked_ids = {row.id for row in Vehicle.query.filter_by(image_filename=filename).all()}
+    linked_ids.update(row.vehicle_id for row in Document.query.filter_by(filename=filename).all())
+    for attachment in Attachment.query.filter_by(filename=filename).all():
+        if attachment.vehicle_id:
+            linked_ids.add(attachment.vehicle_id)
+        if attachment.fuel_log:
+            linked_ids.add(attachment.fuel_log.vehicle_id)
+        if attachment.expense:
+            linked_ids.add(attachment.expense.vehicle_id)
+    grouped_ids = {row.id for row in Vehicle.query.filter(
+        Vehicle.id.in_(linked_ids), Vehicle.garage_id.isnot(None)).all()}
+    if grouped_ids:
+        from app.permissions import _acting_user
+        user = _acting_user()
+        if user is None or not grouped_ids.issubset({v.id for v in user.get_all_vehicles()}):
+            abort(404)
+    response = send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+    response.headers['Cache-Control'] = 'private, no-store'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    return response
 
 
 # =============================================================================
@@ -486,7 +511,7 @@ def api_update_vehicle(vehicle_id):
     user = get_api_user()
     vehicle = db.get_or_404(Vehicle, vehicle_id)
 
-    if vehicle.owner_id != user.id:
+    if vehicle.owner_id != user.id and not (vehicle.garage_id and user.can_write_vehicle(vehicle)):
         return jsonify({'error': 'Only the owner can update this vehicle', 'code': 'forbidden'}), 403
 
     data = request.get_json()
@@ -2525,6 +2550,7 @@ def export_json():
             'consumption_unit': current_user.consumption_unit,
             'currency': current_user.currency
         },
+        'garages': [garage_record(g, current_user) for g in current_user.get_garages()],
         'vehicles': [],
         'fuel_stations': [],
         'fuel_price_history': []
@@ -2543,7 +2569,11 @@ def export_json():
             'fuel_type': vehicle.fuel_type,
             'tank_capacity': vehicle.tank_capacity,
             'starting_odometer': vehicle.starting_odometer,
+            'custodian': vehicle.custodian,
+            'garage': garage_record(vehicle.garage, current_user) if vehicle.garage else None,
+            'odometer_readings': [r.to_dict() for r in vehicle.odometer_readings.all()],
             'odometer_unit': vehicle.odometer_unit,
+            'effective_odometer_unit': vehicle.get_effective_odometer_unit(),
             'tracking_unit': vehicle.tracking_unit,
             'battery_capacity': vehicle.battery_capacity,
             'is_active': vehicle.is_active,
@@ -2816,6 +2846,7 @@ def export_full_backup():
             'consumption_unit': current_user.consumption_unit,
             'currency': current_user.currency
         },
+        'garages': [garage_record(g, current_user) for g in current_user.get_garages()],
         'vehicles': [],
         'fuel_stations': [],
         'fuel_price_history': []
@@ -2837,7 +2868,11 @@ def export_full_backup():
             'fuel_type': vehicle.fuel_type,
             'tank_capacity': vehicle.tank_capacity,
             'starting_odometer': vehicle.starting_odometer,
+            'custodian': vehicle.custodian,
+            'garage': garage_record(vehicle.garage, current_user) if vehicle.garage else None,
+            'odometer_readings': [r.to_dict() for r in vehicle.odometer_readings.all()],
             'odometer_unit': vehicle.odometer_unit,
+            'effective_odometer_unit': vehicle.get_effective_odometer_unit(),
             'tracking_unit': vehicle.tracking_unit,
             'battery_capacity': vehicle.battery_capacity,
             'is_active': vehicle.is_active,
@@ -3726,6 +3761,8 @@ def import_fuelly():
                     ).first()
 
                     if existing:
+                        if not current_user.can_write_vehicle(existing):
+                            raise PermissionError('Cannot import records into a read-only garage vehicle.')
                         vehicle_cache[vehicle_key] = existing
                     else:
                         vehicle = Vehicle(
@@ -4474,6 +4511,8 @@ def backup_restore_execute():
         )
         logger.info("Backup restore finished for user %s: %s added, %s already present",
                     current_user.id, summary['total_added'], summary['total_skipped'])
+        for warning in summary.get('warnings', []):
+            flash(warning, 'warning')
         flash(_('Backup restored: %(added)s records added, %(skipped)s already present and left alone.') % {
             'added': summary['total_added'], 'skipped': summary['total_skipped']}, 'success')
     except BackupError as e:

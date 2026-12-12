@@ -214,16 +214,29 @@ class User(UserMixin, db.Model):
 
     def get_all_vehicles(self):
         """Get all vehicles user has access to (owned + explicitly shared + instance-shared), sorted by make/model"""
-        owned = list(self.owned_vehicles.all())
-        shared = list(self.shared_vehicles)
-        instance_shared = Vehicle.query.filter_by(is_shared=True).all()
-        seen = set()
-        unique = []
-        for v in owned + shared + instance_shared:
-            if v.id not in seen:
-                seen.add(v.id)
-                unique.append(v)
-        return sorted(unique, key=lambda v: (v.make or '', v.model or '', v.name or ''))
+        from sqlalchemy import and_, or_
+        legacy = and_(Vehicle.garage_id.is_(None), or_(
+            Vehicle.owner_id == self.id, Vehicle.is_shared.is_(True),
+            Vehicle.shared_users.any(User.id == self.id)))
+        grouped = (Vehicle.garage_id.isnot(None) if self.is_admin else
+                   Vehicle.garage.has(or_(Garage.owner_id == self.id,
+                       Garage.members.any(GarageMember.user_id == self.id))))
+        return Vehicle.query.filter(or_(legacy, grouped)).order_by(
+            Vehicle.make, Vehicle.model, Vehicle.name, Vehicle.id).all()
+
+    def can_write_vehicle(self, vehicle):
+        if self.is_admin:
+            return True
+        if vehicle.garage_id:
+            return vehicle.garage.role_for(self) in ('owner', 'editor')
+        return vehicle.owner_id == self.id or vehicle.is_shared or self in vehicle.shared_users.all()
+
+    def get_writable_vehicles(self):
+        return [v for v in self.get_all_vehicles() if self.can_write_vehicle(v)]
+
+    def get_garages(self):
+        return [garage for garage in Garage.query.order_by(Garage.name, Garage.id).all()
+                if garage.can_access(self)]
 
     def generate_reset_token(self):
         """Generate a password reset token valid for 1 hour"""
@@ -277,6 +290,10 @@ class Vehicle(db.Model):
     make = db.Column(db.String(50))
     model = db.Column(db.String(50))
     year = db.Column(db.Integer)
+
+    garage_id = db.Column(db.Integer, db.ForeignKey('garages.id'), nullable=True, index=True)
+    custodian = db.Column(db.String(100), nullable=True)
+    garage = db.relationship('Garage', backref=db.backref('vehicles', lazy='dynamic'))
 
     # Identification
     registration = db.Column(db.String(20))
@@ -362,6 +379,8 @@ class Vehicle(db.Model):
         Used to refuse a ``tracking_unit`` change that would silently
         reinterpret existing readings — 50 miles becoming 50 hours.
         """
+        if self.odometer_readings.first() is not None:
+            return True
         if self.fuel_logs.first() is not None:
             return True
         if self.trips.filter(Trip.end_odometer.isnot(None)).first() is not None:
@@ -849,7 +868,8 @@ class Vehicle(db.Model):
                      .filter(TireSet.vehicle_id == self.id)
                      .scalar()) or 0
 
-        return max(fuel_odo, trip_odo, charge_odo, expense_odo, tread_odo)
+        manual_odo = db.session.query(db.func.max(OdometerReading.reading)).filter_by(vehicle_id=self.id).scalar() or 0
+        return max(fuel_odo, trip_odo, charge_odo, expense_odo, tread_odo, manual_odo)
 
     def get_fitted_tire_set(self):
         """The tire set currently on this vehicle, or None (#293)."""
@@ -982,13 +1002,14 @@ class Vehicle(db.Model):
         # electric vehicle logs charging sessions and trips, never fuel (#412).
         dated = [(log.date, log.odometer) for log in
                  self.fuel_logs.filter(FuelLog.recorded_odometer_filter()).all()]
+        dated += [(row.date, row.reading) for row in self.odometer_readings.all()]
         dated += [(session.date, session.odometer) for session in
                   self.charging_sessions.filter(ChargingSession.odometer.isnot(None),
                                                 ChargingSession.odometer > 0).all()]
         for trip in self.trips.all():
             dated += [(trip.date, value) for value in (trip.start_odometer, trip.end_odometer)
                       if value is not None and value > 0]
-        dated = sorted((day, reading) for day, reading in dated if day is not None)
+        dated = sorted((day, reading) for day, reading in dated if day is not None and day <= today)
 
         # Baseline: last odometer reading before this period, else the first in it
         before = [reading for day, reading in dated if day < period_start]
@@ -1037,6 +1058,8 @@ class Vehicle(db.Model):
             'secondary_fuel_type': self.secondary_fuel_type,
             'tank_capacity': self.tank_capacity,
             'starting_odometer': self.starting_odometer,
+            'custodian': self.custodian,
+            'garage_id': self.garage_id,
             'is_active': self.is_active,
             'created_at': self.created_at.isoformat() if self.created_at else None,
             'stats': {
@@ -2828,3 +2851,51 @@ class TireMeasurement(db.Model):
     def to_dict(self, export_order):
         return dict(measured_date=self.measured_date.isoformat(), depth_mm=self.depth_mm,
                     odometer=self.odometer, position=self.position, order=export_order)
+
+
+class Garage(db.Model):
+    __tablename__ = 'garages'
+    id = db.Column(db.Integer, primary_key=True)
+    identity = db.Column(db.String(36), unique=True, nullable=False, default=lambda: uuid4().hex)
+    owner_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    name = db.Column(db.String(100), nullable=False)
+    created_at = db.Column(db.DateTime, default=utcnow)
+    owner = db.relationship('User')
+    members = db.relationship('GarageMember', backref='garage', cascade='all, delete-orphan')
+
+    def role_for(self, user):
+        if user.is_admin or self.owner_id == user.id:
+            return 'owner'
+        return next((m.role for m in self.members if m.user_id == user.id), None)
+
+    def can_access(self, user):
+        return self.role_for(user) is not None
+
+    def can_manage(self, user):
+        return self.role_for(user) == 'owner'
+
+
+class GarageMember(db.Model):
+    __tablename__ = 'garage_members'
+    garage_id = db.Column(db.Integer, db.ForeignKey('garages.id'), primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), primary_key=True)
+    role = db.Column(db.String(10), nullable=False, default='viewer')
+    user = db.relationship('User', backref=db.backref('garage_memberships', cascade='all, delete-orphan'))
+    __table_args__ = (db.CheckConstraint("role IN ('viewer', 'editor')", name='valid_garage_role'),)
+
+
+class OdometerReading(db.Model):
+    __tablename__ = 'odometer_readings'
+    id = db.Column(db.Integer, primary_key=True)
+    vehicle_id = db.Column(db.Integer, db.ForeignKey('vehicles.id'), nullable=False, index=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='SET NULL'), nullable=True)
+    user = db.relationship('User', backref='odometer_readings')
+    date = db.Column(db.Date, nullable=False)
+    reading = db.Column(db.Float, nullable=False)
+    notes = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=utcnow)
+    vehicle = db.relationship('Vehicle', backref=db.backref('odometer_readings', lazy='dynamic', cascade='all, delete-orphan'))
+    __table_args__ = (db.CheckConstraint('reading >= 0', name='valid_odometer_reading'),)
+
+    def to_dict(self):
+        return {'date': self.date.isoformat(), 'reading': self.reading, 'notes': self.notes}

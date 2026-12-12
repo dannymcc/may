@@ -111,7 +111,7 @@
                         {% endif %}
                     </div>
                     <div class="flex items-center gap-2">
-                        {% if can_write('charging') %}
+                        {% if can_write('charging', session.vehicle) %}
                         <a href="{{ url_for('charging.edit', session_id=session.id) }}"
                            class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -119,7 +119,7 @@
                             </svg>
                         </a>
                         {% endif %}
-                        {% if can_write('charging') %}
+                        {% if can_write('charging', session.vehicle) %}
                         <form method="POST" action="{{ url_for('charging.delete', session_id=session.id) }}" class="inline"
                               onsubmit="return confirm('Delete this charging session?');">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

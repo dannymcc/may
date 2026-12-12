@@ -1,3 +1,4 @@
+from app.services.garage_access import selected_vehicles
 import os
 import uuid
 from datetime import datetime
@@ -124,7 +125,7 @@ def _open_reminder(reminder_id, vehicle_ids, vehicle_id=None):
 @bp.route('/')
 @login_required
 def index():
-    vehicles = current_user.get_all_vehicles()
+    vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
     # Get all expenses for user's vehicles
@@ -149,7 +150,7 @@ def index():
 @bp.route('/new', methods=['GET', 'POST'])
 @login_required
 def new():
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     if not vehicles:
         flash(_('Please add a vehicle first'), 'info')
@@ -244,7 +245,7 @@ def new():
 @login_required
 def edit(expense_id):
     expense = db.get_or_404(Expense, expense_id)
-    vehicles = current_user.get_all_vehicles()
+    vehicles = current_user.get_writable_vehicles()
 
     # Check access
     if expense.vehicle not in vehicles:

@@ -126,7 +126,7 @@ def calendar_feed(user):
     events = []
 
     # Get all user's vehicles
-    vehicles = Vehicle.query.filter_by(owner_id=user.id).all()
+    vehicles = user.get_all_vehicles()
     vehicle_ids = [v.id for v in vehicles]
 
     if not vehicle_ids:

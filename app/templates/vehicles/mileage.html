@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ _('Mileage history') }} · {{ vehicle.name }}{% endblock %}
+{% block extra_scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>{% endblock %}
+{% block content %}
+<a href="{{ url_for('vehicles.view', vehicle_id=vehicle.id) }}" class="text-sm text-primary-600">&larr; {{ vehicle.name }}</a>
+<h1 class="mt-2 text-2xl font-bold dark:text-white">{{ _('Mileage history') }}</h1>
+<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ _('Highest reading per day, from all recorded sources.') }}</p>
+<section class="mt-6 bg-white dark:bg-gray-800 shadow rounded-lg p-5">
+<form method="get" class="flex flex-wrap gap-3 items-end mb-5">
+<div><label for="mileage-from" class="block text-xs text-gray-500">{{ _('From') }}</label><input id="mileage-from" name="from" type="date" value="{{ start.isoformat() if start else '' }}" class="border rounded-md p-2 dark:bg-gray-700 dark:text-white"></div>
+<div><label for="mileage-to" class="block text-xs text-gray-500">{{ _('To') }}</label><input id="mileage-to" name="to" type="date" value="{{ end.isoformat() if end else '' }}" class="border rounded-md p-2 dark:bg-gray-700 dark:text-white"></div>
+<button class="border rounded-md px-3 py-2 dark:text-white">{{ _('Apply') }}</button>
+<div><label for="mileage-mode" class="block text-xs text-gray-500">{{ _('View') }}</label><select id="mileage-mode" class="border rounded-md p-2 dark:bg-gray-700 dark:text-white"><option value="readings">{{ vehicle.get_reading_label() }}</option><option value="weekly">{{ _('Weekly hours') if vehicle.tracks_hours() else _('Weekly distance') }}</option><option value="monthly">{{ _('Monthly hours') if vehicle.tracks_hours() else _('Monthly distance') }}</option></select></div>
+</form>
+{% if chart.labels or chart.weekly.labels or chart.monthly.labels %}
+<div style="position:relative;height:300px"><canvas id="mileage-chart" aria-label="{{ _('Mileage history') }}" role="img"></canvas></div>
+{% else %}<p class="py-10 text-center text-sm text-gray-500">{{ _('No meter readings in this period.') }}</p>{% endif %}
+<p class="mt-4 text-xs text-gray-500">{{ _('Period distances are estimates spread evenly between readings. Decreases are excluded.') }}</p>
+{% if chart.decreases %}<p class="mt-2 text-sm text-amber-700 dark:text-amber-400">{{ _('Readings decrease. Check for a reset or an incorrect entry.') }}</p>{% endif %}
+<details class="mt-4"><summary class="text-sm text-primary-600 cursor-pointer">{{ _('Recorded readings') }}</summary><div class="overflow-x-auto"><table class="w-full text-sm mt-3 dark:text-white"><thead><tr><th class="text-left">{{ _('Date') }}</th><th class="text-right">{{ vehicle.get_reading_unit() }}</th></tr></thead><tbody>{% for day in chart.labels %}<tr><td class="py-2">{{ day }}</td><td class="text-right">{{ chart.readings[loop.index0]|groupnum(1) }}</td></tr>{% endfor %}</tbody></table></div></details>
+</section>
+{% if can_write('vehicles', vehicle) %}
+<form method="post" class="mt-6 bg-white dark:bg-gray-800 shadow rounded-lg p-5 space-y-3">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h2 class="font-semibold dark:text-white">{{ _('Add meter reading') }}</h2>
+<div class="grid sm:grid-cols-3 gap-3"><div><label for="reading-date" class="block text-sm dark:text-white">{{ _('Date') }}</label><input id="reading-date" name="date" type="date" required max="{{ today.isoformat() }}" value="{{ today.isoformat() }}" class="w-full border rounded-md p-2 dark:bg-gray-700 dark:text-white"></div>
+<div><label for="reading-value" class="block text-sm dark:text-white">{{ vehicle.get_reading_label() }} ({{ vehicle.get_reading_unit() }})</label><input id="reading-value" name="reading" inputmode="decimal" required class="w-full border rounded-md p-2 dark:bg-gray-700 dark:text-white"></div>
+<div><label for="reading-notes" class="block text-sm dark:text-white">{{ _('Notes') }}</label><input id="reading-notes" name="notes" maxlength="2000" class="w-full border rounded-md p-2 dark:bg-gray-700 dark:text-white"></div></div>
+<button class="bg-primary-600 text-white rounded-md px-4 py-2">{{ _('Save reading') }}</button>
+</form>
+{% endif %}
+<section class="mt-6 bg-white dark:bg-gray-800 shadow rounded-lg p-5"><h2 class="font-semibold mb-3 dark:text-white">{{ _('Standalone readings') }}</h2>
+{% for reading in readings %}<div class="flex flex-wrap justify-between gap-3 py-3 border-b dark:border-gray-700 text-sm dark:text-white"><div>{{ reading.date|format_date }} · {{ reading.reading|groupnum(1) }} {{ vehicle.get_reading_unit() }}{% if reading.notes %}<p class="text-gray-500">{{ reading.notes }}</p>{% endif %}</div>
+{% if can_write('vehicles', vehicle) %}<form method="post" action="{{ url_for('odometer.delete', vehicle_id=vehicle.id, reading_id=reading.id) }}" onsubmit="return confirm({{ _('Delete this reading?')|tojson|forceescape }})"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-red-600">{{ _('Delete') }}</button></form>{% endif %}</div>
+{% else %}<p class="text-sm text-gray-500">{{ _('No standalone readings yet.') }}</p>{% endfor %}
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const canvas=document.getElementById('mileage-chart');if(!canvas || typeof Chart==='undefined')return;
+const data={{ chart|tojson }},unit={{ vehicle.get_reading_unit()|tojson }},select=document.getElementById('mileage-mode');let chart;
+function render(){const mode=select.value,isReading=mode==='readings',series=isReading?{labels:data.labels,values:data.readings}:data[mode];if(chart)chart.destroy();chart=new Chart(canvas,{type:isReading?'line':'bar',data:{labels:series.labels,datasets:[{label:unit,data:series.values,borderColor:'#0284c7',backgroundColor:'rgba(2,132,199,0.2)',tension:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:!isReading,title:{display:true,text:unit}}},plugins:{legend:{display:false}}}});}
+if(!data.labels.length && data.weekly.labels.length)select.value='weekly';
+select.addEventListener('change',render);render();
+});
+</script>
+{% endblock %}

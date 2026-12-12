@@ -1,0 +1,14 @@
+{% if current_user.is_authenticated %}
+<div class="flex flex-wrap gap-3 items-center justify-between mb-6">
+<form method="post" action="{{ url_for('garages.select') }}" class="flex gap-2 items-center">
+<input type="hidden" name="next" value="{{ request.full_path }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="active-garage" class="text-sm text-gray-500 dark:text-gray-400">{{ _('Garage') }}</label>
+<select id="active-garage" name="garage" class="rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm dark:text-white px-2 py-2 max-w-[12rem]">
+<option value="all" {% if garage_selection=='all' %}selected{% endif %}>{{ _('All accessible vehicles') }}</option><option value="ungrouped" {% if garage_selection=='ungrouped' %}selected{% endif %}>{{ _('Ungrouped vehicles') }}</option>
+{% for garage in available_garages %}<option value="{{ garage.id }}" {% if garage_selection==garage.id|string %}selected{% endif %}>{{ garage.name }}</option>{% endfor %}
+</select><button class="text-sm text-primary-600">{{ _('Apply') }}</button>
+</form>
+<a href="{{ url_for('garages.index') }}" class="text-sm text-primary-600">{{ _('Manage garages') }}</a>
+</div>
+{% endif %}
