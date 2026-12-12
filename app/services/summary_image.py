@@ -24,8 +24,8 @@ def render_summary(vehicle, user, image_format):
          vehicle.garage.name if vehicle.garage else None] if v), 24, '#4b5563')
     unit = vehicle.get_reading_unit()
     items = [(_('Total cost'), f'{vehicle.get_total_cost():,.2f} {user.currency}'),
-             (_('Total Distance'), f'{vehicle.get_total_distance(vehicle.get_effective_odometer_unit()):,.1f} {unit}'),
-             (_('Odometer'), f'{vehicle.get_last_odometer():,.1f} {unit}'),
+             (vehicle.get_span_label() if vehicle.tracks_hours() else _('Total Distance'), f'{vehicle.get_total_distance(vehicle.get_effective_odometer_unit()):,.1f} {unit}'),
+             (vehicle.get_reading_label(), f'{vehicle.get_last_odometer():,.1f} {unit}'),
              (_('Fuel'), f'{vehicle.get_total_fuel_cost():,.2f} {user.currency}'),
              (_('Expenses'), f'{vehicle.get_total_expense_cost():,.2f} {user.currency}'),
              (_('Charging'), f'{vehicle.get_total_charging_cost():,.2f} {user.currency}')]

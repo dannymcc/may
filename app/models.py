@@ -1009,7 +1009,7 @@ class Vehicle(db.Model):
         for trip in self.trips.all():
             dated += [(trip.date, value) for value in (trip.start_odometer, trip.end_odometer)
                       if value is not None and value > 0]
-        dated = sorted((day, reading) for day, reading in dated if day is not None)
+        dated = sorted((day, reading) for day, reading in dated if day is not None and day <= today)
 
         # Baseline: last odometer reading before this period, else the first in it
         before = [reading for day, reading in dated if day < period_start]
@@ -2888,7 +2888,8 @@ class OdometerReading(db.Model):
     __tablename__ = 'odometer_readings'
     id = db.Column(db.Integer, primary_key=True)
     vehicle_id = db.Column(db.Integer, db.ForeignKey('vehicles.id'), nullable=False, index=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='SET NULL'), nullable=True)
+    user = db.relationship('User', backref='odometer_readings')
     date = db.Column(db.Date, nullable=False)
     reading = db.Column(db.Float, nullable=False)
     notes = db.Column(db.Text)

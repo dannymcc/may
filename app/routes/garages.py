@@ -1,3 +1,4 @@
+from urllib.parse import urlsplit
 from flask import Blueprint, render_template, request, redirect, url_for, session, abort, flash
 from flask_login import login_required, current_user
 from flask_babel import gettext as _
@@ -38,7 +39,9 @@ def select():
     session['garage_selection'] = value
     target = request.form.get('next', '')
     allowed = {'/dashboard', '/vehicles/', '/fuel/', '/expenses/', '/charging/', '/trips/', '/maintenance/', '/reminders/', '/recurring/', '/documents/', '/notes/', '/allowance/', '/tires/'}
-    return redirect(target if target in allowed else url_for('main.dashboard'))
+    parsed = urlsplit(target)
+    safe = not parsed.scheme and not parsed.netloc and not target.startswith('//') and '\\' not in target and parsed.path in allowed
+    return redirect(target if safe else url_for('main.dashboard'))
 
 
 @bp.route('/<int:garage_id>')
@@ -50,6 +53,7 @@ def view(garage_id):
     assignable = [v for v in current_user.get_all_vehicles()
                   if v.garage_id != garage.id and (v.owner_id == current_user.id or current_user.is_admin
                      or (v.garage and v.garage.can_manage(current_user)))
+                  and (not v.garage or v.garage.can_manage(current_user))
                   and current_user.can_write_vehicle(v)]
     return render_template('garages/view.html', garage=garage,
                            manage=garage.can_manage(current_user) and current_user.can_write('vehicles'),

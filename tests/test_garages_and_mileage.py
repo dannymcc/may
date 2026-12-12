@@ -248,3 +248,87 @@ def test_backup_empty_garage_repeat_restore_does_not_grant_members(auth_client,t
     copies=Garage.query.filter_by(owner_id=receiver.id).all()
     assert len(copies)==1 and copies[0].name=='Empty garage' and not copies[0].members
     assert first['warnings'] and second['garages']['added']==0
+
+
+def test_api_key_role_cannot_be_bypassed_by_owner_session(client,garage_data):
+    garage,owner,viewer,editor,outsider,vehicle=garage_data
+    login(client,owner)
+    log=vehicle.fuel_logs.first()
+    response=client.patch(f'/api/v1/fuel/{log.id}',headers={'Authorization':'Bearer '+viewer.api_key},json={'total_cost':999})
+    assert response.status_code==403 and log.total_cost==15
+
+
+def test_future_legacy_readings_do_not_overflow_period_buckets(app,test_user,sample_vehicle):
+    db.session.add_all([OdometerReading(vehicle_id=sample_vehicle.id,user_id=test_user.id,date=date(2026,1,1),reading=100),
+                        OdometerReading(vehicle_id=sample_vehicle.id,user_id=test_user.id,date=date(9999,12,31),reading=200)])
+    db.session.commit()
+    assert history(sample_vehicle)['readings']==[100]
+
+
+def test_deleted_editor_preserves_readings_on_another_users_vehicle(app,garage_data):
+    garage,owner,viewer,editor,outsider,vehicle=garage_data
+    reading=OdometerReading(vehicle_id=vehicle.id,user_id=editor.id,date=date.today(),reading=123)
+    db.session.add(reading);db.session.commit()
+    db.session.delete(editor);db.session.commit()
+    db.session.expire_all()
+    assert reading.reading==123 and reading.user_id is None and reading.vehicle_id==vehicle.id
+
+
+def test_restore_preserves_precise_readings_and_source_unit(app,test_user):
+    data={'user_preferences':{'distance_unit':'km'},'vehicles':[{'name':'Metric history','odometer_readings':[
+        {'date':'2026-01-01','reading':10.0001,'notes':'same'},
+        {'date':'2026-01-01','reading':10.0002,'notes':'same'}]}]}
+    first=restore_backup(data,test_user);second=restore_backup(data,test_user)
+    vehicle=Vehicle.query.filter_by(name='Metric history').one()
+    assert vehicle.get_effective_odometer_unit()=='km'
+    assert sorted(r.reading for r in vehicle.odometer_readings)==[10.0001,10.0002]
+    assert first['odometer_readings']['added']==2 and second['odometer_readings']['added']==0
+
+
+def test_copied_empty_garage_remains_idempotent_after_source_deleted(app,test_user):
+    source=Garage(owner_id=test_user.id,name='Original');db.session.add(source);db.session.commit()
+    receiver=account('copy-receiver');db.session.commit()
+    data={'garages':[{'name':source.name,'identity':source.identity}]}
+    restore_backup(data,receiver)
+    db.session.delete(source);db.session.commit()
+    restore_backup(data,receiver)
+    assert Garage.query.filter_by(owner_id=receiver.id).count()==1
+
+
+@pytest.mark.parametrize('target,expected',[
+    ('/reminders/?completed=true&type=service','/reminders/?completed=true&type=service'),
+    ('https://evil.example/vehicles/','/dashboard'),
+    ('//evil.example/vehicles/','/dashboard'),
+])
+def test_selection_preserves_only_local_collection_filters(auth_client,target,expected):
+    response=auth_client.post('/garages/select',data={'garage':'all','next':target})
+    assert response.status_code==302 and response.location==expected
+
+
+def test_hour_history_renders_estimate_between_observations(auth_client,test_user,sample_vehicle):
+    sample_vehicle.tracking_unit='hours'
+    db.session.add_all([OdometerReading(vehicle_id=sample_vehicle.id,user_id=test_user.id,date=date(2026,1,1),reading=100),
+                       OdometerReading(vehicle_id=sample_vehicle.id,user_id=test_user.id,date=date(2026,2,1),reading=410)])
+    db.session.commit()
+    response=auth_client.get(f'/vehicles/{sample_vehicle.id}/mileage?from=2026-01-10&to=2026-01-19')
+    assert response.status_code==200
+    assert b'id="mileage-chart"' in response.data and b'Weekly hours' in response.data and b'Monthly hours' in response.data
+
+
+def test_readonly_selection_does_not_hide_create_garage(client,garage_data):
+    garage,owner,viewer,editor,outsider,vehicle=garage_data
+    login(client,viewer)
+    client.post('/garages/select',data={'garage':garage.id})
+    assert b'Create garage' in client.get('/garages/').data
+
+
+def test_future_readings_do_not_inflate_current_annual_usage(app,test_user,sample_vehicle):
+    from datetime import timedelta
+    today=date.today()
+    sample_vehicle.annual_mileage_limit=10000
+    sample_vehicle.annual_mileage_start_date=today-timedelta(days=30)
+    db.session.add_all([OdometerReading(vehicle_id=sample_vehicle.id,user_id=test_user.id,date=today-timedelta(days=40),reading=1000),
+                       OdometerReading(vehicle_id=sample_vehicle.id,user_id=test_user.id,date=today-timedelta(days=1),reading=1100),
+                       OdometerReading(vehicle_id=sample_vehicle.id,user_id=test_user.id,date=today+timedelta(days=30),reading=2000)])
+    db.session.commit()
+    assert sample_vehicle.get_annual_mileage_stats()['driven']==100

@@ -223,7 +223,7 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{{ session.location or '-' }}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        {% if can_write('charging') %}
+                        {% if can_write('charging', session.vehicle) %}
                         <a href="{{ url_for('charging.edit', session_id=session.id, next=list_url ~ '#charging-session-' ~ session.id) }}" class="text-primary-600 hover:text-primary-900">{{ _('Edit') }}</a>
                         {% endif %}
                     </td>

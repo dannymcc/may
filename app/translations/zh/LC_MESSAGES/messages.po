@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-11 22:19+0000\n"
+"POT-Creation-Date: 2026-12-12 00:01+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: app/models.py:54 app/templates/garages/view.html:33
 #: app/templates/garages/view.html:34 app/templates/garages/view.html:41
@@ -54,26 +54,25 @@ msgstr "管理员"
 msgid "Engine hours"
 msgstr "发动机小时"
 
-#: app/models.py:430 app/services/summary_image.py:28
-#: app/templates/charging/form.html:87 app/templates/expenses/form.html:76
-#: app/templates/expenses/index.html:32 app/templates/fuel/form.html:52
-#: app/templates/fuel/index.html:92 app/templates/fuel/index.html:199
-#: app/templates/fuel/quick.html:36 app/templates/maintenance/form.html:126
+#: app/models.py:430 app/templates/charging/form.html:87
+#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
+#: app/templates/fuel/form.html:52 app/templates/fuel/index.html:92
+#: app/templates/fuel/index.html:199 app/templates/fuel/quick.html:36
+#: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
-#: app/templates/tires/index.html:124 app/templates/vehicles/mileage.html:13
-#: app/templates/vehicles/view.html:493
+#: app/templates/tires/index.html:124 app/templates/vehicles/view.html:493
 msgid "Odometer"
 msgstr "里程表"
 
-#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:189
+#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:191
 msgid "Hours"
 msgstr "小时"
 
 #: app/models.py:436 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
 #: app/templates/tires/index.html:144 app/templates/trips/form.html:97
-#: app/templates/trips/form.html:188 app/templates/trips/report.html:102
+#: app/templates/trips/form.html:190 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "距离"
 
@@ -635,7 +634,7 @@ msgstr "已达到更换阈值"
 msgid "Warning threshold reached"
 msgstr "已达到警告阈值"
 
-#: app/permissions.py:150
+#: app/permissions.py:151
 msgid "Your account does not have permission to change this data."
 msgstr "您的账号没有修改这些数据的权限。"
 
@@ -700,126 +699,126 @@ msgstr "请输入 Resend API 密钥。"
 msgid "Enter a sender email address on a domain verified in Resend."
 msgstr "请输入在 Resend 中已验证域名下的发件地址。"
 
-#: app/routes/api.py:3331 app/routes/api.py:3545 app/routes/api.py:3721
+#: app/routes/api.py:3333 app/routes/api.py:3547 app/routes/api.py:3723
 msgid "No file uploaded"
 msgstr "未上传文件"
 
-#: app/routes/api.py:3336 app/routes/api.py:3550 app/routes/api.py:3726
+#: app/routes/api.py:3338 app/routes/api.py:3552 app/routes/api.py:3728
 #: app/routes/documents.py:68 app/routes/documents.py:73
 msgid "No file selected"
 msgstr "未选择文件"
 
-#: app/routes/api.py:3358
+#: app/routes/api.py:3360
 msgid "The uploaded file is not a valid SQLite database."
 msgstr "上传的文件不是有效的SQLite数据库。"
 
-#: app/routes/api.py:3363
+#: app/routes/api.py:3365
 msgid ""
 "This does not appear to be a Hammond database — no vehicles, fillups, or "
 "expenses tables found."
 msgstr "这似乎不是Hammond数据库 — 未找到车辆、加油或费用表。"
 
-#: app/routes/api.py:3513
+#: app/routes/api.py:3515
 #, python-format
 msgid ""
 "Hammond import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs, "
 "%(expenses)s expenses imported."
 msgstr "Hammond导入完成：已导入%(vehicles)s辆车辆、%(fuel_logs)s条加油记录、%(expenses)s条费用记录。"
 
-#: app/routes/api.py:3515
+#: app/routes/api.py:3517
 #, python-format
 msgid ""
 "(%(total_skipped)s records skipped due to errors — check server logs for "
 "details.)"
 msgstr "（因错误跳过了%(total_skipped)s条记录 — 请查看服务器日志了解详情。）"
 
-#: app/routes/api.py:3522
+#: app/routes/api.py:3524
 #, python-format
 msgid ""
 "Import failed due to a database error. Check that the file is a valid "
 "Hammond database. Error: %(error)s"
 msgstr "由于数据库错误导入失败。请检查文件是否为有效的Hammond数据库。错误：%(error)s"
 
-#: app/routes/api.py:3527 app/routes/api.py:3672 app/routes/api.py:3845
-#: app/routes/api.py:4417
+#: app/routes/api.py:3529 app/routes/api.py:3674 app/routes/api.py:3847
+#: app/routes/api.py:4419
 #, python-format
 msgid "Import failed: %(error)s"
 msgstr "导入失败：%(error)s"
 
-#: app/routes/api.py:3668
+#: app/routes/api.py:3670
 #, python-format
 msgid "Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
 msgstr "Clarkson导入完成：%(vehicles)s辆车辆、%(fuel_logs)s条加油记录"
 
-#: app/routes/api.py:3841
+#: app/routes/api.py:3843
 #, python-format
 msgid "Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
 msgstr "Fuelly导入完成：%(vehicles)s辆新车辆、%(fuel_logs)s条加油记录"
 
-#: app/routes/api.py:4253
+#: app/routes/api.py:4255
 msgid "Please add a vehicle before importing data."
 msgstr "请先添加车辆再导入数据。"
 
-#: app/routes/api.py:4266
+#: app/routes/api.py:4268
 msgid "Invalid data type selected."
 msgstr "选择的数据类型无效。"
 
-#: app/routes/api.py:4271 app/routes/api.py:4356
+#: app/routes/api.py:4273 app/routes/api.py:4358
 msgid "Vehicle not found."
 msgstr "未找到车辆。"
 
-#: app/routes/api.py:4275
+#: app/routes/api.py:4277
 msgid "No CSV file uploaded."
 msgstr "未上传CSV文件。"
 
-#: app/routes/api.py:4294
+#: app/routes/api.py:4296
 msgid "CSV file has no column headers."
 msgstr "CSV文件没有列标题。"
 
-#: app/routes/api.py:4336
+#: app/routes/api.py:4338
 #, python-format
 msgid "Failed to parse CSV file: %(error)s"
 msgstr "解析CSV文件失败：%(error)s"
 
-#: app/routes/api.py:4351
+#: app/routes/api.py:4353
 msgid "Invalid data type."
 msgstr "无效的数据类型。"
 
-#: app/routes/api.py:4360
+#: app/routes/api.py:4362
 msgid "CSV file expired. Please upload again."
 msgstr "CSV文件已过期。请重新上传。"
 
-#: app/routes/api.py:4402
+#: app/routes/api.py:4404
 #, python-format
 msgid "CSV import complete: %(count)s %(label)s imported."
 msgstr "CSV导入完成：已导入%(count)s条%(label)s。"
 
-#: app/routes/api.py:4405
+#: app/routes/api.py:4407
 #, python-format
 msgid "%(count)s duplicate(s) skipped."
 msgstr "已跳过 %(count)s 条重复记录。"
 
-#: app/routes/api.py:4452
+#: app/routes/api.py:4454
 msgid "No backup file uploaded."
 msgstr "未上传备份文件。"
 
-#: app/routes/api.py:4475
+#: app/routes/api.py:4477
 #, python-format
 msgid "Could not read that backup: %(error)s"
 msgstr "无法读取该备份：%(error)s"
 
-#: app/routes/api.py:4494
+#: app/routes/api.py:4496
 msgid "The uploaded backup has expired. Please upload it again."
 msgstr "上传的备份已过期，请重新上传。"
 
-#: app/routes/api.py:4509
+#: app/routes/api.py:4511
 #, python-format
 msgid ""
 "Backup restored: %(added)s records added, %(skipped)s already present and"
 " left alone."
 msgstr "备份已恢复：新增 %(added)s 条记录，%(skipped)s 条已存在并保持不变。"
 
-#: app/routes/api.py:4517
+#: app/routes/api.py:4519
 #, python-format
 msgid "Restore failed: %(error)s"
 msgstr "恢复失败：%(error)s"
@@ -1039,11 +1038,11 @@ msgstr "加油记录已成功删除"
 msgid "Fuel log added!"
 msgstr "加油记录已添加！"
 
-#: app/routes/garages.py:23
+#: app/routes/garages.py:24
 msgid "Enter a garage name of up to 100 characters."
 msgstr "请输入不超过100个字符的车库名称。"
 
-#: app/routes/garages.py:132
+#: app/routes/garages.py:136
 msgid "Move vehicles out before deleting this garage."
 msgstr "删除此车库前，请先移出车辆。"
 
@@ -1515,7 +1514,7 @@ msgstr "单条轮胎"
 msgid "Tread depth history"
 msgstr "胎纹深度历史"
 
-#: app/services/backup_restore.py:505
+#: app/services/backup_restore.py:509
 msgid "Review garage members after restore. Access is not granted automatically."
 msgstr "恢复后请检查车库成员。系统不会自动授予访问权限。"
 
@@ -3671,12 +3670,12 @@ msgid "Add Fuel Log"
 msgstr "添加加油记录"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:236
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:183
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:185
 msgid "Last engine hours"
 msgstr "上次发动机小时数"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:235
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:182
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:184
 msgid "Last odometer"
 msgstr "上次里程表"
 
@@ -5044,19 +5043,19 @@ msgstr "管理"
 msgid "Purpose"
 msgstr "用途"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:185
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:187
 msgid "Start Hours"
 msgstr "起始小时数"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:184
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:186
 msgid "Start Odometer"
 msgstr "出发里程"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:187
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:189
 msgid "End Hours"
 msgstr "结束小时数"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:186
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:188
 msgid "End Odometer"
 msgstr "到达里程"
 
@@ -5515,8 +5514,16 @@ msgid "View"
 msgstr "视图"
 
 #: app/templates/vehicles/mileage.html:13
+msgid "Weekly hours"
+msgstr "每周小时数"
+
+#: app/templates/vehicles/mileage.html:13
 msgid "Weekly distance"
 msgstr "每周距离"
+
+#: app/templates/vehicles/mileage.html:13
+msgid "Monthly hours"
+msgstr "每月小时数"
 
 #: app/templates/vehicles/mileage.html:13
 msgid "Monthly distance"

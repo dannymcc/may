@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-11 22:19+0000\n"
+"POT-Creation-Date: 2026-12-12 00:01+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: app/models.py:54 app/templates/garages/view.html:33
 #: app/templates/garages/view.html:34 app/templates/garages/view.html:41
@@ -54,26 +54,25 @@ msgstr "管理者"
 msgid "Engine hours"
 msgstr "エンジンアワー"
 
-#: app/models.py:430 app/services/summary_image.py:28
-#: app/templates/charging/form.html:87 app/templates/expenses/form.html:76
-#: app/templates/expenses/index.html:32 app/templates/fuel/form.html:52
-#: app/templates/fuel/index.html:92 app/templates/fuel/index.html:199
-#: app/templates/fuel/quick.html:36 app/templates/maintenance/form.html:126
+#: app/models.py:430 app/templates/charging/form.html:87
+#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
+#: app/templates/fuel/form.html:52 app/templates/fuel/index.html:92
+#: app/templates/fuel/index.html:199 app/templates/fuel/quick.html:36
+#: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
-#: app/templates/tires/index.html:124 app/templates/vehicles/mileage.html:13
-#: app/templates/vehicles/view.html:493
+#: app/templates/tires/index.html:124 app/templates/vehicles/view.html:493
 msgid "Odometer"
 msgstr "走行距離計"
 
-#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:189
+#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:191
 msgid "Hours"
 msgstr "時間"
 
 #: app/models.py:436 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
 #: app/templates/tires/index.html:144 app/templates/trips/form.html:97
-#: app/templates/trips/form.html:188 app/templates/trips/report.html:102
+#: app/templates/trips/form.html:190 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "距離"
 
@@ -635,7 +634,7 @@ msgstr "交換しきい値に到達"
 msgid "Warning threshold reached"
 msgstr "警告しきい値に到達"
 
-#: app/permissions.py:150
+#: app/permissions.py:151
 msgid "Your account does not have permission to change this data."
 msgstr "このアカウントにはデータを変更する権限がありません。"
 
@@ -700,26 +699,26 @@ msgstr "Resend の API キーを入力してください。"
 msgid "Enter a sender email address on a domain verified in Resend."
 msgstr "Resend で認証済みのドメインの送信元アドレスを入力してください。"
 
-#: app/routes/api.py:3331 app/routes/api.py:3545 app/routes/api.py:3721
+#: app/routes/api.py:3333 app/routes/api.py:3547 app/routes/api.py:3723
 msgid "No file uploaded"
 msgstr "ファイルがアップロードされていません"
 
-#: app/routes/api.py:3336 app/routes/api.py:3550 app/routes/api.py:3726
+#: app/routes/api.py:3338 app/routes/api.py:3552 app/routes/api.py:3728
 #: app/routes/documents.py:68 app/routes/documents.py:73
 msgid "No file selected"
 msgstr "ファイルが選択されていません"
 
-#: app/routes/api.py:3358
+#: app/routes/api.py:3360
 msgid "The uploaded file is not a valid SQLite database."
 msgstr "アップロードされたファイルは有効なSQLiteデータベースではありません。"
 
-#: app/routes/api.py:3363
+#: app/routes/api.py:3365
 msgid ""
 "This does not appear to be a Hammond database — no vehicles, fillups, or "
 "expenses tables found."
 msgstr "これはHammondデータベースではないようです — 車両、給油、経費のテーブルが見つかりません。"
 
-#: app/routes/api.py:3513
+#: app/routes/api.py:3515
 #, python-format
 msgid ""
 "Hammond import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs, "
@@ -728,14 +727,14 @@ msgstr ""
 "Hammondインポート完了: "
 "%(vehicles)s台の車両、%(fuel_logs)s件の給油記録、%(expenses)s件の経費をインポートしました。"
 
-#: app/routes/api.py:3515
+#: app/routes/api.py:3517
 #, python-format
 msgid ""
 "(%(total_skipped)s records skipped due to errors — check server logs for "
 "details.)"
 msgstr "(エラーにより%(total_skipped)s件のレコードがスキップされました — 詳細はサーバーログを確認してください。)"
 
-#: app/routes/api.py:3522
+#: app/routes/api.py:3524
 #, python-format
 msgid ""
 "Import failed due to a database error. Check that the file is a valid "
@@ -744,86 +743,86 @@ msgstr ""
 "データベースエラーによりインポートに失敗しました。ファイルが有効なHammondデータベースであることを確認してください。エラー: "
 "%(error)s"
 
-#: app/routes/api.py:3527 app/routes/api.py:3672 app/routes/api.py:3845
-#: app/routes/api.py:4417
+#: app/routes/api.py:3529 app/routes/api.py:3674 app/routes/api.py:3847
+#: app/routes/api.py:4419
 #, python-format
 msgid "Import failed: %(error)s"
 msgstr "インポートに失敗しました: %(error)s"
 
-#: app/routes/api.py:3668
+#: app/routes/api.py:3670
 #, python-format
 msgid "Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
 msgstr "Clarksonインポート完了: %(vehicles)s台の車両、%(fuel_logs)s件の給油記録"
 
-#: app/routes/api.py:3841
+#: app/routes/api.py:3843
 #, python-format
 msgid "Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
 msgstr "Fuellyインポート完了: %(vehicles)s台の新規車両、%(fuel_logs)s件の給油記録"
 
-#: app/routes/api.py:4253
+#: app/routes/api.py:4255
 msgid "Please add a vehicle before importing data."
 msgstr "データをインポートする前に車両を追加してください。"
 
-#: app/routes/api.py:4266
+#: app/routes/api.py:4268
 msgid "Invalid data type selected."
 msgstr "無効なデータタイプが選択されました。"
 
-#: app/routes/api.py:4271 app/routes/api.py:4356
+#: app/routes/api.py:4273 app/routes/api.py:4358
 msgid "Vehicle not found."
 msgstr "車両が見つかりません。"
 
-#: app/routes/api.py:4275
+#: app/routes/api.py:4277
 msgid "No CSV file uploaded."
 msgstr "CSVファイルがアップロードされていません。"
 
-#: app/routes/api.py:4294
+#: app/routes/api.py:4296
 msgid "CSV file has no column headers."
 msgstr "CSVファイルに列ヘッダーがありません。"
 
-#: app/routes/api.py:4336
+#: app/routes/api.py:4338
 #, python-format
 msgid "Failed to parse CSV file: %(error)s"
 msgstr "CSVファイルの解析に失敗しました: %(error)s"
 
-#: app/routes/api.py:4351
+#: app/routes/api.py:4353
 msgid "Invalid data type."
 msgstr "無効なデータタイプです。"
 
-#: app/routes/api.py:4360
+#: app/routes/api.py:4362
 msgid "CSV file expired. Please upload again."
 msgstr "CSVファイルの有効期限が切れました。再度アップロードしてください。"
 
-#: app/routes/api.py:4402
+#: app/routes/api.py:4404
 #, python-format
 msgid "CSV import complete: %(count)s %(label)s imported."
 msgstr "CSVインポート完了: %(count)s件の%(label)sをインポートしました。"
 
-#: app/routes/api.py:4405
+#: app/routes/api.py:4407
 #, python-format
 msgid "%(count)s duplicate(s) skipped."
 msgstr "重複する%(count)s件をスキップしました。"
 
-#: app/routes/api.py:4452
+#: app/routes/api.py:4454
 msgid "No backup file uploaded."
 msgstr "バックアップファイルがアップロードされていません。"
 
-#: app/routes/api.py:4475
+#: app/routes/api.py:4477
 #, python-format
 msgid "Could not read that backup: %(error)s"
 msgstr "バックアップを読み込めませんでした: %(error)s"
 
-#: app/routes/api.py:4494
+#: app/routes/api.py:4496
 msgid "The uploaded backup has expired. Please upload it again."
 msgstr "アップロードしたバックアップの有効期限が切れました。もう一度アップロードしてください。"
 
-#: app/routes/api.py:4509
+#: app/routes/api.py:4511
 #, python-format
 msgid ""
 "Backup restored: %(added)s records added, %(skipped)s already present and"
 " left alone."
 msgstr "バックアップを復元しました: %(added)s 件を追加、%(skipped)s 件は既に存在するためそのままにしました。"
 
-#: app/routes/api.py:4517
+#: app/routes/api.py:4519
 #, python-format
 msgid "Restore failed: %(error)s"
 msgstr "復元に失敗しました: %(error)s"
@@ -1043,11 +1042,11 @@ msgstr "給油記録が正常に削除されました"
 msgid "Fuel log added!"
 msgstr "給油記録を追加しました！"
 
-#: app/routes/garages.py:23
+#: app/routes/garages.py:24
 msgid "Enter a garage name of up to 100 characters."
 msgstr "100文字以内のガレージ名を入力してください。"
 
-#: app/routes/garages.py:132
+#: app/routes/garages.py:136
 msgid "Move vehicles out before deleting this garage."
 msgstr "このガレージを削除する前に車両を移動してください。"
 
@@ -1519,7 +1518,7 @@ msgstr "個別のタイヤ"
 msgid "Tread depth history"
 msgstr "溝の深さの履歴"
 
-#: app/services/backup_restore.py:505
+#: app/services/backup_restore.py:509
 msgid "Review garage members after restore. Access is not granted automatically."
 msgstr "復元後にガレージのメンバーを確認してください。アクセス権は自動付与されません。"
 
@@ -3677,12 +3676,12 @@ msgid "Add Fuel Log"
 msgstr "給油記録を追加"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:236
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:183
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:185
 msgid "Last engine hours"
 msgstr "前回の稼働時間"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:235
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:182
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:184
 msgid "Last odometer"
 msgstr "前回の走行距離計"
 
@@ -5050,19 +5049,19 @@ msgstr "管理"
 msgid "Purpose"
 msgstr "目的"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:185
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:187
 msgid "Start Hours"
 msgstr "開始時の稼働時間"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:184
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:186
 msgid "Start Odometer"
 msgstr "出発時走行距離"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:187
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:189
 msgid "End Hours"
 msgstr "終了時の稼働時間"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:186
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:188
 msgid "End Odometer"
 msgstr "到着時走行距離"
 
@@ -5521,8 +5520,16 @@ msgid "View"
 msgstr "表示"
 
 #: app/templates/vehicles/mileage.html:13
+msgid "Weekly hours"
+msgstr "週間稼働時間"
+
+#: app/templates/vehicles/mileage.html:13
 msgid "Weekly distance"
 msgstr "週間走行距離"
+
+#: app/templates/vehicles/mileage.html:13
+msgid "Monthly hours"
+msgstr "月間稼働時間"
 
 #: app/templates/vehicles/mileage.html:13
 msgid "Monthly distance"

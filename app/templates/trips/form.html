@@ -167,8 +167,10 @@ function loadTemplate(templateId) {
         .then(data => {
             if (data.vehicle_id) {
                 const vehicleSelect = document.getElementById('vehicle_id');
-                vehicleSelect.value = data.vehicle_id;
-                updateVehicleOdometer(data.vehicle_id);
+                if (Array.from(vehicleSelect.options).some(option => option.value === String(data.vehicle_id))) {
+                    vehicleSelect.value = data.vehicle_id;
+                    updateVehicleOdometer(data.vehicle_id);
+                }
             }
             const purpose = document.getElementById('purpose');
             if (data.purpose) purpose.value = data.purpose;

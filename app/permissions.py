@@ -123,7 +123,8 @@ def scope_for_endpoint(endpoint):
 
 def _acting_user():
     """The user this request acts as: the signed-in user or an API key holder."""
-    if current_user and current_user.is_authenticated:
+    token_endpoint = request.path.startswith(('/api/v1/', '/api/ha/'))
+    if current_user and current_user.is_authenticated and not token_endpoint:
         return current_user
 
     from app.models import User
@@ -239,9 +240,6 @@ def check_request_permission():
         return None
     if user.is_admin:
         return None
-
-    if scope == 'import' and any(v.garage_id and not user.can_write_vehicle(v) for v in user.owned_vehicles.all()):
-        return _refuse()
 
     if any(vehicle.garage_id and not user.can_write_vehicle(vehicle) for vehicle in request_vehicles()):
         return _refuse()

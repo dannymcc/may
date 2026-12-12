@@ -11,7 +11,7 @@
 </a>
 {% else %}<p class="text-gray-500 dark:text-gray-400">{{ _('No garages yet. Existing vehicles remain ungrouped.') }}</p>{% endfor %}
 </div>
-{% if can_write('vehicles') %}
+{% if current_user.can_write('vehicles') %}
 <form method="post" class="max-w-lg p-5 bg-white dark:bg-gray-800 rounded-lg shadow space-y-3">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <label for="garage-name" class="block font-medium text-gray-900 dark:text-white">{{ _('Create garage') }}</label>

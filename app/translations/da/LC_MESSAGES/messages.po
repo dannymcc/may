@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-11 22:19+0000\n"
+"POT-Creation-Date: 2026-12-12 00:01+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: da\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: app/models.py:54 app/templates/garages/view.html:33
 #: app/templates/garages/view.html:34 app/templates/garages/view.html:41
@@ -54,26 +54,25 @@ msgstr "Administrator"
 msgid "Engine hours"
 msgstr "Motortimer"
 
-#: app/models.py:430 app/services/summary_image.py:28
-#: app/templates/charging/form.html:87 app/templates/expenses/form.html:76
-#: app/templates/expenses/index.html:32 app/templates/fuel/form.html:52
-#: app/templates/fuel/index.html:92 app/templates/fuel/index.html:199
-#: app/templates/fuel/quick.html:36 app/templates/maintenance/form.html:126
+#: app/models.py:430 app/templates/charging/form.html:87
+#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
+#: app/templates/fuel/form.html:52 app/templates/fuel/index.html:92
+#: app/templates/fuel/index.html:199 app/templates/fuel/quick.html:36
+#: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
-#: app/templates/tires/index.html:124 app/templates/vehicles/mileage.html:13
-#: app/templates/vehicles/view.html:493
+#: app/templates/tires/index.html:124 app/templates/vehicles/view.html:493
 msgid "Odometer"
 msgstr "Kilometertæller"
 
-#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:189
+#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:191
 msgid "Hours"
 msgstr "Timer"
 
 #: app/models.py:436 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
 #: app/templates/tires/index.html:144 app/templates/trips/form.html:97
-#: app/templates/trips/form.html:188 app/templates/trips/report.html:102
+#: app/templates/trips/form.html:190 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "Distance"
 
@@ -635,7 +634,7 @@ msgstr "Udskiftningsgrænse nået"
 msgid "Warning threshold reached"
 msgstr "Advarselsgrænse nået"
 
-#: app/permissions.py:150
+#: app/permissions.py:151
 msgid "Your account does not have permission to change this data."
 msgstr "Din konto har ikke tilladelse til at ændre disse data."
 
@@ -700,20 +699,20 @@ msgstr "Angiv en Resend-API-nøgle."
 msgid "Enter a sender email address on a domain verified in Resend."
 msgstr "Angiv en afsenderadresse på et domæne, der er verificeret i Resend."
 
-#: app/routes/api.py:3331 app/routes/api.py:3545 app/routes/api.py:3721
+#: app/routes/api.py:3333 app/routes/api.py:3547 app/routes/api.py:3723
 msgid "No file uploaded"
 msgstr "Ingen fil uploadet"
 
-#: app/routes/api.py:3336 app/routes/api.py:3550 app/routes/api.py:3726
+#: app/routes/api.py:3338 app/routes/api.py:3552 app/routes/api.py:3728
 #: app/routes/documents.py:68 app/routes/documents.py:73
 msgid "No file selected"
 msgstr "Ingen fil valgt"
 
-#: app/routes/api.py:3358
+#: app/routes/api.py:3360
 msgid "The uploaded file is not a valid SQLite database."
 msgstr "Den uploadede fil er ikke en gyldig SQLite-database."
 
-#: app/routes/api.py:3363
+#: app/routes/api.py:3365
 msgid ""
 "This does not appear to be a Hammond database — no vehicles, fillups, or "
 "expenses tables found."
@@ -721,7 +720,7 @@ msgstr ""
 "Dette ser ikke ud til at være en Hammond-database — ingen tabeller for "
 "køretøjer, tankninger eller udgifter fundet."
 
-#: app/routes/api.py:3513
+#: app/routes/api.py:3515
 #, python-format
 msgid ""
 "Hammond import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs, "
@@ -730,7 +729,7 @@ msgstr ""
 "Hammond-import fuldført: %(vehicles)s køretøjer, %(fuel_logs)s "
 "brændstoflogger, %(expenses)s udgifter importeret."
 
-#: app/routes/api.py:3515
+#: app/routes/api.py:3517
 #, python-format
 msgid ""
 "(%(total_skipped)s records skipped due to errors — check server logs for "
@@ -739,7 +738,7 @@ msgstr ""
 "(%(total_skipped)s poster sprunget over på grund af fejl — kontroller "
 "serverloggen for detaljer.)"
 
-#: app/routes/api.py:3522
+#: app/routes/api.py:3524
 #, python-format
 msgid ""
 "Import failed due to a database error. Check that the file is a valid "
@@ -748,83 +747,83 @@ msgstr ""
 "Import mislykkedes på grund af en databasefejl. Kontroller, at filen er "
 "en gyldig Hammond-database. Fejl: %(error)s"
 
-#: app/routes/api.py:3527 app/routes/api.py:3672 app/routes/api.py:3845
-#: app/routes/api.py:4417
+#: app/routes/api.py:3529 app/routes/api.py:3674 app/routes/api.py:3847
+#: app/routes/api.py:4419
 #, python-format
 msgid "Import failed: %(error)s"
 msgstr "Import mislykkedes: %(error)s"
 
-#: app/routes/api.py:3668
+#: app/routes/api.py:3670
 #, python-format
 msgid "Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
 "Clarkson-import fuldført: %(vehicles)s køretøjer, %(fuel_logs)s "
 "brændstoflogger"
 
-#: app/routes/api.py:3841
+#: app/routes/api.py:3843
 #, python-format
 msgid "Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
 "Fuelly-import fuldført: %(vehicles)s nye køretøjer, %(fuel_logs)s "
 "brændstoflogger"
 
-#: app/routes/api.py:4253
+#: app/routes/api.py:4255
 msgid "Please add a vehicle before importing data."
 msgstr "Tilføj venligst et køretøj, før du importerer data."
 
-#: app/routes/api.py:4266
+#: app/routes/api.py:4268
 msgid "Invalid data type selected."
 msgstr "Ugyldig datatype valgt."
 
-#: app/routes/api.py:4271 app/routes/api.py:4356
+#: app/routes/api.py:4273 app/routes/api.py:4358
 msgid "Vehicle not found."
 msgstr "Køretøj ikke fundet."
 
-#: app/routes/api.py:4275
+#: app/routes/api.py:4277
 msgid "No CSV file uploaded."
 msgstr "Ingen CSV-fil uploadet."
 
-#: app/routes/api.py:4294
+#: app/routes/api.py:4296
 msgid "CSV file has no column headers."
 msgstr "CSV-filen har ingen kolonneoverskrifter."
 
-#: app/routes/api.py:4336
+#: app/routes/api.py:4338
 #, python-format
 msgid "Failed to parse CSV file: %(error)s"
 msgstr "Kunne ikke læse CSV-fil: %(error)s"
 
-#: app/routes/api.py:4351
+#: app/routes/api.py:4353
 msgid "Invalid data type."
 msgstr "Ugyldig datatype."
 
-#: app/routes/api.py:4360
+#: app/routes/api.py:4362
 msgid "CSV file expired. Please upload again."
 msgstr "CSV-filen er udløbet. Upload venligst igen."
 
-#: app/routes/api.py:4402
+#: app/routes/api.py:4404
 #, python-format
 msgid "CSV import complete: %(count)s %(label)s imported."
 msgstr "CSV-import fuldført: %(count)s %(label)s importeret."
 
-#: app/routes/api.py:4405
+#: app/routes/api.py:4407
 #, python-format
 msgid "%(count)s duplicate(s) skipped."
 msgstr "%(count)s dubletter sprunget over."
 
-#: app/routes/api.py:4452
+#: app/routes/api.py:4454
 msgid "No backup file uploaded."
 msgstr "Der er ikke uploadet nogen sikkerhedskopi."
 
-#: app/routes/api.py:4475
+#: app/routes/api.py:4477
 #, python-format
 msgid "Could not read that backup: %(error)s"
 msgstr "Kunne ikke læse den sikkerhedskopi: %(error)s"
 
-#: app/routes/api.py:4494
+#: app/routes/api.py:4496
 msgid "The uploaded backup has expired. Please upload it again."
 msgstr "Den uploadede sikkerhedskopi er udløbet. Upload den igen."
 
-#: app/routes/api.py:4509
+#: app/routes/api.py:4511
 #, python-format
 msgid ""
 "Backup restored: %(added)s records added, %(skipped)s already present and"
@@ -833,7 +832,7 @@ msgstr ""
 "Sikkerhedskopi gendannet: %(added)s poster tilføjet, %(skipped)s fandtes "
 "allerede og blev ikke rørt."
 
-#: app/routes/api.py:4517
+#: app/routes/api.py:4519
 #, python-format
 msgid "Restore failed: %(error)s"
 msgstr "Gendannelsen mislykkedes: %(error)s"
@@ -1057,11 +1056,11 @@ msgstr "Brændstoflog slettet"
 msgid "Fuel log added!"
 msgstr "Brændstoflog tilføjet!"
 
-#: app/routes/garages.py:23
+#: app/routes/garages.py:24
 msgid "Enter a garage name of up to 100 characters."
 msgstr "Indtast et garagenavn på højst 100 tegn."
 
-#: app/routes/garages.py:132
+#: app/routes/garages.py:136
 msgid "Move vehicles out before deleting this garage."
 msgstr "Flyt køretøjerne ud, før denne garage slettes."
 
@@ -1549,7 +1548,7 @@ msgstr "Enkelte dæk"
 msgid "Tread depth history"
 msgstr "Mønsterdybdehistorik"
 
-#: app/services/backup_restore.py:505
+#: app/services/backup_restore.py:509
 msgid "Review garage members after restore. Access is not granted automatically."
 msgstr "Gennemgå garagemedlemmer efter gendannelse. Adgang gives ikke automatisk."
 
@@ -3770,12 +3769,12 @@ msgid "Add Fuel Log"
 msgstr "Tilføj brændstoflog"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:236
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:183
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:185
 msgid "Last engine hours"
 msgstr "Seneste motortimer"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:235
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:182
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:184
 msgid "Last odometer"
 msgstr "Seneste kilometertæller"
 
@@ -5194,19 +5193,19 @@ msgstr "Administrer"
 msgid "Purpose"
 msgstr "Formål"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:185
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:187
 msgid "Start Hours"
 msgstr "Starttimer"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:184
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:186
 msgid "Start Odometer"
 msgstr "Start-kilometertæller"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:187
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:189
 msgid "End Hours"
 msgstr "Sluttimer"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:186
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:188
 msgid "End Odometer"
 msgstr "Slut-kilometertæller"
 
@@ -5682,8 +5681,16 @@ msgid "View"
 msgstr "Visning"
 
 #: app/templates/vehicles/mileage.html:13
+msgid "Weekly hours"
+msgstr "Timer pr. uge"
+
+#: app/templates/vehicles/mileage.html:13
 msgid "Weekly distance"
 msgstr "Ugentlig distance"
+
+#: app/templates/vehicles/mileage.html:13
+msgid "Monthly hours"
+msgstr "Timer pr. måned"
 
 #: app/templates/vehicles/mileage.html:13
 msgid "Monthly distance"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-11 22:19+0000\n"
+"POT-Creation-Date: 2026-12-12 00:01+0000\n"
 "PO-Revision-Date: 2026-08-03 16:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: app/models.py:54 app/templates/garages/view.html:33
 #: app/templates/garages/view.html:34 app/templates/garages/view.html:41
@@ -57,26 +57,25 @@ msgstr "Администратор"
 msgid "Engine hours"
 msgstr "Моточасы"
 
-#: app/models.py:430 app/services/summary_image.py:28
-#: app/templates/charging/form.html:87 app/templates/expenses/form.html:76
-#: app/templates/expenses/index.html:32 app/templates/fuel/form.html:52
-#: app/templates/fuel/index.html:92 app/templates/fuel/index.html:199
-#: app/templates/fuel/quick.html:36 app/templates/maintenance/form.html:126
+#: app/models.py:430 app/templates/charging/form.html:87
+#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
+#: app/templates/fuel/form.html:52 app/templates/fuel/index.html:92
+#: app/templates/fuel/index.html:199 app/templates/fuel/quick.html:36
+#: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
-#: app/templates/tires/index.html:124 app/templates/vehicles/mileage.html:13
-#: app/templates/vehicles/view.html:493
+#: app/templates/tires/index.html:124 app/templates/vehicles/view.html:493
 msgid "Odometer"
 msgstr "Пробег"
 
-#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:189
+#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:191
 msgid "Hours"
 msgstr "Часы"
 
 #: app/models.py:436 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
 #: app/templates/tires/index.html:144 app/templates/trips/form.html:97
-#: app/templates/trips/form.html:188 app/templates/trips/report.html:102
+#: app/templates/trips/form.html:190 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "Расстояние"
 
@@ -638,7 +637,7 @@ msgstr "Достигнут порог замены"
 msgid "Warning threshold reached"
 msgstr "Достигнут порог предупреждения"
 
-#: app/permissions.py:150
+#: app/permissions.py:151
 msgid "Your account does not have permission to change this data."
 msgstr "У вашей учётной записи нет прав на изменение этих данных."
 
@@ -703,20 +702,20 @@ msgstr "Введите ключ API Resend."
 msgid "Enter a sender email address on a domain verified in Resend."
 msgstr "Введите адрес отправителя на домене, подтверждённом в Resend."
 
-#: app/routes/api.py:3331 app/routes/api.py:3545 app/routes/api.py:3721
+#: app/routes/api.py:3333 app/routes/api.py:3547 app/routes/api.py:3723
 msgid "No file uploaded"
 msgstr "Файл не загружен"
 
-#: app/routes/api.py:3336 app/routes/api.py:3550 app/routes/api.py:3726
+#: app/routes/api.py:3338 app/routes/api.py:3552 app/routes/api.py:3728
 #: app/routes/documents.py:68 app/routes/documents.py:73
 msgid "No file selected"
 msgstr "Файл не выбран"
 
-#: app/routes/api.py:3358
+#: app/routes/api.py:3360
 msgid "The uploaded file is not a valid SQLite database."
 msgstr "Загруженный файл не является корректной базой данных SQLite."
 
-#: app/routes/api.py:3363
+#: app/routes/api.py:3365
 msgid ""
 "This does not appear to be a Hammond database — no vehicles, fillups, or "
 "expenses tables found."
@@ -724,7 +723,7 @@ msgstr ""
 "Похоже, это не база данных Hammond — таблицы автомобилей, заправок или "
 "расходов не найдены."
 
-#: app/routes/api.py:3513
+#: app/routes/api.py:3515
 #, python-format
 msgid ""
 "Hammond import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs, "
@@ -733,7 +732,7 @@ msgstr ""
 "Импорт из Hammond завершён: автомобилей — %(vehicles)s, записей о "
 "заправках — %(fuel_logs)s, расходов — %(expenses)s."
 
-#: app/routes/api.py:3515
+#: app/routes/api.py:3517
 #, python-format
 msgid ""
 "(%(total_skipped)s records skipped due to errors — check server logs for "
@@ -742,7 +741,7 @@ msgstr ""
 "(Пропущено записей из-за ошибок: %(total_skipped)s — подробности см. в "
 "журналах сервера.)"
 
-#: app/routes/api.py:3522
+#: app/routes/api.py:3524
 #, python-format
 msgid ""
 "Import failed due to a database error. Check that the file is a valid "
@@ -751,83 +750,83 @@ msgstr ""
 "Импорт не удался из-за ошибки базы данных. Убедитесь, что файл является "
 "корректной базой данных Hammond. Ошибка: %(error)s"
 
-#: app/routes/api.py:3527 app/routes/api.py:3672 app/routes/api.py:3845
-#: app/routes/api.py:4417
+#: app/routes/api.py:3529 app/routes/api.py:3674 app/routes/api.py:3847
+#: app/routes/api.py:4419
 #, python-format
 msgid "Import failed: %(error)s"
 msgstr "Импорт не удался: %(error)s"
 
-#: app/routes/api.py:3668
+#: app/routes/api.py:3670
 #, python-format
 msgid "Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
 "Импорт из Clarkson завершён: автомобилей — %(vehicles)s, записей о "
 "заправках — %(fuel_logs)s"
 
-#: app/routes/api.py:3841
+#: app/routes/api.py:3843
 #, python-format
 msgid "Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
 "Импорт из Fuelly завершён: новых автомобилей — %(vehicles)s, записей о "
 "заправках — %(fuel_logs)s"
 
-#: app/routes/api.py:4253
+#: app/routes/api.py:4255
 msgid "Please add a vehicle before importing data."
 msgstr "Прежде чем импортировать данные, добавьте автомобиль."
 
-#: app/routes/api.py:4266
+#: app/routes/api.py:4268
 msgid "Invalid data type selected."
 msgstr "Выбран неверный тип данных."
 
-#: app/routes/api.py:4271 app/routes/api.py:4356
+#: app/routes/api.py:4273 app/routes/api.py:4358
 msgid "Vehicle not found."
 msgstr "Автомобиль не найден."
 
-#: app/routes/api.py:4275
+#: app/routes/api.py:4277
 msgid "No CSV file uploaded."
 msgstr "Файл CSV не загружен."
 
-#: app/routes/api.py:4294
+#: app/routes/api.py:4296
 msgid "CSV file has no column headers."
 msgstr "В файле CSV отсутствуют заголовки столбцов."
 
-#: app/routes/api.py:4336
+#: app/routes/api.py:4338
 #, python-format
 msgid "Failed to parse CSV file: %(error)s"
 msgstr "Не удалось обработать файл CSV: %(error)s"
 
-#: app/routes/api.py:4351
+#: app/routes/api.py:4353
 msgid "Invalid data type."
 msgstr "Неверный тип данных."
 
-#: app/routes/api.py:4360
+#: app/routes/api.py:4362
 msgid "CSV file expired. Please upload again."
 msgstr "Срок действия файла CSV истёк. Загрузите его снова."
 
-#: app/routes/api.py:4402
+#: app/routes/api.py:4404
 #, python-format
 msgid "CSV import complete: %(count)s %(label)s imported."
 msgstr "Импорт CSV завершён: импортировано %(count)s %(label)s."
 
-#: app/routes/api.py:4405
+#: app/routes/api.py:4407
 #, python-format
 msgid "%(count)s duplicate(s) skipped."
 msgstr "Пропущено дубликатов: %(count)s."
 
-#: app/routes/api.py:4452
+#: app/routes/api.py:4454
 msgid "No backup file uploaded."
 msgstr "Файл резервной копии не загружен."
 
-#: app/routes/api.py:4475
+#: app/routes/api.py:4477
 #, python-format
 msgid "Could not read that backup: %(error)s"
 msgstr "Не удалось прочитать резервную копию: %(error)s"
 
-#: app/routes/api.py:4494
+#: app/routes/api.py:4496
 msgid "The uploaded backup has expired. Please upload it again."
 msgstr "Срок действия загруженной резервной копии истёк. Загрузите её заново."
 
-#: app/routes/api.py:4509
+#: app/routes/api.py:4511
 #, python-format
 msgid ""
 "Backup restored: %(added)s records added, %(skipped)s already present and"
@@ -836,7 +835,7 @@ msgstr ""
 "Резервная копия восстановлена: добавлено записей — %(added)s, уже "
 "присутствовало и оставлено без изменений — %(skipped)s."
 
-#: app/routes/api.py:4517
+#: app/routes/api.py:4519
 #, python-format
 msgid "Restore failed: %(error)s"
 msgstr "Не удалось восстановить: %(error)s"
@@ -1058,11 +1057,11 @@ msgstr "Запись о заправке успешно удалена"
 msgid "Fuel log added!"
 msgstr "Запись о заправке добавлена!"
 
-#: app/routes/garages.py:23
+#: app/routes/garages.py:24
 msgid "Enter a garage name of up to 100 characters."
 msgstr "Введите название гаража длиной до 100 символов."
 
-#: app/routes/garages.py:132
+#: app/routes/garages.py:136
 msgid "Move vehicles out before deleting this garage."
 msgstr "Перед удалением гаража переместите из него автомобили."
 
@@ -1554,7 +1553,7 @@ msgstr "Отдельные шины"
 msgid "Tread depth history"
 msgstr "История глубины протектора"
 
-#: app/services/backup_restore.py:505
+#: app/services/backup_restore.py:509
 msgid "Review garage members after restore. Access is not granted automatically."
 msgstr ""
 "После восстановления проверьте участников гаража. Доступ не "
@@ -3790,12 +3789,12 @@ msgid "Add Fuel Log"
 msgstr "Добавить запись о заправке"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:236
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:183
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:185
 msgid "Last engine hours"
 msgstr "Последние моточасы"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:235
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:182
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:184
 msgid "Last odometer"
 msgstr "Последний пробег"
 
@@ -5214,19 +5213,19 @@ msgstr "Управление"
 msgid "Purpose"
 msgstr "Цель"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:185
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:187
 msgid "Start Hours"
 msgstr "Моточасы в начале"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:184
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:186
 msgid "Start Odometer"
 msgstr "Пробег в начале"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:187
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:189
 msgid "End Hours"
 msgstr "Моточасы в конце"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:186
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:188
 msgid "End Odometer"
 msgstr "Пробег в конце"
 
@@ -5701,8 +5700,16 @@ msgid "View"
 msgstr "Вид"
 
 #: app/templates/vehicles/mileage.html:13
+msgid "Weekly hours"
+msgstr "Часы за неделю"
+
+#: app/templates/vehicles/mileage.html:13
 msgid "Weekly distance"
 msgstr "Расстояние за неделю"
+
+#: app/templates/vehicles/mileage.html:13
+msgid "Monthly hours"
+msgstr "Часы за месяц"
 
 #: app/templates/vehicles/mileage.html:13
 msgid "Monthly distance"

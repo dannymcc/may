@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-11 22:19+0000\n"
+"POT-Creation-Date: 2026-12-12 00:01+0000\n"
 "PO-Revision-Date: 2026-02-17 20:56+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.19.0\n"
+"Generated-By: Babel 2.18.0\n"
 
 #: app/models.py:54 app/templates/garages/view.html:33
 #: app/templates/garages/view.html:34 app/templates/garages/view.html:41
@@ -56,26 +56,25 @@ msgstr "Administrador"
 msgid "Engine hours"
 msgstr "Horas de motor"
 
-#: app/models.py:430 app/services/summary_image.py:28
-#: app/templates/charging/form.html:87 app/templates/expenses/form.html:76
-#: app/templates/expenses/index.html:32 app/templates/fuel/form.html:52
-#: app/templates/fuel/index.html:92 app/templates/fuel/index.html:199
-#: app/templates/fuel/quick.html:36 app/templates/maintenance/form.html:126
+#: app/models.py:430 app/templates/charging/form.html:87
+#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
+#: app/templates/fuel/form.html:52 app/templates/fuel/index.html:92
+#: app/templates/fuel/index.html:199 app/templates/fuel/quick.html:36
+#: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
-#: app/templates/tires/index.html:124 app/templates/vehicles/mileage.html:13
-#: app/templates/vehicles/view.html:493
+#: app/templates/tires/index.html:124 app/templates/vehicles/view.html:493
 msgid "Odometer"
 msgstr "Odómetro"
 
-#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:189
+#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:191
 msgid "Hours"
 msgstr "Horas"
 
 #: app/models.py:436 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
 #: app/templates/tires/index.html:144 app/templates/trips/form.html:97
-#: app/templates/trips/form.html:188 app/templates/trips/report.html:102
+#: app/templates/trips/form.html:190 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "Distancia"
 
@@ -637,7 +636,7 @@ msgstr "Umbral de sustitución alcanzado"
 msgid "Warning threshold reached"
 msgstr "Umbral de aviso alcanzado"
 
-#: app/permissions.py:150
+#: app/permissions.py:151
 msgid "Your account does not have permission to change this data."
 msgstr "Su cuenta no tiene permiso para modificar estos datos."
 
@@ -702,20 +701,20 @@ msgstr "Introduzca una clave de API de Resend."
 msgid "Enter a sender email address on a domain verified in Resend."
 msgstr "Introduzca una dirección de remitente de un dominio verificado en Resend."
 
-#: app/routes/api.py:3331 app/routes/api.py:3545 app/routes/api.py:3721
+#: app/routes/api.py:3333 app/routes/api.py:3547 app/routes/api.py:3723
 msgid "No file uploaded"
 msgstr "No se ha subido ningún archivo"
 
-#: app/routes/api.py:3336 app/routes/api.py:3550 app/routes/api.py:3726
+#: app/routes/api.py:3338 app/routes/api.py:3552 app/routes/api.py:3728
 #: app/routes/documents.py:68 app/routes/documents.py:73
 msgid "No file selected"
 msgstr "No se ha seleccionado ningún archivo"
 
-#: app/routes/api.py:3358
+#: app/routes/api.py:3360
 msgid "The uploaded file is not a valid SQLite database."
 msgstr "El archivo subido no es una base de datos SQLite válida."
 
-#: app/routes/api.py:3363
+#: app/routes/api.py:3365
 msgid ""
 "This does not appear to be a Hammond database — no vehicles, fillups, or "
 "expenses tables found."
@@ -723,7 +722,7 @@ msgstr ""
 "Este archivo no parece ser una base de datos de Hammond — no se "
 "encontraron tablas de vehículos, repostajes ni gastos."
 
-#: app/routes/api.py:3513
+#: app/routes/api.py:3515
 #, python-format
 msgid ""
 "Hammond import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs, "
@@ -732,7 +731,7 @@ msgstr ""
 "Importación de Hammond completada: %(vehicles)s vehículos, %(fuel_logs)s "
 "registros de combustible, %(expenses)s gastos importados."
 
-#: app/routes/api.py:3515
+#: app/routes/api.py:3517
 #, python-format
 msgid ""
 "(%(total_skipped)s records skipped due to errors — check server logs for "
@@ -741,7 +740,7 @@ msgstr ""
 "(%(total_skipped)s registros omitidos debido a errores — consulte los "
 "registros del servidor para más detalles.)"
 
-#: app/routes/api.py:3522
+#: app/routes/api.py:3524
 #, python-format
 msgid ""
 "Import failed due to a database error. Check that the file is a valid "
@@ -750,83 +749,83 @@ msgstr ""
 "La importación falló debido a un error de base de datos. Verifique que el"
 " archivo sea una base de datos de Hammond válida. Error: %(error)s"
 
-#: app/routes/api.py:3527 app/routes/api.py:3672 app/routes/api.py:3845
-#: app/routes/api.py:4417
+#: app/routes/api.py:3529 app/routes/api.py:3674 app/routes/api.py:3847
+#: app/routes/api.py:4419
 #, python-format
 msgid "Import failed: %(error)s"
 msgstr "La importación falló: %(error)s"
 
-#: app/routes/api.py:3668
+#: app/routes/api.py:3670
 #, python-format
 msgid "Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
 "Importación de Clarkson completada: %(vehicles)s vehículos, %(fuel_logs)s"
 " registros de combustible"
 
-#: app/routes/api.py:3841
+#: app/routes/api.py:3843
 #, python-format
 msgid "Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
 "Importación de Fuelly completada: %(vehicles)s vehículos nuevos, "
 "%(fuel_logs)s registros de combustible"
 
-#: app/routes/api.py:4253
+#: app/routes/api.py:4255
 msgid "Please add a vehicle before importing data."
 msgstr "Agregue un vehículo antes de importar datos."
 
-#: app/routes/api.py:4266
+#: app/routes/api.py:4268
 msgid "Invalid data type selected."
 msgstr "Tipo de datos seleccionado no válido."
 
-#: app/routes/api.py:4271 app/routes/api.py:4356
+#: app/routes/api.py:4273 app/routes/api.py:4358
 msgid "Vehicle not found."
 msgstr "Vehículo no encontrado."
 
-#: app/routes/api.py:4275
+#: app/routes/api.py:4277
 msgid "No CSV file uploaded."
 msgstr "No se ha subido ningún archivo CSV."
 
-#: app/routes/api.py:4294
+#: app/routes/api.py:4296
 msgid "CSV file has no column headers."
 msgstr "El archivo CSV no tiene encabezados de columna."
 
-#: app/routes/api.py:4336
+#: app/routes/api.py:4338
 #, python-format
 msgid "Failed to parse CSV file: %(error)s"
 msgstr "Error al analizar el archivo CSV: %(error)s"
 
-#: app/routes/api.py:4351
+#: app/routes/api.py:4353
 msgid "Invalid data type."
 msgstr "Tipo de datos no válido."
 
-#: app/routes/api.py:4360
+#: app/routes/api.py:4362
 msgid "CSV file expired. Please upload again."
 msgstr "El archivo CSV ha expirado. Suba el archivo de nuevo."
 
-#: app/routes/api.py:4402
+#: app/routes/api.py:4404
 #, python-format
 msgid "CSV import complete: %(count)s %(label)s imported."
 msgstr "Importación CSV completada: %(count)s %(label)s importados."
 
-#: app/routes/api.py:4405
+#: app/routes/api.py:4407
 #, python-format
 msgid "%(count)s duplicate(s) skipped."
 msgstr "Se omitieron %(count)s duplicado(s)."
 
-#: app/routes/api.py:4452
+#: app/routes/api.py:4454
 msgid "No backup file uploaded."
 msgstr "No se ha subido ningún archivo de copia de seguridad."
 
-#: app/routes/api.py:4475
+#: app/routes/api.py:4477
 #, python-format
 msgid "Could not read that backup: %(error)s"
 msgstr "No se pudo leer esa copia de seguridad: %(error)s"
 
-#: app/routes/api.py:4494
+#: app/routes/api.py:4496
 msgid "The uploaded backup has expired. Please upload it again."
 msgstr "La copia de seguridad subida ha caducado. Vuelva a subirla."
 
-#: app/routes/api.py:4509
+#: app/routes/api.py:4511
 #, python-format
 msgid ""
 "Backup restored: %(added)s records added, %(skipped)s already present and"
@@ -835,7 +834,7 @@ msgstr ""
 "Copia restaurada: %(added)s registros añadidos, %(skipped)s ya presentes "
 "y sin cambios."
 
-#: app/routes/api.py:4517
+#: app/routes/api.py:4519
 #, python-format
 msgid "Restore failed: %(error)s"
 msgstr "Error al restaurar: %(error)s"
@@ -1063,11 +1062,11 @@ msgstr "Registro de combustible eliminado correctamente"
 msgid "Fuel log added!"
 msgstr "Registro de combustible agregado."
 
-#: app/routes/garages.py:23
+#: app/routes/garages.py:24
 msgid "Enter a garage name of up to 100 characters."
 msgstr "Introduce un nombre de garaje de hasta 100 caracteres."
 
-#: app/routes/garages.py:132
+#: app/routes/garages.py:136
 msgid "Move vehicles out before deleting this garage."
 msgstr "Retira los vehículos antes de eliminar este garaje."
 
@@ -1567,7 +1566,7 @@ msgstr "Neumáticos individuales"
 msgid "Tread depth history"
 msgstr "Historial de profundidad del dibujo"
 
-#: app/services/backup_restore.py:505
+#: app/services/backup_restore.py:509
 msgid "Review garage members after restore. Access is not granted automatically."
 msgstr ""
 "Revisa los miembros del garaje tras restaurar. El acceso no se concede "
@@ -3815,12 +3814,12 @@ msgid "Add Fuel Log"
 msgstr "Agregar registro de combustible"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:236
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:183
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:185
 msgid "Last engine hours"
 msgstr "Últimas horas de motor"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:235
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:182
+#: app/templates/trips/form.html:56 app/templates/trips/form.html:184
 msgid "Last odometer"
 msgstr "Último odómetro"
 
@@ -5243,19 +5242,19 @@ msgstr "Administrar"
 msgid "Purpose"
 msgstr "Propósito"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:185
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:187
 msgid "Start Hours"
 msgstr "Horas iniciales"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:184
+#: app/templates/trips/form.html:84 app/templates/trips/form.html:186
 msgid "Start Odometer"
 msgstr "Odómetro inicial"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:187
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:189
 msgid "End Hours"
 msgstr "Horas finales"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:186
+#: app/templates/trips/form.html:92 app/templates/trips/form.html:188
 msgid "End Odometer"
 msgstr "Odómetro final"
 
@@ -5733,8 +5732,16 @@ msgid "View"
 msgstr "Vista"
 
 #: app/templates/vehicles/mileage.html:13
+msgid "Weekly hours"
+msgstr "Horas semanales"
+
+#: app/templates/vehicles/mileage.html:13
 msgid "Weekly distance"
 msgstr "Distancia semanal"
+
+#: app/templates/vehicles/mileage.html:13
+msgid "Monthly hours"
+msgstr "Horas mensuales"
 
 #: app/templates/vehicles/mileage.html:13
 msgid "Monthly distance"

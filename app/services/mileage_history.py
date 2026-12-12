@@ -18,7 +18,7 @@ def history(vehicle, start=None, end=None):
     points += db.session.query(TireMeasurement.measured_date, TireMeasurement.odometer).join(Tire).join(TireSet).filter(TireSet.vehicle_id == vehicle.id).all()
     daily = {}
     for day, reading in points:
-        if day and reading is not None and math.isfinite(reading) and reading >= 0:
+        if day and day <= date.today() and reading is not None and math.isfinite(reading) and reading >= 0:
             daily[day] = max(daily.get(day, reading), reading)
     ordered = sorted(daily.items())
     shown = [(day, reading) for day, reading in ordered

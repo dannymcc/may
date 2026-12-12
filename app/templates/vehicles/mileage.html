@@ -10,9 +10,9 @@
 <div><label for="mileage-from" class="block text-xs text-gray-500">{{ _('From') }}</label><input id="mileage-from" name="from" type="date" value="{{ start.isoformat() if start else '' }}" class="border rounded-md p-2 dark:bg-gray-700 dark:text-white"></div>
 <div><label for="mileage-to" class="block text-xs text-gray-500">{{ _('To') }}</label><input id="mileage-to" name="to" type="date" value="{{ end.isoformat() if end else '' }}" class="border rounded-md p-2 dark:bg-gray-700 dark:text-white"></div>
 <button class="border rounded-md px-3 py-2 dark:text-white">{{ _('Apply') }}</button>
-<div><label for="mileage-mode" class="block text-xs text-gray-500">{{ _('View') }}</label><select id="mileage-mode" class="border rounded-md p-2 dark:bg-gray-700 dark:text-white"><option value="readings">{{ _('Odometer') }}</option><option value="weekly">{{ _('Weekly distance') }}</option><option value="monthly">{{ _('Monthly distance') }}</option></select></div>
+<div><label for="mileage-mode" class="block text-xs text-gray-500">{{ _('View') }}</label><select id="mileage-mode" class="border rounded-md p-2 dark:bg-gray-700 dark:text-white"><option value="readings">{{ vehicle.get_reading_label() }}</option><option value="weekly">{{ _('Weekly hours') if vehicle.tracks_hours() else _('Weekly distance') }}</option><option value="monthly">{{ _('Monthly hours') if vehicle.tracks_hours() else _('Monthly distance') }}</option></select></div>
 </form>
-{% if chart.labels %}
+{% if chart.labels or chart.weekly.labels or chart.monthly.labels %}
 <div style="position:relative;height:300px"><canvas id="mileage-chart" aria-label="{{ _('Mileage history') }}" role="img"></canvas></div>
 {% else %}<p class="py-10 text-center text-sm text-gray-500">{{ _('No meter readings in this period.') }}</p>{% endif %}
 <p class="mt-4 text-xs text-gray-500">{{ _('Period distances are estimates spread evenly between readings. Decreases are excluded.') }}</p>
@@ -39,6 +39,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 const canvas=document.getElementById('mileage-chart');if(!canvas || typeof Chart==='undefined')return;
 const data={{ chart|tojson }},unit={{ vehicle.get_reading_unit()|tojson }},select=document.getElementById('mileage-mode');let chart;
 function render(){const mode=select.value,isReading=mode==='readings',series=isReading?{labels:data.labels,values:data.readings}:data[mode];if(chart)chart.destroy();chart=new Chart(canvas,{type:isReading?'line':'bar',data:{labels:series.labels,datasets:[{label:unit,data:series.values,borderColor:'#0284c7',backgroundColor:'rgba(2,132,199,0.2)',tension:0,fill:false}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:!isReading,title:{display:true,text:unit}}},plugins:{legend:{display:false}}}});}
+if(!data.labels.length && data.weekly.labels.length)select.value='weekly';
 select.addEventListener('change',render);render();
 });
 </script>

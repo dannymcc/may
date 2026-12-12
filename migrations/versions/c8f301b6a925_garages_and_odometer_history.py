@@ -25,7 +25,7 @@ def upgrade():
     if 'odometer_readings' not in tables:
         op.create_table('odometer_readings', sa.Column('id', sa.Integer(), primary_key=True),
             sa.Column('vehicle_id', sa.Integer(), sa.ForeignKey('vehicles.id'), nullable=False),
-            sa.Column('user_id', sa.Integer(), sa.ForeignKey('users.id'), nullable=False),
+            sa.Column('user_id', sa.Integer(), sa.ForeignKey('users.id', ondelete='SET NULL'), nullable=True),
             sa.Column('date', sa.Date(), nullable=False), sa.Column('reading', sa.Float(), nullable=False),
             sa.Column('notes', sa.Text()), sa.Column('created_at', sa.DateTime()),
             sa.CheckConstraint('reading >= 0', name='valid_odometer_reading'))

@@ -194,11 +194,12 @@ class Section:
         return values
 
     def key_of_record(self, values):
+        if self.name == 'odometer_readings':
+            return tuple(values.get(field) for field in self.key_fields)
         return _key(values, self.key_fields)
 
     def key_of_row(self, row):
-        return _key({field: getattr(row, field, None) for field in self.key_fields},
-                    self.key_fields)
+        return self.key_of_record({field: getattr(row, field, None) for field in self.key_fields})
 
 
 VEHICLE_SECTION = Section(
@@ -486,6 +487,9 @@ def _restore_garage(raw, user, garage_map, summary):
         return garage_map[key]
     garage = Garage.query.filter_by(identity=identity, owner_id=user.id).first() if identity else None
     target_identity = identity
+    derived_identity = uuid5(NAMESPACE_URL, f'may-restore:{user.id}:{identity}').hex if identity else None
+    if garage is None and derived_identity:
+        garage = Garage.query.filter_by(identity=derived_identity, owner_id=user.id).first()
     if garage is None and identity and Garage.query.filter_by(identity=identity).first():
         # A copied garage must belong to the importing account. A deterministic
         # derived identity keeps subsequent restores idempotent on this instance.
@@ -529,6 +533,10 @@ def _restore_vehicles(data, user, summary, available_files):
         vehicle = _vehicle_match(values, existing_vehicles)
         detail = {'name': values['name'], 'sections': {}}
         if vehicle is None:
+            # Preserve the source meter unit when moving between accounts.
+            source_unit = raw_vehicle.get('effective_odometer_unit') or (data.get('user_preferences') or {}).get('distance_unit')
+            if not values.get('odometer_unit') and source_unit in ('km', 'mi') and values.get('tracking_unit') != 'hours':
+                values['odometer_unit'] = source_unit
             if not values.get('image_filename') or (
                     values['image_filename'] not in available_files):
                 values['image_filename'] = None
