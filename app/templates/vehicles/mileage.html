@@ -14,8 +14,8 @@
 </form>
 {% if chart.labels or chart.weekly.labels or chart.monthly.labels %}
 <div id="mileage-chart-container" style="position:relative;height:300px"><canvas id="mileage-chart" aria-label="{{ _('Mileage history') }}" role="img"></canvas></div>
-<p id="mileage-chart-empty" hidden class="py-10 text-center text-sm text-gray-500">{{ _('No meter readings in this period.') }}</p>
-{% else %}<p class="py-10 text-center text-sm text-gray-500">{{ _('No meter readings in this period.') }}</p>{% endif %}
+<p id="mileage-chart-empty" hidden class="py-10 text-center text-sm text-gray-500 dark:text-gray-400">{{ _('No meter readings in this period.') }}</p>
+{% else %}<p class="py-10 text-center text-sm text-gray-500 dark:text-gray-400">{{ _('No meter readings in this period.') }}</p>{% endif %}
 <p class="mt-4 text-xs text-gray-500">{{ _('Period distances are estimates spread evenly between readings. Decreases are excluded.') }}</p>
 {% if chart.decreases %}<p class="mt-2 text-sm text-amber-700 dark:text-amber-400">{{ _('Readings decrease. Check for a reset or an incorrect entry.') }}</p>{% endif %}
 <details class="mt-4"><summary class="text-sm text-primary-600 cursor-pointer">{{ _('Recorded readings') }}</summary><div class="overflow-x-auto"><table class="w-full text-sm mt-3 dark:text-white"><thead><tr><th class="text-left">{{ _('Date') }}</th><th class="text-right">{{ vehicle.get_reading_unit() }}</th></tr></thead><tbody>{% for day in chart.labels %}<tr><td class="py-2">{{ day }}</td><td class="text-right">{{ chart.readings[loop.index0]|groupnum(1) }}</td></tr>{% endfor %}</tbody></table></div></details>
