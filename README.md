@@ -335,6 +335,8 @@ Categorize all vehicle-related costs:
 
 Record odometer readings alongside costs, and expand any expense row to see vendor, notes, and links to any attached receipts inline. An expense can have several receipts — select more than one file when adding or editing it. An odometer recorded against an expense counts towards the vehicle's latest reading, alongside fuel logs, trips and charging sessions. Saving an expense returns you to the expenses list, unless you started from a vehicle page, in which case you go back to that vehicle.
 
+Use the Vehicle and Category dropdowns and Description search in the Expenses table headers, then select **Apply** (or press Enter in the search field). Filters combine within the selected garage, stay in the URL when you reload or share the page, and update the vendor totals. **Clear filters** restores the full list for that garage.
+
 ### Trips
 Log journeys for mileage and tax records:
 - Date, purpose, start and end locations, and the odometer at each end
