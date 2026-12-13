@@ -6235,3 +6235,15 @@ msgid ""
 msgstr ""
 "Při dosažení obvyklé referenční úrovně ponechte částečné nabití nezaškrtnuté. Nemusí jít o úplné "
 "nabití."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Všechny kategorie"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Žádné odpovídající výdaje"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Zkuste změnit nebo zrušit filtry."

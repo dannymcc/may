@@ -6296,3 +6296,15 @@ msgid ""
 msgstr ""
 "Non selezionare la ricarica parziale al livello di riferimento abituale. Non serve una carica "
 "completa."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Tutte le categorie"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Nessuna spesa corrispondente"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Provi a modificare o cancellare i filtri."

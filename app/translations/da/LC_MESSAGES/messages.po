@@ -6243,3 +6243,15 @@ msgid ""
 msgstr ""
 "Lad delvis opladning være umarkeret ved dit sædvanlige referenceniveau. Batteriet behøver ikke "
 "være helt opladet."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Alle kategorier"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Ingen matchende udgifter"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Prøv at ændre eller rydde filtrene."

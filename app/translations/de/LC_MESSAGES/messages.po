@@ -6332,3 +6332,15 @@ msgid ""
 msgstr ""
 "Teilladung nicht markieren, wenn das übliche Referenzniveau erreicht ist. Der Akku muss nicht "
 "vollständig geladen sein."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Keine passenden Ausgaben"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Versuchen Sie, die Filter zu ändern oder zurückzusetzen."

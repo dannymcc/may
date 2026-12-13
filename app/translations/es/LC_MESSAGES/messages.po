@@ -6294,3 +6294,15 @@ msgid ""
 msgstr ""
 "Deje sin marcar la carga parcial al alcanzar su nivel de referencia habitual. No tiene que estar "
 "completamente cargado."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Todas las categorías"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "No hay gastos coincidentes"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Pruebe a cambiar o borrar los filtros."

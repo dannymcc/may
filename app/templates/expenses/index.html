@@ -18,23 +18,60 @@
     {% endif %}
 </div>
 
-{% if expenses %}
+{% set filters_active = filter_vehicle_id or filter_category or filter_description %}
+{% if has_expenses or filters_active %}
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+    <div class="px-6 py-3 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{ _('Expenses') }}: {{ expenses|length }}</p>
+        <form id="expense-filters" method="GET" action="{{ url_for('expenses.index') }}" class="flex items-center gap-4">
+            {% if filters_active %}
+            <a href="{{ url_for('expenses.index') }}" class="text-sm text-primary-600 hover:text-primary-500">{{ _('Clear filters') }}</a>
+            {% endif %}
+            <button type="submit" class="px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">{{ _('Apply') }}</button>
+        </form>
+    </div>
     <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
             <thead class="bg-gray-50 dark:bg-gray-700">
                 <tr>
                     <th class="w-8 px-3 py-3"></th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Date') }}</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Vehicle') }}</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Category') }}</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Description') }}</th>
+                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        <label for="expense-vehicle">{{ _('Vehicle') }}</label>
+                        <select id="expense-vehicle" name="vehicle" form="expense-filters" class="mt-2 block w-full min-w-[10rem] rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm font-normal normal-case tracking-normal focus:border-primary-500 focus:ring-primary-500">
+                            <option value="">{{ _('All Vehicles') }}</option>
+                            {% for vehicle in vehicles %}
+                            <option value="{{ vehicle.id }}" {% if filter_vehicle_id == vehicle.id|string %}selected{% endif %}>{{ vehicle.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </th>
+                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        <label for="expense-category">{{ _('Category') }}</label>
+                        <select id="expense-category" name="category" form="expense-filters" class="mt-2 block w-full min-w-[10rem] rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm font-normal normal-case tracking-normal focus:border-primary-500 focus:ring-primary-500">
+                            <option value="">{{ _('All categories') }}</option>
+                            {% for value, label in categories %}
+                            <option value="{{ value }}" {% if filter_category == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </th>
+                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        <label for="expense-description">{{ _('Description') }}</label>
+                        <input id="expense-description" type="search" name="description" form="expense-filters" value="{{ filter_description }}" placeholder="{{ _('Search') }}" class="mt-2 block w-full min-w-[12rem] rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm font-normal normal-case tracking-normal focus:border-primary-500 focus:ring-primary-500">
+                    </th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Odometer') }}</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Cost') }}</th>
                     <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Actions') }}</th>
                 </tr>
             </thead>
             <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                {% if not expenses %}
+                <tr>
+                    <td colspan="8" class="px-6 py-10 text-center">
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">{{ _('No matching expenses') }}</p>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _('Try changing or clearing the filters.') }}</p>
+                    </td>
+                </tr>
+                {% endif %}
                 {% for expense in expenses %}
                 {% set attachments = expense_attachments.get(expense.id, []) %}
                 {% set has_details = expense.vendor or expense.notes or attachments %}

@@ -6263,3 +6263,15 @@ msgid ""
 msgstr ""
 "Не отмечайте частичную зарядку при достижении обычного опорного уровня. Полная зарядка не "
 "требуется."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Все категории"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Нет подходящих расходов"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Попробуйте изменить или сбросить фильтры."

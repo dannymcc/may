@@ -6053,3 +6053,15 @@ msgid ""
 "Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
 "charged."
 msgstr "达到平常的参考电量时，请勿勾选部分充电。无需充满。"
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "所有类别"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "没有匹配的支出"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "请尝试更改或清除筛选条件。"

@@ -6280,3 +6280,15 @@ msgid ""
 msgstr ""
 "Vink gedeeltelijk opladen niet aan bij uw gebruikelijke referentieniveau. De accu hoeft niet "
 "volledig opgeladen te zijn."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Alle categorieën"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Geen overeenkomende uitgaven"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Probeer de filters te wijzigen of te wissen."

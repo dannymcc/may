@@ -6265,3 +6265,15 @@ msgid ""
 msgstr ""
 "Alışılmış referans seviyenize ulaştığınızda kısmi şarjı işaretlemeyin. Tamamen şarj olması "
 "gerekmez."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Tüm kategoriler"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Eşleşen gider yok"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Filtreleri değiştirmeyi veya temizlemeyi deneyin."
