@@ -6059,3 +6059,15 @@ msgid ""
 "Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
 "charged."
 msgstr "通常の基準レベルに達した場合は部分充電を選択しないでください。満充電である必要はありません。"
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "すべてのカテゴリ"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "条件に一致する支出はありません"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "フィルターを変更するか解除してください。"

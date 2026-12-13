@@ -3,7 +3,7 @@ import re
 import pytest
 from datetime import date
 from app import db
-from app.models import Attachment, Expense, EXPENSE_CATEGORIES
+from app.models import Attachment, Expense, EXPENSE_CATEGORIES, Garage, User, Vehicle
 
 
 def _upload(filename, content=b'fake-image-bytes'):
@@ -24,6 +24,89 @@ class TestExpenseIndex:
     def test_index_shows_expenses(self, auth_client, sample_expense):
         resp = auth_client.get('/expenses/')
         assert resp.status_code == 200
+
+
+class TestExpenseFilters:
+    @pytest.fixture
+    def records(self, test_user, sample_vehicle):
+        garage = Garage(owner_id=test_user.id, name='Second garage')
+        stranger = User(username='expense-outsider', email='outsider@example.com')
+        stranger.set_password('TestPass123!')
+        db.session.add_all([garage, stranger])
+        db.session.flush()
+        second = Vehicle(owner_id=test_user.id, name='Second vehicle', vehicle_type='car', garage=garage)
+        private = Vehicle(owner_id=stranger.id, name='Private vehicle', vehicle_type='car')
+        db.session.add_all([second, private])
+        db.session.flush()
+        rows = [
+            (sample_vehicle, 'maintenance', 'Oil CHANGE 100%_done', 75, 'Workshop'),
+            (sample_vehicle, 'insurance', 'Annual cover', 500, 'Insurer'),
+            (second, 'maintenance', 'Oil change second car', 100, 'Workshop'),
+            (private, 'maintenance', 'Private oil change', 900, 'Private vendor'),
+        ]
+        for vehicle, category, description, cost, vendor in rows:
+            db.session.add(Expense(vehicle_id=vehicle.id, user_id=vehicle.owner_id,
+                                   date=date(2026, 12, 1), category=category,
+                                   description=description, cost=cost, vendor=vendor))
+        db.session.commit()
+        return sample_vehicle, second, private
+
+    def test_combined_filters_and_vendor_totals(self, auth_client, records):
+        first, second, private = records
+        body = auth_client.get('/expenses/', query_string={
+            'vehicle': first.id, 'category': 'maintenance', 'description': '  oil change  '
+        }).get_data(as_text=True)
+        assert 'Oil CHANGE 100%_done' in body
+        assert 'Annual cover' not in body
+        assert 'Oil change second car' not in body
+        assert 'Private oil change' not in body and 'Private vendor' not in body
+        assert '75.00' in body and '175.00' not in body
+        assert 'Insurer' not in body
+        assert f'value="{first.id}" selected' in body
+        assert 'value="maintenance" selected' in body
+        assert 'value="oil change"' in body
+
+    @pytest.mark.parametrize('filters,expected,excluded', [
+        ({'category': 'insurance'}, 'Annual cover', 'Oil CHANGE'),
+        ({'description': 'second CAR'}, 'Oil change second car', 'Annual cover'),
+        ({'description': '%_'}, 'Oil CHANGE 100%_done', 'Oil change second car'),
+    ])
+    def test_individual_filters(self, auth_client, records, filters, expected, excluded):
+        body = auth_client.get('/expenses/', query_string=filters).get_data(as_text=True)
+        assert expected in body and excluded not in body
+
+    @pytest.mark.parametrize('vehicle', ['private', 'invalid', '99999999999999999999999'])
+    def test_vehicle_filter_cannot_escape_access_scope(self, auth_client, records, vehicle):
+        vehicle_id = records[2].id if vehicle == 'private' else vehicle
+        body = auth_client.get('/expenses/', query_string={'vehicle': vehicle_id}).get_data(as_text=True)
+        assert 'No matching expenses' in body
+        assert 'Private oil change' not in body and 'Private vehicle' not in body
+        assert 'Private vendor' not in body
+
+    def test_selected_garage_limits_rows_and_vehicle_options(self, auth_client, records):
+        first, second, _ = records
+        auth_client.post('/garages/select', data={'garage': second.garage_id})
+        body = auth_client.get('/expenses/', query_string={'category': 'maintenance'}).get_data(as_text=True)
+        assert 'Oil change second car' in body and 'Oil CHANGE 100%_done' not in body
+        options = re.search(r'<select id="expense-vehicle".*?</select>', body, re.S).group()
+        assert f'value="{first.id}"' not in options
+        body = auth_client.get('/expenses/', query_string={'vehicle': first.id}).get_data(as_text=True)
+        assert 'No matching expenses' in body and 'Oil CHANGE 100%_done' not in body
+
+    def test_no_matches_keeps_controls_and_clear_link(self, auth_client, records):
+        body = auth_client.get('/expenses/', query_string={'description': '<missing>'}).get_data(as_text=True)
+        assert 'No matching expenses' in body and 'Clear filters' in body
+        assert 'id="expense-vehicle"' in body
+        assert 'value="&lt;missing&gt;"' in body
+        assert 'Spend by Vendor' not in body
+        cleared = auth_client.get('/expenses/').get_data(as_text=True)
+        assert 'Annual cover' in cleared and 'Oil change second car' in cleared
+        assert 'Clear filters' not in cleared
+
+    def test_empty_account_retains_onboarding(self, auth_client):
+        body = auth_client.get('/expenses/').get_data(as_text=True)
+        assert 'Start tracking your vehicle expenses.' in body
+        assert 'No matching expenses' not in body
 
 
 class TestExpenseNew:

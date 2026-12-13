@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.51.0] - 2026-12-13
+
+### Added
+- Filter the Expenses table by vehicle, category, and description from the column headers. Filters combine within the selected garage, persist in the URL, and also update vendor totals. Clear filters restores the full list (#479).
+
+### Upgrade compatibility
+- No database migration or data conversion is required. Existing expense records and garage permissions are preserved.
+
 ## [0.50.0] - 2026-12-12
 
 ### Added

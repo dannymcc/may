@@ -6050,3 +6050,15 @@ msgid ""
 "Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
 "charged."
 msgstr ""
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr ""
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr ""
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr ""

@@ -128,21 +128,37 @@ def index():
     vehicles = selected_vehicles(current_user)
     vehicle_ids = [v.id for v in vehicles]
 
-    # Get all expenses for user's vehicles
-    expenses = Expense.query.filter(
+    # Apply column filters only after scoping to the selected, accessible vehicles.
+    query = Expense.query.filter(
         Expense.vehicle_id.in_(vehicle_ids)
-    ).order_by(Expense.date.desc()).all()
+    )
+    has_expenses = query.first() is not None
+    # Keep list filters separate from vehicle_id, which the permission layer
+    # interprets as the target of an edit/create operation.
+    filter_vehicle_id = request.args.get('vehicle', '').strip()
+    filter_category = request.args.get('category', '').strip()
+    filter_description = request.args.get('description', '').strip()
+    if filter_vehicle_id:
+        query = query.filter(Expense.vehicle_id.in_(
+            [v.id for v in vehicles if str(v.id) == filter_vehicle_id]))
+    if filter_category:
+        query = query.filter(Expense.category == filter_category)
+    if filter_description:
+        query = query.filter(Expense.description.icontains(filter_description, autoescape=True))
+    expenses = query.order_by(Expense.date.desc(), Expense.id.desc()).all()
 
     # Spend per vendor (#213)
-    vendor_rows = db.session.query(
+    vendor_rows = query.with_entities(
         Expense.vendor, func.sum(Expense.cost), func.count(Expense.id)
     ).filter(
-        Expense.vehicle_id.in_(vehicle_ids),
         Expense.vendor.isnot(None),
         Expense.vendor != '',
     ).group_by(Expense.vendor).order_by(func.sum(Expense.cost).desc()).all()
 
     return render_template('expenses/index.html', expenses=expenses, vehicles=vehicles,
+                           has_expenses=has_expenses, categories=EXPENSE_CATEGORIES,
+                           filter_vehicle_id=filter_vehicle_id, filter_category=filter_category,
+                           filter_description=filter_description,
                            vendor_totals=vendor_rows,
                            expense_attachments=_attachments_by_expense([e.id for e in expenses]))
 

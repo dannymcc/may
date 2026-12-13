@@ -6313,3 +6313,15 @@ msgid ""
 msgstr ""
 "Ne cochez pas la charge partielle au niveau de référence habituel. La batterie ne doit pas "
 "nécessairement être pleine."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Toutes les catégories"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Aucune dépense correspondante"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Essayez de modifier ou de réinitialiser les filtres."

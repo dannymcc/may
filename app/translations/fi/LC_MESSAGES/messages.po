@@ -6240,3 +6240,15 @@ msgid ""
 msgstr ""
 "Jätä osittainen lataus valitsematta, kun saavutat tavallisen vertailutason. Akun ei tarvitse olla"
 " täynnä."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Kaikki kategoriat"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Ei vastaavia kuluja"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Kokeile muuttaa suodattimia tai tyhjentää ne."

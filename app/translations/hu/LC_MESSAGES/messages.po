@@ -6287,3 +6287,15 @@ msgid ""
 msgstr ""
 "A szokásos referenciaszint elérésekor ne jelölje be a részleges töltést. Nem szükséges teljesen "
 "feltölteni."
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Minden kategória"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Nincs megfelelő kiadás"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Próbálja módosítani vagy törölni a szűrőket."
