@@ -7,632 +7,632 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 00:01+0000\n"
+"POT-Creation-Date: 2026-12-15 17:25+0000\n"
 "PO-Revision-Date: 2026-03-14 20:56+0000\n"
 "Last-Translator: ewilly\n"
-"Language: fr\n"
 "Language-Team: fr <LL@li.org>\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: app/models.py:54 app/templates/garages/view.html:33
+#: app/models.py:76 app/templates/garages/view.html:33
 #: app/templates/garages/view.html:34 app/templates/garages/view.html:41
 msgid "Editor"
 msgstr "Éditeur"
 
-#: app/models.py:55
+#: app/models.py:77
 msgid "Contributor"
 msgstr "Contributeur"
 
-#: app/models.py:56
+#: app/models.py:78
 msgid "Viewer"
 msgstr "Lecteur"
 
-#: app/models.py:60
+#: app/models.py:82
 msgid "Full access to the vehicles and data this account can see."
 msgstr "Accès complet aux véhicules et aux données visibles par ce compte."
 
-#: app/models.py:61
+#: app/models.py:83
 msgid ""
 "Can record fuel fill-ups and charging sessions. Everything else is read-"
 "only."
 msgstr ""
-"Peut enregistrer les pleins et les sessions de recharge. Tout le reste "
-"est en lecture seule."
+"Peut enregistrer les pleins et les sessions de recharge. Tout le reste est "
+"en lecture seule."
 
-#: app/models.py:62
+#: app/models.py:84
 msgid "Read-only. Can see the data but cannot change anything."
 msgstr "Lecture seule. Peut voir les données mais ne peut rien modifier."
 
-#: app/models.py:196 app/templates/auth/create_user.html:71
+#: app/models.py:218 app/templates/auth/create_user.html:71
 #: app/templates/auth/edit_user.html:59
 msgid "Administrator"
 msgstr "Administrateur"
 
-#: app/models.py:429 app/templates/maintenance/form.html:126
+#: app/models.py:451 app/templates/maintenance/form.html:126
 msgid "Engine hours"
 msgstr "Heures moteur"
 
-#: app/models.py:430 app/templates/charging/form.html:87
-#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
+#: app/models.py:452 app/templates/charging/form.html:87
+#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:61
 #: app/templates/fuel/form.html:52 app/templates/fuel/index.html:92
 #: app/templates/fuel/index.html:199 app/templates/fuel/quick.html:36
 #: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
-#: app/templates/tires/index.html:124 app/templates/vehicles/view.html:493
+#: app/templates/tires/index.html:124 app/templates/vehicles/view.html:500
 msgid "Odometer"
 msgstr "Odomètre"
 
-#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:191
+#: app/models.py:457 app/models.py:1689 app/templates/trips/form.html:195
 msgid "Hours"
 msgstr "Heures"
 
-#: app/models.py:436 app/templates/allowance/form.html:48
+#: app/models.py:458 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
-#: app/templates/tires/index.html:144 app/templates/trips/form.html:97
-#: app/templates/trips/form.html:190 app/templates/trips/report.html:102
+#: app/templates/tires/index.html:144 app/templates/trips/form.html:98
+#: app/templates/trips/form.html:194 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "Distance"
 
-#: app/models.py:1521
+#: app/models.py:1633
 msgid "Front Tire Size"
 msgstr "Taille du pneu avant"
 
-#: app/models.py:1522
+#: app/models.py:1634
 msgid "Rear Tire Size"
 msgstr "Taille du pneu arrière"
 
-#: app/models.py:1523
+#: app/models.py:1635
 msgid "Wheel Size"
 msgstr "Taille de la jante"
 
-#: app/models.py:1524
+#: app/models.py:1636
 msgid "Engine Oil Type"
 msgstr "Type d'huile moteur"
 
-#: app/models.py:1525
+#: app/models.py:1637
 msgid "Oil Capacity"
 msgstr "Capacité en huile"
 
-#: app/models.py:1526
+#: app/models.py:1638
 msgid "Coolant Type"
 msgstr "Type de liquide de refroidissement"
 
-#: app/models.py:1527
+#: app/models.py:1639
 msgid "Front Wiper Size"
 msgstr "Taille de l'essuie-glace avant"
 
-#: app/models.py:1528
+#: app/models.py:1640
 msgid "Rear Wiper Size"
 msgstr "Taille de l'essuie-glace arrière"
 
-#: app/models.py:1529
+#: app/models.py:1641
 msgid "Battery Type"
 msgstr "Type de batterie"
 
-#: app/models.py:1530
+#: app/models.py:1642
 msgid "Spark Plug Type"
 msgstr "Type de bougie d'allumage"
 
-#: app/models.py:1531
+#: app/models.py:1643
 msgid "Air Filter Part #"
 msgstr "Référence du filtre à air"
 
-#: app/models.py:1532
+#: app/models.py:1644
 msgid "Cabin Filter Part #"
 msgstr "Référence du filtre d'habitacle"
 
-#: app/models.py:1533
+#: app/models.py:1645
 msgid "Front Brake Pads"
 msgstr "Plaquettes de frein avant"
 
-#: app/models.py:1534
+#: app/models.py:1646
 msgid "Rear Brake Pads"
 msgstr "Plaquettes de frein arrière"
 
-#: app/models.py:1535 app/models.py:2445
+#: app/models.py:1647 app/models.py:2568
 msgid "Transmission Fluid"
 msgstr "Huile de transmission"
 
-#: app/models.py:1536 app/models.py:1722 app/models.py:1791
+#: app/models.py:1648 app/models.py:1834 app/models.py:1903
 #: app/templates/auth/settings.html:218
 msgid "Custom"
 msgstr "Personnalisé"
 
-#: app/models.py:1541 app/routes/maintenance.py:55
+#: app/models.py:1653 app/routes/maintenance.py:56
 #: app/templates/auth/settings.html:483 app/templates/auth/settings.html:549
 #: app/templates/base.html:354 app/templates/base.html:459
 msgid "Maintenance"
 msgstr "Entretien"
 
-#: app/models.py:1542
+#: app/models.py:1654
 msgid "Repairs"
 msgstr "Réparations"
 
-#: app/models.py:1543
+#: app/models.py:1655
 msgid "Spare Parts"
 msgstr "Pièces détachées"
 
-#: app/models.py:1544 app/templates/auth/settings.html:584
+#: app/models.py:1656 app/templates/auth/settings.html:584
 #: app/templates/base.html:372 app/templates/base.html:474
 #: app/templates/tires/index.html:2 app/templates/tires/index.html:7
 msgid "Tires"
 msgstr "Pneus"
 
-#: app/models.py:1545
+#: app/models.py:1657
 msgid "Inspection"
 msgstr "Inspection"
 
-#: app/models.py:1546
+#: app/models.py:1658
 msgid "Insurance"
 msgstr "Assurance"
 
-#: app/models.py:1547
+#: app/models.py:1659
 msgid "Loan Payment"
 msgstr "Remboursement de prêt"
 
-#: app/models.py:1548 app/models.py:1717
+#: app/models.py:1660 app/models.py:1829
 msgid "Road Tax"
 msgstr "Taxe de circulation"
 
-#: app/models.py:1549
+#: app/models.py:1661
 msgid "Registration"
 msgstr "Immatriculation"
 
-#: app/models.py:1550
+#: app/models.py:1662
 msgid "Parking"
 msgstr "Stationnement"
 
-#: app/models.py:1551
+#: app/models.py:1663
 msgid "Tolls"
 msgstr "Péages"
 
-#: app/models.py:1552
+#: app/models.py:1664
 msgid "Cleaning"
 msgstr "Nettoyage"
 
-#: app/models.py:1553
+#: app/models.py:1665
 msgid "Accessories"
 msgstr "Accessoires"
 
-#: app/models.py:1554 app/models.py:1571 app/models.py:1600 app/models.py:1755
-#: app/models.py:1765 app/models.py:1803 app/models.py:1811 app/models.py:2451
+#: app/models.py:1666 app/models.py:1683 app/models.py:1712 app/models.py:1867
+#: app/models.py:1877 app/models.py:1915 app/models.py:1923 app/models.py:2574
 msgid "Other"
 msgstr "Autre"
 
-#: app/models.py:1559
+#: app/models.py:1671
 msgid "Car"
 msgstr "Voiture"
 
-#: app/models.py:1560
+#: app/models.py:1672
 msgid "Van"
 msgstr "Fourgon"
 
-#: app/models.py:1561
+#: app/models.py:1673
 msgid "Motorbike"
 msgstr "Moto"
 
-#: app/models.py:1562
+#: app/models.py:1674
 msgid "Scooter"
 msgstr "Scooter"
 
-#: app/models.py:1563
+#: app/models.py:1675
 msgid "Truck"
 msgstr "Camion"
 
-#: app/models.py:1564
+#: app/models.py:1676
 msgid "SUV"
 msgstr "SUV"
 
-#: app/models.py:1565
+#: app/models.py:1677
 msgid "Hatchback"
 msgstr "Berline à hayon"
 
-#: app/models.py:1566
+#: app/models.py:1678
 msgid "Station Wagon / Estate"
 msgstr "Break"
 
-#: app/models.py:1567
+#: app/models.py:1679
 msgid "Pickup / Ute"
 msgstr "Pick-up / Utilitaire"
 
-#: app/models.py:1568
+#: app/models.py:1680
 msgid "Tractor"
 msgstr "Tracteur"
 
-#: app/models.py:1569
+#: app/models.py:1681
 msgid "ATV/UTV"
 msgstr "Quad/SSV"
 
-#: app/models.py:1570
+#: app/models.py:1682
 msgid "Boat"
 msgstr "Bateau"
 
-#: app/models.py:1576
+#: app/models.py:1688
 msgid "Mileage (km/mi)"
 msgstr "Kilométrage (km/mi)"
 
-#: app/models.py:1582 app/templates/auth/settings.html:129
+#: app/models.py:1694 app/templates/auth/settings.html:129
 msgid "Kilometres (km)"
 msgstr "Kilomètres (km)"
 
-#: app/models.py:1583 app/templates/auth/settings.html:130
+#: app/models.py:1695 app/templates/auth/settings.html:130
 msgid "Miles (mi)"
 msgstr "Miles (mi)"
 
-#: app/models.py:1588
+#: app/models.py:1700
 msgid "Petrol/Gasoline"
 msgstr "Essence"
 
-#: app/models.py:1589
+#: app/models.py:1701
 msgid "Diesel"
 msgstr "Diesel"
 
-#: app/models.py:1590
+#: app/models.py:1702
 msgid "Electric"
 msgstr "Électrique"
 
-#: app/models.py:1591
+#: app/models.py:1703
 msgid "Hybrid"
 msgstr "Hybride"
 
-#: app/models.py:1592
+#: app/models.py:1704
 msgid "Plug-in Hybrid"
 msgstr "Hybride rechargeable"
 
-#: app/models.py:1593
+#: app/models.py:1705
 msgid "LPG"
 msgstr "GPL"
 
-#: app/models.py:1594
+#: app/models.py:1706
 msgid "CNG"
 msgstr "GNC"
 
-#: app/models.py:1595
+#: app/models.py:1707
 msgid "Hydrogen"
 msgstr "Hydrogène"
 
-#: app/models.py:1596
+#: app/models.py:1708
 msgid "E85/Flex Fuel"
 msgstr "E85 / Flex Fuel"
 
-#: app/models.py:1599
+#: app/models.py:1711
 msgid "AdBlue/DEF"
 msgstr "AdBlue/DEF"
 
-#: app/models.py:1647
+#: app/models.py:1759
 msgid "E10 (standard unleaded)"
 msgstr "E10 (sans plomb standard)"
 
-#: app/models.py:1648 app/models.py:1682
+#: app/models.py:1760 app/models.py:1794
 msgid "E5 (super unleaded)"
 msgstr "E5 (super sans plomb)"
 
-#: app/models.py:1655
+#: app/models.py:1767
 msgid "Standard diesel"
 msgstr "Diesel standard"
 
-#: app/models.py:1656 app/models.py:1683
+#: app/models.py:1768 app/models.py:1795
 msgid "Premium diesel"
 msgstr "Diesel premium"
 
-#: app/models.py:1657 app/models.py:1684
+#: app/models.py:1769 app/models.py:1796
 msgid "HVO100 (renewable diesel)"
 msgstr "HVO100 (diesel renouvelable)"
 
-#: app/models.py:1669
+#: app/models.py:1781
 msgid "Standard"
 msgstr "Standard"
 
-#: app/models.py:1669
+#: app/models.py:1781
 msgid "Premium"
 msgstr "Premium"
 
-#: app/models.py:1714
+#: app/models.py:1826
 msgid "MOT/Inspection"
 msgstr "MOT/Contrôle technique"
 
-#: app/models.py:1715
+#: app/models.py:1827
 msgid "Service Due"
 msgstr "Entretien à effectuer"
 
-#: app/models.py:1716
+#: app/models.py:1828
 msgid "Insurance Renewal"
 msgstr "Renouvellement d'assurance"
 
-#: app/models.py:1718
+#: app/models.py:1830
 msgid "Registration Renewal"
 msgstr "Renouvellement d'immatriculation"
 
-#: app/models.py:1719
+#: app/models.py:1831
 msgid "Warranty Expiry"
 msgstr "Expiration de la garantie"
 
-#: app/models.py:1720
+#: app/models.py:1832
 msgid "Tire Change"
 msgstr "Changement de pneus"
 
-#: app/models.py:1721 app/models.py:1770
+#: app/models.py:1833 app/models.py:1882
 msgid "Oil Change"
 msgstr "Vidange"
 
-#: app/models.py:1741
+#: app/models.py:1853
 msgid "No Repeat"
 msgstr "Ne pas répéter"
 
-#: app/models.py:1742
+#: app/models.py:1854
 msgid "Day(s)"
 msgstr "Jour(s)"
 
-#: app/models.py:1743
+#: app/models.py:1855
 msgid "Week(s)"
 msgstr "Semaine(s)"
 
-#: app/models.py:1744
+#: app/models.py:1856
 msgid "Month(s)"
 msgstr "Mois"
 
-#: app/models.py:1745
+#: app/models.py:1857
 msgid "Year(s)"
 msgstr "An(s)"
 
-#: app/models.py:1750
+#: app/models.py:1862
 msgid "Business"
 msgstr "Professionnel"
 
-#: app/models.py:1751
+#: app/models.py:1863
 msgid "Personal"
 msgstr "Personnel"
 
-#: app/models.py:1752
+#: app/models.py:1864
 msgid "Commute"
 msgstr "Domicile-travail"
 
-#: app/models.py:1753
+#: app/models.py:1865
 msgid "Medical"
 msgstr "Médical"
 
-#: app/models.py:1754
+#: app/models.py:1866
 msgid "Charity"
 msgstr "Caritatif"
 
-#: app/models.py:1760
+#: app/models.py:1872
 msgid "Home Charging"
 msgstr "Recharge à domicile"
 
-#: app/models.py:1761
+#: app/models.py:1873
 msgid "Level 1"
 msgstr "Niveau 1"
 
-#: app/models.py:1762
+#: app/models.py:1874
 msgid "Level 2"
 msgstr "Niveau 2"
 
-#: app/models.py:1763
+#: app/models.py:1875
 msgid "DC Fast Charge"
 msgstr "Recharge rapide CC"
 
-#: app/models.py:1764
+#: app/models.py:1876
 msgid "Tesla Supercharger"
 msgstr "Tesla Supercharger"
 
-#: app/models.py:1771 app/models.py:2437
+#: app/models.py:1883 app/models.py:2560
 msgid "Oil Filter"
 msgstr "Filtre à huile"
 
-#: app/models.py:1772 app/models.py:2438
+#: app/models.py:1884 app/models.py:2561
 msgid "Air Filter"
 msgstr "Filtre à air"
 
-#: app/models.py:1773
+#: app/models.py:1885
 msgid "Cabin/Pollen Filter"
 msgstr "Filtre d'habitacle/pollen"
 
-#: app/models.py:1774
+#: app/models.py:1886
 msgid "Air-conditioning service"
 msgstr "Entretien de la climatisation"
 
-#: app/models.py:1775 app/models.py:2439
+#: app/models.py:1887 app/models.py:2562
 msgid "Fuel Filter"
 msgstr "Filtre à carburant"
 
-#: app/models.py:1776
+#: app/models.py:1888
 msgid "Spark Plugs"
 msgstr "Bougies d'allumage"
 
-#: app/models.py:1777
+#: app/models.py:1889
 msgid "Brake Pads"
 msgstr "Plaquettes de frein"
 
-#: app/models.py:1778 app/models.py:2443
+#: app/models.py:1890 app/models.py:2566
 msgid "Brake Fluid"
 msgstr "Liquide de frein"
 
-#: app/models.py:1779
+#: app/models.py:1891
 msgid "Brake Rotors/Discs"
 msgstr "Disques de frein"
 
-#: app/models.py:1780
+#: app/models.py:1892
 msgid "Brake Drums"
 msgstr "Tambours de frein"
 
-#: app/models.py:1781
+#: app/models.py:1893
 msgid "Brake Shoes"
 msgstr "Mâchoires de frein"
 
-#: app/models.py:1782
+#: app/models.py:1894
 msgid "Coolant Flush"
 msgstr "Remplacement du liquide de refroidissement"
 
-#: app/models.py:1783
+#: app/models.py:1895
 msgid "Transmission Service"
 msgstr "Entretien de la transmission"
 
-#: app/models.py:1784
+#: app/models.py:1896
 msgid "Timing Belt"
 msgstr "Courroie de distribution"
 
-#: app/models.py:1785
+#: app/models.py:1897
 msgid "Serpentine Belt"
 msgstr "Courroie d'accessoires"
 
-#: app/models.py:1786
+#: app/models.py:1898
 msgid "Tire Rotation"
 msgstr "Permutation des pneus"
 
-#: app/models.py:1787
+#: app/models.py:1899
 msgid "Wheel Alignment"
 msgstr "Parallélisme"
 
-#: app/models.py:1788
+#: app/models.py:1900
 msgid "Battery Check/Replace"
 msgstr "Contrôle/Remplacement de la batterie"
 
-#: app/models.py:1789
+#: app/models.py:1901
 msgid "Wiper Blades"
 msgstr "Balais d'essuie-glace"
 
-#: app/models.py:1790
+#: app/models.py:1902
 msgid "Full Service"
 msgstr "Révision complète"
 
-#: app/models.py:1796
+#: app/models.py:1908
 msgid "Insurance Policy"
 msgstr "Police d'assurance"
 
-#: app/models.py:1797
+#: app/models.py:1909
 msgid "Registration/V5C"
 msgstr "Immatriculation/V5C"
 
-#: app/models.py:1798
+#: app/models.py:1910
 msgid "MOT Certificate"
 msgstr "Certificat MOT"
 
-#: app/models.py:1799
+#: app/models.py:1911
 msgid "Service Record"
 msgstr "Carnet d'entretien"
 
-#: app/models.py:1800
+#: app/models.py:1912
 msgid "Purchase Invoice"
 msgstr "Facture d'achat"
 
-#: app/models.py:1801
+#: app/models.py:1913
 msgid "Warranty Document"
 msgstr "Document de garantie"
 
-#: app/models.py:1802
+#: app/models.py:1914
 msgid "Owner's Manual"
 msgstr "Manuel du propriétaire"
 
-#: app/models.py:1808
+#: app/models.py:1920
 msgid "Summer"
 msgstr "Été"
 
-#: app/models.py:1809
+#: app/models.py:1921
 msgid "Winter"
 msgstr "Hiver"
 
-#: app/models.py:1810
+#: app/models.py:1922
 msgid "All Season"
 msgstr "Toutes saisons"
 
-#: app/models.py:2436
+#: app/models.py:2559
 msgid "Engine Oil"
 msgstr "Huile moteur"
 
-#: app/models.py:2440
+#: app/models.py:2563
 msgid "Cabin Filter"
 msgstr "Filtre d'habitacle"
 
-#: app/models.py:2441
+#: app/models.py:2564
 msgid "Spark Plug"
 msgstr "Bougie d'allumage"
 
-#: app/models.py:2442
+#: app/models.py:2565
 msgid "Brake Pad"
 msgstr "Plaquette de frein"
 
-#: app/models.py:2444
+#: app/models.py:2567
 msgid "Coolant"
 msgstr "Liquide de refroidissement"
 
-#: app/models.py:2446
+#: app/models.py:2569
 msgid "Battery"
 msgstr "Batterie"
 
-#: app/models.py:2447 app/templates/tires/_tread_form.html:72
+#: app/models.py:2570 app/templates/tires/_tread_form.html:72
 #: app/templates/tires/tread.html:15
 msgid "Tire"
 msgstr "Pneu"
 
-#: app/models.py:2448
+#: app/models.py:2571
 msgid "Belt"
 msgstr "Courroie"
 
-#: app/models.py:2449
+#: app/models.py:2572
 msgid "Wiper Blade"
 msgstr "Balai d'essuie-glace"
 
-#: app/models.py:2450
+#: app/models.py:2573
 msgid "Light Bulb"
 msgstr "Ampoule"
 
-#: app/models.py:2737 app/templates/tires/fitment_form.html:20
+#: app/models.py:2860 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:113
 msgid "All axles"
 msgstr "Tous les essieux"
 
-#: app/models.py:2737 app/templates/tires/fitment_form.html:20
+#: app/models.py:2860 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:114
 msgid "Front axle"
 msgstr "Essieu avant"
 
-#: app/models.py:2737 app/templates/tires/fitment_form.html:20
+#: app/models.py:2860 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:115
 msgid "Rear axle"
 msgstr "Essieu arrière"
 
-#: app/models.py:2766 app/templates/fuel/form.html:152
+#: app/models.py:2889 app/templates/fuel/form.html:152
 msgid "Not recorded"
 msgstr "Non renseigné"
 
-#: app/models.py:2767
+#: app/models.py:2890
 msgid "Front left"
 msgstr "Avant gauche"
 
-#: app/models.py:2767
+#: app/models.py:2890
 msgid "Front right"
 msgstr "Avant droit"
 
-#: app/models.py:2768
+#: app/models.py:2891
 msgid "Rear left"
 msgstr "Arrière gauche"
 
-#: app/models.py:2768
+#: app/models.py:2891
 msgid "Rear right"
 msgstr "Arrière droit"
 
-#: app/models.py:2769
+#: app/models.py:2892
 msgid "Front"
 msgstr "Avant"
 
-#: app/models.py:2769
+#: app/models.py:2892
 msgid "Rear"
 msgstr "Arrière"
 
-#: app/models.py:2769
+#: app/models.py:2892
 msgid "Spare"
 msgstr "Roue de secours"
 
-#: app/models.py:2796
+#: app/models.py:2919
 msgid "Replacement threshold reached"
 msgstr "Seuil de remplacement atteint"
 
-#: app/models.py:2798
+#: app/models.py:2921
 msgid "Warning threshold reached"
 msgstr "Seuil d’alerte atteint"
 
@@ -640,40 +640,56 @@ msgstr "Seuil d’alerte atteint"
 msgid "Your account does not have permission to change this data."
 msgstr "Votre compte n'a pas l'autorisation de modifier ces données."
 
-#: app/routes/allowance.py:32 app/routes/expenses.py:156 app/routes/fuel.py:142
-#: app/routes/fuel.py:576 app/routes/notes.py:32 app/routes/reminders.py:65
-#: app/routes/tires.py:440 app/routes/trips.py:77
+#: app/routes/main.py:135 app/routes/vehicles.py:247
+#: app/services/summary_image.py:29 app/templates/base.html:394
+#: app/templates/base.html:423 app/templates/dashboard.html:376
+#: app/templates/timeline/index.html:114 app/templates/trips/index.html:127
+#: app/templates/vehicles/view.html:102 app/vehicle_statistics.py:235
+msgid "Fuel"
+msgstr "Carburant"
+
+#: app/routes/main.py:138 app/routes/vehicles.py:250
+#: app/services/summary_image.py:31 app/templates/timeline/index.html:126
+#: app/vehicle_statistics.py:237
+msgid "Charging"
+msgstr "Recharge"
+
+#: app/routes/allowance.py:32 app/routes/expenses.py:172
+#: app/routes/fuel.py:142 app/routes/fuel.py:576 app/routes/notes.py:32
+#: app/routes/reminders.py:65 app/routes/tires.py:440 app/routes/trips.py:77
 msgid "Please add a vehicle first"
 msgstr "Veuillez d'abord ajouter un véhicule"
 
 #: app/routes/allowance.py:41 app/routes/allowance.py:79
-#: app/routes/allowance.py:111 app/routes/charging.py:85
-#: app/routes/charging.py:146 app/routes/charging.py:206
-#: app/routes/documents.py:131 app/routes/documents.py:147
-#: app/routes/documents.py:166 app/routes/documents.py:206
-#: app/routes/expenses.py:165 app/routes/expenses.py:252
-#: app/routes/expenses.py:310 app/routes/expenses.py:339
-#: app/routes/expenses.py:344 app/routes/fuel.py:151 app/routes/fuel.py:312
-#: app/routes/fuel.py:482 app/routes/fuel.py:537 app/routes/fuel.py:542
-#: app/routes/fuel.py:590 app/routes/maintenance.py:158
-#: app/routes/maintenance.py:203 app/routes/maintenance.py:260
-#: app/routes/notes.py:41 app/routes/notes.py:88 app/routes/notes.py:129
-#: app/routes/reminders.py:73 app/routes/reminders.py:128
-#: app/routes/reminders.py:215 app/routes/reminders.py:238
-#: app/routes/reminders.py:257 app/routes/tires.py:447 app/routes/tires.py:494
-#: app/routes/tires.py:539 app/routes/tires.py:575 app/routes/tires.py:607
-#: app/routes/tires.py:654 app/routes/tires.py:669 app/routes/tires.py:686
-#: app/routes/tires.py:732 app/routes/trips.py:85 app/routes/trips.py:158
-#: app/routes/trips.py:210 app/routes/trips.py:243 app/routes/trips.py:275
-#: app/routes/trips.py:286 app/routes/trips.py:315 app/routes/vehicles.py:198
-#: app/routes/vehicles.py:304 app/routes/vehicles.py:408
-#: app/routes/vehicles.py:434 app/routes/vehicles.py:485
-#: app/routes/vehicles.py:490 app/routes/vehicles.py:522
-#: app/routes/vehicles.py:527 app/routes/vehicles.py:557
-#: app/routes/vehicles.py:590 app/routes/vehicles.py:609
-#: app/routes/vehicles.py:625 app/routes/vehicles.py:716
-#: app/routes/vehicles.py:796 app/routes/vehicles.py:825
-#: app/routes/vehicles.py:863 app/routes/vehicles.py:901
+#: app/routes/allowance.py:111 app/routes/charging.py:87
+#: app/routes/charging.py:150 app/routes/charging.py:213
+#: app/routes/documents.py:161 app/routes/documents.py:180
+#: app/routes/documents.py:207 app/routes/documents.py:226
+#: app/routes/documents.py:266 app/routes/expenses.py:181
+#: app/routes/expenses.py:268 app/routes/expenses.py:326
+#: app/routes/expenses.py:355 app/routes/expenses.py:360
+#: app/routes/fuel.py:151 app/routes/fuel.py:312 app/routes/fuel.py:482
+#: app/routes/fuel.py:537 app/routes/fuel.py:542 app/routes/fuel.py:590
+#: app/routes/maintenance.py:159 app/routes/maintenance.py:204
+#: app/routes/maintenance.py:261 app/routes/notes.py:41 app/routes/notes.py:88
+#: app/routes/notes.py:129 app/routes/reminders.py:73
+#: app/routes/reminders.py:128 app/routes/reminders.py:215
+#: app/routes/reminders.py:238 app/routes/reminders.py:257
+#: app/routes/tires.py:447 app/routes/tires.py:494 app/routes/tires.py:539
+#: app/routes/tires.py:575 app/routes/tires.py:607 app/routes/tires.py:654
+#: app/routes/tires.py:669 app/routes/tires.py:686 app/routes/tires.py:732
+#: app/routes/trips.py:85 app/routes/trips.py:158 app/routes/trips.py:210
+#: app/routes/trips.py:243 app/routes/trips.py:275 app/routes/trips.py:286
+#: app/routes/trips.py:315 app/routes/vehicles.py:198
+#: app/routes/vehicles.py:301 app/routes/vehicles.py:318
+#: app/routes/vehicles.py:422 app/routes/vehicles.py:448
+#: app/routes/vehicles.py:499 app/routes/vehicles.py:504
+#: app/routes/vehicles.py:536 app/routes/vehicles.py:541
+#: app/routes/vehicles.py:571 app/routes/vehicles.py:604
+#: app/routes/vehicles.py:623 app/routes/vehicles.py:639
+#: app/routes/vehicles.py:730 app/routes/vehicles.py:810
+#: app/routes/vehicles.py:839 app/routes/vehicles.py:877
+#: app/routes/vehicles.py:915
 msgid "Access denied"
 msgstr "Accès refusé"
 
@@ -699,30 +715,31 @@ msgstr "Saisissez une clé API Resend."
 
 #: app/routes/api.py:272
 msgid "Enter a sender email address on a domain verified in Resend."
-msgstr "Saisissez une adresse d'expéditeur sur un domaine vérifié dans Resend."
+msgstr ""
+"Saisissez une adresse d'expéditeur sur un domaine vérifié dans Resend."
 
-#: app/routes/api.py:3333 app/routes/api.py:3547 app/routes/api.py:3723
+#: app/routes/api.py:3355 app/routes/api.py:3569 app/routes/api.py:3745
 msgid "No file uploaded"
 msgstr "Aucun fichier envoyé"
 
-#: app/routes/api.py:3338 app/routes/api.py:3552 app/routes/api.py:3728
-#: app/routes/documents.py:68 app/routes/documents.py:73
+#: app/routes/api.py:3360 app/routes/api.py:3574 app/routes/api.py:3750
+#: app/routes/documents.py:98 app/routes/documents.py:103
 msgid "No file selected"
 msgstr "Aucun fichier sélectionné"
 
-#: app/routes/api.py:3360
+#: app/routes/api.py:3382
 msgid "The uploaded file is not a valid SQLite database."
 msgstr "Le fichier envoyé n'est pas une base de données SQLite valide."
 
-#: app/routes/api.py:3365
+#: app/routes/api.py:3387
 msgid ""
 "This does not appear to be a Hammond database — no vehicles, fillups, or "
 "expenses tables found."
 msgstr ""
-"Ce fichier ne semble pas être une base de données Hammond — aucune table "
-"de véhicules, pleins ou dépenses trouvée."
+"Ce fichier ne semble pas être une base de données Hammond — aucune table de "
+"véhicules, pleins ou dépenses trouvée."
 
-#: app/routes/api.py:3515
+#: app/routes/api.py:3537
 #, python-format
 msgid ""
 "Hammond import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs, "
@@ -731,111 +748,112 @@ msgstr ""
 "Importation Hammond terminée : %(vehicles)s véhicules, %(fuel_logs)s "
 "registres de carburant, %(expenses)s dépenses importés."
 
-#: app/routes/api.py:3517
+#: app/routes/api.py:3539
 #, python-format
 msgid ""
 "(%(total_skipped)s records skipped due to errors — check server logs for "
 "details.)"
 msgstr ""
-"(%(total_skipped)s enregistrements ignorés en raison d'erreurs — "
-"consultez les journaux du serveur pour plus de détails.)"
+"(%(total_skipped)s enregistrements ignorés en raison d'erreurs — consultez "
+"les journaux du serveur pour plus de détails.)"
 
-#: app/routes/api.py:3524
+#: app/routes/api.py:3546
 #, python-format
 msgid ""
 "Import failed due to a database error. Check that the file is a valid "
 "Hammond database. Error: %(error)s"
 msgstr ""
-"L'importation a échoué en raison d'une erreur de base de données. "
-"Vérifiez que le fichier est une base de données Hammond valide. Erreur : "
-"%(error)s"
+"L'importation a échoué en raison d'une erreur de base de données. Vérifiez "
+"que le fichier est une base de données Hammond valide. Erreur : %(error)s"
 
-#: app/routes/api.py:3529 app/routes/api.py:3674 app/routes/api.py:3847
-#: app/routes/api.py:4419
+#: app/routes/api.py:3551 app/routes/api.py:3696 app/routes/api.py:3871
+#: app/routes/api.py:4448
 #, python-format
 msgid "Import failed: %(error)s"
 msgstr "L'importation a échoué : %(error)s"
 
-#: app/routes/api.py:3670
+#: app/routes/api.py:3692
 #, python-format
-msgid "Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
+msgid ""
+"Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
 "Importation Clarkson terminée : %(vehicles)s véhicules, %(fuel_logs)s "
 "registres de carburant"
 
-#: app/routes/api.py:3843
+#: app/routes/api.py:3867
 #, python-format
-msgid "Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
+msgid ""
+"Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
-"Importation Fuelly terminée : %(vehicles)s nouveaux véhicules, "
-"%(fuel_logs)s registres de carburant"
+"Importation Fuelly terminée : %(vehicles)s nouveaux véhicules, %(fuel_logs)s"
+" registres de carburant"
 
-#: app/routes/api.py:4255
+#: app/routes/api.py:4284
 msgid "Please add a vehicle before importing data."
 msgstr "Veuillez ajouter un véhicule avant d'importer des données."
 
-#: app/routes/api.py:4268
+#: app/routes/api.py:4297
 msgid "Invalid data type selected."
 msgstr "Type de données sélectionné non valide."
 
-#: app/routes/api.py:4273 app/routes/api.py:4358
+#: app/routes/api.py:4302 app/routes/api.py:4387
 msgid "Vehicle not found."
 msgstr "Véhicule non trouvé."
 
-#: app/routes/api.py:4277
+#: app/routes/api.py:4306
 msgid "No CSV file uploaded."
 msgstr "Aucun fichier CSV envoyé."
 
-#: app/routes/api.py:4296
+#: app/routes/api.py:4325
 msgid "CSV file has no column headers."
 msgstr "Le fichier CSV n'a pas d'en-têtes de colonnes."
 
-#: app/routes/api.py:4338
+#: app/routes/api.py:4367
 #, python-format
 msgid "Failed to parse CSV file: %(error)s"
 msgstr "Échec de l'analyse du fichier CSV : %(error)s"
 
-#: app/routes/api.py:4353
+#: app/routes/api.py:4382
 msgid "Invalid data type."
 msgstr "Type de données non valide."
 
-#: app/routes/api.py:4362
+#: app/routes/api.py:4391
 msgid "CSV file expired. Please upload again."
 msgstr "Le fichier CSV a expiré. Veuillez l'envoyer à nouveau."
 
-#: app/routes/api.py:4404
+#: app/routes/api.py:4433
 #, python-format
 msgid "CSV import complete: %(count)s %(label)s imported."
 msgstr "Importation CSV terminée : %(count)s %(label)s importés."
 
-#: app/routes/api.py:4407
+#: app/routes/api.py:4436
 #, python-format
 msgid "%(count)s duplicate(s) skipped."
 msgstr "%(count)s doublon(s) ignoré(s)."
 
-#: app/routes/api.py:4454
+#: app/routes/api.py:4483
 msgid "No backup file uploaded."
 msgstr "Aucun fichier de sauvegarde n'a été envoyé."
 
-#: app/routes/api.py:4477
+#: app/routes/api.py:4506
 #, python-format
 msgid "Could not read that backup: %(error)s"
 msgstr "Impossible de lire cette sauvegarde : %(error)s"
 
-#: app/routes/api.py:4496
+#: app/routes/api.py:4525
 msgid "The uploaded backup has expired. Please upload it again."
 msgstr "La sauvegarde envoyée a expiré. Veuillez la renvoyer."
 
-#: app/routes/api.py:4511
+#: app/routes/api.py:4540
 #, python-format
 msgid ""
-"Backup restored: %(added)s records added, %(skipped)s already present and"
-" left alone."
+"Backup restored: %(added)s records added, %(skipped)s already present and "
+"left alone."
 msgstr ""
-"Sauvegarde restaurée : %(added)s enregistrements ajoutés, %(skipped)s "
-"déjà présents et laissés tels quels."
+"Sauvegarde restaurée : %(added)s enregistrements ajoutés, %(skipped)s déjà "
+"présents et laissés tels quels."
 
-#: app/routes/api.py:4519
+#: app/routes/api.py:4548
 #, python-format
 msgid "Restore failed: %(error)s"
 msgstr "Échec de la restauration : %(error)s"
@@ -845,16 +863,18 @@ msgid "Invalid username or password"
 msgstr "Nom d'utilisateur ou mot de passe non valide"
 
 #: app/routes/auth.py:59
-msgid "Password reset by email is not available. Please contact an administrator."
+msgid ""
+"Password reset by email is not available. Please contact an administrator."
 msgstr ""
 "La réinitialisation du mot de passe par e-mail n'est pas disponible. "
 "Veuillez contacter un administrateur."
 
 #: app/routes/auth.py:88
-msgid "If an account with that email exists, a password reset link has been sent."
+msgid ""
+"If an account with that email exists, a password reset link has been sent."
 msgstr ""
-"Si un compte avec cette adresse e-mail existe, un lien de "
-"réinitialisation a été envoyé."
+"Si un compte avec cette adresse e-mail existe, un lien de réinitialisation a"
+" été envoyé."
 
 #: app/routes/auth.py:101
 msgid "Invalid or expired reset link. Please request a new one."
@@ -947,8 +967,7 @@ msgstr "Paramètres d'inscription mis à jour"
 #: app/routes/auth.py:564
 msgid "Cannot remove admin status from the last administrator."
 msgstr ""
-"Impossible de retirer le statut d’administrateur au dernier "
-"administrateur."
+"Impossible de retirer le statut d’administrateur au dernier administrateur."
 
 #: app/routes/auth.py:569
 #, python-format
@@ -982,72 +1001,71 @@ msgstr "Cette adresse e-mail est déjà utilisée"
 msgid "User %(username)s created successfully"
 msgstr "Utilisateur %(username)s créé avec succès"
 
-#: app/routes/charging.py:77
+#: app/routes/charging.py:79
 msgid "No electric vehicles found. Add an EV or hybrid vehicle first."
 msgstr ""
-"Aucun véhicule électrique trouvé. Ajoutez d'abord un véhicule électrique "
-"ou hybride."
+"Aucun véhicule électrique trouvé. Ajoutez d'abord un véhicule électrique ou "
+"hybride."
 
-#: app/routes/charging.py:123
+#: app/routes/charging.py:127
 msgid "Charging session logged successfully"
 msgstr "Session de recharge enregistrée avec succès"
 
-#: app/routes/charging.py:187
+#: app/routes/charging.py:194
 msgid "Charging session updated successfully"
 msgstr "Session de recharge mise à jour avec succès"
 
-#: app/routes/charging.py:211
+#: app/routes/charging.py:218
 msgid "Charging session deleted successfully"
 msgstr "Session de recharge supprimée avec succès"
 
-#: app/routes/documents.py:63 app/routes/maintenance.py:99
+#: app/routes/documents.py:93 app/routes/maintenance.py:100
 msgid "Invalid vehicle"
 msgstr "Véhicule non valide"
 
-#: app/routes/documents.py:109
+#: app/routes/documents.py:139
 #, python-format
 msgid "Document \"%(title)s\" uploaded"
 msgstr "Document \"%(title)s\" envoyé"
 
-#: app/routes/documents.py:112
+#: app/routes/documents.py:142
 msgid "Invalid file type"
 msgstr "Type de fichier non valide"
 
-#: app/routes/documents.py:188
+#: app/routes/documents.py:248
 msgid "Document updated"
 msgstr "Document mis à jour"
 
-#: app/routes/documents.py:221
+#: app/routes/documents.py:281
 #, python-format
 msgid "Document \"%(title)s\" deleted"
 msgstr "Document \"%(title)s\" supprimé"
 
-#: app/routes/expenses.py:61 app/routes/vehicles.py:466
+#: app/routes/expenses.py:61 app/routes/vehicles.py:480
 #, python-format
 msgid ""
-"These files were not saved because the file type is not supported: "
-"%(names)s"
+"These files were not saved because the file type is not supported: %(names)s"
 msgstr ""
-"Ces fichiers n'ont pas été enregistrés car le type de fichier n'est pas "
-"pris en charge : %(names)s"
+"Ces fichiers n'ont pas été enregistrés car le type de fichier n'est pas pris"
+" en charge : %(names)s"
 
-#: app/routes/expenses.py:214
+#: app/routes/expenses.py:230
 msgid "Expense added successfully"
 msgstr "Dépense ajoutée avec succès"
 
-#: app/routes/expenses.py:275
+#: app/routes/expenses.py:291
 msgid "Invalid data submitted. Please check the date and cost fields."
 msgstr "Données invalides. Veuillez vérifier les champs date et coût."
 
-#: app/routes/expenses.py:287
+#: app/routes/expenses.py:303
 msgid "Expense updated successfully"
 msgstr "Dépense mise à jour avec succès"
 
-#: app/routes/expenses.py:323
+#: app/routes/expenses.py:339
 msgid "Expense deleted successfully"
 msgstr "Dépense supprimée avec succès"
 
-#: app/routes/expenses.py:353 app/routes/fuel.py:551
+#: app/routes/expenses.py:369 app/routes/fuel.py:551
 msgid "Attachment deleted"
 msgstr "Pièce jointe supprimée"
 
@@ -1071,22 +1089,9 @@ msgstr "Registre de carburant ajouté !"
 msgid "Enter a garage name of up to 100 characters."
 msgstr "Saisissez un nom de garage de 100 caractères maximum."
 
-#: app/routes/garages.py:136
+#: app/routes/garages.py:139
 msgid "Move vehicles out before deleting this garage."
 msgstr "Retirez les véhicules avant de supprimer ce garage."
-
-#: app/routes/main.py:135 app/routes/vehicles.py:247
-#: app/services/summary_image.py:29 app/templates/base.html:394
-#: app/templates/base.html:423 app/templates/dashboard.html:376
-#: app/templates/timeline/index.html:114 app/templates/trips/index.html:127
-#: app/templates/vehicles/view.html:95
-msgid "Fuel"
-msgstr "Carburant"
-
-#: app/routes/main.py:138 app/routes/vehicles.py:250
-#: app/services/summary_image.py:31 app/templates/timeline/index.html:126
-msgid "Charging"
-msgstr "Recharge"
 
 #: app/routes/main.py:274
 #, python-format
@@ -1106,21 +1111,21 @@ msgstr "Recharge : %(kwh).1f kWh"
 msgid "Charging Session"
 msgstr "Session de recharge"
 
-#: app/routes/maintenance.py:137
+#: app/routes/maintenance.py:138
 #, python-format
 msgid "Maintenance schedule \"%(name)s\" created"
 msgstr "Programme d'entretien \"%(name)s\" créé"
 
-#: app/routes/maintenance.py:185
+#: app/routes/maintenance.py:186
 msgid "Maintenance schedule updated"
 msgstr "Programme d'entretien mis à jour"
 
-#: app/routes/maintenance.py:248
+#: app/routes/maintenance.py:249
 #, python-format
 msgid "Maintenance \"%(name)s\" marked as completed"
 msgstr "Entretien \"%(name)s\" marqué comme effectué"
 
-#: app/routes/maintenance.py:268
+#: app/routes/maintenance.py:269
 #, python-format
 msgid "Maintenance schedule \"%(name)s\" deleted"
 msgstr "Programme d'entretien \"%(name)s\" supprimé"
@@ -1156,7 +1161,8 @@ msgstr "L'authentification unique a échoué. Veuillez réessayer."
 
 #: app/routes/oidc.py:158
 msgid "This single sign-on identity is already linked to another account."
-msgstr "Cette identité d'authentification unique est déjà liée à un autre compte."
+msgstr ""
+"Cette identité d'authentification unique est déjà liée à un autre compte."
 
 #: app/routes/oidc.py:162
 #, python-format
@@ -1168,36 +1174,39 @@ msgid "The sign-in provider could not be reached. Please try again."
 msgstr "Le fournisseur de connexion est injoignable. Veuillez réessayer."
 
 #: app/routes/oidc.py:207
-msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgid ""
+"More than one account uses this email. Ask an administrator to resolve it."
 msgstr ""
 "Plusieurs comptes utilisent cette adresse e-mail. Demandez à un "
 "administrateur de régler le problème."
 
 #: app/routes/oidc.py:211
 msgid ""
-"An account with this email already exists. Sign in with your password and"
-" link single sign-on in Settings."
+"An account with this email already exists. Sign in with your password and "
+"link single sign-on in Settings."
 msgstr ""
-"Un compte existe déjà avec cette adresse e-mail. Connectez-vous avec "
-"votre mot de passe et liez l'authentification unique dans les paramètres."
+"Un compte existe déjà avec cette adresse e-mail. Connectez-vous avec votre "
+"mot de passe et liez l'authentification unique dans les paramètres."
 
 #: app/routes/oidc.py:213
 msgid ""
 "An account with this email exists, but the identity provider has not "
 "verified the address."
 msgstr ""
-"Un compte existe avec cette adresse e-mail, mais le fournisseur "
-"d'identité n'a pas vérifié l'adresse."
+"Un compte existe avec cette adresse e-mail, mais le fournisseur d'identité "
+"n'a pas vérifié l'adresse."
 
 #: app/routes/oidc.py:215
 msgid "This account is already linked to a different single sign-on identity."
-msgstr "Ce compte est déjà lié à une autre identité d'authentification unique."
+msgstr ""
+"Ce compte est déjà lié à une autre identité d'authentification unique."
 
 #: app/routes/oidc.py:220
-msgid "No account is linked to this identity. Ask an administrator to create one."
+msgid ""
+"No account is linked to this identity. Ask an administrator to create one."
 msgstr ""
-"Aucun compte n'est lié à cette identité. Demandez à un administrateur "
-"d'en créer un."
+"Aucun compte n'est lié à cette identité. Demandez à un administrateur d'en "
+"créer un."
 
 #: app/routes/oidc.py:222
 msgid "The identity provider did not return an email address."
@@ -1294,8 +1303,8 @@ msgstr "%(prices)s prix en direct mis à jour depuis %(matched)s stations"
 #: app/routes/stations.py:241
 msgid "Fuel price sources are unavailable. Saved prices have been kept."
 msgstr ""
-"Les sources de prix des carburants sont indisponibles. Les prix "
-"enregistrés ont été conservés."
+"Les sources de prix des carburants sont indisponibles. Les prix enregistrés "
+"ont été conservés."
 
 #: app/routes/stations.py:243
 msgid ""
@@ -1310,8 +1319,8 @@ msgid ""
 "No unique forecourt match found. Check the station postcode, address and "
 "brand."
 msgstr ""
-"Aucune station identifiée sans ambiguïté. Vérifiez le code postal, "
-"l’adresse et l’enseigne."
+"Aucune station identifiée sans ambiguïté. Vérifiez le code postal, l’adresse"
+" et l’enseigne."
 
 #: app/routes/stations.py:252
 #, python-format
@@ -1321,8 +1330,8 @@ msgstr "Certains flux de distributeurs n'ont pas pu être lus : %(errors)s"
 #: app/routes/stations.py:263 app/routes/stations.py:279
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr ""
-"Les prix des carburants britanniques ne sont pas activés. Un "
-"administrateur peut les activer dans les Paramètres."
+"Les prix des carburants britanniques ne sont pas activés. Un administrateur "
+"peut les activer dans les Paramètres."
 
 #: app/routes/stations.py:299
 msgid "You can only delete your own price entries"
@@ -1362,8 +1371,7 @@ msgstr "Ce train de pneus est déjà monté sur le véhicule"
 #: app/routes/tires.py:546
 msgid "That tire set is retired. Reinstate it before fitting it again."
 msgstr ""
-"Ce train de pneus est retiré du service. Réactivez-le avant de le "
-"remonter."
+"Ce train de pneus est retiré du service. Réactivez-le avant de le remonter."
 
 #: app/routes/tires.py:555 app/routes/tires.py:625
 msgid "Invalid axle"
@@ -1371,7 +1379,8 @@ msgstr "Essieu invalide"
 
 #: app/routes/tires.py:558
 msgid "The fitting date and reading cannot precede the current fitting."
-msgstr "La date et le relevé de montage ne peuvent pas précéder le montage actuel."
+msgstr ""
+"La date et le relevé de montage ne peuvent pas précéder le montage actuel."
 
 #: app/routes/tires.py:561 app/routes/tires.py:590
 #, python-format
@@ -1388,7 +1397,8 @@ msgid "That tire set is not on the vehicle"
 msgstr "Ce train de pneus n'est pas monté sur le véhicule"
 
 #: app/routes/tires.py:586 app/routes/tires.py:628
-msgid "The odometer reading cannot be lower than the one the set was fitted at"
+msgid ""
+"The odometer reading cannot be lower than the one the set was fitted at"
 msgstr "Le kilométrage ne peut pas être inférieur à celui du montage"
 
 #: app/routes/tires.py:626
@@ -1402,8 +1412,7 @@ msgstr "Saisissez la date et le relevé du démontage."
 #: app/routes/tires.py:629
 msgid "Another tire set is still fitted to that axle. Take it off first."
 msgstr ""
-"Un autre jeu de pneus est encore monté sur cet essieu. Démontez-le "
-"d'abord."
+"Un autre jeu de pneus est encore monté sur cet essieu. Démontez-le d'abord."
 
 #: app/routes/tires.py:639
 msgid "Fitting record updated"
@@ -1420,7 +1429,8 @@ msgstr "Train de pneus « %(name)s » supprimé"
 
 #: app/routes/tires.py:719
 msgid "Invalid tread measurement. Check the tire, date, depth and reading."
-msgstr "Mesure invalide. Vérifiez le pneu, la date, la profondeur et le relevé."
+msgstr ""
+"Mesure invalide. Vérifiez le pneu, la date, la profondeur et le relevé."
 
 #: app/routes/trips.py:95 app/routes/trips.py:166
 msgid "Fuel levels must be a percentage between 0 and 100."
@@ -1450,7 +1460,7 @@ msgstr "Modèle mis à jour"
 msgid "Template deleted"
 msgstr "Modèle supprimé"
 
-#: app/routes/vehicles.py:112 app/routes/vehicles.py:314
+#: app/routes/vehicles.py:112 app/routes/vehicles.py:328
 msgid "Starting odometer must be a nonnegative number."
 msgstr "Le kilométrage de départ doit être un nombre positif ou nul."
 
@@ -1459,94 +1469,94 @@ msgstr "Le kilométrage de départ doit être un nombre positif ou nul."
 msgid "Vehicle \"%(name)s\" added successfully"
 msgstr "Véhicule \"%(name)s\" ajouté avec succès"
 
-#: app/routes/vehicles.py:326
+#: app/routes/vehicles.py:340
 msgid ""
 "Tracking unit cannot be changed once readings have been logged for this "
 "vehicle. Existing readings were kept as they are."
 msgstr ""
-"L'unité de suivi ne peut plus être modifiée une fois des relevés "
-"enregistrés pour ce véhicule. Les relevés existants ont été conservés "
-"tels quels."
+"L'unité de suivi ne peut plus être modifiée une fois des relevés enregistrés"
+" pour ce véhicule. Les relevés existants ont été conservés tels quels."
 
-#: app/routes/vehicles.py:384
+#: app/routes/vehicles.py:398
 msgid "Vehicle updated successfully"
 msgstr "Véhicule mis à jour avec succès"
 
-#: app/routes/vehicles.py:418
+#: app/routes/vehicles.py:432
 msgid "Vehicle deleted successfully"
 msgstr "Véhicule supprimé avec succès"
 
-#: app/routes/vehicles.py:469
+#: app/routes/vehicles.py:483
 msgid "Photo added"
 msgstr "Photo ajoutée"
 
-#: app/routes/vehicles.py:471
+#: app/routes/vehicles.py:485
 #, python-format
 msgid "%(count)s photos added"
 msgstr "%(count)s photos ajoutées"
 
-#: app/routes/vehicles.py:473
+#: app/routes/vehicles.py:487
 msgid "No photos were selected"
 msgstr "Aucune photo n'a été sélectionnée"
 
-#: app/routes/vehicles.py:511
+#: app/routes/vehicles.py:525
 msgid "Main photo updated"
 msgstr "Photo principale mise à jour"
 
-#: app/routes/vehicles.py:544
+#: app/routes/vehicles.py:558
 msgid "Photo deleted"
 msgstr "Photo supprimée"
 
-#: app/routes/vehicles.py:565
+#: app/routes/vehicles.py:579
 msgid "User not found"
 msgstr "Utilisateur non trouvé"
 
-#: app/routes/vehicles.py:567
+#: app/routes/vehicles.py:581
 msgid "You are already the owner"
 msgstr "Vous êtes déjà le propriétaire"
 
-#: app/routes/vehicles.py:569
+#: app/routes/vehicles.py:583
 msgid "Vehicle already shared with this user"
 msgstr "Le véhicule est déjà partagé avec cet utilisateur"
 
-#: app/routes/vehicles.py:573
+#: app/routes/vehicles.py:587
 #, python-format
 msgid "Vehicle shared with %(username)s"
 msgstr "Véhicule partagé avec %(username)s"
 
-#: app/routes/vehicles.py:597
+#: app/routes/vehicles.py:611
 #, python-format
 msgid "Sharing removed for %(username)s"
 msgstr "Partage supprimé pour %(username)s"
 
-#: app/routes/vehicles.py:614
+#: app/routes/vehicles.py:628
 #, python-format
 msgid "Vehicle \"%(name)s\" has been archived"
 msgstr "Le véhicule \"%(name)s\" a été archivé"
 
-#: app/routes/vehicles.py:630
+#: app/routes/vehicles.py:644
 #, python-format
 msgid "Vehicle \"%(name)s\" has been restored"
 msgstr "Le véhicule \"%(name)s\" a été restauré"
 
-#: app/routes/vehicles.py:722
+#: app/routes/vehicles.py:736
 msgid "PDF generation is not available. Please install weasyprint."
-msgstr "La génération de PDF n'est pas disponible. Veuillez installer weasyprint."
+msgstr ""
+"La génération de PDF n'est pas disponible. Veuillez installer weasyprint."
 
-#: app/routes/vehicles.py:845
+#: app/routes/vehicles.py:859
 #, python-format
 msgid "Part \"%(name)s\" added successfully"
 msgstr "Pièce \"%(name)s\" ajoutée avec succès"
 
-#: app/routes/vehicles.py:868 app/routes/vehicles.py:906
+#: app/routes/vehicles.py:882 app/routes/vehicles.py:920
 msgid "Part not found"
 msgstr "Pièce non trouvée"
 
-#: app/routes/vehicles.py:883
+#: app/routes/vehicles.py:897
 msgid "Part updated successfully"
 msgstr "Pièce mise à jour avec succès"
 
-#: app/routes/vehicles.py:912
+#: app/routes/vehicles.py:926
 msgid "Part deleted successfully"
 msgstr "Pièce supprimée avec succès"
 
@@ -1555,7 +1565,7 @@ msgstr "Pièce supprimée avec succès"
 msgid "Garages"
 msgstr "Garages"
 
-#: app/services/backup_restore.py:38 app/templates/vehicles/mileage.html:32
+#: app/services/backup_restore.py:38 app/templates/vehicles/mileage.html:33
 msgid "Standalone readings"
 msgstr "Relevés indépendants"
 
@@ -1568,19 +1578,20 @@ msgstr "Pneus individuels"
 msgid "Tread depth history"
 msgstr "Historique de profondeur des sculptures"
 
-#: app/services/backup_restore.py:509
-msgid "Review garage members after restore. Access is not granted automatically."
+#: app/services/backup_restore.py:515
+msgid ""
+"Review garage members after restore. Access is not granted automatically."
 msgstr ""
 "Vérifiez les membres du garage après la restauration. L’accès n’est pas "
 "accordé automatiquement."
 
-#: app/services/summary_image.py:26
+#: app/services/summary_image.py:26 app/templates/vehicles/statistics.html:98
 msgid "Total cost"
 msgstr "Coût total"
 
 #: app/services/summary_image.py:27 app/templates/dashboard.html:101
 #: app/templates/trips/index.html:40 app/templates/trips/report.html:35
-#: app/templates/vehicles/view.html:164
+#: app/templates/vehicles/view.html:171
 msgid "Total Distance"
 msgstr "Distance totale"
 
@@ -1588,8 +1599,9 @@ msgstr "Distance totale"
 #: app/templates/auth/settings.html:539 app/templates/base.html:318
 #: app/templates/base.html:446 app/templates/dashboard.html:382
 #: app/templates/expenses/index.html:2 app/templates/expenses/index.html:7
-#: app/templates/expenses/index.html:143 app/templates/search/index.html:43
-#: app/templates/timeline/index.html:120 app/templates/vehicles/view.html:1020
+#: app/templates/expenses/index.html:25 app/templates/expenses/index.html:180
+#: app/templates/search/index.html:43 app/templates/timeline/index.html:120
+#: app/templates/vehicles/view.html:1027
 msgid "Expenses"
 msgstr "Dépenses"
 
@@ -1614,7 +1626,7 @@ msgstr "Véhicules"
 #: app/templates/auth/settings.html:479 app/templates/auth/settings.html:534
 #: app/templates/base.html:313 app/templates/base.html:443
 #: app/templates/fuel/index.html:2 app/templates/fuel/index.html:8
-#: app/templates/search/index.html:66 app/templates/vehicles/view.html:963
+#: app/templates/search/index.html:66 app/templates/vehicles/view.html:970
 msgid "Fuel Logs"
 msgstr "Registres de carburant"
 
@@ -1660,20 +1672,20 @@ msgstr "Recharge VE"
 #: app/templates/allowance/index.html:2 app/templates/allowance/index.html:7
 #: app/templates/auth/settings.html:489 app/templates/auth/settings.html:579
 #: app/templates/base.html:369 app/templates/base.html:471
-#: app/templates/dashboard.html:181 app/templates/vehicles/view.html:153
+#: app/templates/dashboard.html:181 app/templates/vehicles/view.html:160
 msgid "Mileage Allowance"
 msgstr "Indemnité kilométrique"
 
 #: app/templates/auth/settings.html:490 app/templates/auth/settings.html:589
 #: app/templates/base.html:375 app/templates/base.html:477
-#: app/templates/charging/form.html:150 app/templates/expenses/form.html:111
+#: app/templates/charging/form.html:167 app/templates/expenses/form.html:111
 #: app/templates/fuel/form.html:191 app/templates/notes/index.html:2
 #: app/templates/notes/index.html:7 app/templates/search/index.html:110
 #: app/templates/stations/form.html:74 app/templates/tires/form.html:87
-#: app/templates/trips/form.html:142 app/templates/trips/template_form.html:76
-#: app/templates/vehicles/form.html:234 app/templates/vehicles/mileage.html:28
+#: app/templates/trips/form.html:143 app/templates/trips/template_form.html:76
+#: app/templates/vehicles/form.html:234 app/templates/vehicles/mileage.html:29
 #: app/templates/vehicles/part_form.html:87
-#: app/templates/vehicles/view.html:755
+#: app/templates/vehicles/view.html:762
 msgid "Notes"
 msgstr "Notes"
 
@@ -1685,6 +1697,7 @@ msgid "Quick Fuel Entry"
 msgstr "Saisie rapide de carburant"
 
 #: app/templates/base.html:398 app/templates/base.html:451
+#: app/templates/expenses/index.html:59
 #: app/templates/maintenance/history.html:11 app/templates/search/index.html:2
 #: app/templates/search/index.html:6 app/templates/search/index.html:32
 msgid "Search"
@@ -1707,15 +1720,18 @@ msgstr "Menu"
 msgid "Overview of your vehicles and expenses"
 msgstr "Aperçu de vos véhicules et dépenses"
 
-#: app/templates/dashboard.html:45 app/templates/vehicles/view.html:134
+#: app/templates/dashboard.html:45 app/templates/vehicles/view.html:141
 msgid "Total Fuel Cost"
 msgstr "Coût total de carburant"
 
-#: app/templates/dashboard.html:64 app/templates/vehicles/view.html:141
+#: app/templates/dashboard.html:64 app/templates/vehicles/statistics.html:108
+#: app/templates/vehicles/view.html:148
 msgid "Total Charging Cost"
 msgstr "Coût total de recharge"
 
-#: app/templates/dashboard.html:83 app/templates/vehicles/view.html:147
+#: app/templates/dashboard.html:83 app/templates/vehicles/statistics.html:110
+#: app/templates/vehicles/statistics.html:273
+#: app/templates/vehicles/view.html:154
 msgid "Other Expenses"
 msgstr "Autres dépenses"
 
@@ -1733,7 +1749,7 @@ msgstr "Ce total inclut des véhicules suivis en distance et en heures moteur."
 msgid "mixed units"
 msgstr "unités mixtes"
 
-#: app/templates/dashboard.html:119 app/templates/vehicles/view.html:203
+#: app/templates/dashboard.html:119 app/templates/vehicles/view.html:210
 msgid "Cost per"
 msgstr "Coût par"
 
@@ -1741,7 +1757,7 @@ msgstr "Coût par"
 msgid "unit"
 msgstr "unité"
 
-#: app/templates/dashboard.html:140 app/templates/vehicles/view.html:209
+#: app/templates/dashboard.html:140 app/templates/vehicles/view.html:216
 #, python-format
 msgid "Net cost per %(unit)s"
 msgstr "Coût net par %(unit)s"
@@ -1750,13 +1766,13 @@ msgstr "Coût net par %(unit)s"
 msgid "Net cost per"
 msgstr "Coût net par"
 
-#: app/templates/charging/form.html:141 app/templates/charging/index.html:28
+#: app/templates/charging/form.html:158 app/templates/charging/index.html:28
 #: app/templates/dashboard.html:162 app/templates/fuel/form.html:97
 #: app/templates/fuel/quick.html:78
 msgid "Total Cost"
 msgstr "Coût total"
 
-#: app/templates/dashboard.html:199 app/templates/vehicles/view.html:158
+#: app/templates/dashboard.html:199 app/templates/vehicles/view.html:165
 msgid "Net Cost"
 msgstr "Coût net"
 
@@ -1770,8 +1786,8 @@ msgid "Cheapest Fuel"
 msgstr "Carburant le moins cher"
 
 #: app/templates/dashboard.html:222 app/templates/dashboard.html:313
-#: app/templates/dashboard.html:337 app/templates/vehicles/view.html:661
-#: app/templates/vehicles/view.html:775 app/templates/vehicles/view.html:833
+#: app/templates/dashboard.html:337 app/templates/vehicles/view.html:668
+#: app/templates/vehicles/view.html:782 app/templates/vehicles/view.html:840
 msgid "View all"
 msgstr "Tout voir"
 
@@ -1781,7 +1797,7 @@ msgstr ""
 "Aucune donnée de prix pour le moment. Ajoutez des stations-service et "
 "enregistrez du carburant pour suivre les prix."
 
-#: app/templates/dashboard.html:253 app/templates/vehicles/view.html:941
+#: app/templates/dashboard.html:253 app/templates/vehicles/view.html:948
 msgid "Expenses by Category"
 msgstr "Dépenses par catégorie"
 
@@ -1801,7 +1817,7 @@ msgstr "Ajoutez votre premier véhicule"
 msgid "Recent Fuel Logs"
 msgstr "Registres de carburant récents"
 
-#: app/templates/dashboard.html:330 app/templates/vehicles/view.html:1014
+#: app/templates/dashboard.html:330 app/templates/vehicles/view.html:1021
 msgid "No fuel logs yet."
 msgstr "Aucun registre de carburant pour le moment."
 
@@ -1809,7 +1825,7 @@ msgstr "Aucun registre de carburant pour le moment."
 msgid "Recent Expenses"
 msgstr "Dépenses récentes"
 
-#: app/templates/dashboard.html:354 app/templates/vehicles/view.html:1062
+#: app/templates/dashboard.html:354 app/templates/vehicles/view.html:1069
 msgid "No expenses yet."
 msgstr "Aucune dépense pour le moment."
 
@@ -1830,7 +1846,7 @@ msgstr "Retour aux indemnités kilométriques"
 #: app/templates/allowance/form.html:19 app/templates/allowance/index.html:28
 #: app/templates/charging/form.html:20 app/templates/charging/index.html:38
 #: app/templates/documents/form.html:21 app/templates/expenses/form.html:29
-#: app/templates/expenses/index.html:29 app/templates/fuel/form.html:20
+#: app/templates/expenses/index.html:40 app/templates/fuel/form.html:20
 #: app/templates/fuel/index.html:43 app/templates/fuel/index.html:91
 #: app/templates/fuel/index.html:198 app/templates/fuel/quick.html:15
 #: app/templates/maintenance/form.html:30
@@ -1838,20 +1854,23 @@ msgstr "Retour aux indemnités kilométriques"
 #: app/templates/notes/index.html:29 app/templates/recurring/form.html:21
 #: app/templates/reminders/form.html:26 app/templates/reminders/index.html:27
 #: app/templates/tires/form.html:18 app/templates/trips/form.html:37
-#: app/templates/trips/index.html:53 app/templates/trips/report.html:99
+#: app/templates/trips/form.html:41 app/templates/trips/index.html:53
+#: app/templates/trips/report.html:99
 msgid "Vehicle"
 msgstr "Véhicule"
 
 #: app/templates/allowance/form.html:34 app/templates/allowance/index.html:27
 #: app/templates/charging/form.html:38 app/templates/expenses/form.html:44
-#: app/templates/expenses/index.html:28 app/templates/fuel/form.html:44
+#: app/templates/expenses/index.html:38 app/templates/fuel/form.html:44
 #: app/templates/fuel/index.html:90 app/templates/fuel/index.html:197
 #: app/templates/maintenance/form.html:119 app/templates/notes/form.html:34
 #: app/templates/notes/index.html:28 app/templates/tires/_tread_form.html:18
 #: app/templates/tires/index.html:96 app/templates/tires/index.html:119
-#: app/templates/tires/tread.html:31 app/templates/trips/form.html:67
-#: app/templates/trips/report.html:98 app/templates/vehicles/mileage.html:20
-#: app/templates/vehicles/mileage.html:26
+#: app/templates/tires/tread.html:31 app/templates/trips/form.html:68
+#: app/templates/trips/report.html:98 app/templates/vehicles/mileage.html:21
+#: app/templates/vehicles/mileage.html:27
+#: app/templates/vehicles/mileage.html:60
+#: app/templates/vehicles/statistics.html:227
 msgid "Date"
 msgstr "Date"
 
@@ -1867,15 +1886,16 @@ msgstr "Taux par unité"
 #: app/templates/allowance/form.html:61
 msgid "Optional. If set with distance, the amount is calculated for you."
 msgstr ""
-"Facultatif. Si renseigné avec la distance, le montant est calculé pour "
-"vous."
+"Facultatif. Si renseigné avec la distance, le montant est calculé pour vous."
 
 #: app/templates/allowance/form.html:65 app/templates/allowance/index.html:29
-#: app/templates/documents/form.html:91 app/templates/documents/view.html:98
-#: app/templates/expenses/form.html:61 app/templates/expenses/index.html:31
-#: app/templates/maintenance/form.html:68 app/templates/recurring/form.html:112
-#: app/templates/trips/form.html:134 app/templates/trips/report.html:101
+#: app/templates/documents/form.html:91 app/templates/documents/view.html:108
+#: app/templates/expenses/form.html:61 app/templates/expenses/index.html:58
+#: app/templates/maintenance/form.html:68
+#: app/templates/recurring/form.html:112 app/templates/trips/form.html:135
+#: app/templates/trips/report.html:101
 #: app/templates/trips/template_form.html:68
+#: app/templates/vehicles/statistics.html:227
 msgid "Description"
 msgstr "Description"
 
@@ -1883,52 +1903,54 @@ msgstr "Description"
 msgid "e.g., June client visits"
 msgstr "ex. visites client de juin"
 
-#: app/templates/allowance/form.html:77 app/templates/charging/form.html:160
+#: app/templates/allowance/form.html:77 app/templates/charging/form.html:177
 #: app/templates/documents/form.html:122 app/templates/expenses/form.html:145
-#: app/templates/fuel/form.html:224 app/templates/import/backup_preview.html:92
+#: app/templates/fuel/form.html:224
+#: app/templates/import/backup_preview.html:92
 #: app/templates/maintenance/form.html:177
 #: app/templates/maintenance/index.html:163 app/templates/notes/form.html:72
 #: app/templates/recurring/form.html:144 app/templates/reminders/form.html:126
 #: app/templates/stations/form.html:101
 #: app/templates/tires/fitment_form.html:60 app/templates/tires/form.html:109
-#: app/templates/trips/form.html:152 app/templates/trips/template_form.html:86
+#: app/templates/trips/form.html:153 app/templates/trips/template_form.html:86
 #: app/templates/vehicles/form.html:333
 #: app/templates/vehicles/part_form.html:98
 msgid "Cancel"
 msgstr "Annuler"
 
 #: app/templates/allowance/form.html:81 app/templates/auth/edit_user.html:91
-#: app/templates/auth/settings.html:235 app/templates/charging/form.html:164
+#: app/templates/auth/settings.html:235 app/templates/charging/form.html:181
 #: app/templates/documents/form.html:126 app/templates/expenses/form.html:149
 #: app/templates/fuel/form.html:228 app/templates/maintenance/form.html:181
 #: app/templates/notes/form.html:76 app/templates/recurring/form.html:148
 #: app/templates/stations/form.html:105
 #: app/templates/tires/fitment_form.html:62 app/templates/tires/form.html:113
-#: app/templates/trips/form.html:156 app/templates/trips/template_form.html:90
+#: app/templates/trips/form.html:157 app/templates/trips/template_form.html:90
 #: app/templates/vehicles/form.html:337
 #: app/templates/vehicles/part_form.html:102
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
 
 #: app/templates/allowance/index.html:8
-msgid "Record allowance income for business use; it offsets your running costs"
+msgid ""
+"Record allowance income for business use; it offsets your running costs"
 msgstr ""
 "Enregistrez les indemnités perçues pour usage professionnel ; elles "
 "compensent vos coûts de fonctionnement"
 
-#: app/templates/allowance/index.html:32 app/templates/expenses/index.html:34
+#: app/templates/allowance/index.html:32 app/templates/expenses/index.html:63
 #: app/templates/fuel/index.html:98 app/templates/fuel/index.html:203
 #: app/templates/notes/index.html:32 app/templates/tires/index.html:145
 msgid "Actions"
 msgstr "Actions"
 
-#: app/templates/allowance/index.html:51 app/templates/documents/view.html:31
-#: app/templates/expenses/index.html:64 app/templates/fuel/index.html:134
-#: app/templates/fuel/index.html:227 app/templates/maintenance/index.html:86
+#: app/templates/allowance/index.html:51 app/templates/documents/view.html:41
+#: app/templates/expenses/index.html:101 app/templates/fuel/index.html:134
+#: app/templates/fuel/index.html:229 app/templates/maintenance/index.html:86
 #: app/templates/notes/index.html:55 app/templates/stations/index.html:80
 #: app/templates/tires/_tread_history.html:26
 #: app/templates/tires/index.html:158 app/templates/tires/index.html:176
-#: app/templates/vehicles/view.html:77 app/templates/vehicles/view.html:602
+#: app/templates/vehicles/view.html:84 app/templates/vehicles/view.html:609
 msgid "Edit"
 msgstr "Modifier"
 
@@ -1937,13 +1959,13 @@ msgid "Delete this allowance entry?"
 msgstr "Supprimer cette indemnité ?"
 
 #: app/templates/allowance/index.html:57 app/templates/documents/form.html:114
-#: app/templates/expenses/form.html:125 app/templates/expenses/index.html:70
+#: app/templates/expenses/form.html:125 app/templates/expenses/index.html:107
 #: app/templates/fuel/form.html:205 app/templates/fuel/index.html:141
 #: app/templates/notes/index.html:61 app/templates/recurring/form.html:136
 #: app/templates/stations/form.html:93
 #: app/templates/tires/_tread_history.html:29
 #: app/templates/tires/index.html:162 app/templates/tires/index.html:180
-#: app/templates/vehicles/mileage.html:34 app/templates/vehicles/view.html:346
+#: app/templates/vehicles/mileage.html:35 app/templates/vehicles/view.html:353
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -2011,8 +2033,8 @@ msgstr "Rôle"
 #: app/templates/auth/create_user.html:65 app/templates/auth/edit_user.html:52
 msgid "Administrators always have full access, whatever role is set."
 msgstr ""
-"Les administrateurs disposent toujours d'un accès complet, quel que soit "
-"le rôle défini."
+"Les administrateurs disposent toujours d'un accès complet, quel que soit le "
+"rôle défini."
 
 #: app/templates/auth/edit_user.html:2
 msgid "Edit User"
@@ -2051,7 +2073,8 @@ msgid "Reset your password"
 msgstr "Réinitialiser votre mot de passe"
 
 #: app/templates/auth/forgot_password.html:15
-msgid "Enter your email address and we'll send you a link to reset your password."
+msgid ""
+"Enter your email address and we'll send you a link to reset your password."
 msgstr ""
 "Saisissez votre adresse e-mail et nous vous enverrons un lien pour "
 "réinitialiser votre mot de passe."
@@ -2246,6 +2269,7 @@ msgid "Comma"
 msgstr "Virgule"
 
 #: app/templates/auth/settings.html:176
+#: app/templates/vehicles/statistics.html:81
 msgid "Period"
 msgstr "Point"
 
@@ -2288,8 +2312,8 @@ msgstr "Détails de votre compte"
 
 #: app/templates/auth/settings.html:262
 msgid ""
-"Your account can see the data but cannot change it. Ask an administrator "
-"if you need more access."
+"Your account can see the data but cannot change it. Ask an administrator if "
+"you need more access."
 msgstr ""
 "Votre compte peut voir les données mais pas les modifier. Demandez à un "
 "administrateur si vous avez besoin de plus d'accès."
@@ -2401,7 +2425,7 @@ msgstr "Mettez à jour votre mot de passe pour sécuriser votre compte"
 msgid "Update Password"
 msgstr "Mettre à jour le mot de passe"
 
-#: app/templates/auth/settings.html:439 app/templates/vehicles/view.html:1070
+#: app/templates/auth/settings.html:439 app/templates/vehicles/view.html:1077
 msgid "Danger Zone"
 msgstr "Zone de danger"
 
@@ -2441,11 +2465,11 @@ msgstr "Véhicule par défaut"
 
 #: app/templates/auth/settings.html:497
 msgid ""
-"Pre-selected vehicle when adding fuel logs, expenses, trips, and charging"
-" sessions"
+"Pre-selected vehicle when adding fuel logs, expenses, trips, and charging "
+"sessions"
 msgstr ""
-"Véhicule présélectionné lors de l’ajout de registres de carburant, "
-"dépenses, trajets et sessions de recharge"
+"Véhicule présélectionné lors de l’ajout de registres de carburant, dépenses,"
+" trajets et sessions de recharge"
 
 #: app/templates/auth/settings.html:500
 msgid "No default"
@@ -2458,8 +2482,7 @@ msgstr "Bouton de saisie rapide"
 #: app/templates/auth/settings.html:511
 msgid "Show a quick fuel entry button in the navigation bar for rapid logging"
 msgstr ""
-"Afficher un bouton de saisie rapide de carburant dans la barre de "
-"navigation"
+"Afficher un bouton de saisie rapide de carburant dans la barre de navigation"
 
 #: app/templates/auth/settings.html:522
 msgid "Show Menu Items"
@@ -2523,7 +2546,8 @@ msgid "CSV Import"
 msgstr "Import CSV"
 
 #: app/templates/auth/settings.html:678
-msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file"
+msgid ""
+"Import fuel logs, expenses, trips, or charging sessions from any CSV file"
 msgstr ""
 "Importer des pleins, dépenses, trajets ou sessions de recharge depuis "
 "n'importe quel fichier CSV"
@@ -2631,8 +2655,8 @@ msgid ""
 "integrate with other applications or build your own tools."
 msgstr ""
 "Générez une clé API pour accéder à May de manière programmatique. Vous "
-"pouvez l'utiliser pour intégrer d'autres applications ou créer vos "
-"propres outils."
+"pouvez l'utiliser pour intégrer d'autres applications ou créer vos propres "
+"outils."
 
 #: app/templates/auth/settings.html:805
 msgid "Generate API Key"
@@ -2645,8 +2669,8 @@ msgstr "Clé API générée"
 #: app/templates/auth/settings.html:815
 msgid "Copy your API key now. For security, it won't be shown in full again."
 msgstr ""
-"Copiez votre clé API maintenant. Par sécurité, elle ne sera plus affichée"
-" en intégralité."
+"Copiez votre clé API maintenant. Par sécurité, elle ne sera plus affichée en"
+" intégralité."
 
 #: app/templates/auth/settings.html:826
 msgid "Done"
@@ -2737,15 +2761,16 @@ msgstr "Abonnement calendrier"
 
 #: app/templates/auth/settings.html:977
 msgid "Subscribe to your reminders in any calendar app"
-msgstr "Abonnez-vous à vos rappels dans n'importe quelle application de calendrier"
+msgstr ""
+"Abonnez-vous à vos rappels dans n'importe quelle application de calendrier"
 
 #: app/templates/auth/settings.html:985
 msgid ""
-"Add this calendar to Apple Calendar, Google Calendar, Outlook, or any "
-"other calendar app that supports iCal subscriptions."
+"Add this calendar to Apple Calendar, Google Calendar, Outlook, or any other "
+"calendar app that supports iCal subscriptions."
 msgstr ""
-"Ajoutez ce calendrier à Apple Calendar, Google Calendar, Outlook ou toute"
-" autre application de calendrier prenant en charge les abonnements iCal."
+"Ajoutez ce calendrier à Apple Calendar, Google Calendar, Outlook ou toute "
+"autre application de calendrier prenant en charge les abonnements iCal."
 
 #: app/templates/auth/settings.html:988
 msgid "Webcal URL"
@@ -2801,11 +2826,11 @@ msgstr "Accéder aux paramètres API"
 
 #: app/templates/auth/settings.html:1071
 msgid ""
-"Add the following configuration to your Home Assistant configuration.yaml"
-" to create vehicle sensors."
+"Add the following configuration to your Home Assistant configuration.yaml to"
+" create vehicle sensors."
 msgstr ""
-"Ajoutez la configuration suivante à votre fichier configuration.yaml de "
-"Home Assistant pour créer des capteurs de véhicules."
+"Ajoutez la configuration suivante à votre fichier configuration.yaml de Home"
+" Assistant pour créer des capteurs de véhicules."
 
 #: app/templates/auth/settings.html:1074
 msgid "REST Sensor Configuration"
@@ -2841,8 +2866,7 @@ msgstr "Résumé combiné"
 
 #: app/templates/auth/settings.html:1125
 msgid ""
-"Generate an API key in the API section to enable Home Assistant "
-"integration."
+"Generate an API key in the API section to enable Home Assistant integration."
 msgstr ""
 "Générez une clé API dans la section API pour activer l'intégration Home "
 "Assistant."
@@ -2857,10 +2881,10 @@ msgid ""
 "status, and vehicle details for UK registered vehicles. This enables "
 "automatic population of vehicle information when adding new vehicles."
 msgstr ""
-"Le service de consultation des véhicules DVLA vous permet de consulter le"
-" statut MOT, le statut fiscal et les détails des véhicules immatriculés "
-"au Royaume-Uni. Cela permet de remplir automatiquement les informations "
-"du véhicule lors de l'ajout de nouveaux véhicules."
+"Le service de consultation des véhicules DVLA vous permet de consulter le "
+"statut MOT, le statut fiscal et les détails des véhicules immatriculés au "
+"Royaume-Uni. Cela permet de remplir automatiquement les informations du "
+"véhicule lors de l'ajout de nouveaux véhicules."
 
 #: app/templates/auth/settings.html:1170
 msgid "How to get an API key"
@@ -2909,14 +2933,13 @@ msgstr "Synchroniser les données du véhicule Tesla via Tessie"
 
 #: app/templates/auth/settings.html:1237
 msgid ""
-"Tessie allows you to automatically sync odometer readings, battery level,"
-" and range from your Tesla vehicles. When enabled for a vehicle, odometer"
-" tracking becomes automatic."
+"Tessie allows you to automatically sync odometer readings, battery level, "
+"and range from your Tesla vehicles. When enabled for a vehicle, odometer "
+"tracking becomes automatic."
 msgstr ""
-"Tessie vous permet de synchroniser automatiquement les relevés "
-"d'odomètre, le niveau de batterie et l'autonomie de vos véhicules Tesla. "
-"Lorsqu'il est activé pour un véhicule, le suivi de l'odomètre devient "
-"automatique."
+"Tessie vous permet de synchroniser automatiquement les relevés d'odomètre, "
+"le niveau de batterie et l'autonomie de vos véhicules Tesla. Lorsqu'il est "
+"activé pour un véhicule, le suivi de l'odomètre devient automatique."
 
 #: app/templates/auth/settings.html:1241
 msgid "Important"
@@ -2965,15 +2988,15 @@ msgstr "Enregistrer les paramètres Tessie"
 #: app/templates/auth/settings.html:1317
 msgid ""
 "UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts "
-"by postcode and records the prices, so price history and Cheapest Fuel "
-"stay up to date without manual entry."
+"transparency scheme. May matches your saved stations to those forecourts by "
+"postcode and records the prices, so price history and Cheapest Fuel stay up "
+"to date without manual entry."
 msgstr ""
-"Les distributeurs britanniques publient les prix à la pompe dans le cadre"
-" du dispositif gouvernemental de transparence des prix. May associe vos "
-"stations enregistrées à ces stations par code postal et enregistre les "
-"prix, afin que l'historique des prix et le carburant le moins cher "
-"restent à jour sans saisie manuelle."
+"Les distributeurs britanniques publient les prix à la pompe dans le cadre du"
+" dispositif gouvernemental de transparence des prix. May associe vos "
+"stations enregistrées à ces stations par code postal et enregistre les prix,"
+" afin que l'historique des prix et le carburant le moins cher restent à jour"
+" sans saisie manuelle."
 
 #: app/templates/auth/settings.html:1321
 msgid "Before you start"
@@ -2994,8 +3017,8 @@ msgid ""
 "Prices refresh automatically every few hours, or on demand from the Fuel "
 "Stations page"
 msgstr ""
-"Les prix sont actualisés automatiquement toutes les quelques heures, ou à"
-" la demande depuis la page Stations-service"
+"Les prix sont actualisés automatiquement toutes les quelques heures, ou à la"
+" demande depuis la page Stations-service"
 
 #: app/templates/auth/settings.html:1326
 msgid "See the"
@@ -3023,8 +3046,8 @@ msgid ""
 "One feed per line. Leave blank to use the built-in list (%(count)s "
 "retailers)."
 msgstr ""
-"Un flux par ligne. Laissez vide pour utiliser la liste intégrée "
-"(%(count)s distributeurs)."
+"Un flux par ligne. Laissez vide pour utiliser la liste intégrée (%(count)s "
+"distributeurs)."
 
 #: app/templates/auth/settings.html:1352
 msgid "Save UK Fuel Price Settings"
@@ -3037,8 +3060,7 @@ msgstr "Préférences de notification"
 #: app/templates/auth/settings.html:1372
 msgid "Configure how you receive reminders about your vehicles"
 msgstr ""
-"Configurez la manière dont vous recevez les rappels concernant vos "
-"véhicules"
+"Configurez la manière dont vous recevez les rappels concernant vos véhicules"
 
 #: app/templates/auth/settings.html:1379
 msgid "Enable Reminders"
@@ -3054,7 +3076,8 @@ msgstr "Délai de rappel par défaut"
 
 #: app/templates/auth/settings.html:1393
 msgid "How many days before the due date should you be notified?"
-msgstr "Combien de jours avant la date d'échéance souhaitez-vous être notifié ?"
+msgstr ""
+"Combien de jours avant la date d'échéance souhaitez-vous être notifié ?"
 
 #: app/templates/auth/settings.html:1396 app/templates/reminders/form.html:108
 msgid "On the due date"
@@ -3129,8 +3152,8 @@ msgid ""
 "For ntfy.sh, just enter your topic name. For self-hosted, enter the full "
 "URL."
 msgstr ""
-"Pour ntfy.sh, entrez simplement le nom de votre sujet. Pour l'auto-"
-"hébergé, entrez l'URL complète."
+"Pour ntfy.sh, entrez simplement le nom de votre sujet. Pour l'auto-hébergé, "
+"entrez l'URL complète."
 
 #: app/templates/auth/settings.html:1456
 msgid "ntfy Access Token"
@@ -3145,9 +3168,8 @@ msgid ""
 "Optional — only needed for self-hosted ntfy servers with authentication "
 "enabled. Leave blank to keep the saved token."
 msgstr ""
-"Facultatif — nécessaire uniquement pour les serveurs ntfy autohébergés "
-"avec authentification activée. Laissez vide pour conserver le jeton "
-"enregistré."
+"Facultatif — nécessaire uniquement pour les serveurs ntfy autohébergés avec "
+"authentification activée. Laissez vide pour conserver le jeton enregistré."
 
 #: app/templates/auth/settings.html:1466
 msgid "Remove the saved token"
@@ -3156,8 +3178,8 @@ msgstr "Supprimer le jeton enregistré"
 #: app/templates/auth/settings.html:1476
 msgid "sends notifications to your devices. Enter your User Key below."
 msgstr ""
-"envoie des notifications à vos appareils. Entrez votre clé utilisateur "
-"ci-dessous."
+"envoie des notifications à vos appareils. Entrez votre clé utilisateur ci-"
+"dessous."
 
 #: app/templates/auth/settings.html:1479
 msgid "Pushover User Key"
@@ -3170,8 +3192,8 @@ msgstr "Trouvez votre clé utilisateur sur votre tableau de bord Pushover."
 #: app/templates/auth/settings.html:1491
 msgid "Notifications will be sent as JSON POST requests to your webhook URL."
 msgstr ""
-"Les notifications seront envoyées sous forme de requêtes JSON POST à "
-"votre URL de webhook."
+"Les notifications seront envoyées sous forme de requêtes JSON POST à votre "
+"URL de webhook."
 
 #: app/templates/auth/settings.html:1494
 msgid "Webhook URL"
@@ -3202,11 +3224,11 @@ msgstr "Fournisseur d'e-mail"
 
 #: app/templates/auth/settings.html:1547
 msgid ""
-"Reminder emails, password resets and test emails are sent with the "
-"provider chosen here."
+"Reminder emails, password resets and test emails are sent with the provider "
+"chosen here."
 msgstr ""
-"Les e-mails de rappel, de réinitialisation du mot de passe et de test "
-"sont envoyés avec le fournisseur choisi ici."
+"Les e-mails de rappel, de réinitialisation du mot de passe et de test sont "
+"envoyés avec le fournisseur choisi ici."
 
 #: app/templates/auth/settings.html:1549
 msgid "SMTP server"
@@ -3221,8 +3243,8 @@ msgid ""
 "Create an API key with sending access in your Resend dashboard, and send "
 "from an address on a domain you have verified there."
 msgstr ""
-"Créez une clé API avec accès en envoi dans votre tableau de bord Resend, "
-"et envoyez depuis une adresse sur un domaine que vous y avez vérifié."
+"Créez une clé API avec accès en envoi dans votre tableau de bord Resend, et "
+"envoyez depuis une adresse sur un domaine que vous y avez vérifié."
 
 #: app/templates/auth/settings.html:1570
 msgid "Resend documentation"
@@ -3302,8 +3324,8 @@ msgid ""
 "configuration. Users can set their own topic."
 msgstr ""
 "est un service de notification gratuit et open source qui ne nécessite "
-"aucune configuration administrateur. Les utilisateurs peuvent définir "
-"leur propre sujet."
+"aucune configuration administrateur. Les utilisateurs peuvent définir leur "
+"propre sujet."
 
 #: app/templates/auth/settings.html:1735
 msgid "Webhook"
@@ -3311,8 +3333,8 @@ msgstr "Webhook"
 
 #: app/templates/auth/settings.html:1739
 msgid ""
-"Webhooks allow users to integrate with any service that accepts HTTP POST"
-" requests (Home Assistant, Discord, Slack, etc.)"
+"Webhooks allow users to integrate with any service that accepts HTTP POST "
+"requests (Home Assistant, Discord, Slack, etc.)"
 msgstr ""
 "Les webhooks permettent aux utilisateurs de s'intégrer à tout service "
 "acceptant les requêtes HTTP POST (Home Assistant, Discord, Slack, etc.)"
@@ -3479,7 +3501,7 @@ msgid "Edit Charging Session"
 msgstr "Modifier la session de recharge"
 
 #: app/templates/charging/form.html:2 app/templates/charging/form.html:11
-#: app/templates/charging/form.html:164
+#: app/templates/charging/form.html:181
 msgid "Log Charging Session"
 msgstr "Enregistrer une session de recharge"
 
@@ -3539,14 +3561,48 @@ msgstr "SOC initial"
 msgid "End SOC"
 msgstr "SOC final"
 
-#: app/templates/charging/form.html:131 app/templates/expenses/form.html:69
-#: app/templates/expenses/index.html:33 app/templates/fuel/index.html:96
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+#: app/templates/fuel/index.html:210
+msgid "Partial charge"
+msgstr "Charge partielle"
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next "
+"reference charge; percentages are optional."
+msgstr ""
+"Sous votre niveau de référence habituel. L’énergie est cumulée jusqu’à la "
+"prochaine charge de référence ; les pourcentages sont facultatifs."
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+#: app/templates/fuel/index.html:211
+msgid "Missed charge"
+msgstr "Charge manquante"
+
+#: app/templates/charging/form.html:141
+msgid ""
+"An unrecorded charge occurred before this one. Exclude the affected interval"
+" from consumption."
+msgstr ""
+"Une charge non enregistrée a précédé celle-ci. L’intervalle concerné est "
+"exclu de la consommation."
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does "
+"not have to be fully charged."
+msgstr ""
+"Ne cochez pas la charge partielle au niveau de référence habituel. La "
+"batterie ne doit pas nécessairement être pleine."
+
+#: app/templates/charging/form.html:148 app/templates/expenses/form.html:69
+#: app/templates/expenses/index.html:62 app/templates/fuel/index.html:96
 #: app/templates/fuel/index.html:201 app/templates/tires/form.html:65
 #: app/templates/tires/index.html:62
 msgid "Cost"
 msgstr "Coût"
 
-#: app/templates/charging/form.html:134
+#: app/templates/charging/form.html:151
 msgid "Cost per kWh"
 msgstr "Coût par kWh"
 
@@ -3568,7 +3624,8 @@ msgid "Total Energy"
 msgstr "Énergie totale"
 
 #: app/templates/charging/index.html:40 app/templates/documents/index.html:25
-#: app/templates/fuel/index.html:45 app/templates/maintenance/history.html:8
+#: app/templates/expenses/index.html:42 app/templates/fuel/index.html:45
+#: app/templates/maintenance/history.html:8
 #: app/templates/reminders/index.html:29 app/templates/trips/index.html:55
 msgid "All Vehicles"
 msgstr "Tous les véhicules"
@@ -3583,17 +3640,24 @@ msgstr "Filtrer"
 msgid "Clear"
 msgstr "Effacer"
 
-#: app/templates/charging/index.html:145
+#: app/templates/charging/index.html:92 app/templates/fuel/index.html:97
+#: app/templates/vehicles/statistics.html:116
+#: app/templates/vehicles/statistics.html:118
+#: app/templates/vehicles/statistics.html:136
+msgid "Consumption"
+msgstr "Consommation"
+
+#: app/templates/charging/index.html:151
 msgid "No charging sessions"
 msgstr "Aucune session de recharge"
 
-#: app/templates/charging/index.html:146
+#: app/templates/charging/index.html:152
 msgid "Start tracking your EV charging to monitor energy usage and costs."
 msgstr ""
-"Commencez à suivre vos recharges de véhicule électrique pour surveiller "
-"la consommation d'énergie et les coûts."
+"Commencez à suivre vos recharges de véhicule électrique pour surveiller la "
+"consommation d'énergie et les coûts."
 
-#: app/templates/charging/index.html:154
+#: app/templates/charging/index.html:160
 msgid "Log Your First Charge"
 msgstr "Enregistrez votre première recharge"
 
@@ -3602,7 +3666,8 @@ msgid "Edit Document"
 msgstr "Modifier le document"
 
 #: app/templates/documents/form.html:2 app/templates/documents/form.html:13
-#: app/templates/documents/index.html:16 app/templates/documents/index.html:111
+#: app/templates/documents/index.html:16
+#: app/templates/documents/index.html:137
 msgid "Upload Document"
 msgstr "Envoyer un document"
 
@@ -3610,7 +3675,7 @@ msgstr "Envoyer un document"
 msgid "Back to Documents"
 msgstr "Retour aux documents"
 
-#: app/templates/documents/form.html:33 app/templates/documents/view.html:72
+#: app/templates/documents/form.html:33 app/templates/documents/view.html:82
 msgid "File"
 msgstr "Fichier"
 
@@ -3630,11 +3695,11 @@ msgstr "ex., Police d'assurance 2024"
 #: app/templates/documents/form.html:56 app/templates/maintenance/form.html:54
 #: app/templates/reminders/form.html:53 app/templates/reminders/index.html:36
 #: app/templates/tires/form.html:47 app/templates/vehicles/form.html:28
-#: app/templates/vehicles/view.html:91
+#: app/templates/vehicles/view.html:98
 msgid "Type"
 msgstr "Type"
 
-#: app/templates/documents/form.html:68 app/templates/documents/view.html:66
+#: app/templates/documents/form.html:68 app/templates/documents/view.html:76
 msgid "Reference Number"
 msgstr "Numéro de référence"
 
@@ -3642,11 +3707,11 @@ msgstr "Numéro de référence"
 msgid "e.g., Policy number, certificate ID"
 msgstr "ex., Numéro de police, identifiant de certificat"
 
-#: app/templates/documents/form.html:77 app/templates/documents/view.html:81
+#: app/templates/documents/form.html:77 app/templates/documents/view.html:91
 msgid "Issue Date"
 msgstr "Date d'émission"
 
-#: app/templates/documents/form.html:83 app/templates/documents/view.html:88
+#: app/templates/documents/form.html:83 app/templates/documents/view.html:98
 msgid "Expiry Date"
 msgstr "Date d'expiration"
 
@@ -3662,7 +3727,7 @@ msgstr "Me rappeler avant l'expiration"
 msgid "Days before to remind"
 msgstr "Jours avant pour rappeler"
 
-#: app/templates/documents/form.html:126 app/templates/vehicles/view.html:313
+#: app/templates/documents/form.html:126 app/templates/vehicles/view.html:320
 msgid "Upload"
 msgstr "Envoyer"
 
@@ -3674,35 +3739,60 @@ msgstr "Supprimer ce document ?"
 msgid "Vehicle documents, insurance, MOT certificates"
 msgstr "Documents du véhicule, assurances, certificats MOT"
 
-#: app/templates/documents/index.html:76
+#: app/templates/documents/index.html:37
+msgid "Search documents (title, description, filename)..."
+msgstr "Rechercher des documents (titre, description, nom de fichier)..."
+
+#: app/templates/documents/index.html:39
+msgid "Clear search"
+msgstr "Effacer la recherche"
+
+#: app/templates/documents/index.html:45
+msgid "No documents match your search."
+msgstr "Aucun document ne correspond à votre recherche."
+
+#: app/templates/documents/index.html:92
 msgid "Expires"
 msgstr "Expire"
 
-#: app/templates/documents/index.html:84 app/templates/documents/view.html:26
+#: app/templates/documents/index.html:101
+msgid "View online"
+msgstr "Voir en ligne"
+
+#: app/templates/documents/index.html:110 app/templates/documents/view.html:36
 msgid "Download"
 msgstr "Télécharger"
 
-#: app/templates/documents/index.html:102
+#: app/templates/documents/index.html:128
 msgid "No documents"
 msgstr "Aucun document"
 
-#: app/templates/documents/index.html:103
-msgid "Store your vehicle documents, insurance policies, and MOT certificates."
+#: app/templates/documents/index.html:129
+msgid ""
+"Store your vehicle documents, insurance policies, and MOT certificates."
 msgstr ""
-"Stockez les documents de vos véhicules, polices d'assurance et "
-"certificats MOT."
+"Stockez les documents de vos véhicules, polices d'assurance et certificats "
+"MOT."
 
-#: app/templates/documents/view.html:46
+#: app/templates/documents/view.html:28 app/templates/vehicles/mileage.html:13
+msgid "View"
+msgstr "Vue"
+
+#: app/templates/documents/view.html:56
 msgid "This document has expired!"
 msgstr "Ce document a expiré !"
 
-#: app/templates/documents/view.html:57
+#: app/templates/documents/view.html:67
 msgid "This document is expiring soon."
 msgstr "Ce document expire bientôt."
 
-#: app/templates/documents/view.html:106
+#: app/templates/documents/view.html:116 app/templates/documents/view.html:124
 msgid "Preview"
 msgstr "Aperçu"
+
+#: app/templates/documents/view.html:127
+msgid "Open in new tab"
+msgstr "Ouvrir dans un nouvel onglet"
 
 #: app/templates/expenses/form.html:2 app/templates/expenses/form.html:11
 msgid "Edit Expense"
@@ -3710,7 +3800,7 @@ msgstr "Modifier la dépense"
 
 #: app/templates/expenses/form.html:2 app/templates/expenses/form.html:11
 #: app/templates/expenses/form.html:149 app/templates/expenses/index.html:16
-#: app/templates/expenses/index.html:125 app/templates/vehicles/view.html:272
+#: app/templates/expenses/index.html:162 app/templates/vehicles/view.html:279
 msgid "Add Expense"
 msgstr "Ajouter une dépense"
 
@@ -3727,8 +3817,10 @@ msgstr "Enregistrer cette dépense terminera aussi le rappel « %(title)s »."
 msgid "Its next occurrence will be scheduled."
 msgstr "Sa prochaine occurrence sera planifiée."
 
-#: app/templates/expenses/form.html:51 app/templates/expenses/index.html:30
+#: app/templates/expenses/form.html:51 app/templates/expenses/index.html:49
 #: app/templates/recurring/form.html:42
+#: app/templates/vehicles/statistics.html:182
+#: app/templates/vehicles/statistics.html:227
 msgid "Category"
 msgstr "Catégorie"
 
@@ -3749,7 +3841,8 @@ msgid "Mark Maintenance as Performed"
 msgstr "Marquer l'entretien comme effectué"
 
 #: app/templates/expenses/form.html:106
-msgid "Optional — records each selected schedule as performed on the expense date"
+msgid ""
+"Optional — records each selected schedule as performed on the expense date"
 msgstr ""
 "Facultatif — enregistre chaque entretien sélectionné comme effectué à la "
 "date de la dépense"
@@ -3770,42 +3863,68 @@ msgstr "Vous pouvez sélectionner plusieurs fichiers"
 msgid "Track maintenance, repairs, insurance, and other costs"
 msgstr "Suivez l’entretien, les réparations, l’assurance et autres coûts"
 
-#: app/templates/expenses/index.html:68 app/templates/vehicles/view.html:1046
+#: app/templates/expenses/index.html:28 app/templates/reminders/index.html:53
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+#: app/templates/expenses/index.html:30
+#: app/templates/partials/garage_selector.html:10
+#: app/templates/stations/prices.html:33
+#: app/templates/vehicles/mileage.html:12
+msgid "Apply"
+msgstr "Appliquer"
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Toutes les catégories"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Aucune dépense correspondante"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Essayez de modifier ou de réinitialiser les filtres."
+
+#: app/templates/expenses/index.html:105 app/templates/vehicles/view.html:1053
 msgid "Delete this expense?"
 msgstr "Supprimer cette dépense ?"
 
-#: app/templates/expenses/index.html:82
+#: app/templates/expenses/index.html:119
 msgid "Vendor / Provider:"
 msgstr "Fournisseur / Prestataire :"
 
-#: app/templates/expenses/index.html:88
+#: app/templates/expenses/index.html:125
 msgid "Notes:"
 msgstr "Notes :"
 
-#: app/templates/expenses/index.html:94
+#: app/templates/expenses/index.html:131
 msgid "Receipts:"
 msgstr "Reçus :"
 
-#: app/templates/expenses/index.html:116
+#: app/templates/expenses/index.html:153
 msgid "No expenses"
 msgstr "Aucune dépense"
 
-#: app/templates/expenses/index.html:117
+#: app/templates/expenses/index.html:154
 msgid "Start tracking your vehicle expenses."
 msgstr "Commencez à suivre les dépenses de votre véhicule."
 
-#: app/templates/expenses/index.html:136
+#: app/templates/expenses/index.html:173
 msgid "Spend by Vendor"
 msgstr "Dépenses par fournisseur"
 
-#: app/templates/expenses/index.html:142
+#: app/templates/expenses/index.html:179
 #: app/templates/maintenance/index.html:152
 msgid "Vendor"
 msgstr "Fournisseur"
 
-#: app/templates/expenses/index.html:144
+#: app/templates/expenses/index.html:181
 #: app/templates/import/backup_preview.html:55
 #: app/templates/trips/report.html:126
+#: app/templates/vehicles/statistics.html:195
+#: app/templates/vehicles/statistics.html:210
+#: app/templates/vehicles/statistics.html:274
 msgid "Total"
 msgstr "Total"
 
@@ -3815,17 +3934,17 @@ msgstr "Modifier le registre de carburant"
 
 #: app/templates/fuel/form.html:2 app/templates/fuel/form.html:11
 #: app/templates/fuel/form.html:228 app/templates/fuel/index.html:17
-#: app/templates/fuel/index.html:169 app/templates/vehicles/view.html:242
+#: app/templates/fuel/index.html:169 app/templates/vehicles/view.html:249
 msgid "Add Fuel Log"
 msgstr "Ajouter un registre de carburant"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:236
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:185
+#: app/templates/trips/form.html:57 app/templates/trips/form.html:189
 msgid "Last engine hours"
 msgstr "Dernières heures moteur"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:235
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:184
+#: app/templates/trips/form.html:57 app/templates/trips/form.html:188
 msgid "Last odometer"
 msgstr "Dernier odomètre"
 
@@ -3835,18 +3954,19 @@ msgstr "Depuis Tessie"
 
 #: app/templates/fuel/form.html:63
 msgid ""
-"Leave blank if the reading was not recorded. Enter 0 to confirm a genuine"
-" zero reading."
+"Leave blank if the reading was not recorded. Enter 0 to confirm a genuine "
+"zero reading."
 msgstr ""
-"Laissez vide si le relevé n’a pas été enregistré. Saisissez 0 pour "
-"confirmer un relevé réellement nul."
+"Laissez vide si le relevé n’a pas été enregistré. Saisissez 0 pour confirmer"
+" un relevé réellement nul."
 
 #: app/templates/fuel/form.html:65
 msgid "Odometer is automatically tracked via Tessie for this vehicle."
 msgstr "L’odomètre est suivi automatiquement via Tessie pour ce véhicule."
 
 #: app/templates/fuel/form.html:78 app/templates/fuel/quick.html:67
-#: app/templates/vehicles/view.html:1269
+#: app/templates/vehicles/statistics.html:137
+#: app/templates/vehicles/view.html:1276
 msgid "Price per"
 msgstr "Prix par"
 
@@ -3871,6 +3991,7 @@ msgstr ""
 "Additionnez les montants lorsque plusieurs taxes s'appliquent."
 
 #: app/templates/fuel/form.html:114 app/templates/fuel/quick.html:96
+#: app/templates/vehicles/statistics.html:163
 msgid "Station"
 msgstr "Station"
 
@@ -3909,13 +4030,12 @@ msgstr "Distance avec ce carburant"
 
 #: app/templates/fuel/form.html:168
 msgid ""
-"Distance run on this fuel since your last fill-up of it. The odometer "
-"can’t tell the fuels apart, so consumption for a dual-fuel vehicle needs "
-"this."
+"Distance run on this fuel since your last fill-up of it. The odometer can’t "
+"tell the fuels apart, so consumption for a dual-fuel vehicle needs this."
 msgstr ""
-"Distance parcourue avec ce carburant depuis votre dernier plein de celui-"
-"ci. Le compteur ne distingue pas les carburants : cette valeur est "
-"nécessaire pour calculer la consommation d'un véhicule bicarburation."
+"Distance parcourue avec ce carburant depuis votre dernier plein de celui-ci."
+" Le compteur ne distingue pas les carburants : cette valeur est nécessaire "
+"pour calculer la consommation d'un véhicule bicarburation."
 
 #: app/templates/fuel/form.html:177
 msgid "Full tank fill-up"
@@ -3926,9 +4046,8 @@ msgid ""
 "Consumption is measured between full tanks. Leave unticked for a partial "
 "fill-up — its fuel counts towards the next full tank."
 msgstr ""
-"La consommation est mesurée entre deux pleins complets. Laissez décoché "
-"pour un plein partiel — son carburant compte pour le prochain plein "
-"complet."
+"La consommation est mesurée entre deux pleins complets. Laissez décoché pour"
+" un plein partiel — son carburant compte pour le prochain plein complet."
 
 #: app/templates/fuel/form.html:186
 msgid "Missed fill-up (incomplete data)"
@@ -3947,20 +4066,29 @@ msgid "Sales Tax Paid"
 msgstr "Taxe payée"
 
 #: app/templates/fuel/index.html:53 app/templates/search/index.html:19
-#: app/templates/stations/prices.html:26 app/templates/vehicles/mileage.html:10
+#: app/templates/stations/prices.html:26
+#: app/templates/vehicles/mileage.html:10
+#: app/templates/vehicles/statistics.html:91
 msgid "From"
 msgstr "Du"
 
 #: app/templates/fuel/index.html:57 app/templates/search/index.html:24
-#: app/templates/stations/prices.html:30 app/templates/vehicles/mileage.html:11
+#: app/templates/stations/prices.html:30
+#: app/templates/vehicles/mileage.html:11
+#: app/templates/vehicles/statistics.html:92
 msgid "To"
 msgstr "Au"
 
 #: app/templates/fuel/index.html:68 app/templates/stations/prices.html:42
+#: app/templates/vehicles/statistics.html:131
+#: app/templates/vehicles/statistics.html:134
+#: app/templates/vehicles/statistics.html:146
+#: app/templates/vehicles/statistics.html:163
 msgid "Fill-ups"
 msgstr "Pleins"
 
 #: app/templates/fuel/index.html:72 app/templates/stations/prices.html:46
+#: app/templates/vehicles/statistics.html:147
 msgid "Total volume"
 msgstr "Volume total"
 
@@ -3971,10 +4099,6 @@ msgstr "Total dépensé"
 #: app/templates/fuel/index.html:95
 msgid "Price/Unit"
 msgstr "Prix/unité"
-
-#: app/templates/fuel/index.html:97
-msgid "Consumption"
-msgstr "Consommation"
 
 #: app/templates/fuel/index.html:115
 msgid "Full"
@@ -3989,7 +4113,7 @@ msgstr "Manqué"
 msgid "incl. tax %(amount)s"
 msgstr "taxe incluse %(amount)s"
 
-#: app/templates/fuel/index.html:138 app/templates/vehicles/view.html:997
+#: app/templates/fuel/index.html:138 app/templates/vehicles/view.html:1004
 msgid "Delete this fuel log?"
 msgstr "Supprimer ce registre de carburant ?"
 
@@ -4089,11 +4213,10 @@ msgstr "Ajouter un véhicule existant"
 
 #: app/templates/garages/view.html:21
 msgid ""
-"Sharing follows garage membership. Previous sharing returns when "
-"ungrouped."
+"Sharing follows garage membership. Previous sharing returns when ungrouped."
 msgstr ""
-"Le partage dépend du garage. Les anciens partages sont rétablis lorsque "
-"le véhicule quitte le groupe."
+"Le partage dépend du garage. Les anciens partages sont rétablis lorsque le "
+"véhicule quitte le groupe."
 
 #: app/templates/garages/view.html:22
 msgid "Add vehicle"
@@ -4151,7 +4274,8 @@ msgid "Restore Preview"
 msgstr "Aperçu de la restauration"
 
 #: app/templates/import/backup_preview.html:12
-msgid "Nothing has been changed yet. This is what will be added to your account."
+msgid ""
+"Nothing has been changed yet. This is what will be added to your account."
 msgstr "Rien n'a encore été modifié. Voici ce qui sera ajouté à votre compte."
 
 #: app/templates/import/backup_preview.html:19
@@ -4218,24 +4342,23 @@ msgstr "Restaurer une sauvegarde May"
 
 #: app/templates/import/backup_upload.html:9
 msgid "Restore a JSON export or a full backup ZIP produced by May."
-msgstr "Restaurer un export JSON ou une sauvegarde complète ZIP produite par May."
+msgstr ""
+"Restaurer un export JSON ou une sauvegarde complète ZIP produite par May."
 
 #: app/templates/import/backup_upload.html:14
 msgid ""
-"The backup is merged into your account. Nothing is deleted or "
-"overwritten, and records that are already here are skipped rather than "
-"duplicated. You will see a summary of what will be added before anything "
-"is written."
+"The backup is merged into your account. Nothing is deleted or overwritten, "
+"and records that are already here are skipped rather than duplicated. You "
+"will see a summary of what will be added before anything is written."
 msgstr ""
 "La sauvegarde est fusionnée dans votre compte. Rien n'est supprimé ni "
 "écrasé, et les enregistrements déjà présents sont ignorés plutôt que "
-"dupliqués. Vous verrez un résumé de ce qui sera ajouté avant toute "
-"écriture."
+"dupliqués. Vous verrez un résumé de ce qui sera ajouté avant toute écriture."
 
 #: app/templates/import/backup_upload.html:17
 msgid ""
-"Documents, attachments and vehicle images can only be restored from a "
-"full backup ZIP, because a JSON export does not contain the files."
+"Documents, attachments and vehicle images can only be restored from a full "
+"backup ZIP, because a JSON export does not contain the files."
 msgstr ""
 "Les documents, pièces jointes et images de véhicules ne peuvent être "
 "restaurés que depuis une sauvegarde complète ZIP, car un export JSON ne "
@@ -4257,11 +4380,13 @@ msgstr "Suivant : aperçu"
 msgid "CSV Import - Map Columns"
 msgstr "Import CSV – Associer les colonnes"
 
-#: app/templates/maintenance/form.html:2 app/templates/maintenance/form.html:12
+#: app/templates/maintenance/form.html:2
+#: app/templates/maintenance/form.html:12
 msgid "Edit Maintenance Schedule"
 msgstr "Modifier le programme d'entretien"
 
-#: app/templates/maintenance/form.html:2 app/templates/maintenance/form.html:12
+#: app/templates/maintenance/form.html:2
+#: app/templates/maintenance/form.html:12
 msgid "New Maintenance Schedule"
 msgstr "Nouveau programme d'entretien"
 
@@ -4271,7 +4396,8 @@ msgstr "Retour à l'entretien"
 
 #: app/templates/maintenance/form.html:45 app/templates/recurring/form.html:34
 #: app/templates/stations/form.html:20 app/templates/tires/form.html:39
-#: app/templates/vehicles/form.html:20 app/templates/vehicles/part_form.html:29
+#: app/templates/vehicles/form.html:20
+#: app/templates/vehicles/part_form.html:29
 msgid "Name"
 msgstr "Nom"
 
@@ -4289,11 +4415,11 @@ msgstr "Intervalle d'entretien"
 
 #: app/templates/maintenance/form.html:77
 msgid ""
-"Set how often this maintenance should be performed. You can set distance,"
-" time, or both."
+"Set how often this maintenance should be performed. You can set distance, "
+"time, or both."
 msgstr ""
-"Définissez la fréquence de cet entretien. Vous pouvez définir la "
-"distance, le temps ou les deux."
+"Définissez la fréquence de cet entretien. Vous pouvez définir la distance, "
+"le temps ou les deux."
 
 #: app/templates/maintenance/form.html:81
 msgid "Every (hours)"
@@ -4305,11 +4431,11 @@ msgstr "ex., 250"
 
 #: app/templates/maintenance/form.html:86
 msgid ""
-"This vehicle is metered in engine hours, so its service interval is "
-"counted in hours."
+"This vehicle is metered in engine hours, so its service interval is counted "
+"in hours."
 msgstr ""
-"Ce véhicule est compté en heures moteur, son intervalle d'entretien est "
-"donc exprimé en heures."
+"Ce véhicule est compté en heures moteur, son intervalle d'entretien est donc"
+" exprimé en heures."
 
 #: app/templates/maintenance/form.html:89
 msgid "Every (km)"
@@ -4342,8 +4468,8 @@ msgstr "Dernière réalisation"
 #: app/templates/maintenance/form.html:115
 msgid "When was this maintenance last done? Leave blank if never."
 msgstr ""
-"Quand cet entretien a-t-il été effectué pour la dernière fois ? Laissez "
-"vide si jamais."
+"Quand cet entretien a-t-il été effectué pour la dernière fois ? Laissez vide"
+" si jamais."
 
 #: app/templates/maintenance/form.html:130
 msgid "e.g., 50000"
@@ -4385,12 +4511,12 @@ msgstr "Historique d’entretien"
 
 #: app/templates/maintenance/history.html:13
 msgid ""
-"History includes recorded completions and the latest saved service "
-"details. Earlier overwritten details cannot be recovered."
+"History includes recorded completions and the latest saved service details. "
+"Earlier overwritten details cannot be recovered."
 msgstr ""
 "L’historique comprend les entretiens enregistrés et les dernières "
-"informations sauvegardées. Les anciennes informations écrasées ne peuvent"
-" pas être récupérées."
+"informations sauvegardées. Les anciennes informations écrasées ne peuvent "
+"pas être récupérées."
 
 #: app/templates/maintenance/history.html:21
 msgid "No maintenance history yet."
@@ -4485,11 +4611,10 @@ msgstr "Que s’est-il passé ?"
 
 #: app/templates/notes/index.html:8
 msgid ""
-"Record events and observations that don't fit fuel, expenses or "
-"maintenance"
+"Record events and observations that don't fit fuel, expenses or maintenance"
 msgstr ""
-"Enregistrez les événements et observations qui ne relèvent pas du "
-"carburant, des dépenses ou de l’entretien"
+"Enregistrez les événements et observations qui ne relèvent pas du carburant,"
+" des dépenses ou de l’entretien"
 
 #: app/templates/notes/index.html:59
 msgid "Delete this note?"
@@ -4516,11 +4641,6 @@ msgstr "Tous les véhicules accessibles"
 #: app/templates/vehicles/form.html:13
 msgid "Ungrouped vehicles"
 msgstr "Véhicules sans groupe"
-
-#: app/templates/partials/garage_selector.html:10
-#: app/templates/stations/prices.html:33 app/templates/vehicles/mileage.html:12
-msgid "Apply"
-msgstr "Appliquer"
 
 #: app/templates/partials/garage_selector.html:12
 msgid "Manage garages"
@@ -4620,7 +4740,8 @@ msgid "No recurring expenses"
 msgstr "Aucune dépense récurrente"
 
 #: app/templates/recurring/index.html:127
-msgid "Set up recurring expenses like insurance, road tax, or parking permits."
+msgid ""
+"Set up recurring expenses like insurance, road tax, or parking permits."
 msgstr ""
 "Configurez des dépenses récurrentes comme l'assurance, la taxe de "
 "circulation ou les permis de stationnement."
@@ -4636,12 +4757,12 @@ msgid "%(num)d days overdue"
 msgstr "%(num)d jours de retard"
 
 #: app/templates/reminders/_reminder_row.html:71
-#: app/templates/vehicles/view.html:702
+#: app/templates/vehicles/view.html:709
 msgid "Due today"
 msgstr "Échéance aujourd'hui"
 
 #: app/templates/reminders/_reminder_row.html:73
-#: app/templates/vehicles/view.html:704
+#: app/templates/vehicles/view.html:711
 msgid "Due tomorrow"
 msgstr "Échéance demain"
 
@@ -4695,8 +4816,8 @@ msgid ""
 "e.g. \"Every 2 Year(s)\" for an MOT due every two years. When marked "
 "complete, the next occurrence is created automatically."
 msgstr ""
-"ex. « Tous les 2 an(s) » pour un contrôle technique dû tous les deux ans."
-" Une fois marqué comme terminé, la prochaine occurrence est créée "
+"ex. « Tous les 2 an(s) » pour un contrôle technique dû tous les deux ans. "
+"Une fois marqué comme terminé, la prochaine occurrence est créée "
 "automatiquement."
 
 #: app/templates/reminders/form.html:105
@@ -4715,8 +4836,8 @@ msgstr "Créer le rappel"
 msgid "Keep track of important dates for your vehicles"
 msgstr "Gardez une trace des dates importantes pour vos véhicules"
 
-#: app/templates/reminders/index.html:17 app/templates/reminders/index.html:141
-#: app/templates/vehicles/view.html:281
+#: app/templates/reminders/index.html:17
+#: app/templates/reminders/index.html:141 app/templates/vehicles/view.html:288
 msgid "Add Reminder"
 msgstr "Ajouter un rappel"
 
@@ -4728,11 +4849,7 @@ msgstr "Tous les types"
 msgid "Show completed"
 msgstr "Afficher les terminés"
 
-#: app/templates/reminders/index.html:53
-msgid "Clear filters"
-msgstr "Effacer les filtres"
-
-#: app/templates/reminders/index.html:65 app/templates/vehicles/view.html:787
+#: app/templates/reminders/index.html:65 app/templates/vehicles/view.html:794
 msgid "Overdue"
 msgstr "En retard"
 
@@ -4753,10 +4870,11 @@ msgid "Get started by adding a reminder for your vehicle."
 msgstr "Commencez par ajouter un rappel pour votre véhicule."
 
 #: app/templates/search/index.html:7
-msgid "Find expenses, fuel logs, documents, notes, trips, and charging sessions"
+msgid ""
+"Find expenses, fuel logs, documents, notes, trips, and charging sessions"
 msgstr ""
-"Rechercher des dépenses, pleins de carburant, documents, notes, trajets "
-"et sessions de recharge"
+"Rechercher des dépenses, pleins de carburant, documents, notes, trajets et "
+"sessions de recharge"
 
 #: app/templates/search/index.html:13
 msgid "Search term"
@@ -4783,7 +4901,8 @@ msgstr "Aucun résultat"
 msgid "Try a different search term or a wider date range."
 msgstr "Essayez un autre terme de recherche ou une plage de dates plus large."
 
-#: app/templates/stations/cheapest.html:6 app/templates/stations/prices.html:11
+#: app/templates/stations/cheapest.html:6
+#: app/templates/stations/prices.html:11
 msgid "Back to stations"
 msgstr "Retour aux stations"
 
@@ -4807,8 +4926,8 @@ msgstr "Aucune donnée de prix disponible"
 #: app/templates/stations/cheapest.html:69
 msgid "Prices are automatically tracked when you log fuel at saved stations."
 msgstr ""
-"Les prix sont automatiquement suivis lorsque vous enregistrez du "
-"carburant dans les stations enregistrées."
+"Les prix sont automatiquement suivis lorsque vous enregistrez du carburant "
+"dans les stations enregistrées."
 
 #: app/templates/stations/cheapest.html:77
 msgid "Add a Station"
@@ -4900,14 +5019,15 @@ msgstr "Aucune station-service"
 #: app/templates/stations/index.html:99
 msgid "Save your favorite stations for quick access when logging fuel."
 msgstr ""
-"Enregistrez vos stations favorites pour un accès rapide lors de la saisie"
-" de carburant."
+"Enregistrez vos stations favorites pour un accès rapide lors de la saisie de"
+" carburant."
 
 #: app/templates/stations/prices.html:23
 msgid "Your fill-ups here"
 msgstr "Vos pleins ici"
 
 #: app/templates/stations/prices.html:35
+#: app/templates/vehicles/statistics.html:82
 msgid "All time"
 msgstr "Toute la période"
 
@@ -4950,7 +5070,7 @@ msgstr ""
 "Les prix sont automatiquement enregistrés lorsque vous saisissez du "
 "carburant dans cette station."
 
-#: app/templates/timeline/index.html:2 app/templates/vehicles/view.html:296
+#: app/templates/timeline/index.html:2 app/templates/vehicles/view.html:303
 msgid "Timeline"
 msgstr "Chronologie"
 
@@ -5075,8 +5195,8 @@ msgid ""
 "This set is still fitted. Use Take Off on the tires page to record its "
 "removal."
 msgstr ""
-"Ce jeu est encore monté. Utilisez « Démonter » sur la page des pneus pour"
-" enregistrer son démontage."
+"Ce jeu est encore monté. Utilisez « Démonter » sur la page des pneus pour "
+"enregistrer son démontage."
 
 #: app/templates/tires/fitment_form.html:44 app/templates/tires/index.html:143
 msgid "Off"
@@ -5124,8 +5244,8 @@ msgstr "Kilométrage à l'achat"
 
 #: app/templates/tires/form.html:83
 msgid ""
-"Optional. Kept for reference; the distance covered comes from when the "
-"set is on the vehicle."
+"Optional. Kept for reference; the distance covered comes from when the set "
+"is on the vehicle."
 msgstr ""
 "Facultatif. Conservé pour référence ; la distance parcourue est calculée "
 "pendant que le train est monté."
@@ -5224,8 +5344,8 @@ msgid "Edit Trip"
 msgstr "Modifier le trajet"
 
 #: app/templates/trips/form.html:2 app/templates/trips/form.html:13
-#: app/templates/trips/form.html:156 app/templates/trips/index.html:31
-#: app/templates/vehicles/view.html:263
+#: app/templates/trips/form.html:157 app/templates/trips/index.html:31
+#: app/templates/vehicles/view.html:270
 msgid "Log Trip"
 msgstr "Enregistrer un trajet"
 
@@ -5246,57 +5366,57 @@ msgstr "— choisir un modèle —"
 msgid "Manage"
 msgstr "Gérer"
 
-#: app/templates/trips/form.html:74 app/templates/trips/index.html:62
+#: app/templates/trips/form.html:75 app/templates/trips/index.html:62
 #: app/templates/trips/report.html:100
 #: app/templates/trips/template_form.html:42
 msgid "Purpose"
 msgstr "Motif"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:187
+#: app/templates/trips/form.html:85 app/templates/trips/form.html:191
 msgid "Start Hours"
 msgstr "Heures de début"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:186
+#: app/templates/trips/form.html:85 app/templates/trips/form.html:190
 msgid "Start Odometer"
 msgstr "Odomètre de départ"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:189
+#: app/templates/trips/form.html:93 app/templates/trips/form.html:193
 msgid "End Hours"
 msgstr "Heures de fin"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:188
+#: app/templates/trips/form.html:93 app/templates/trips/form.html:192
 msgid "End Odometer"
 msgstr "Odomètre d'arrivée"
 
-#: app/templates/trips/form.html:101
+#: app/templates/trips/form.html:102
 msgid "Start Fuel Level"
 msgstr "Niveau de carburant au départ"
 
-#: app/templates/trips/form.html:109
+#: app/templates/trips/form.html:110
 msgid "End Fuel Level"
 msgstr "Niveau de carburant à l'arrivée"
 
-#: app/templates/trips/form.html:114 app/templates/trips/index.html:125
+#: app/templates/trips/form.html:115 app/templates/trips/index.html:125
 msgid "Fuel used"
 msgstr "Carburant consommé"
 
-#: app/templates/trips/form.html:118 app/templates/trips/template_form.html:52
+#: app/templates/trips/form.html:119 app/templates/trips/template_form.html:52
 msgid "Start Location"
 msgstr "Lieu de départ"
 
-#: app/templates/trips/form.html:121 app/templates/trips/template_form.html:55
+#: app/templates/trips/form.html:122 app/templates/trips/template_form.html:55
 msgid "e.g., Home, Office"
 msgstr "ex., Domicile, Bureau"
 
-#: app/templates/trips/form.html:126 app/templates/trips/template_form.html:60
+#: app/templates/trips/form.html:127 app/templates/trips/template_form.html:60
 msgid "End Location"
 msgstr "Lieu d'arrivée"
 
-#: app/templates/trips/form.html:129 app/templates/trips/template_form.html:63
+#: app/templates/trips/form.html:130 app/templates/trips/template_form.html:63
 msgid "e.g., Client Site, Airport"
 msgstr "ex., Site client, Aéroport"
 
-#: app/templates/trips/form.html:137
+#: app/templates/trips/form.html:138
 msgid "e.g., Client meeting, Site visit"
 msgstr "ex., Réunion client, Visite de site"
 
@@ -5321,6 +5441,7 @@ msgid "All Purposes"
 msgstr "Tous les motifs"
 
 #: app/templates/trips/index.html:71 app/templates/vehicles/form.html:100
+#: app/templates/vehicles/statistics.html:270
 msgid "Year"
 msgstr "Année"
 
@@ -5446,8 +5567,8 @@ msgstr "Aucun modèle pour le moment"
 #: app/templates/trips/templates_index.html:87
 msgid "Save common routes as templates to log trips faster."
 msgstr ""
-"Enregistrez vos trajets fréquents comme modèles pour consigner vos "
-"trajets plus vite."
+"Enregistrez vos trajets fréquents comme modèles pour consigner vos trajets "
+"plus vite."
 
 #: app/templates/trips/templates_index.html:95
 msgid "Create Your First Template"
@@ -5470,7 +5591,7 @@ msgstr "Retour aux véhicules"
 msgid "Add New Vehicle"
 msgstr "Ajouter un nouveau véhicule"
 
-#: app/templates/vehicles/form.html:14 app/templates/vehicles/view.html:956
+#: app/templates/vehicles/form.html:14 app/templates/vehicles/view.html:963
 msgid "Custodian"
 msgstr "Responsable"
 
@@ -5504,8 +5625,8 @@ msgstr "Utiliser la valeur par défaut du compte"
 
 #: app/templates/vehicles/form.html:57
 msgid ""
-"Override the odometer unit for this vehicle. Useful when you have "
-"vehicles with different odometer units."
+"Override the odometer unit for this vehicle. Useful when you have vehicles "
+"with different odometer units."
 msgstr ""
 "Remplacer l'unité d'odomètre pour ce véhicule. Utile si vous avez des "
 "véhicules avec des unités d'odomètre différentes."
@@ -5519,8 +5640,8 @@ msgid ""
 "Optional. Use for vehicles with a secondary fluid to track, e.g. AdBlue "
 "alongside Diesel."
 msgstr ""
-"Facultatif. À utiliser pour les véhicules avec un second fluide à suivre,"
-" ex. AdBlue avec le diesel."
+"Facultatif. À utiliser pour les véhicules avec un second fluide à suivre, "
+"ex. AdBlue avec le diesel."
 
 #: app/templates/vehicles/form.html:84
 msgid "Make"
@@ -5553,11 +5674,11 @@ msgstr "p. ex. 16000"
 #: app/templates/vehicles/form.html:115
 #, python-format
 msgid ""
-"Optional. Used to calculate distance and cost per %(unit)s since tracking"
-" began."
+"Optional. Used to calculate distance and cost per %(unit)s since tracking "
+"began."
 msgstr ""
-"Facultatif. Sert à calculer la distance et le coût par %(unit)s depuis le"
-" début du suivi."
+"Facultatif. Sert à calculer la distance et le coût par %(unit)s depuis le "
+"début du suivi."
 
 #: app/templates/vehicles/form.html:118
 msgid "Tank Capacity (L)"
@@ -5579,7 +5700,7 @@ msgstr "Immatriculation / Plaque d'immatriculation"
 msgid "e.g., ABC 123"
 msgstr "ex. ABC 123"
 
-#: app/templates/vehicles/form.html:140 app/templates/vehicles/view.html:537
+#: app/templates/vehicles/form.html:140 app/templates/vehicles/view.html:544
 msgid "VIN"
 msgstr "VIN"
 
@@ -5595,15 +5716,15 @@ msgstr "Photo"
 msgid "Vehicle Image"
 msgstr "Image du véhicule"
 
-#: app/templates/vehicles/form.html:167 app/templates/vehicles/view.html:739
+#: app/templates/vehicles/form.html:167 app/templates/vehicles/view.html:746
 msgid "Specifications"
 msgstr "Spécifications"
 
 #: app/templates/vehicles/form.html:168
 msgid "Add technical details like tire sizes, oil type, wiper sizes, etc."
 msgstr ""
-"Ajoutez des détails techniques comme les tailles de pneus, le type "
-"d'huile, les tailles d'essuie-glaces, etc."
+"Ajoutez des détails techniques comme les tailles de pneus, le type d'huile, "
+"les tailles d'essuie-glaces, etc."
 
 #: app/templates/vehicles/form.html:202
 msgid "Add Specification"
@@ -5615,11 +5736,11 @@ msgstr "Suivi du kilométrage annuel"
 
 #: app/templates/vehicles/form.html:208
 msgid ""
-"Set a yearly distance limit to track progress — useful for leasing "
-"contracts or insurance policies."
+"Set a yearly distance limit to track progress — useful for leasing contracts"
+" or insurance policies."
 msgstr ""
-"Définissez une limite de distance annuelle pour suivre votre progression "
-"— utile pour les contrats de location ou les polices d’assurance."
+"Définissez une limite de distance annuelle pour suivre votre progression — "
+"utile pour les contrats de location ou les polices d’assurance."
 
 #: app/templates/vehicles/form.html:213
 msgid "Annual Limit"
@@ -5656,27 +5777,26 @@ msgstr "Type de trajet par défaut"
 #: app/templates/vehicles/form.html:251
 msgid "Pre-selected when logging a new trip for this vehicle"
 msgstr ""
-"Présélectionné lors de l'enregistrement d'un nouveau trajet pour ce "
-"véhicule"
+"Présélectionné lors de l'enregistrement d'un nouveau trajet pour ce véhicule"
 
 #: app/templates/vehicles/form.html:262
 msgid "Active (show in lists and calculations)"
 msgstr "Actif (affiché dans les listes et les calculs)"
 
 #: app/templates/vehicles/form.html:268
-msgid "Shared — all users on this instance can view and log against this vehicle"
+msgid ""
+"Shared — all users on this instance can view and log against this vehicle"
 msgstr ""
-"Partagé — tous les utilisateurs de cette instance peuvent voir ce "
-"véhicule et y ajouter des entrées"
+"Partagé — tous les utilisateurs de cette instance peuvent voir ce véhicule "
+"et y ajouter des entrées"
 
 #: app/templates/vehicles/form.html:284
 msgid ""
 "Link this vehicle to Tessie for automatic odometer and battery tracking. "
 "When enabled, manual odometer entry will be disabled."
 msgstr ""
-"Liez ce véhicule à Tessie pour un suivi automatique de l'odomètre et de "
-"la batterie. Lorsqu'activé, la saisie manuelle de l'odomètre sera "
-"désactivée."
+"Liez ce véhicule à Tessie pour un suivi automatique de l'odomètre et de la "
+"batterie. Lorsqu'activé, la saisie manuelle de l'odomètre sera désactivée."
 
 #: app/templates/vehicles/form.html:288
 msgid "Tessie VIN"
@@ -5731,17 +5851,14 @@ msgid "Get started by adding your first vehicle."
 msgstr "Commencez par ajouter votre premier véhicule."
 
 #: app/templates/vehicles/mileage.html:2 app/templates/vehicles/mileage.html:6
-#: app/templates/vehicles/mileage.html:16 app/templates/vehicles/view.html:953
+#: app/templates/vehicles/mileage.html:16 app/templates/vehicles/view.html:960
 msgid "Mileage history"
 msgstr "Historique kilométrique"
 
 #: app/templates/vehicles/mileage.html:7
 msgid "Highest reading per day, from all recorded sources."
-msgstr "Relevé quotidien le plus élevé, toutes sources enregistrées confondues."
-
-#: app/templates/vehicles/mileage.html:13
-msgid "View"
-msgstr "Vue"
+msgstr ""
+"Relevé quotidien le plus élevé, toutes sources enregistrées confondues."
 
 #: app/templates/vehicles/mileage.html:13
 msgid "Weekly hours"
@@ -5752,48 +5869,52 @@ msgid "Weekly distance"
 msgstr "Distance hebdomadaire"
 
 #: app/templates/vehicles/mileage.html:13
+#: app/templates/vehicles/statistics.html:12
 msgid "Monthly hours"
 msgstr "Heures par mois"
 
 #: app/templates/vehicles/mileage.html:13
+#: app/templates/vehicles/statistics.html:12
 msgid "Monthly distance"
 msgstr "Distance mensuelle"
 
 #: app/templates/vehicles/mileage.html:17
+#: app/templates/vehicles/mileage.html:18
+#: app/templates/vehicles/statistics.html:246
 msgid "No meter readings in this period."
 msgstr "Aucun relevé sur cette période."
 
-#: app/templates/vehicles/mileage.html:18
-msgid ""
-"Period distances are estimates spread evenly between readings. Decreases "
-"are excluded."
-msgstr ""
-"Les distances par période sont estimées uniformément entre les relevés. "
-"Les baisses sont exclues."
-
 #: app/templates/vehicles/mileage.html:19
-msgid "Readings decrease. Check for a reset or an incorrect entry."
+msgid ""
+"Period distances are estimates spread evenly between readings. Decreases are"
+" excluded."
 msgstr ""
-"Les relevés diminuent. Vérifiez un changement de compteur ou une erreur "
-"de saisie."
+"Les distances par période sont estimées uniformément entre les relevés. Les "
+"baisses sont exclues."
 
 #: app/templates/vehicles/mileage.html:20
+msgid "Readings decrease. Check for a reset or an incorrect entry."
+msgstr ""
+"Les relevés diminuent. Vérifiez un changement de compteur ou une erreur de "
+"saisie."
+
+#: app/templates/vehicles/mileage.html:21
 msgid "Recorded readings"
 msgstr "Relevés enregistrés"
 
-#: app/templates/vehicles/mileage.html:25
+#: app/templates/vehicles/mileage.html:26
 msgid "Add meter reading"
 msgstr "Ajouter un relevé"
 
-#: app/templates/vehicles/mileage.html:29
+#: app/templates/vehicles/mileage.html:30
 msgid "Save reading"
 msgstr "Enregistrer le relevé"
 
-#: app/templates/vehicles/mileage.html:34
+#: app/templates/vehicles/mileage.html:35
 msgid "Delete this reading?"
 msgstr "Supprimer ce relevé ?"
 
-#: app/templates/vehicles/mileage.html:35
+#: app/templates/vehicles/mileage.html:36
 msgid "No standalone readings yet."
 msgstr "Aucun relevé indépendant."
 
@@ -5805,7 +5926,7 @@ msgstr "Modifier la pièce"
 #: app/templates/vehicles/part_form.html:2
 #: app/templates/vehicles/part_form.html:8
 #: app/templates/vehicles/part_form.html:102
-#: app/templates/vehicles/parts.html:20 app/templates/vehicles/view.html:883
+#: app/templates/vehicles/parts.html:20 app/templates/vehicles/view.html:890
 msgid "Add Part"
 msgstr "Ajouter une pièce"
 
@@ -5882,7 +6003,7 @@ msgid "Link to purchase this part"
 msgstr "Lien pour acheter cette pièce"
 
 #: app/templates/vehicles/parts.html:2 app/templates/vehicles/parts.html:11
-#: app/templates/vehicles/view.html:830
+#: app/templates/vehicles/view.html:837
 msgid "Parts & Consumables"
 msgstr "Pièces et consommables"
 
@@ -5897,15 +6018,15 @@ msgstr "Aucune pièce ajoutée"
 #: app/templates/vehicles/parts.html:101
 msgid "Track the parts and consumables needed for servicing this vehicle."
 msgstr ""
-"Suivez les pièces et consommables nécessaires à l'entretien de ce "
-"véhicule."
+"Suivez les pièces et consommables nécessaires à l'entretien de ce véhicule."
 
 #: app/templates/vehicles/parts.html:109
 msgid "Add First Part"
 msgstr "Ajouter la première pièce"
 
 #: app/templates/vehicles/share.html:2 app/templates/vehicles/share.html:20
-#: app/templates/vehicles/view.html:83
+#: app/templates/vehicles/statistics.html:182
+#: app/templates/vehicles/view.html:90
 msgid "Share"
 msgstr "Partager"
 
@@ -5935,6 +6056,211 @@ msgstr "Partagé avec"
 msgid "This vehicle is not shared with anyone yet."
 msgstr "Ce véhicule n'est pas encore partagé avec qui que ce soit."
 
+#: app/templates/vehicles/statistics.html:2
+#: app/templates/vehicles/statistics.html:65
+#: app/templates/vehicles/view.html:63
+msgid "Statistics"
+msgstr "Statistiques"
+
+#: app/templates/vehicles/statistics.html:66
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s jours"
+
+#: app/templates/vehicles/statistics.html:69
+msgid "Nothing has been logged for this vehicle yet."
+msgstr "Rien n’a encore été enregistré pour ce véhicule."
+
+#: app/templates/vehicles/statistics.html:82
+msgid "Last 12 months"
+msgstr "12 derniers mois"
+
+#: app/templates/vehicles/statistics.html:82
+msgid "This year"
+msgstr "Cette année"
+
+#: app/templates/vehicles/statistics.html:93
+msgid "Show"
+msgstr "Afficher"
+
+#: app/templates/vehicles/statistics.html:98
+#, python-format
+msgid "%(amount)s per day"
+msgstr "%(amount)s par jour"
+
+#: app/templates/vehicles/statistics.html:99
+#, python-format
+msgid "Cost per %(unit)s"
+msgstr "Coût par %(unit)s"
+
+#: app/templates/vehicles/statistics.html:99
+msgid "Fuel and every expense"
+msgstr "Carburant et toutes les dépenses"
+
+#: app/templates/vehicles/statistics.html:101
+#: app/templates/vehicles/view.html:181
+msgid "Avg. Consumption"
+msgstr "Conso. moyenne"
+
+#: app/templates/vehicles/statistics.html:103
+#, python-format
+msgid "%(value)s %(unit)s per day"
+msgstr "%(value)s %(unit)s par jour"
+
+#: app/templates/vehicles/statistics.html:105
+#: app/templates/vehicles/statistics.html:148
+#: app/templates/vehicles/statistics.html:272
+msgid "Fuel cost"
+msgstr "Coût du carburant"
+
+#: app/templates/vehicles/statistics.html:117
+msgid ""
+"Each point is one full-tank span. The dashed line is the average for the "
+"period."
+msgstr ""
+"Chaque point correspond à un intervalle entre deux pleins. La ligne "
+"pointillée est la moyenne de la période."
+
+#: app/templates/vehicles/statistics.html:118
+msgid "Not enough full-tank fill-ups in this period."
+msgstr "Pas assez de pleins sur cette période."
+
+#: app/templates/vehicles/statistics.html:122
+#: app/templates/vehicles/statistics.html:124
+msgid "Monthly costs"
+msgstr "Coûts mensuels"
+
+#: app/templates/vehicles/statistics.html:123
+#, python-format
+msgid "The dashed line is the monthly average: %(amount)s."
+msgstr "La ligne pointillée est la moyenne mensuelle : %(amount)s."
+
+#: app/templates/vehicles/statistics.html:134
+msgid "Average"
+msgstr "Moyenne"
+
+#: app/templates/vehicles/statistics.html:134
+msgid "Lowest"
+msgstr "Minimum"
+
+#: app/templates/vehicles/statistics.html:134
+msgid "Highest"
+msgstr "Maximum"
+
+#: app/templates/vehicles/statistics.html:134
+msgid "Latest"
+msgstr "Dernier"
+
+#: app/templates/vehicles/statistics.html:138
+msgid "Days between fill-ups"
+msgstr "Jours entre les pleins"
+
+#: app/templates/vehicles/statistics.html:138
+msgid "days"
+msgstr "jours"
+
+#: app/templates/vehicles/statistics.html:139
+msgid "Hours between fill-ups"
+msgstr "Heures entre les pleins"
+
+#: app/templates/vehicles/statistics.html:139
+msgid "Distance between fill-ups"
+msgstr "Distance entre les pleins"
+
+#: app/templates/vehicles/statistics.html:140
+msgid "Volume per fill-up"
+msgstr "Volume par plein"
+
+#: app/templates/vehicles/statistics.html:141
+msgid "Cost per fill-up"
+msgstr "Coût par plein"
+
+#: app/templates/vehicles/statistics.html:146
+#, python-format
+msgid "%(total)s (%(full)s full, %(partial)s partial, %(missed)s missed)"
+msgstr "%(total)s (%(full)s pleins, %(partial)s partiels, %(missed)s manqués)"
+
+#: app/templates/vehicles/statistics.html:149
+msgid "Fuel cost per day"
+msgstr "Coût du carburant par jour"
+
+#: app/templates/vehicles/statistics.html:150
+#, python-format
+msgid "Fuel cost per %(unit)s"
+msgstr "Coût du carburant par %(unit)s"
+
+#: app/templates/vehicles/statistics.html:155
+#: app/templates/vehicles/statistics.html:156
+#: app/templates/vehicles/view.html:933
+msgid "Fuel Price Trend"
+msgstr "Tendance du prix du carburant"
+
+#: app/templates/vehicles/statistics.html:156
+msgid "Not enough fill-ups in this period."
+msgstr "Pas assez de pleins sur cette période."
+
+#: app/templates/vehicles/statistics.html:160
+msgid "Fuel stations"
+msgstr "Stations-service"
+
+#: app/templates/vehicles/statistics.html:179
+msgid "Cost breakdown"
+msgstr "Répartition des coûts"
+
+#: app/templates/vehicles/statistics.html:182
+#: app/templates/vehicles/statistics.html:251
+msgid "Per day"
+msgstr "Par jour"
+
+#: app/templates/vehicles/statistics.html:182
+#: app/templates/vehicles/statistics.html:275
+#, python-format
+msgid "Per %(unit)s"
+msgstr "Par %(unit)s"
+
+#: app/templates/vehicles/statistics.html:201
+#: app/templates/vehicles/statistics.html:202
+#: app/templates/vehicles/statistics.html:310
+msgid "Cumulative cost"
+msgstr "Coût cumulé"
+
+#: app/templates/vehicles/statistics.html:202
+msgid "Not enough entries in this period."
+msgstr "Pas assez d’entrées sur cette période."
+
+#: app/templates/vehicles/statistics.html:207
+msgid "Monthly costs as a table"
+msgstr "Coûts mensuels sous forme de tableau"
+
+#: app/templates/vehicles/statistics.html:210
+msgid "Month"
+msgstr "Mois"
+
+#: app/templates/vehicles/statistics.html:224
+msgid "Largest expenses"
+msgstr "Dépenses les plus importantes"
+
+#: app/templates/vehicles/statistics.html:252
+msgid "Estimated per month"
+msgstr "Estimation par mois"
+
+#: app/templates/vehicles/statistics.html:253
+msgid "Estimated per year"
+msgstr "Estimation par an"
+
+#: app/templates/vehicles/statistics.html:264
+msgid "Year by year"
+msgstr "Année par année"
+
+#: app/templates/vehicles/statistics.html:265
+msgid "Whole calendar years, whatever period is selected above."
+msgstr ""
+"Années civiles complètes, quelle que soit la période choisie ci-dessus."
+
+#: app/templates/vehicles/statistics.html:273
+msgid "Costs"
+msgstr "Coûts"
+
 #: app/templates/vehicles/view.html:33
 msgid "Previous photo"
 msgstr "Photo précédente"
@@ -5943,285 +6269,274 @@ msgstr "Photo précédente"
 msgid "Next photo"
 msgstr "Photo suivante"
 
-#: app/templates/vehicles/view.html:60
+#: app/templates/vehicles/view.html:67
 msgid "Download PDF Report"
 msgstr "Télécharger le rapport PDF"
 
-#: app/templates/vehicles/view.html:68
+#: app/templates/vehicles/view.html:75
 msgid "Download PDF Report with receipt images"
 msgstr "Télécharger le rapport PDF avec les images des reçus"
 
-#: app/templates/vehicles/view.html:72
+#: app/templates/vehicles/view.html:79
 msgid "PDF + Receipts"
 msgstr "PDF + reçus"
 
-#: app/templates/vehicles/view.html:96 app/templates/vehicles/view.html:100
+#: app/templates/vehicles/view.html:103 app/templates/vehicles/view.html:107
 msgid "Not set"
 msgstr "Non défini"
 
-#: app/templates/vehicles/view.html:99
+#: app/templates/vehicles/view.html:106
 msgid "Registration plate"
 msgstr "Immatriculation"
 
-#: app/templates/vehicles/view.html:103
+#: app/templates/vehicles/view.html:110
 msgid "Last Odometer"
 msgstr "Dernier kilométrage"
 
-#: app/templates/vehicles/view.html:164
+#: app/templates/vehicles/view.html:171
 msgid "Total Hours"
 msgstr "Heures totales"
 
-#: app/templates/vehicles/view.html:174
-msgid "Avg. Consumption"
-msgstr "Conso. moyenne"
-
-#: app/templates/vehicles/view.html:181
+#: app/templates/vehicles/view.html:188
 msgid "A missed fill-up in the range means we can’t calculate this honestly."
 msgstr "Un plein manqué dans la période empêche un calcul fiable."
 
-#: app/templates/vehicles/view.html:183
+#: app/templates/vehicles/view.html:190
 msgid ""
 "Consumption can’t be worked out until the distance run on each fuel is "
-"recorded — the odometer can’t tell petrol from LPG. Add it to your fill-"
-"ups."
+"recorded — the odometer can’t tell petrol from LPG. Add it to your fill-ups."
 msgstr ""
 "La consommation ne peut pas être calculée tant que la distance parcourue "
-"avec chaque carburant n'est pas enregistrée — le compteur ne distingue "
-"pas l'essence du GPL. Ajoutez-la à vos pleins."
+"avec chaque carburant n'est pas enregistrée — le compteur ne distingue pas "
+"l'essence du GPL. Ajoutez-la à vos pleins."
 
-#: app/templates/vehicles/view.html:185
+#: app/templates/vehicles/view.html:192
 msgid "Not enough distance or fuel data yet to calculate this."
 msgstr ""
-"Pas encore assez de données de distance ou de carburant pour calculer "
-"ceci."
+"Pas encore assez de données de distance ou de carburant pour calculer ceci."
 
-#: app/templates/vehicles/view.html:187
+#: app/templates/vehicles/view.html:194
 msgid "Needs at least two full-tank fill-ups."
 msgstr "Nécessite au moins deux pleins complets."
 
-#: app/templates/vehicles/view.html:197
+#: app/templates/vehicles/view.html:204
 msgid "Avg. Charging"
 msgstr "Recharge moy."
 
-#: app/templates/vehicles/view.html:216
+#: app/templates/vehicles/view.html:223
 msgid "Fuel Used"
 msgstr "Carburant utilisé"
 
-#: app/templates/vehicles/view.html:221
+#: app/templates/vehicles/view.html:228
 msgid "CO₂ Emissions"
 msgstr "Émissions de CO₂"
 
-#: app/templates/vehicles/view.html:224
+#: app/templates/vehicles/view.html:231
 msgid "tonnes (estimated)"
 msgstr "tonnes (estimé)"
 
-#: app/templates/vehicles/view.html:227
+#: app/templates/vehicles/view.html:234
 msgid "kg (estimated)"
 msgstr "kg (estimé)"
 
-#: app/templates/vehicles/view.html:253
+#: app/templates/vehicles/view.html:260
 msgid "Add Charging"
 msgstr "Ajouter une recharge"
 
-#: app/templates/vehicles/view.html:289
+#: app/templates/vehicles/view.html:296
 msgid "Parts"
 msgstr "Pièces"
 
-#: app/templates/vehicles/view.html:303
+#: app/templates/vehicles/view.html:310
 msgid "Photos"
 msgstr "Photos"
 
-#: app/templates/vehicles/view.html:330
+#: app/templates/vehicles/view.html:337
 msgid "Main"
 msgstr "Principale"
 
-#: app/templates/vehicles/view.html:335
+#: app/templates/vehicles/view.html:342
 msgid "Set as main"
 msgstr "Définir comme principale"
 
-#: app/templates/vehicles/view.html:344
+#: app/templates/vehicles/view.html:351
 msgid "Delete this photo?"
 msgstr "Supprimer cette photo ?"
 
-#: app/templates/vehicles/view.html:356
+#: app/templates/vehicles/view.html:363
 msgid "No photos yet."
 msgstr "Aucune photo pour le moment."
 
-#: app/templates/vehicles/view.html:369
+#: app/templates/vehicles/view.html:376
 msgid "DVLA Status"
 msgstr "Statut DVLA"
 
-#: app/templates/vehicles/view.html:376 app/templates/vehicles/view.html:485
+#: app/templates/vehicles/view.html:383 app/templates/vehicles/view.html:492
 msgid "Refresh"
 msgstr "Actualiser"
 
-#: app/templates/vehicles/view.html:383
+#: app/templates/vehicles/view.html:390
 msgid "MOT Status"
 msgstr "Statut MOT"
 
-#: app/templates/vehicles/view.html:401
+#: app/templates/vehicles/view.html:408
 msgid "MOT Expiry"
 msgstr "Expiration du MOT"
 
-#: app/templates/vehicles/view.html:411
+#: app/templates/vehicles/view.html:418
 msgid "Tax Status"
 msgstr "Statut fiscal"
 
-#: app/templates/vehicles/view.html:429
+#: app/templates/vehicles/view.html:436
 msgid "Tax Due"
 msgstr "Impôt dû"
 
-#: app/templates/vehicles/view.html:440 app/templates/vehicles/view.html:542
+#: app/templates/vehicles/view.html:447 app/templates/vehicles/view.html:549
 msgid "Last updated"
 msgstr "Dernière mise à jour"
 
-#: app/templates/vehicles/view.html:444
+#: app/templates/vehicles/view.html:451
 msgid "No DVLA data available for this vehicle."
 msgstr "Aucune donnée DVLA disponible pour ce véhicule."
 
-#: app/templates/vehicles/view.html:450
+#: app/templates/vehicles/view.html:457
 msgid "Fetch from DVLA"
 msgstr "Récupérer depuis DVLA"
 
-#: app/templates/vehicles/view.html:467
+#: app/templates/vehicles/view.html:474
 msgid "Tessie Status"
 msgstr "Statut Tessie"
 
-#: app/templates/vehicles/view.html:469
+#: app/templates/vehicles/view.html:476
 msgid "Live"
 msgstr "En direct"
 
-#: app/templates/vehicles/view.html:478
+#: app/templates/vehicles/view.html:485
 msgid "Import Charges"
 msgstr "Importer les recharges"
 
-#: app/templates/vehicles/view.html:507
+#: app/templates/vehicles/view.html:514
 msgid "Battery Level"
 msgstr "Niveau de batterie"
 
-#: app/templates/vehicles/view.html:523
+#: app/templates/vehicles/view.html:530
 msgid "Est. Range"
 msgstr "Autonomie est."
 
-#: app/templates/vehicles/view.html:546
+#: app/templates/vehicles/view.html:553
 msgid "No Tessie data available for this vehicle yet."
 msgstr "Aucune donnée Tessie disponible pour ce véhicule pour le moment."
 
-#: app/templates/vehicles/view.html:552
+#: app/templates/vehicles/view.html:559
 msgid "Fetch from Tessie"
 msgstr "Récupérer depuis Tessie"
 
-#: app/templates/vehicles/view.html:567
+#: app/templates/vehicles/view.html:574
 msgid ""
-"This vehicle is archived. It won't appear in regular lists or "
-"calculations."
+"This vehicle is archived. It won't appear in regular lists or calculations."
 msgstr ""
 "Ce véhicule est archivé. Il n'apparaîtra pas dans les listes ou calculs "
 "habituels."
 
-#: app/templates/vehicles/view.html:581
+#: app/templates/vehicles/view.html:588
 msgid "Annual Mileage"
 msgstr "Kilométrage annuel"
 
-#: app/templates/vehicles/view.html:586
+#: app/templates/vehicles/view.html:593
 msgid "Over limit"
 msgstr "Limite dépassée"
 
-#: app/templates/vehicles/view.html:590
+#: app/templates/vehicles/view.html:597
 msgid "Approaching limit"
 msgstr "Proche de la limite"
 
-#: app/templates/vehicles/view.html:594
+#: app/templates/vehicles/view.html:601
 msgid "On pace"
 msgstr "Dans les temps"
 
-#: app/templates/vehicles/view.html:598
+#: app/templates/vehicles/view.html:605
 msgid "Over pace"
 msgstr "Au-dessus du rythme"
 
-#: app/templates/vehicles/view.html:616 app/templates/vehicles/view.html:623
+#: app/templates/vehicles/view.html:623 app/templates/vehicles/view.html:630
 msgid "Time elapsed"
 msgstr "Temps écoulé"
 
-#: app/templates/vehicles/view.html:623
+#: app/templates/vehicles/view.html:630
 msgid "of year elapsed"
 msgstr "de l’année écoulée"
 
-#: app/templates/vehicles/view.html:632
+#: app/templates/vehicles/view.html:639
 msgid "remaining"
 msgstr "restant"
 
-#: app/templates/vehicles/view.html:636
+#: app/templates/vehicles/view.html:643
 msgid "days remaining"
 msgstr "jours restants"
 
-#: app/templates/vehicles/view.html:640
+#: app/templates/vehicles/view.html:647
 msgid "projected year-end"
 msgstr "projection de fin d’année"
 
-#: app/templates/vehicles/view.html:644
+#: app/templates/vehicles/view.html:651
 msgid "expected at this point"
 msgstr "attendu à ce stade"
 
-#: app/templates/vehicles/view.html:659
+#: app/templates/vehicles/view.html:666
 msgid "Upcoming Reminders"
 msgstr "Rappels à venir"
 
-#: app/templates/vehicles/view.html:672
+#: app/templates/vehicles/view.html:679
 msgid "Mark as completed"
 msgstr "Marquer comme effectué"
 
-#: app/templates/vehicles/view.html:700
+#: app/templates/vehicles/view.html:707
 #, python-format
 msgid "%(days)s days overdue"
 msgstr "%(days)s jours de retard"
 
-#: app/templates/vehicles/view.html:706
+#: app/templates/vehicles/view.html:713
 #, python-format
 msgid "In %(days)s days"
 msgstr "Dans %(days)s jours"
 
-#: app/templates/vehicles/view.html:773
+#: app/templates/vehicles/view.html:780
 msgid "Upcoming Maintenance"
 msgstr "Entretien à venir"
 
-#: app/templates/vehicles/view.html:789
+#: app/templates/vehicles/view.html:796
 msgid "Due soon"
 msgstr "Bientôt dû"
 
-#: app/templates/vehicles/view.html:823
+#: app/templates/vehicles/view.html:830
 msgid "Toggle section"
 msgstr "Afficher/Masquer la section"
 
-#: app/templates/vehicles/view.html:876
+#: app/templates/vehicles/view.html:883
 msgid "No parts added yet."
 msgstr "Aucune pièce ajoutée pour le moment."
 
-#: app/templates/vehicles/view.html:913
+#: app/templates/vehicles/view.html:920
 msgid "Fuel Consumption Trend"
 msgstr "Tendance de consommation de carburant"
 
-#: app/templates/vehicles/view.html:926
-msgid "Fuel Price Trend"
-msgstr "Tendance du prix du carburant"
-
-#: app/templates/vehicles/view.html:954
+#: app/templates/vehicles/view.html:961
 msgid "Export summary as PNG"
 msgstr "Exporter le résumé en PNG"
 
-#: app/templates/vehicles/view.html:955
+#: app/templates/vehicles/view.html:962
 msgid "Export summary as JPEG"
 msgstr "Exporter le résumé en JPEG"
 
-#: app/templates/vehicles/view.html:977
+#: app/templates/vehicles/view.html:984
 msgid "(Full)"
 msgstr "(Plein)"
 
-#: app/templates/vehicles/view.html:1078
+#: app/templates/vehicles/view.html:1085
 msgid "Archive this vehicle"
 msgstr "Archiver ce véhicule"
 
-#: app/templates/vehicles/view.html:1079
+#: app/templates/vehicles/view.html:1086
 msgid ""
 "Archived vehicles won't appear in regular lists or calculations. You can "
 "restore them later."
@@ -6229,285 +6544,57 @@ msgstr ""
 "Les véhicules archivés n'apparaîtront pas dans les listes ou calculs "
 "habituels. Vous pourrez les restaurer plus tard."
 
-#: app/templates/vehicles/view.html:1081
+#: app/templates/vehicles/view.html:1088
 msgid "Restore this vehicle"
 msgstr "Restaurer ce véhicule"
 
-#: app/templates/vehicles/view.html:1082
+#: app/templates/vehicles/view.html:1089
 msgid ""
-"Restore this vehicle to make it active again and include it in "
-"calculations."
+"Restore this vehicle to make it active again and include it in calculations."
 msgstr ""
-"Restaurez ce véhicule pour le rendre à nouveau actif et l'inclure dans "
-"les calculs."
+"Restaurez ce véhicule pour le rendre à nouveau actif et l'inclure dans les "
+"calculs."
 
-#: app/templates/vehicles/view.html:1091
+#: app/templates/vehicles/view.html:1098
 msgid "Archive Vehicle"
 msgstr "Archiver le véhicule"
 
-#: app/templates/vehicles/view.html:1101
+#: app/templates/vehicles/view.html:1108
 msgid "Restore Vehicle"
 msgstr "Restaurer le véhicule"
 
-#: app/templates/vehicles/view.html:1112
+#: app/templates/vehicles/view.html:1119
 msgid "Delete this vehicle"
 msgstr "Supprimer ce véhicule"
 
-#: app/templates/vehicles/view.html:1113
+#: app/templates/vehicles/view.html:1120
 msgid ""
-"Once you delete a vehicle, there is no going back. This will also delete "
-"all associated fuel logs and expenses."
+"Once you delete a vehicle, there is no going back. This will also delete all"
+" associated fuel logs and expenses."
 msgstr ""
-"Une fois le véhicule supprimé, il n'est plus possible de revenir en "
-"arrière. Cela supprimera également tous les registres de carburant et "
-"dépenses associés."
+"Une fois le véhicule supprimé, il n'est plus possible de revenir en arrière."
+" Cela supprimera également tous les registres de carburant et dépenses "
+"associés."
 
-#: app/templates/vehicles/view.html:1117
+#: app/templates/vehicles/view.html:1124
 msgid ""
-"Are you sure you want to delete this vehicle? This action cannot be "
-"undone."
+"Are you sure you want to delete this vehicle? This action cannot be undone."
 msgstr ""
 "Êtes-vous sûr de vouloir supprimer ce véhicule ? Cette action est "
 "irréversible."
 
-#: app/templates/vehicles/view.html:1121
+#: app/templates/vehicles/view.html:1128
 msgid "Delete Vehicle"
 msgstr "Supprimer le véhicule"
 
-#: app/templates/vehicles/view.html:1259
+#: app/templates/vehicles/view.html:1266
 msgid ""
-"Not enough data to show consumption trend. Add more fuel logs with full "
-"tank fills."
+"Not enough data to show consumption trend. Add more fuel logs with full tank"
+" fills."
 msgstr ""
 "Pas assez de données pour afficher la tendance de consommation. Ajoutez "
 "d'autres pleins de carburant complets."
 
-#: app/templates/vehicles/view.html:1297
+#: app/templates/vehicles/view.html:1304
 msgid "No fuel prices recorded yet."
 msgstr "Aucun prix de carburant enregistré pour le moment."
-
-#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
-msgid "Partial charge"
-msgstr "Charge partielle"
-
-#: app/templates/charging/form.html:135
-msgid ""
-"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
-" are optional."
-msgstr ""
-"Sous votre niveau de référence habituel. L’énergie est cumulée jusqu’à la prochaine charge de "
-"référence ; les pourcentages sont facultatifs."
-
-#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
-msgid "Missed charge"
-msgstr "Charge manquante"
-
-#: app/templates/charging/form.html:141
-msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
-msgstr "Une charge non enregistrée a précédé celle-ci. L’intervalle concerné est exclu de la consommation."
-
-#: app/templates/charging/form.html:143
-msgid ""
-"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
-"charged."
-msgstr ""
-"Ne cochez pas la charge partielle au niveau de référence habituel. La batterie ne doit pas "
-"nécessairement être pleine."
-
-#: app/templates/expenses/index.html:51
-msgid "All categories"
-msgstr "Toutes les catégories"
-
-#: app/templates/expenses/index.html:70
-msgid "No matching expenses"
-msgstr "Aucune dépense correspondante"
-
-#: app/templates/expenses/index.html:71
-msgid "Try changing or clearing the filters."
-msgstr "Essayez de modifier ou de réinitialiser les filtres."
-
-#: app/templates/vehicles/statistics.html:2 app/templates/vehicles/statistics.html:42
-#: app/templates/vehicles/view.html:63
-msgid "Statistics"
-msgstr "Statistiques"
-
-#: app/templates/vehicles/statistics.html:43
-#, python-format
-msgid "%(days)s days"
-msgstr "%(days)s jours"
-
-#: app/templates/vehicles/statistics.html:46
-msgid "Nothing has been logged for this vehicle yet."
-msgstr "Rien n’a encore été enregistré pour ce véhicule."
-
-#: app/templates/vehicles/statistics.html:53
-msgid "Last 12 months"
-msgstr "12 derniers mois"
-
-#: app/templates/vehicles/statistics.html:53
-msgid "This year"
-msgstr "Cette année"
-
-#: app/templates/vehicles/statistics.html:64
-msgid "Show"
-msgstr "Afficher"
-
-
-#: app/templates/vehicles/statistics.html:73
-#, python-format
-msgid "%(amount)s per day"
-msgstr "%(amount)s par jour"
-
-#: app/templates/vehicles/statistics.html:74
-#, python-format
-msgid "Cost per %(unit)s"
-msgstr "Coût par %(unit)s"
-
-#: app/templates/vehicles/statistics.html:74
-msgid "Fuel and every expense"
-msgstr "Carburant et toutes les dépenses"
-
-#: app/templates/vehicles/statistics.html:78
-#, python-format
-msgid "%(value)s %(unit)s per day"
-msgstr "%(value)s %(unit)s par jour"
-
-#: app/templates/vehicles/statistics.html:80 app/templates/vehicles/statistics.html:120
-#: app/templates/vehicles/statistics.html:234
-msgid "Fuel cost"
-msgstr "Coût du carburant"
-
-#: app/templates/vehicles/statistics.html:89
-msgid "Each point is one full-tank span. The dashed line is the average for the period."
-msgstr ""
-"Chaque point correspond à un intervalle entre deux pleins. La ligne pointillée est la moyenne de "
-"la période."
-
-#: app/templates/vehicles/statistics.html:90
-msgid "Not enough full-tank fill-ups in this period."
-msgstr "Pas assez de pleins sur cette période."
-
-#: app/templates/vehicles/statistics.html:94 app/templates/vehicles/statistics.html:96
-msgid "Monthly costs"
-msgstr "Coûts mensuels"
-
-#: app/templates/vehicles/statistics.html:95
-#, python-format
-msgid "The dashed line is the monthly average: %(amount)s."
-msgstr "La ligne pointillée est la moyenne mensuelle : %(amount)s."
-
-#: app/templates/vehicles/statistics.html:106
-msgid "Average"
-msgstr "Moyenne"
-
-#: app/templates/vehicles/statistics.html:106
-msgid "Lowest"
-msgstr "Minimum"
-
-#: app/templates/vehicles/statistics.html:106
-msgid "Highest"
-msgstr "Maximum"
-
-#: app/templates/vehicles/statistics.html:106
-msgid "Latest"
-msgstr "Dernier"
-
-#: app/templates/vehicles/statistics.html:110
-msgid "Days between fill-ups"
-msgstr "Jours entre les pleins"
-
-#: app/templates/vehicles/statistics.html:110
-msgid "days"
-msgstr "jours"
-
-#: app/templates/vehicles/statistics.html:111
-msgid "Hours between fill-ups"
-msgstr "Heures entre les pleins"
-
-#: app/templates/vehicles/statistics.html:111
-msgid "Distance between fill-ups"
-msgstr "Distance entre les pleins"
-
-#: app/templates/vehicles/statistics.html:112
-msgid "Volume per fill-up"
-msgstr "Volume par plein"
-
-#: app/templates/vehicles/statistics.html:113
-msgid "Cost per fill-up"
-msgstr "Coût par plein"
-
-#: app/templates/vehicles/statistics.html:118
-#, python-format
-msgid "%(total)s (%(full)s full, %(partial)s partial, %(missed)s missed)"
-msgstr "%(total)s (%(full)s pleins, %(partial)s partiels, %(missed)s manqués)"
-
-#: app/templates/vehicles/statistics.html:121
-msgid "Fuel cost per day"
-msgstr "Coût du carburant par jour"
-
-#: app/templates/vehicles/statistics.html:122
-#, python-format
-msgid "Fuel cost per %(unit)s"
-msgstr "Coût du carburant par %(unit)s"
-
-#: app/templates/vehicles/statistics.html:127
-msgid "Not enough fill-ups in this period."
-msgstr "Pas assez de pleins sur cette période."
-
-#: app/templates/vehicles/statistics.html:129
-msgid "Fuel stations"
-msgstr "Stations-service"
-
-#: app/templates/vehicles/statistics.html:145 app/templates/vehicles/statistics.html:235
-msgid "Costs"
-msgstr "Coûts"
-
-#: app/templates/vehicles/statistics.html:148
-msgid "Cost breakdown"
-msgstr "Répartition des coûts"
-
-#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:216
-msgid "Per day"
-msgstr "Par jour"
-
-#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:237
-#, python-format
-msgid "Per %(unit)s"
-msgstr "Par %(unit)s"
-
-#: app/templates/vehicles/statistics.html:167
-msgid "Monthly costs as a table"
-msgstr "Coûts mensuels sous forme de tableau"
-
-#: app/templates/vehicles/statistics.html:170
-msgid "Month"
-msgstr "Mois"
-
-#: app/templates/vehicles/statistics.html:183 app/templates/vehicles/statistics.html:184
-#: app/templates/vehicles/statistics.html:271
-msgid "Cumulative cost"
-msgstr "Coût cumulé"
-
-#: app/templates/vehicles/statistics.html:184
-msgid "Not enough entries in this period."
-msgstr "Pas assez d’entrées sur cette période."
-
-#: app/templates/vehicles/statistics.html:188
-msgid "Largest expenses"
-msgstr "Dépenses les plus importantes"
-
-#: app/templates/vehicles/statistics.html:217
-msgid "Estimated per month"
-msgstr "Estimation par mois"
-
-#: app/templates/vehicles/statistics.html:218
-msgid "Estimated per year"
-msgstr "Estimation par an"
-
-#: app/templates/vehicles/statistics.html:227
-msgid "Year by year"
-msgstr "Année par année"
-
-#: app/templates/vehicles/statistics.html:258
-msgid "Whole calendar years, whatever period is selected above."
-msgstr "Années civiles complètes, quelle que soit la période choisie ci-dessus."

@@ -7,35 +7,35 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 00:01+0000\n"
+"POT-Creation-Date: 2026-12-15 17:25+0000\n"
 "PO-Revision-Date: 2026-08-03 16:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: tr\n"
 "Language-Team: tr <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: app/models.py:54 app/templates/garages/view.html:33
+#: app/models.py:76 app/templates/garages/view.html:33
 #: app/templates/garages/view.html:34 app/templates/garages/view.html:41
 msgid "Editor"
 msgstr "Düzenleyici"
 
-#: app/models.py:55
+#: app/models.py:77
 msgid "Contributor"
 msgstr "Katkıda bulunan"
 
-#: app/models.py:56
+#: app/models.py:78
 msgid "Viewer"
 msgstr "Görüntüleyici"
 
-#: app/models.py:60
+#: app/models.py:82
 msgid "Full access to the vehicles and data this account can see."
 msgstr "Bu hesabın görebildiği araçlara ve verilere tam erişim."
 
-#: app/models.py:61
+#: app/models.py:83
 msgid ""
 "Can record fuel fill-ups and charging sessions. Everything else is read-"
 "only."
@@ -43,596 +43,596 @@ msgstr ""
 "Yakıt alımlarını ve şarj oturumlarını kaydedebilir. Diğer her şey salt "
 "okunurdur."
 
-#: app/models.py:62
+#: app/models.py:84
 msgid "Read-only. Can see the data but cannot change anything."
 msgstr "Salt okunur. Verileri görebilir ancak hiçbir şeyi değiştiremez."
 
-#: app/models.py:196 app/templates/auth/create_user.html:71
+#: app/models.py:218 app/templates/auth/create_user.html:71
 #: app/templates/auth/edit_user.html:59
 msgid "Administrator"
 msgstr "Yönetici"
 
-#: app/models.py:429 app/templates/maintenance/form.html:126
+#: app/models.py:451 app/templates/maintenance/form.html:126
 msgid "Engine hours"
 msgstr "Motor saati"
 
-#: app/models.py:430 app/templates/charging/form.html:87
-#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:32
+#: app/models.py:452 app/templates/charging/form.html:87
+#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:61
 #: app/templates/fuel/form.html:52 app/templates/fuel/index.html:92
 #: app/templates/fuel/index.html:199 app/templates/fuel/quick.html:36
 #: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
-#: app/templates/tires/index.html:124 app/templates/vehicles/view.html:493
+#: app/templates/tires/index.html:124 app/templates/vehicles/view.html:500
 msgid "Odometer"
 msgstr "Kilometre Sayacı"
 
-#: app/models.py:435 app/models.py:1577 app/templates/trips/form.html:191
+#: app/models.py:457 app/models.py:1689 app/templates/trips/form.html:195
 msgid "Hours"
 msgstr "Saat"
 
-#: app/models.py:436 app/templates/allowance/form.html:48
+#: app/models.py:458 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
-#: app/templates/tires/index.html:144 app/templates/trips/form.html:97
-#: app/templates/trips/form.html:190 app/templates/trips/report.html:102
+#: app/templates/tires/index.html:144 app/templates/trips/form.html:98
+#: app/templates/trips/form.html:194 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "Mesafe"
 
-#: app/models.py:1521
+#: app/models.py:1633
 msgid "Front Tire Size"
 msgstr "Ön Lastik Ebadı"
 
-#: app/models.py:1522
+#: app/models.py:1634
 msgid "Rear Tire Size"
 msgstr "Arka Lastik Ebadı"
 
-#: app/models.py:1523
+#: app/models.py:1635
 msgid "Wheel Size"
 msgstr "Jant Ebadı"
 
-#: app/models.py:1524
+#: app/models.py:1636
 msgid "Engine Oil Type"
 msgstr "Motor Yağı Tipi"
 
-#: app/models.py:1525
+#: app/models.py:1637
 msgid "Oil Capacity"
 msgstr "Yağ Kapasitesi"
 
-#: app/models.py:1526
+#: app/models.py:1638
 msgid "Coolant Type"
 msgstr "Soğutucu Sıvı Tipi"
 
-#: app/models.py:1527
+#: app/models.py:1639
 msgid "Front Wiper Size"
 msgstr "Ön Silecek Ebadı"
 
-#: app/models.py:1528
+#: app/models.py:1640
 msgid "Rear Wiper Size"
 msgstr "Arka Silecek Ebadı"
 
-#: app/models.py:1529
+#: app/models.py:1641
 msgid "Battery Type"
 msgstr "Akü Tipi"
 
-#: app/models.py:1530
+#: app/models.py:1642
 msgid "Spark Plug Type"
 msgstr "Buji Tipi"
 
-#: app/models.py:1531
+#: app/models.py:1643
 msgid "Air Filter Part #"
 msgstr "Hava Filtresi Parça No"
 
-#: app/models.py:1532
+#: app/models.py:1644
 msgid "Cabin Filter Part #"
 msgstr "Kabin Filtresi Parça No"
 
-#: app/models.py:1533
+#: app/models.py:1645
 msgid "Front Brake Pads"
 msgstr "Ön Fren Balatası"
 
-#: app/models.py:1534
+#: app/models.py:1646
 msgid "Rear Brake Pads"
 msgstr "Arka Fren Balatası"
 
-#: app/models.py:1535 app/models.py:2445
+#: app/models.py:1647 app/models.py:2568
 msgid "Transmission Fluid"
 msgstr "Şanzıman Yağı"
 
-#: app/models.py:1536 app/models.py:1722 app/models.py:1791
+#: app/models.py:1648 app/models.py:1834 app/models.py:1903
 #: app/templates/auth/settings.html:218
 msgid "Custom"
 msgstr "Özel"
 
-#: app/models.py:1541 app/routes/maintenance.py:55
+#: app/models.py:1653 app/routes/maintenance.py:56
 #: app/templates/auth/settings.html:483 app/templates/auth/settings.html:549
 #: app/templates/base.html:354 app/templates/base.html:459
 msgid "Maintenance"
 msgstr "Bakım"
 
-#: app/models.py:1542
+#: app/models.py:1654
 msgid "Repairs"
 msgstr "Onarımlar"
 
-#: app/models.py:1543
+#: app/models.py:1655
 msgid "Spare Parts"
 msgstr "Yedek parçalar"
 
-#: app/models.py:1544 app/templates/auth/settings.html:584
+#: app/models.py:1656 app/templates/auth/settings.html:584
 #: app/templates/base.html:372 app/templates/base.html:474
 #: app/templates/tires/index.html:2 app/templates/tires/index.html:7
 msgid "Tires"
 msgstr "Lastikler"
 
-#: app/models.py:1545
+#: app/models.py:1657
 msgid "Inspection"
 msgstr "Muayene"
 
-#: app/models.py:1546
+#: app/models.py:1658
 msgid "Insurance"
 msgstr "Sigorta"
 
-#: app/models.py:1547
+#: app/models.py:1659
 msgid "Loan Payment"
 msgstr "Kredi Ödemesi"
 
-#: app/models.py:1548 app/models.py:1717
+#: app/models.py:1660 app/models.py:1829
 msgid "Road Tax"
 msgstr "Taşıt Vergisi"
 
-#: app/models.py:1549
+#: app/models.py:1661
 msgid "Registration"
 msgstr "Tescil"
 
-#: app/models.py:1550
+#: app/models.py:1662
 msgid "Parking"
 msgstr "Otopark"
 
-#: app/models.py:1551
+#: app/models.py:1663
 msgid "Tolls"
 msgstr "Geçiş Ücreti"
 
-#: app/models.py:1552
+#: app/models.py:1664
 msgid "Cleaning"
 msgstr "Temizlik"
 
-#: app/models.py:1553
+#: app/models.py:1665
 msgid "Accessories"
 msgstr "Aksesuarlar"
 
-#: app/models.py:1554 app/models.py:1571 app/models.py:1600 app/models.py:1755
-#: app/models.py:1765 app/models.py:1803 app/models.py:1811 app/models.py:2451
+#: app/models.py:1666 app/models.py:1683 app/models.py:1712 app/models.py:1867
+#: app/models.py:1877 app/models.py:1915 app/models.py:1923 app/models.py:2574
 msgid "Other"
 msgstr "Diğer"
 
-#: app/models.py:1559
+#: app/models.py:1671
 msgid "Car"
 msgstr "Otomobil"
 
-#: app/models.py:1560
+#: app/models.py:1672
 msgid "Van"
 msgstr "Van"
 
-#: app/models.py:1561
+#: app/models.py:1673
 msgid "Motorbike"
 msgstr "Motosiklet"
 
-#: app/models.py:1562
+#: app/models.py:1674
 msgid "Scooter"
 msgstr "Skuter"
 
-#: app/models.py:1563
+#: app/models.py:1675
 msgid "Truck"
 msgstr "Kamyon"
 
-#: app/models.py:1564
+#: app/models.py:1676
 msgid "SUV"
 msgstr "SUV"
 
-#: app/models.py:1565
+#: app/models.py:1677
 msgid "Hatchback"
 msgstr "Hatchback"
 
-#: app/models.py:1566
+#: app/models.py:1678
 msgid "Station Wagon / Estate"
 msgstr "Steyşın Vagon"
 
-#: app/models.py:1567
+#: app/models.py:1679
 msgid "Pickup / Ute"
 msgstr "Pikap"
 
-#: app/models.py:1568
+#: app/models.py:1680
 msgid "Tractor"
 msgstr "Traktör"
 
-#: app/models.py:1569
+#: app/models.py:1681
 msgid "ATV/UTV"
 msgstr "ATV/UTV"
 
-#: app/models.py:1570
+#: app/models.py:1682
 msgid "Boat"
 msgstr "Tekne"
 
-#: app/models.py:1576
+#: app/models.py:1688
 msgid "Mileage (km/mi)"
 msgstr "Kilometre (km/mi)"
 
-#: app/models.py:1582 app/templates/auth/settings.html:129
+#: app/models.py:1694 app/templates/auth/settings.html:129
 msgid "Kilometres (km)"
 msgstr "Kilometre (km)"
 
-#: app/models.py:1583 app/templates/auth/settings.html:130
+#: app/models.py:1695 app/templates/auth/settings.html:130
 msgid "Miles (mi)"
 msgstr "Mil (mi)"
 
-#: app/models.py:1588
+#: app/models.py:1700
 msgid "Petrol/Gasoline"
 msgstr "Benzin"
 
-#: app/models.py:1589
+#: app/models.py:1701
 msgid "Diesel"
 msgstr "Dizel"
 
-#: app/models.py:1590
+#: app/models.py:1702
 msgid "Electric"
 msgstr "Elektrikli"
 
-#: app/models.py:1591
+#: app/models.py:1703
 msgid "Hybrid"
 msgstr "Hibrit"
 
-#: app/models.py:1592
+#: app/models.py:1704
 msgid "Plug-in Hybrid"
 msgstr "Şarj Edilebilir Hibrit"
 
-#: app/models.py:1593
+#: app/models.py:1705
 msgid "LPG"
 msgstr "LPG"
 
-#: app/models.py:1594
+#: app/models.py:1706
 msgid "CNG"
 msgstr "CNG"
 
-#: app/models.py:1595
+#: app/models.py:1707
 msgid "Hydrogen"
 msgstr "Hidrojen"
 
-#: app/models.py:1596
+#: app/models.py:1708
 msgid "E85/Flex Fuel"
 msgstr "E85/Flex Yakıt"
 
-#: app/models.py:1599
+#: app/models.py:1711
 msgid "AdBlue/DEF"
 msgstr "AdBlue/DEF"
 
-#: app/models.py:1647
+#: app/models.py:1759
 msgid "E10 (standard unleaded)"
 msgstr "E10 (standart kurşunsuz)"
 
-#: app/models.py:1648 app/models.py:1682
+#: app/models.py:1760 app/models.py:1794
 msgid "E5 (super unleaded)"
 msgstr "E5 (süper kurşunsuz)"
 
-#: app/models.py:1655
+#: app/models.py:1767
 msgid "Standard diesel"
 msgstr "Standart dizel"
 
-#: app/models.py:1656 app/models.py:1683
+#: app/models.py:1768 app/models.py:1795
 msgid "Premium diesel"
 msgstr "Premium dizel"
 
-#: app/models.py:1657 app/models.py:1684
+#: app/models.py:1769 app/models.py:1796
 msgid "HVO100 (renewable diesel)"
 msgstr "HVO100 (yenilenebilir dizel)"
 
-#: app/models.py:1669
+#: app/models.py:1781
 msgid "Standard"
 msgstr "Standart"
 
-#: app/models.py:1669
+#: app/models.py:1781
 msgid "Premium"
 msgstr "Premium"
 
-#: app/models.py:1714
+#: app/models.py:1826
 msgid "MOT/Inspection"
 msgstr "Muayene"
 
-#: app/models.py:1715
+#: app/models.py:1827
 msgid "Service Due"
 msgstr "Servis Zamanı"
 
-#: app/models.py:1716
+#: app/models.py:1828
 msgid "Insurance Renewal"
 msgstr "Sigorta Yenileme"
 
-#: app/models.py:1718
+#: app/models.py:1830
 msgid "Registration Renewal"
 msgstr "Tescil Yenileme"
 
-#: app/models.py:1719
+#: app/models.py:1831
 msgid "Warranty Expiry"
 msgstr "Garanti Bitişi"
 
-#: app/models.py:1720
+#: app/models.py:1832
 msgid "Tire Change"
 msgstr "Lastik Değişimi"
 
-#: app/models.py:1721 app/models.py:1770
+#: app/models.py:1833 app/models.py:1882
 msgid "Oil Change"
 msgstr "Yağ Değişimi"
 
-#: app/models.py:1741
+#: app/models.py:1853
 msgid "No Repeat"
 msgstr "Tekrarlama Yok"
 
-#: app/models.py:1742
+#: app/models.py:1854
 msgid "Day(s)"
 msgstr "Gün"
 
-#: app/models.py:1743
+#: app/models.py:1855
 msgid "Week(s)"
 msgstr "Hafta"
 
-#: app/models.py:1744
+#: app/models.py:1856
 msgid "Month(s)"
 msgstr "Ay"
 
-#: app/models.py:1745
+#: app/models.py:1857
 msgid "Year(s)"
 msgstr "Yıl"
 
-#: app/models.py:1750
+#: app/models.py:1862
 msgid "Business"
 msgstr "İş"
 
-#: app/models.py:1751
+#: app/models.py:1863
 msgid "Personal"
 msgstr "Kişisel"
 
-#: app/models.py:1752
+#: app/models.py:1864
 msgid "Commute"
 msgstr "İşe Gidiş-Geliş"
 
-#: app/models.py:1753
+#: app/models.py:1865
 msgid "Medical"
 msgstr "Sağlık"
 
-#: app/models.py:1754
+#: app/models.py:1866
 msgid "Charity"
 msgstr "Hayır İşi"
 
-#: app/models.py:1760
+#: app/models.py:1872
 msgid "Home Charging"
 msgstr "Evde Şarj"
 
-#: app/models.py:1761
+#: app/models.py:1873
 msgid "Level 1"
 msgstr "Seviye 1"
 
-#: app/models.py:1762
+#: app/models.py:1874
 msgid "Level 2"
 msgstr "Seviye 2"
 
-#: app/models.py:1763
+#: app/models.py:1875
 msgid "DC Fast Charge"
 msgstr "DC Hızlı Şarj"
 
-#: app/models.py:1764
+#: app/models.py:1876
 msgid "Tesla Supercharger"
 msgstr "Tesla Supercharger"
 
-#: app/models.py:1771 app/models.py:2437
+#: app/models.py:1883 app/models.py:2560
 msgid "Oil Filter"
 msgstr "Yağ Filtresi"
 
-#: app/models.py:1772 app/models.py:2438
+#: app/models.py:1884 app/models.py:2561
 msgid "Air Filter"
 msgstr "Hava Filtresi"
 
-#: app/models.py:1773
+#: app/models.py:1885
 msgid "Cabin/Pollen Filter"
 msgstr "Kabin/Polen Filtresi"
 
-#: app/models.py:1774
+#: app/models.py:1886
 msgid "Air-conditioning service"
 msgstr "Klima bakımı"
 
-#: app/models.py:1775 app/models.py:2439
+#: app/models.py:1887 app/models.py:2562
 msgid "Fuel Filter"
 msgstr "Yakıt Filtresi"
 
-#: app/models.py:1776
+#: app/models.py:1888
 msgid "Spark Plugs"
 msgstr "Bujiler"
 
-#: app/models.py:1777
+#: app/models.py:1889
 msgid "Brake Pads"
 msgstr "Fren Balataları"
 
-#: app/models.py:1778 app/models.py:2443
+#: app/models.py:1890 app/models.py:2566
 msgid "Brake Fluid"
 msgstr "Fren Hidroliği"
 
-#: app/models.py:1779
+#: app/models.py:1891
 msgid "Brake Rotors/Discs"
 msgstr "Fren Diskleri"
 
-#: app/models.py:1780
+#: app/models.py:1892
 msgid "Brake Drums"
 msgstr "Fren Kampanaları"
 
-#: app/models.py:1781
+#: app/models.py:1893
 msgid "Brake Shoes"
 msgstr "Fren Pabuçları"
 
-#: app/models.py:1782
+#: app/models.py:1894
 msgid "Coolant Flush"
 msgstr "Soğutucu Sıvı Değişimi"
 
-#: app/models.py:1783
+#: app/models.py:1895
 msgid "Transmission Service"
 msgstr "Şanzıman Bakımı"
 
-#: app/models.py:1784
+#: app/models.py:1896
 msgid "Timing Belt"
 msgstr "Triger Kayışı"
 
-#: app/models.py:1785
+#: app/models.py:1897
 msgid "Serpentine Belt"
 msgstr "V Kayışı"
 
-#: app/models.py:1786
+#: app/models.py:1898
 msgid "Tire Rotation"
 msgstr "Lastik Rotasyonu"
 
-#: app/models.py:1787
+#: app/models.py:1899
 msgid "Wheel Alignment"
 msgstr "Rot Ayarı"
 
-#: app/models.py:1788
+#: app/models.py:1900
 msgid "Battery Check/Replace"
 msgstr "Akü Kontrol/Değişim"
 
-#: app/models.py:1789
+#: app/models.py:1901
 msgid "Wiper Blades"
 msgstr "Silecek Lastikleri"
 
-#: app/models.py:1790
+#: app/models.py:1902
 msgid "Full Service"
 msgstr "Genel Bakım"
 
-#: app/models.py:1796
+#: app/models.py:1908
 msgid "Insurance Policy"
 msgstr "Sigorta Poliçesi"
 
-#: app/models.py:1797
+#: app/models.py:1909
 msgid "Registration/V5C"
 msgstr "Tescil Belgesi/V5C"
 
-#: app/models.py:1798
+#: app/models.py:1910
 msgid "MOT Certificate"
 msgstr "Muayene Belgesi"
 
-#: app/models.py:1799
+#: app/models.py:1911
 msgid "Service Record"
 msgstr "Servis Kaydı"
 
-#: app/models.py:1800
+#: app/models.py:1912
 msgid "Purchase Invoice"
 msgstr "Satın Alma Faturası"
 
-#: app/models.py:1801
+#: app/models.py:1913
 msgid "Warranty Document"
 msgstr "Garanti Belgesi"
 
-#: app/models.py:1802
+#: app/models.py:1914
 msgid "Owner's Manual"
 msgstr "Kullanım Kılavuzu"
 
-#: app/models.py:1808
+#: app/models.py:1920
 msgid "Summer"
 msgstr "Yaz"
 
-#: app/models.py:1809
+#: app/models.py:1921
 msgid "Winter"
 msgstr "Kış"
 
-#: app/models.py:1810
+#: app/models.py:1922
 msgid "All Season"
 msgstr "Dört mevsim"
 
-#: app/models.py:2436
+#: app/models.py:2559
 msgid "Engine Oil"
 msgstr "Motor Yağı"
 
-#: app/models.py:2440
+#: app/models.py:2563
 msgid "Cabin Filter"
 msgstr "Kabin Filtresi"
 
-#: app/models.py:2441
+#: app/models.py:2564
 msgid "Spark Plug"
 msgstr "Buji"
 
-#: app/models.py:2442
+#: app/models.py:2565
 msgid "Brake Pad"
 msgstr "Fren Balatası"
 
-#: app/models.py:2444
+#: app/models.py:2567
 msgid "Coolant"
 msgstr "Soğutucu Sıvı"
 
-#: app/models.py:2446
+#: app/models.py:2569
 msgid "Battery"
 msgstr "Akü"
 
-#: app/models.py:2447 app/templates/tires/_tread_form.html:72
+#: app/models.py:2570 app/templates/tires/_tread_form.html:72
 #: app/templates/tires/tread.html:15
 msgid "Tire"
 msgstr "Lastik"
 
-#: app/models.py:2448
+#: app/models.py:2571
 msgid "Belt"
 msgstr "Kayış"
 
-#: app/models.py:2449
+#: app/models.py:2572
 msgid "Wiper Blade"
 msgstr "Silecek Lastiği"
 
-#: app/models.py:2450
+#: app/models.py:2573
 msgid "Light Bulb"
 msgstr "Ampul"
 
-#: app/models.py:2737 app/templates/tires/fitment_form.html:20
+#: app/models.py:2860 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:113
 msgid "All axles"
 msgstr "Tüm akslar"
 
-#: app/models.py:2737 app/templates/tires/fitment_form.html:20
+#: app/models.py:2860 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:114
 msgid "Front axle"
 msgstr "Ön aks"
 
-#: app/models.py:2737 app/templates/tires/fitment_form.html:20
+#: app/models.py:2860 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:115
 msgid "Rear axle"
 msgstr "Arka aks"
 
-#: app/models.py:2766 app/templates/fuel/form.html:152
+#: app/models.py:2889 app/templates/fuel/form.html:152
 msgid "Not recorded"
 msgstr "Kaydedilmedi"
 
-#: app/models.py:2767
+#: app/models.py:2890
 msgid "Front left"
 msgstr "Sol ön"
 
-#: app/models.py:2767
+#: app/models.py:2890
 msgid "Front right"
 msgstr "Sağ ön"
 
-#: app/models.py:2768
+#: app/models.py:2891
 msgid "Rear left"
 msgstr "Sol arka"
 
-#: app/models.py:2768
+#: app/models.py:2891
 msgid "Rear right"
 msgstr "Sağ arka"
 
-#: app/models.py:2769
+#: app/models.py:2892
 msgid "Front"
 msgstr "Ön"
 
-#: app/models.py:2769
+#: app/models.py:2892
 msgid "Rear"
 msgstr "Arka"
 
-#: app/models.py:2769
+#: app/models.py:2892
 msgid "Spare"
 msgstr "Yedek"
 
-#: app/models.py:2796
+#: app/models.py:2919
 msgid "Replacement threshold reached"
 msgstr "Değiştirme eşiğine ulaşıldı"
 
-#: app/models.py:2798
+#: app/models.py:2921
 msgid "Warning threshold reached"
 msgstr "Uyarı eşiğine ulaşıldı"
 
@@ -640,46 +640,63 @@ msgstr "Uyarı eşiğine ulaşıldı"
 msgid "Your account does not have permission to change this data."
 msgstr "Hesabınızın bu verileri değiştirme izni yok."
 
-#: app/routes/allowance.py:32 app/routes/expenses.py:156 app/routes/fuel.py:142
-#: app/routes/fuel.py:576 app/routes/notes.py:32 app/routes/reminders.py:65
-#: app/routes/tires.py:440 app/routes/trips.py:77
+#: app/routes/main.py:135 app/routes/vehicles.py:247
+#: app/services/summary_image.py:29 app/templates/base.html:394
+#: app/templates/base.html:423 app/templates/dashboard.html:376
+#: app/templates/timeline/index.html:114 app/templates/trips/index.html:127
+#: app/templates/vehicles/view.html:102 app/vehicle_statistics.py:235
+msgid "Fuel"
+msgstr "Yakıt"
+
+#: app/routes/main.py:138 app/routes/vehicles.py:250
+#: app/services/summary_image.py:31 app/templates/timeline/index.html:126
+#: app/vehicle_statistics.py:237
+msgid "Charging"
+msgstr "Şarj"
+
+#: app/routes/allowance.py:32 app/routes/expenses.py:172
+#: app/routes/fuel.py:142 app/routes/fuel.py:576 app/routes/notes.py:32
+#: app/routes/reminders.py:65 app/routes/tires.py:440 app/routes/trips.py:77
 msgid "Please add a vehicle first"
 msgstr "Lütfen önce bir araç ekleyin"
 
 #: app/routes/allowance.py:41 app/routes/allowance.py:79
-#: app/routes/allowance.py:111 app/routes/charging.py:85
-#: app/routes/charging.py:146 app/routes/charging.py:206
-#: app/routes/documents.py:131 app/routes/documents.py:147
-#: app/routes/documents.py:166 app/routes/documents.py:206
-#: app/routes/expenses.py:165 app/routes/expenses.py:252
-#: app/routes/expenses.py:310 app/routes/expenses.py:339
-#: app/routes/expenses.py:344 app/routes/fuel.py:151 app/routes/fuel.py:312
-#: app/routes/fuel.py:482 app/routes/fuel.py:537 app/routes/fuel.py:542
-#: app/routes/fuel.py:590 app/routes/maintenance.py:158
-#: app/routes/maintenance.py:203 app/routes/maintenance.py:260
-#: app/routes/notes.py:41 app/routes/notes.py:88 app/routes/notes.py:129
-#: app/routes/reminders.py:73 app/routes/reminders.py:128
-#: app/routes/reminders.py:215 app/routes/reminders.py:238
-#: app/routes/reminders.py:257 app/routes/tires.py:447 app/routes/tires.py:494
-#: app/routes/tires.py:539 app/routes/tires.py:575 app/routes/tires.py:607
-#: app/routes/tires.py:654 app/routes/tires.py:669 app/routes/tires.py:686
-#: app/routes/tires.py:732 app/routes/trips.py:85 app/routes/trips.py:158
-#: app/routes/trips.py:210 app/routes/trips.py:243 app/routes/trips.py:275
-#: app/routes/trips.py:286 app/routes/trips.py:315 app/routes/vehicles.py:198
-#: app/routes/vehicles.py:304 app/routes/vehicles.py:408
-#: app/routes/vehicles.py:434 app/routes/vehicles.py:485
-#: app/routes/vehicles.py:490 app/routes/vehicles.py:522
-#: app/routes/vehicles.py:527 app/routes/vehicles.py:557
-#: app/routes/vehicles.py:590 app/routes/vehicles.py:609
-#: app/routes/vehicles.py:625 app/routes/vehicles.py:716
-#: app/routes/vehicles.py:796 app/routes/vehicles.py:825
-#: app/routes/vehicles.py:863 app/routes/vehicles.py:901
+#: app/routes/allowance.py:111 app/routes/charging.py:87
+#: app/routes/charging.py:150 app/routes/charging.py:213
+#: app/routes/documents.py:161 app/routes/documents.py:180
+#: app/routes/documents.py:207 app/routes/documents.py:226
+#: app/routes/documents.py:266 app/routes/expenses.py:181
+#: app/routes/expenses.py:268 app/routes/expenses.py:326
+#: app/routes/expenses.py:355 app/routes/expenses.py:360
+#: app/routes/fuel.py:151 app/routes/fuel.py:312 app/routes/fuel.py:482
+#: app/routes/fuel.py:537 app/routes/fuel.py:542 app/routes/fuel.py:590
+#: app/routes/maintenance.py:159 app/routes/maintenance.py:204
+#: app/routes/maintenance.py:261 app/routes/notes.py:41 app/routes/notes.py:88
+#: app/routes/notes.py:129 app/routes/reminders.py:73
+#: app/routes/reminders.py:128 app/routes/reminders.py:215
+#: app/routes/reminders.py:238 app/routes/reminders.py:257
+#: app/routes/tires.py:447 app/routes/tires.py:494 app/routes/tires.py:539
+#: app/routes/tires.py:575 app/routes/tires.py:607 app/routes/tires.py:654
+#: app/routes/tires.py:669 app/routes/tires.py:686 app/routes/tires.py:732
+#: app/routes/trips.py:85 app/routes/trips.py:158 app/routes/trips.py:210
+#: app/routes/trips.py:243 app/routes/trips.py:275 app/routes/trips.py:286
+#: app/routes/trips.py:315 app/routes/vehicles.py:198
+#: app/routes/vehicles.py:301 app/routes/vehicles.py:318
+#: app/routes/vehicles.py:422 app/routes/vehicles.py:448
+#: app/routes/vehicles.py:499 app/routes/vehicles.py:504
+#: app/routes/vehicles.py:536 app/routes/vehicles.py:541
+#: app/routes/vehicles.py:571 app/routes/vehicles.py:604
+#: app/routes/vehicles.py:623 app/routes/vehicles.py:639
+#: app/routes/vehicles.py:730 app/routes/vehicles.py:810
+#: app/routes/vehicles.py:839 app/routes/vehicles.py:877
+#: app/routes/vehicles.py:915
 msgid "Access denied"
 msgstr "Erişim reddedildi"
 
 #: app/routes/allowance.py:56 app/routes/allowance.py:91
 msgid "Invalid data submitted. Please check the date and amount fields."
-msgstr "Geçersiz veri gönderildi. Lütfen tarih ve tutar alanlarını kontrol edin."
+msgstr ""
+"Geçersiz veri gönderildi. Lütfen tarih ve tutar alanlarını kontrol edin."
 
 #: app/routes/allowance.py:62
 msgid "Mileage allowance added successfully"
@@ -701,28 +718,28 @@ msgstr "Bir Resend API anahtarı girin."
 msgid "Enter a sender email address on a domain verified in Resend."
 msgstr "Resend'de doğrulanmış bir alan adında gönderen adresi girin."
 
-#: app/routes/api.py:3333 app/routes/api.py:3547 app/routes/api.py:3723
+#: app/routes/api.py:3355 app/routes/api.py:3569 app/routes/api.py:3745
 msgid "No file uploaded"
 msgstr "Dosya yüklenmedi"
 
-#: app/routes/api.py:3338 app/routes/api.py:3552 app/routes/api.py:3728
-#: app/routes/documents.py:68 app/routes/documents.py:73
+#: app/routes/api.py:3360 app/routes/api.py:3574 app/routes/api.py:3750
+#: app/routes/documents.py:98 app/routes/documents.py:103
 msgid "No file selected"
 msgstr "Dosya seçilmedi"
 
-#: app/routes/api.py:3360
+#: app/routes/api.py:3382
 msgid "The uploaded file is not a valid SQLite database."
 msgstr "Yüklenen dosya geçerli bir SQLite veritabanı değil."
 
-#: app/routes/api.py:3365
+#: app/routes/api.py:3387
 msgid ""
 "This does not appear to be a Hammond database — no vehicles, fillups, or "
 "expenses tables found."
 msgstr ""
-"Bu bir Hammond veritabanı gibi görünmüyor — araç, yakıt dolumu veya gider"
-" tabloları bulunamadı."
+"Bu bir Hammond veritabanı gibi görünmüyor — araç, yakıt dolumu veya gider "
+"tabloları bulunamadı."
 
-#: app/routes/api.py:3515
+#: app/routes/api.py:3537
 #, python-format
 msgid ""
 "Hammond import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs, "
@@ -731,110 +748,112 @@ msgstr ""
 "Hammond içe aktarımı tamamlandı: %(vehicles)s araç, %(fuel_logs)s yakıt "
 "kaydı, %(expenses)s gider içe aktarıldı."
 
-#: app/routes/api.py:3517
+#: app/routes/api.py:3539
 #, python-format
 msgid ""
 "(%(total_skipped)s records skipped due to errors — check server logs for "
 "details.)"
 msgstr ""
-"(%(total_skipped)s kayıt hatalar nedeniyle atlandı — ayrıntılar için "
-"sunucu günlüklerini kontrol edin.)"
+"(%(total_skipped)s kayıt hatalar nedeniyle atlandı — ayrıntılar için sunucu "
+"günlüklerini kontrol edin.)"
 
-#: app/routes/api.py:3524
+#: app/routes/api.py:3546
 #, python-format
 msgid ""
 "Import failed due to a database error. Check that the file is a valid "
 "Hammond database. Error: %(error)s"
 msgstr ""
-"Veritabanı hatası nedeniyle içe aktarma başarısız oldu. Dosyanın geçerli "
-"bir Hammond veritabanı olduğundan emin olun. Hata: %(error)s"
+"Veritabanı hatası nedeniyle içe aktarma başarısız oldu. Dosyanın geçerli bir"
+" Hammond veritabanı olduğundan emin olun. Hata: %(error)s"
 
-#: app/routes/api.py:3529 app/routes/api.py:3674 app/routes/api.py:3847
-#: app/routes/api.py:4419
+#: app/routes/api.py:3551 app/routes/api.py:3696 app/routes/api.py:3871
+#: app/routes/api.py:4448
 #, python-format
 msgid "Import failed: %(error)s"
 msgstr "İçe aktarma başarısız: %(error)s"
 
-#: app/routes/api.py:3670
+#: app/routes/api.py:3692
 #, python-format
-msgid "Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
+msgid ""
+"Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
 "Clarkson içe aktarımı tamamlandı: %(vehicles)s araç, %(fuel_logs)s yakıt "
 "kaydı"
 
-#: app/routes/api.py:3843
+#: app/routes/api.py:3867
 #, python-format
-msgid "Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
+msgid ""
+"Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
 msgstr ""
-"Fuelly içe aktarımı tamamlandı: %(vehicles)s yeni araç, %(fuel_logs)s "
-"yakıt kaydı"
+"Fuelly içe aktarımı tamamlandı: %(vehicles)s yeni araç, %(fuel_logs)s yakıt "
+"kaydı"
 
-#: app/routes/api.py:4255
+#: app/routes/api.py:4284
 msgid "Please add a vehicle before importing data."
 msgstr "Veri içe aktarmadan önce lütfen bir araç ekleyin."
 
-#: app/routes/api.py:4268
+#: app/routes/api.py:4297
 msgid "Invalid data type selected."
 msgstr "Geçersiz veri türü seçildi."
 
-#: app/routes/api.py:4273 app/routes/api.py:4358
+#: app/routes/api.py:4302 app/routes/api.py:4387
 msgid "Vehicle not found."
 msgstr "Araç bulunamadı."
 
-#: app/routes/api.py:4277
+#: app/routes/api.py:4306
 msgid "No CSV file uploaded."
 msgstr "CSV dosyası yüklenmedi."
 
-#: app/routes/api.py:4296
+#: app/routes/api.py:4325
 msgid "CSV file has no column headers."
 msgstr "CSV dosyasında sütun başlığı yok."
 
-#: app/routes/api.py:4338
+#: app/routes/api.py:4367
 #, python-format
 msgid "Failed to parse CSV file: %(error)s"
 msgstr "CSV dosyası ayrıştırılamadı: %(error)s"
 
-#: app/routes/api.py:4353
+#: app/routes/api.py:4382
 msgid "Invalid data type."
 msgstr "Geçersiz veri türü."
 
-#: app/routes/api.py:4362
+#: app/routes/api.py:4391
 msgid "CSV file expired. Please upload again."
 msgstr "CSV dosyasının süresi doldu. Lütfen tekrar yükleyin."
 
-#: app/routes/api.py:4404
+#: app/routes/api.py:4433
 #, python-format
 msgid "CSV import complete: %(count)s %(label)s imported."
 msgstr "CSV içe aktarımı tamamlandı: %(count)s %(label)s içe aktarıldı."
 
-#: app/routes/api.py:4407
+#: app/routes/api.py:4436
 #, python-format
 msgid "%(count)s duplicate(s) skipped."
 msgstr "%(count)s yinelenen kayıt atlandı."
 
-#: app/routes/api.py:4454
+#: app/routes/api.py:4483
 msgid "No backup file uploaded."
 msgstr "Yedek dosyası yüklenmedi."
 
-#: app/routes/api.py:4477
+#: app/routes/api.py:4506
 #, python-format
 msgid "Could not read that backup: %(error)s"
 msgstr "Bu yedek okunamadı: %(error)s"
 
-#: app/routes/api.py:4496
+#: app/routes/api.py:4525
 msgid "The uploaded backup has expired. Please upload it again."
 msgstr "Yüklenen yedeğin süresi doldu. Lütfen yeniden yükleyin."
 
-#: app/routes/api.py:4511
+#: app/routes/api.py:4540
 #, python-format
 msgid ""
-"Backup restored: %(added)s records added, %(skipped)s already present and"
-" left alone."
+"Backup restored: %(added)s records added, %(skipped)s already present and "
+"left alone."
 msgstr ""
 "Yedek geri yüklendi: %(added)s kayıt eklendi, %(skipped)s kayıt zaten "
 "mevcuttu ve olduğu gibi bırakıldı."
 
-#: app/routes/api.py:4519
+#: app/routes/api.py:4548
 #, python-format
 msgid "Restore failed: %(error)s"
 msgstr "Geri yükleme başarısız: %(error)s"
@@ -844,13 +863,15 @@ msgid "Invalid username or password"
 msgstr "Geçersiz kullanıcı adı veya parola"
 
 #: app/routes/auth.py:59
-msgid "Password reset by email is not available. Please contact an administrator."
+msgid ""
+"Password reset by email is not available. Please contact an administrator."
 msgstr ""
 "E-posta ile parola sıfırlama kullanılamıyor. Lütfen bir yöneticiyle "
 "iletişime geçin."
 
 #: app/routes/auth.py:88
-msgid "If an account with that email exists, a password reset link has been sent."
+msgid ""
+"If an account with that email exists, a password reset link has been sent."
 msgstr ""
 "Bu e-postaya sahip bir hesap varsa, bir parola sıfırlama bağlantısı "
 "gönderildi."
@@ -979,70 +1000,70 @@ msgstr "Bu e-posta zaten kullanılıyor"
 msgid "User %(username)s created successfully"
 msgstr "%(username)s kullanıcısı başarıyla oluşturuldu"
 
-#: app/routes/charging.py:77
+#: app/routes/charging.py:79
 msgid "No electric vehicles found. Add an EV or hybrid vehicle first."
 msgstr ""
 "Elektrikli araç bulunamadı. Lütfen önce bir elektrikli veya hibrit araç "
 "ekleyin."
 
-#: app/routes/charging.py:123
+#: app/routes/charging.py:127
 msgid "Charging session logged successfully"
 msgstr "Şarj seansı başarıyla kaydedildi"
 
-#: app/routes/charging.py:187
+#: app/routes/charging.py:194
 msgid "Charging session updated successfully"
 msgstr "Şarj seansı başarıyla güncellendi"
 
-#: app/routes/charging.py:211
+#: app/routes/charging.py:218
 msgid "Charging session deleted successfully"
 msgstr "Şarj seansı başarıyla silindi"
 
-#: app/routes/documents.py:63 app/routes/maintenance.py:99
+#: app/routes/documents.py:93 app/routes/maintenance.py:100
 msgid "Invalid vehicle"
 msgstr "Geçersiz araç"
 
-#: app/routes/documents.py:109
+#: app/routes/documents.py:139
 #, python-format
 msgid "Document \"%(title)s\" uploaded"
 msgstr "\"%(title)s\" belgesi yüklendi"
 
-#: app/routes/documents.py:112
+#: app/routes/documents.py:142
 msgid "Invalid file type"
 msgstr "Geçersiz dosya türü"
 
-#: app/routes/documents.py:188
+#: app/routes/documents.py:248
 msgid "Document updated"
 msgstr "Belge güncellendi"
 
-#: app/routes/documents.py:221
+#: app/routes/documents.py:281
 #, python-format
 msgid "Document \"%(title)s\" deleted"
 msgstr "\"%(title)s\" belgesi silindi"
 
-#: app/routes/expenses.py:61 app/routes/vehicles.py:466
+#: app/routes/expenses.py:61 app/routes/vehicles.py:480
 #, python-format
 msgid ""
-"These files were not saved because the file type is not supported: "
-"%(names)s"
+"These files were not saved because the file type is not supported: %(names)s"
 msgstr "Bu dosyalar kaydedilmedi çünkü dosya türü desteklenmiyor: %(names)s"
 
-#: app/routes/expenses.py:214
+#: app/routes/expenses.py:230
 msgid "Expense added successfully"
 msgstr "Gider başarıyla eklendi"
 
-#: app/routes/expenses.py:275
+#: app/routes/expenses.py:291
 msgid "Invalid data submitted. Please check the date and cost fields."
-msgstr "Geçersiz veri gönderildi. Lütfen tarih ve tutar alanlarını kontrol edin."
+msgstr ""
+"Geçersiz veri gönderildi. Lütfen tarih ve tutar alanlarını kontrol edin."
 
-#: app/routes/expenses.py:287
+#: app/routes/expenses.py:303
 msgid "Expense updated successfully"
 msgstr "Gider başarıyla güncellendi"
 
-#: app/routes/expenses.py:323
+#: app/routes/expenses.py:339
 msgid "Expense deleted successfully"
 msgstr "Gider başarıyla silindi"
 
-#: app/routes/expenses.py:353 app/routes/fuel.py:551
+#: app/routes/expenses.py:369 app/routes/fuel.py:551
 msgid "Attachment deleted"
 msgstr "Ek silindi"
 
@@ -1066,22 +1087,9 @@ msgstr "Yakıt kaydı eklendi!"
 msgid "Enter a garage name of up to 100 characters."
 msgstr "En fazla 100 karakterlik bir garaj adı girin."
 
-#: app/routes/garages.py:136
+#: app/routes/garages.py:139
 msgid "Move vehicles out before deleting this garage."
 msgstr "Bu garajı silmeden önce araçları başka yere taşıyın."
-
-#: app/routes/main.py:135 app/routes/vehicles.py:247
-#: app/services/summary_image.py:29 app/templates/base.html:394
-#: app/templates/base.html:423 app/templates/dashboard.html:376
-#: app/templates/timeline/index.html:114 app/templates/trips/index.html:127
-#: app/templates/vehicles/view.html:95
-msgid "Fuel"
-msgstr "Yakıt"
-
-#: app/routes/main.py:138 app/routes/vehicles.py:250
-#: app/services/summary_image.py:31 app/templates/timeline/index.html:126
-msgid "Charging"
-msgstr "Şarj"
 
 #: app/routes/main.py:274
 #, python-format
@@ -1101,21 +1109,21 @@ msgstr "Şarj: %(kwh).1f kWh"
 msgid "Charging Session"
 msgstr "Şarj oturumu"
 
-#: app/routes/maintenance.py:137
+#: app/routes/maintenance.py:138
 #, python-format
 msgid "Maintenance schedule \"%(name)s\" created"
 msgstr "\"%(name)s\" bakım planı oluşturuldu"
 
-#: app/routes/maintenance.py:185
+#: app/routes/maintenance.py:186
 msgid "Maintenance schedule updated"
 msgstr "Bakım planı güncellendi"
 
-#: app/routes/maintenance.py:248
+#: app/routes/maintenance.py:249
 #, python-format
 msgid "Maintenance \"%(name)s\" marked as completed"
 msgstr "\"%(name)s\" bakımı tamamlandı olarak işaretlendi"
 
-#: app/routes/maintenance.py:268
+#: app/routes/maintenance.py:269
 #, python-format
 msgid "Maintenance schedule \"%(name)s\" deleted"
 msgstr "\"%(name)s\" bakım planı silindi"
@@ -1165,34 +1173,36 @@ msgid "The sign-in provider could not be reached. Please try again."
 msgstr "Oturum açma sağlayıcısına ulaşılamadı. Lütfen tekrar deneyin."
 
 #: app/routes/oidc.py:207
-msgid "More than one account uses this email. Ask an administrator to resolve it."
+msgid ""
+"More than one account uses this email. Ask an administrator to resolve it."
 msgstr ""
-"Bu e-postayı birden fazla hesap kullanıyor. Bir yöneticiden sorunu "
-"çözmesini isteyin."
+"Bu e-postayı birden fazla hesap kullanıyor. Bir yöneticiden sorunu çözmesini"
+" isteyin."
 
 #: app/routes/oidc.py:211
 msgid ""
-"An account with this email already exists. Sign in with your password and"
-" link single sign-on in Settings."
+"An account with this email already exists. Sign in with your password and "
+"link single sign-on in Settings."
 msgstr ""
-"Bu e-posta ile zaten bir hesap var. Parolanızla oturum açın ve çoklu "
-"oturum açmayı Ayarlar'dan bağlayın."
+"Bu e-posta ile zaten bir hesap var. Parolanızla oturum açın ve çoklu oturum "
+"açmayı Ayarlar'dan bağlayın."
 
 #: app/routes/oidc.py:213
 msgid ""
 "An account with this email exists, but the identity provider has not "
 "verified the address."
-msgstr "Bu e-posta ile bir hesap var, ancak kimlik sağlayıcı adresi doğrulamadı."
+msgstr ""
+"Bu e-posta ile bir hesap var, ancak kimlik sağlayıcı adresi doğrulamadı."
 
 #: app/routes/oidc.py:215
 msgid "This account is already linked to a different single sign-on identity."
 msgstr "Bu hesap zaten farklı bir çoklu oturum açma kimliğine bağlı."
 
 #: app/routes/oidc.py:220
-msgid "No account is linked to this identity. Ask an administrator to create one."
+msgid ""
+"No account is linked to this identity. Ask an administrator to create one."
 msgstr ""
-"Bu kimliğe bağlı bir hesap yok. Bir yöneticiden hesap oluşturmasını "
-"isteyin."
+"Bu kimliğe bağlı bir hesap yok. Bir yöneticiden hesap oluşturmasını isteyin."
 
 #: app/routes/oidc.py:222
 msgid "The identity provider did not return an email address."
@@ -1312,8 +1322,8 @@ msgstr "Bazı satıcı akışları okunamadı: %(errors)s"
 #: app/routes/stations.py:263 app/routes/stations.py:279
 msgid "UK fuel prices are not enabled. An admin can turn them on in Settings."
 msgstr ""
-"Birleşik Krallık yakıt fiyatları etkin değil. Bir yönetici bunları "
-"Ayarlar bölümünden açabilir."
+"Birleşik Krallık yakıt fiyatları etkin değil. Bir yönetici bunları Ayarlar "
+"bölümünden açabilir."
 
 #: app/routes/stations.py:299
 msgid "You can only delete your own price entries"
@@ -1329,7 +1339,8 @@ msgstr "Lütfen lastik takımına bir ad verin"
 
 #: app/routes/tires.py:468 app/routes/tires.py:507
 msgid "Invalid data submitted. Please check the odometer and cost fields."
-msgstr "Geçersiz veri gönderildi. Kilometre ve maliyet alanlarını kontrol edin."
+msgstr ""
+"Geçersiz veri gönderildi. Kilometre ve maliyet alanlarını kontrol edin."
 
 #: app/routes/tires.py:477 app/routes/tires.py:524
 msgid "Check the tread depths, date, odometer and tire selection."
@@ -1379,7 +1390,8 @@ msgid "That tire set is not on the vehicle"
 msgstr "Bu lastik takımı araçta takılı değil"
 
 #: app/routes/tires.py:586 app/routes/tires.py:628
-msgid "The odometer reading cannot be lower than the one the set was fitted at"
+msgid ""
+"The odometer reading cannot be lower than the one the set was fitted at"
 msgstr "Kilometre değeri, takımın takıldığı andaki değerden düşük olamaz"
 
 #: app/routes/tires.py:626
@@ -1409,7 +1421,8 @@ msgstr "\"%(name)s\" lastik takımı silindi"
 
 #: app/routes/tires.py:719
 msgid "Invalid tread measurement. Check the tire, date, depth and reading."
-msgstr "Geçersiz ölçüm. Lastiği, tarihi, derinliği ve sayaç değerini kontrol edin."
+msgstr ""
+"Geçersiz ölçüm. Lastiği, tarihi, derinliği ve sayaç değerini kontrol edin."
 
 #: app/routes/trips.py:95 app/routes/trips.py:166
 msgid "Fuel levels must be a percentage between 0 and 100."
@@ -1439,7 +1452,7 @@ msgstr "Şablon güncellendi"
 msgid "Template deleted"
 msgstr "Şablon silindi"
 
-#: app/routes/vehicles.py:112 app/routes/vehicles.py:314
+#: app/routes/vehicles.py:112 app/routes/vehicles.py:328
 msgid "Starting odometer must be a nonnegative number."
 msgstr "Başlangıç kilometresi negatif olmayan bir sayı olmalıdır."
 
@@ -1448,93 +1461,93 @@ msgstr "Başlangıç kilometresi negatif olmayan bir sayı olmalıdır."
 msgid "Vehicle \"%(name)s\" added successfully"
 msgstr "\"%(name)s\" aracı başarıyla eklendi"
 
-#: app/routes/vehicles.py:326
+#: app/routes/vehicles.py:340
 msgid ""
 "Tracking unit cannot be changed once readings have been logged for this "
 "vehicle. Existing readings were kept as they are."
 msgstr ""
-"Bu araç için okuma kaydedildikten sonra takip birimi değiştirilemez. "
-"Mevcut okumalar olduğu gibi korundu."
+"Bu araç için okuma kaydedildikten sonra takip birimi değiştirilemez. Mevcut "
+"okumalar olduğu gibi korundu."
 
-#: app/routes/vehicles.py:384
+#: app/routes/vehicles.py:398
 msgid "Vehicle updated successfully"
 msgstr "Araç başarıyla güncellendi"
 
-#: app/routes/vehicles.py:418
+#: app/routes/vehicles.py:432
 msgid "Vehicle deleted successfully"
 msgstr "Araç başarıyla silindi"
 
-#: app/routes/vehicles.py:469
+#: app/routes/vehicles.py:483
 msgid "Photo added"
 msgstr "Fotoğraf eklendi"
 
-#: app/routes/vehicles.py:471
+#: app/routes/vehicles.py:485
 #, python-format
 msgid "%(count)s photos added"
 msgstr "%(count)s fotoğraf eklendi"
 
-#: app/routes/vehicles.py:473
+#: app/routes/vehicles.py:487
 msgid "No photos were selected"
 msgstr "Hiç fotoğraf seçilmedi"
 
-#: app/routes/vehicles.py:511
+#: app/routes/vehicles.py:525
 msgid "Main photo updated"
 msgstr "Ana fotoğraf güncellendi"
 
-#: app/routes/vehicles.py:544
+#: app/routes/vehicles.py:558
 msgid "Photo deleted"
 msgstr "Fotoğraf silindi"
 
-#: app/routes/vehicles.py:565
+#: app/routes/vehicles.py:579
 msgid "User not found"
 msgstr "Kullanıcı bulunamadı"
 
-#: app/routes/vehicles.py:567
+#: app/routes/vehicles.py:581
 msgid "You are already the owner"
 msgstr "Zaten sahibisiniz"
 
-#: app/routes/vehicles.py:569
+#: app/routes/vehicles.py:583
 msgid "Vehicle already shared with this user"
 msgstr "Araç bu kullanıcıyla zaten paylaşılıyor"
 
-#: app/routes/vehicles.py:573
+#: app/routes/vehicles.py:587
 #, python-format
 msgid "Vehicle shared with %(username)s"
 msgstr "Araç %(username)s ile paylaşıldı"
 
-#: app/routes/vehicles.py:597
+#: app/routes/vehicles.py:611
 #, python-format
 msgid "Sharing removed for %(username)s"
 msgstr "%(username)s için paylaşım kaldırıldı"
 
-#: app/routes/vehicles.py:614
+#: app/routes/vehicles.py:628
 #, python-format
 msgid "Vehicle \"%(name)s\" has been archived"
 msgstr "\"%(name)s\" aracı arşivlendi"
 
-#: app/routes/vehicles.py:630
+#: app/routes/vehicles.py:644
 #, python-format
 msgid "Vehicle \"%(name)s\" has been restored"
 msgstr "\"%(name)s\" aracı geri yüklendi"
 
-#: app/routes/vehicles.py:722
+#: app/routes/vehicles.py:736
 msgid "PDF generation is not available. Please install weasyprint."
 msgstr "PDF oluşturma kullanılamıyor. Lütfen weasyprint yükleyin."
 
-#: app/routes/vehicles.py:845
+#: app/routes/vehicles.py:859
 #, python-format
 msgid "Part \"%(name)s\" added successfully"
 msgstr "\"%(name)s\" parçası başarıyla eklendi"
 
-#: app/routes/vehicles.py:868 app/routes/vehicles.py:906
+#: app/routes/vehicles.py:882 app/routes/vehicles.py:920
 msgid "Part not found"
 msgstr "Parça bulunamadı"
 
-#: app/routes/vehicles.py:883
+#: app/routes/vehicles.py:897
 msgid "Part updated successfully"
 msgstr "Parça başarıyla güncellendi"
 
-#: app/routes/vehicles.py:912
+#: app/routes/vehicles.py:926
 msgid "Part deleted successfully"
 msgstr "Parça başarıyla silindi"
 
@@ -1543,7 +1556,7 @@ msgstr "Parça başarıyla silindi"
 msgid "Garages"
 msgstr "Garajlar"
 
-#: app/services/backup_restore.py:38 app/templates/vehicles/mileage.html:32
+#: app/services/backup_restore.py:38 app/templates/vehicles/mileage.html:33
 msgid "Standalone readings"
 msgstr "Bağımsız okumalar"
 
@@ -1556,19 +1569,20 @@ msgstr "Ayrı lastikler"
 msgid "Tread depth history"
 msgstr "Diş derinliği geçmişi"
 
-#: app/services/backup_restore.py:509
-msgid "Review garage members after restore. Access is not granted automatically."
+#: app/services/backup_restore.py:515
+msgid ""
+"Review garage members after restore. Access is not granted automatically."
 msgstr ""
-"Geri yüklemeden sonra garaj üyelerini gözden geçirin. Erişim otomatik "
-"olarak verilmez."
+"Geri yüklemeden sonra garaj üyelerini gözden geçirin. Erişim otomatik olarak"
+" verilmez."
 
-#: app/services/summary_image.py:26
+#: app/services/summary_image.py:26 app/templates/vehicles/statistics.html:98
 msgid "Total cost"
 msgstr "Toplam maliyet"
 
 #: app/services/summary_image.py:27 app/templates/dashboard.html:101
 #: app/templates/trips/index.html:40 app/templates/trips/report.html:35
-#: app/templates/vehicles/view.html:164
+#: app/templates/vehicles/view.html:171
 msgid "Total Distance"
 msgstr "Toplam Mesafe"
 
@@ -1576,8 +1590,9 @@ msgstr "Toplam Mesafe"
 #: app/templates/auth/settings.html:539 app/templates/base.html:318
 #: app/templates/base.html:446 app/templates/dashboard.html:382
 #: app/templates/expenses/index.html:2 app/templates/expenses/index.html:7
-#: app/templates/expenses/index.html:143 app/templates/search/index.html:43
-#: app/templates/timeline/index.html:120 app/templates/vehicles/view.html:1020
+#: app/templates/expenses/index.html:25 app/templates/expenses/index.html:180
+#: app/templates/search/index.html:43 app/templates/timeline/index.html:120
+#: app/templates/vehicles/view.html:1027
 msgid "Expenses"
 msgstr "Giderler"
 
@@ -1602,7 +1617,7 @@ msgstr "Araçlar"
 #: app/templates/auth/settings.html:479 app/templates/auth/settings.html:534
 #: app/templates/base.html:313 app/templates/base.html:443
 #: app/templates/fuel/index.html:2 app/templates/fuel/index.html:8
-#: app/templates/search/index.html:66 app/templates/vehicles/view.html:963
+#: app/templates/search/index.html:66 app/templates/vehicles/view.html:970
 msgid "Fuel Logs"
 msgstr "Yakıt Kayıtları"
 
@@ -1648,20 +1663,20 @@ msgstr "Elektrikli Araç Şarjı"
 #: app/templates/allowance/index.html:2 app/templates/allowance/index.html:7
 #: app/templates/auth/settings.html:489 app/templates/auth/settings.html:579
 #: app/templates/base.html:369 app/templates/base.html:471
-#: app/templates/dashboard.html:181 app/templates/vehicles/view.html:153
+#: app/templates/dashboard.html:181 app/templates/vehicles/view.html:160
 msgid "Mileage Allowance"
 msgstr "Kilometre Ücreti"
 
 #: app/templates/auth/settings.html:490 app/templates/auth/settings.html:589
 #: app/templates/base.html:375 app/templates/base.html:477
-#: app/templates/charging/form.html:150 app/templates/expenses/form.html:111
+#: app/templates/charging/form.html:167 app/templates/expenses/form.html:111
 #: app/templates/fuel/form.html:191 app/templates/notes/index.html:2
 #: app/templates/notes/index.html:7 app/templates/search/index.html:110
 #: app/templates/stations/form.html:74 app/templates/tires/form.html:87
-#: app/templates/trips/form.html:142 app/templates/trips/template_form.html:76
-#: app/templates/vehicles/form.html:234 app/templates/vehicles/mileage.html:28
+#: app/templates/trips/form.html:143 app/templates/trips/template_form.html:76
+#: app/templates/vehicles/form.html:234 app/templates/vehicles/mileage.html:29
 #: app/templates/vehicles/part_form.html:87
-#: app/templates/vehicles/view.html:755
+#: app/templates/vehicles/view.html:762
 msgid "Notes"
 msgstr "Notlar"
 
@@ -1673,6 +1688,7 @@ msgid "Quick Fuel Entry"
 msgstr "Hızlı Yakıt Girişi"
 
 #: app/templates/base.html:398 app/templates/base.html:451
+#: app/templates/expenses/index.html:59
 #: app/templates/maintenance/history.html:11 app/templates/search/index.html:2
 #: app/templates/search/index.html:6 app/templates/search/index.html:32
 msgid "Search"
@@ -1695,15 +1711,18 @@ msgstr "Menü"
 msgid "Overview of your vehicles and expenses"
 msgstr "Araçlarınıza ve giderlerinize genel bakış"
 
-#: app/templates/dashboard.html:45 app/templates/vehicles/view.html:134
+#: app/templates/dashboard.html:45 app/templates/vehicles/view.html:141
 msgid "Total Fuel Cost"
 msgstr "Toplam Yakıt Maliyeti"
 
-#: app/templates/dashboard.html:64 app/templates/vehicles/view.html:141
+#: app/templates/dashboard.html:64 app/templates/vehicles/statistics.html:108
+#: app/templates/vehicles/view.html:148
 msgid "Total Charging Cost"
 msgstr "Toplam Şarj Maliyeti"
 
-#: app/templates/dashboard.html:83 app/templates/vehicles/view.html:147
+#: app/templates/dashboard.html:83 app/templates/vehicles/statistics.html:110
+#: app/templates/vehicles/statistics.html:273
+#: app/templates/vehicles/view.html:154
 msgid "Other Expenses"
 msgstr "Diğer Giderler"
 
@@ -1721,7 +1740,7 @@ msgstr "Bu toplam, mesafe ve motor saati ile takip edilen araçları kapsar."
 msgid "mixed units"
 msgstr "karışık birimler"
 
-#: app/templates/dashboard.html:119 app/templates/vehicles/view.html:203
+#: app/templates/dashboard.html:119 app/templates/vehicles/view.html:210
 msgid "Cost per"
 msgstr "Birim Maliyet"
 
@@ -1729,7 +1748,7 @@ msgstr "Birim Maliyet"
 msgid "unit"
 msgstr "birim"
 
-#: app/templates/dashboard.html:140 app/templates/vehicles/view.html:209
+#: app/templates/dashboard.html:140 app/templates/vehicles/view.html:216
 #, python-format
 msgid "Net cost per %(unit)s"
 msgstr "%(unit)s başına net maliyet"
@@ -1738,13 +1757,13 @@ msgstr "%(unit)s başına net maliyet"
 msgid "Net cost per"
 msgstr "Net maliyet /"
 
-#: app/templates/charging/form.html:141 app/templates/charging/index.html:28
+#: app/templates/charging/form.html:158 app/templates/charging/index.html:28
 #: app/templates/dashboard.html:162 app/templates/fuel/form.html:97
 #: app/templates/fuel/quick.html:78
 msgid "Total Cost"
 msgstr "Toplam Maliyet"
 
-#: app/templates/dashboard.html:199 app/templates/vehicles/view.html:158
+#: app/templates/dashboard.html:199 app/templates/vehicles/view.html:165
 msgid "Net Cost"
 msgstr "Net Maliyet"
 
@@ -1758,18 +1777,18 @@ msgid "Cheapest Fuel"
 msgstr "En Ucuz Yakıt"
 
 #: app/templates/dashboard.html:222 app/templates/dashboard.html:313
-#: app/templates/dashboard.html:337 app/templates/vehicles/view.html:661
-#: app/templates/vehicles/view.html:775 app/templates/vehicles/view.html:833
+#: app/templates/dashboard.html:337 app/templates/vehicles/view.html:668
+#: app/templates/vehicles/view.html:782 app/templates/vehicles/view.html:840
 msgid "View all"
 msgstr "Tümünü görüntüle"
 
 #: app/templates/dashboard.html:246
 msgid "No price data yet. Add fuel stations and log fuel to track prices."
 msgstr ""
-"Henüz fiyat verisi yok. Fiyatları takip etmek için yakıt istasyonu "
-"ekleyip yakıt kaydı girin."
+"Henüz fiyat verisi yok. Fiyatları takip etmek için yakıt istasyonu ekleyip "
+"yakıt kaydı girin."
 
-#: app/templates/dashboard.html:253 app/templates/vehicles/view.html:941
+#: app/templates/dashboard.html:253 app/templates/vehicles/view.html:948
 msgid "Expenses by Category"
 msgstr "Kategoriye göre giderler"
 
@@ -1789,7 +1808,7 @@ msgstr "İlk aracınızı ekleyin"
 msgid "Recent Fuel Logs"
 msgstr "Son Yakıt Kayıtları"
 
-#: app/templates/dashboard.html:330 app/templates/vehicles/view.html:1014
+#: app/templates/dashboard.html:330 app/templates/vehicles/view.html:1021
 msgid "No fuel logs yet."
 msgstr "Henüz yakıt kaydı yok."
 
@@ -1797,7 +1816,7 @@ msgstr "Henüz yakıt kaydı yok."
 msgid "Recent Expenses"
 msgstr "Son Giderler"
 
-#: app/templates/dashboard.html:354 app/templates/vehicles/view.html:1062
+#: app/templates/dashboard.html:354 app/templates/vehicles/view.html:1069
 msgid "No expenses yet."
 msgstr "Henüz gider yok."
 
@@ -1818,7 +1837,7 @@ msgstr "Kilometre ücretine dön"
 #: app/templates/allowance/form.html:19 app/templates/allowance/index.html:28
 #: app/templates/charging/form.html:20 app/templates/charging/index.html:38
 #: app/templates/documents/form.html:21 app/templates/expenses/form.html:29
-#: app/templates/expenses/index.html:29 app/templates/fuel/form.html:20
+#: app/templates/expenses/index.html:40 app/templates/fuel/form.html:20
 #: app/templates/fuel/index.html:43 app/templates/fuel/index.html:91
 #: app/templates/fuel/index.html:198 app/templates/fuel/quick.html:15
 #: app/templates/maintenance/form.html:30
@@ -1826,20 +1845,23 @@ msgstr "Kilometre ücretine dön"
 #: app/templates/notes/index.html:29 app/templates/recurring/form.html:21
 #: app/templates/reminders/form.html:26 app/templates/reminders/index.html:27
 #: app/templates/tires/form.html:18 app/templates/trips/form.html:37
-#: app/templates/trips/index.html:53 app/templates/trips/report.html:99
+#: app/templates/trips/form.html:41 app/templates/trips/index.html:53
+#: app/templates/trips/report.html:99
 msgid "Vehicle"
 msgstr "Araç"
 
 #: app/templates/allowance/form.html:34 app/templates/allowance/index.html:27
 #: app/templates/charging/form.html:38 app/templates/expenses/form.html:44
-#: app/templates/expenses/index.html:28 app/templates/fuel/form.html:44
+#: app/templates/expenses/index.html:38 app/templates/fuel/form.html:44
 #: app/templates/fuel/index.html:90 app/templates/fuel/index.html:197
 #: app/templates/maintenance/form.html:119 app/templates/notes/form.html:34
 #: app/templates/notes/index.html:28 app/templates/tires/_tread_form.html:18
 #: app/templates/tires/index.html:96 app/templates/tires/index.html:119
-#: app/templates/tires/tread.html:31 app/templates/trips/form.html:67
-#: app/templates/trips/report.html:98 app/templates/vehicles/mileage.html:20
-#: app/templates/vehicles/mileage.html:26
+#: app/templates/tires/tread.html:31 app/templates/trips/form.html:68
+#: app/templates/trips/report.html:98 app/templates/vehicles/mileage.html:21
+#: app/templates/vehicles/mileage.html:27
+#: app/templates/vehicles/mileage.html:60
+#: app/templates/vehicles/statistics.html:227
 msgid "Date"
 msgstr "Tarih"
 
@@ -1855,15 +1877,16 @@ msgstr "Birim Başına Ücret"
 #: app/templates/allowance/form.html:61
 msgid "Optional. If set with distance, the amount is calculated for you."
 msgstr ""
-"İsteğe bağlı. Mesafe ile birlikte belirtilirse tutar sizin için "
-"hesaplanır."
+"İsteğe bağlı. Mesafe ile birlikte belirtilirse tutar sizin için hesaplanır."
 
 #: app/templates/allowance/form.html:65 app/templates/allowance/index.html:29
-#: app/templates/documents/form.html:91 app/templates/documents/view.html:98
-#: app/templates/expenses/form.html:61 app/templates/expenses/index.html:31
-#: app/templates/maintenance/form.html:68 app/templates/recurring/form.html:112
-#: app/templates/trips/form.html:134 app/templates/trips/report.html:101
+#: app/templates/documents/form.html:91 app/templates/documents/view.html:108
+#: app/templates/expenses/form.html:61 app/templates/expenses/index.html:58
+#: app/templates/maintenance/form.html:68
+#: app/templates/recurring/form.html:112 app/templates/trips/form.html:135
+#: app/templates/trips/report.html:101
 #: app/templates/trips/template_form.html:68
+#: app/templates/vehicles/statistics.html:227
 msgid "Description"
 msgstr "Açıklama"
 
@@ -1871,52 +1894,54 @@ msgstr "Açıklama"
 msgid "e.g., June client visits"
 msgstr "ör. Haziran müşteri ziyaretleri"
 
-#: app/templates/allowance/form.html:77 app/templates/charging/form.html:160
+#: app/templates/allowance/form.html:77 app/templates/charging/form.html:177
 #: app/templates/documents/form.html:122 app/templates/expenses/form.html:145
-#: app/templates/fuel/form.html:224 app/templates/import/backup_preview.html:92
+#: app/templates/fuel/form.html:224
+#: app/templates/import/backup_preview.html:92
 #: app/templates/maintenance/form.html:177
 #: app/templates/maintenance/index.html:163 app/templates/notes/form.html:72
 #: app/templates/recurring/form.html:144 app/templates/reminders/form.html:126
 #: app/templates/stations/form.html:101
 #: app/templates/tires/fitment_form.html:60 app/templates/tires/form.html:109
-#: app/templates/trips/form.html:152 app/templates/trips/template_form.html:86
+#: app/templates/trips/form.html:153 app/templates/trips/template_form.html:86
 #: app/templates/vehicles/form.html:333
 #: app/templates/vehicles/part_form.html:98
 msgid "Cancel"
 msgstr "İptal"
 
 #: app/templates/allowance/form.html:81 app/templates/auth/edit_user.html:91
-#: app/templates/auth/settings.html:235 app/templates/charging/form.html:164
+#: app/templates/auth/settings.html:235 app/templates/charging/form.html:181
 #: app/templates/documents/form.html:126 app/templates/expenses/form.html:149
 #: app/templates/fuel/form.html:228 app/templates/maintenance/form.html:181
 #: app/templates/notes/form.html:76 app/templates/recurring/form.html:148
 #: app/templates/stations/form.html:105
 #: app/templates/tires/fitment_form.html:62 app/templates/tires/form.html:113
-#: app/templates/trips/form.html:156 app/templates/trips/template_form.html:90
+#: app/templates/trips/form.html:157 app/templates/trips/template_form.html:90
 #: app/templates/vehicles/form.html:337
 #: app/templates/vehicles/part_form.html:102
 msgid "Save Changes"
 msgstr "Değişiklikleri Kaydet"
 
 #: app/templates/allowance/index.html:8
-msgid "Record allowance income for business use; it offsets your running costs"
+msgid ""
+"Record allowance income for business use; it offsets your running costs"
 msgstr ""
 "İş kullanımı için aldığınız kilometre ücretini kaydedin; bu, işletme "
 "maliyetlerinizi dengeler"
 
-#: app/templates/allowance/index.html:32 app/templates/expenses/index.html:34
+#: app/templates/allowance/index.html:32 app/templates/expenses/index.html:63
 #: app/templates/fuel/index.html:98 app/templates/fuel/index.html:203
 #: app/templates/notes/index.html:32 app/templates/tires/index.html:145
 msgid "Actions"
 msgstr "İşlemler"
 
-#: app/templates/allowance/index.html:51 app/templates/documents/view.html:31
-#: app/templates/expenses/index.html:64 app/templates/fuel/index.html:134
-#: app/templates/fuel/index.html:227 app/templates/maintenance/index.html:86
+#: app/templates/allowance/index.html:51 app/templates/documents/view.html:41
+#: app/templates/expenses/index.html:101 app/templates/fuel/index.html:134
+#: app/templates/fuel/index.html:229 app/templates/maintenance/index.html:86
 #: app/templates/notes/index.html:55 app/templates/stations/index.html:80
 #: app/templates/tires/_tread_history.html:26
 #: app/templates/tires/index.html:158 app/templates/tires/index.html:176
-#: app/templates/vehicles/view.html:77 app/templates/vehicles/view.html:602
+#: app/templates/vehicles/view.html:84 app/templates/vehicles/view.html:609
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -1925,13 +1950,13 @@ msgid "Delete this allowance entry?"
 msgstr "Bu ücret kaydı silinsin mi?"
 
 #: app/templates/allowance/index.html:57 app/templates/documents/form.html:114
-#: app/templates/expenses/form.html:125 app/templates/expenses/index.html:70
+#: app/templates/expenses/form.html:125 app/templates/expenses/index.html:107
 #: app/templates/fuel/form.html:205 app/templates/fuel/index.html:141
 #: app/templates/notes/index.html:61 app/templates/recurring/form.html:136
 #: app/templates/stations/form.html:93
 #: app/templates/tires/_tread_history.html:29
 #: app/templates/tires/index.html:162 app/templates/tires/index.html:180
-#: app/templates/vehicles/mileage.html:34 app/templates/vehicles/view.html:346
+#: app/templates/vehicles/mileage.html:35 app/templates/vehicles/view.html:353
 msgid "Delete"
 msgstr "Sil"
 
@@ -1997,8 +2022,7 @@ msgstr "Rol"
 #: app/templates/auth/create_user.html:65 app/templates/auth/edit_user.html:52
 msgid "Administrators always have full access, whatever role is set."
 msgstr ""
-"Yöneticiler, hangi rol atanmış olursa olsun her zaman tam erişime "
-"sahiptir."
+"Yöneticiler, hangi rol atanmış olursa olsun her zaman tam erişime sahiptir."
 
 #: app/templates/auth/edit_user.html:2
 msgid "Edit User"
@@ -2037,7 +2061,8 @@ msgid "Reset your password"
 msgstr "Parolanızı sıfırlayın"
 
 #: app/templates/auth/forgot_password.html:15
-msgid "Enter your email address and we'll send you a link to reset your password."
+msgid ""
+"Enter your email address and we'll send you a link to reset your password."
 msgstr ""
 "E-posta adresinizi girin, parolanızı sıfırlamanız için size bir bağlantı "
 "gönderelim."
@@ -2232,6 +2257,7 @@ msgid "Comma"
 msgstr "Virgül"
 
 #: app/templates/auth/settings.html:176
+#: app/templates/vehicles/statistics.html:81
 msgid "Period"
 msgstr "Nokta"
 
@@ -2274,8 +2300,8 @@ msgstr "Hesap bilgileriniz"
 
 #: app/templates/auth/settings.html:262
 msgid ""
-"Your account can see the data but cannot change it. Ask an administrator "
-"if you need more access."
+"Your account can see the data but cannot change it. Ask an administrator if "
+"you need more access."
 msgstr ""
 "Hesabınız verileri görebilir ancak değiştiremez. Daha fazla erişime "
 "ihtiyacınız varsa bir yöneticiye başvurun."
@@ -2387,7 +2413,7 @@ msgstr "Hesabınızın güvenliğini korumak için parolanızı güncelleyin"
 msgid "Update Password"
 msgstr "Parolayı Güncelle"
 
-#: app/templates/auth/settings.html:439 app/templates/vehicles/view.html:1070
+#: app/templates/auth/settings.html:439 app/templates/vehicles/view.html:1077
 msgid "Danger Zone"
 msgstr "Tehlikeli Bölge"
 
@@ -2405,7 +2431,8 @@ msgstr "Hesabınızı ve tüm verilerinizi kalıcı olarak silin"
 
 #: app/templates/auth/settings.html:467
 msgid "Customize which menu items to show and your start page"
-msgstr "Hangi menü öğelerinin gösterileceğini ve başlangıç sayfanızı özelleştirin"
+msgstr ""
+"Hangi menü öğelerinin gösterileceğini ve başlangıç sayfanızı özelleştirin"
 
 #: app/templates/auth/settings.html:473
 msgid "Start Page"
@@ -2427,11 +2454,10 @@ msgstr "Varsayılan Araç"
 
 #: app/templates/auth/settings.html:497
 msgid ""
-"Pre-selected vehicle when adding fuel logs, expenses, trips, and charging"
-" sessions"
+"Pre-selected vehicle when adding fuel logs, expenses, trips, and charging "
+"sessions"
 msgstr ""
-"Yakıt kaydı, gider, yolculuk ve şarj seansı eklerken önceden seçilecek "
-"araç"
+"Yakıt kaydı, gider, yolculuk ve şarj seansı eklerken önceden seçilecek araç"
 
 #: app/templates/auth/settings.html:500
 msgid "No default"
@@ -2507,10 +2533,11 @@ msgid "CSV Import"
 msgstr "CSV İçe Aktarma"
 
 #: app/templates/auth/settings.html:678
-msgid "Import fuel logs, expenses, trips, or charging sessions from any CSV file"
+msgid ""
+"Import fuel logs, expenses, trips, or charging sessions from any CSV file"
 msgstr ""
-"Herhangi bir CSV dosyasından yakıt alımlarını, giderleri, seyahatleri "
-"veya şarj oturumlarını içe aktarın"
+"Herhangi bir CSV dosyasından yakıt alımlarını, giderleri, seyahatleri veya "
+"şarj oturumlarını içe aktarın"
 
 #: app/templates/auth/settings.html:689
 msgid "Import from Drivvo backup files"
@@ -2537,8 +2564,8 @@ msgid ""
 "Download all your vehicles, fuel logs, and expenses as CSV files (ZIP "
 "archive)"
 msgstr ""
-"Tüm araçlarınızı, yakıt kayıtlarınızı ve giderlerinizi CSV dosyaları "
-"olarak indirin (ZIP arşivi)"
+"Tüm araçlarınızı, yakıt kayıtlarınızı ve giderlerinizi CSV dosyaları olarak "
+"indirin (ZIP arşivi)"
 
 #: app/templates/auth/settings.html:714
 msgid "Download CSV"
@@ -2614,9 +2641,9 @@ msgid ""
 "Generate an API key to access May programmatically. You can use it to "
 "integrate with other applications or build your own tools."
 msgstr ""
-"May'e programatik olarak erişmek için bir API anahtarı oluşturun. Bunu "
-"diğer uygulamalarla entegrasyon kurmak veya kendi araçlarınızı "
-"geliştirmek için kullanabilirsiniz."
+"May'e programatik olarak erişmek için bir API anahtarı oluşturun. Bunu diğer"
+" uygulamalarla entegrasyon kurmak veya kendi araçlarınızı geliştirmek için "
+"kullanabilirsiniz."
 
 #: app/templates/auth/settings.html:805
 msgid "Generate API Key"
@@ -2629,8 +2656,8 @@ msgstr "API Anahtarı Oluşturuldu"
 #: app/templates/auth/settings.html:815
 msgid "Copy your API key now. For security, it won't be shown in full again."
 msgstr ""
-"API anahtarınızı şimdi kopyalayın. Güvenlik nedeniyle bir daha tam olarak"
-" gösterilmeyecektir."
+"API anahtarınızı şimdi kopyalayın. Güvenlik nedeniyle bir daha tam olarak "
+"gösterilmeyecektir."
 
 #: app/templates/auth/settings.html:826
 msgid "Done"
@@ -2725,8 +2752,8 @@ msgstr "Hatırlatıcılarınıza herhangi bir takvim uygulamasından abone olun"
 
 #: app/templates/auth/settings.html:985
 msgid ""
-"Add this calendar to Apple Calendar, Google Calendar, Outlook, or any "
-"other calendar app that supports iCal subscriptions."
+"Add this calendar to Apple Calendar, Google Calendar, Outlook, or any other "
+"calendar app that supports iCal subscriptions."
 msgstr ""
 "Bu takvimi Apple Takvim, Google Takvim, Outlook veya iCal aboneliklerini "
 "destekleyen başka bir takvim uygulamasına ekleyin."
@@ -2737,7 +2764,8 @@ msgstr "Webcal URL'si"
 
 #: app/templates/auth/settings.html:989
 msgid "Use this URL for most calendar apps (Apple Calendar, Outlook, etc.)"
-msgstr "Bu URL'yi çoğu takvim uygulaması için kullanın (Apple Takvim, Outlook vb.)"
+msgstr ""
+"Bu URL'yi çoğu takvim uygulaması için kullanın (Apple Takvim, Outlook vb.)"
 
 #: app/templates/auth/settings.html:1002
 msgid "HTTPS URL"
@@ -2774,8 +2802,8 @@ msgstr "API Anahtarı Gerekli"
 #: app/templates/auth/settings.html:1031
 msgid "Generate an API key in the API section to enable calendar integration."
 msgstr ""
-"Takvim entegrasyonunu etkinleştirmek için API bölümünden bir API anahtarı"
-" oluşturun."
+"Takvim entegrasyonunu etkinleştirmek için API bölümünden bir API anahtarı "
+"oluşturun."
 
 #: app/templates/auth/settings.html:1034 app/templates/auth/settings.html:1128
 msgid "Go to API Settings"
@@ -2783,8 +2811,8 @@ msgstr "API Ayarlarına Git"
 
 #: app/templates/auth/settings.html:1071
 msgid ""
-"Add the following configuration to your Home Assistant configuration.yaml"
-" to create vehicle sensors."
+"Add the following configuration to your Home Assistant configuration.yaml to"
+" create vehicle sensors."
 msgstr ""
 "Araç sensörleri oluşturmak için aşağıdaki yapılandırmayı Home Assistant "
 "configuration.yaml dosyanıza ekleyin."
@@ -2823,8 +2851,7 @@ msgstr "Birleşik özet"
 
 #: app/templates/auth/settings.html:1125
 msgid ""
-"Generate an API key in the API section to enable Home Assistant "
-"integration."
+"Generate an API key in the API section to enable Home Assistant integration."
 msgstr ""
 "Home Assistant entegrasyonunu etkinleştirmek için API bölümünden bir API "
 "anahtarı oluşturun."
@@ -2840,9 +2867,8 @@ msgid ""
 "automatic population of vehicle information when adding new vehicles."
 msgstr ""
 "DVLA Araç Sorgulama Servisi, İngiltere'de kayıtlı araçlar için muayene "
-"durumunu, vergi durumunu ve araç bilgilerini sorgulamanızı sağlar. Bu, "
-"yeni araç eklerken araç bilgilerinin otomatik olarak doldurulmasını "
-"sağlar."
+"durumunu, vergi durumunu ve araç bilgilerini sorgulamanızı sağlar. Bu, yeni "
+"araç eklerken araç bilgilerinin otomatik olarak doldurulmasını sağlar."
 
 #: app/templates/auth/settings.html:1170
 msgid "How to get an API key"
@@ -2891,14 +2917,13 @@ msgstr "Tessie üzerinden Tesla araç verilerini senkronize edin"
 
 #: app/templates/auth/settings.html:1237
 msgid ""
-"Tessie allows you to automatically sync odometer readings, battery level,"
-" and range from your Tesla vehicles. When enabled for a vehicle, odometer"
-" tracking becomes automatic."
+"Tessie allows you to automatically sync odometer readings, battery level, "
+"and range from your Tesla vehicles. When enabled for a vehicle, odometer "
+"tracking becomes automatic."
 msgstr ""
 "Tessie, Tesla araçlarınızdan kilometre sayacı değerlerini, batarya "
-"seviyesini ve menzili otomatik olarak senkronize etmenizi sağlar. Bir "
-"araç için etkinleştirildiğinde kilometre sayacı takibi otomatik hale "
-"gelir."
+"seviyesini ve menzili otomatik olarak senkronize etmenizi sağlar. Bir araç "
+"için etkinleştirildiğinde kilometre sayacı takibi otomatik hale gelir."
 
 #: app/templates/auth/settings.html:1241
 msgid "Important"
@@ -2947,14 +2972,14 @@ msgstr "Tessie Ayarlarını Kaydet"
 #: app/templates/auth/settings.html:1317
 msgid ""
 "UK retailers publish forecourt prices under the government fuel price "
-"transparency scheme. May matches your saved stations to those forecourts "
-"by postcode and records the prices, so price history and Cheapest Fuel "
-"stay up to date without manual entry."
+"transparency scheme. May matches your saved stations to those forecourts by "
+"postcode and records the prices, so price history and Cheapest Fuel stay up "
+"to date without manual entry."
 msgstr ""
-"Birleşik Krallık'taki satıcılar, devletin yakıt fiyatı şeffaflık programı"
-" kapsamında istasyon fiyatlarını yayımlar. May, kayıtlı istasyonlarınızı "
-"posta koduna göre bu istasyonlarla eşleştirir ve fiyatları kaydeder; "
-"böylece fiyat geçmişi ve En Ucuz Yakıt elle giriş yapmadan güncel kalır."
+"Birleşik Krallık'taki satıcılar, devletin yakıt fiyatı şeffaflık programı "
+"kapsamında istasyon fiyatlarını yayımlar. May, kayıtlı istasyonlarınızı "
+"posta koduna göre bu istasyonlarla eşleştirir ve fiyatları kaydeder; böylece"
+" fiyat geçmişi ve En Ucuz Yakıt elle giriş yapmadan güncel kalır."
 
 #: app/templates/auth/settings.html:1321
 msgid "Before you start"
@@ -3002,8 +3027,8 @@ msgid ""
 "One feed per line. Leave blank to use the built-in list (%(count)s "
 "retailers)."
 msgstr ""
-"Her satıra bir akış. Yerleşik listeyi kullanmak için boş bırakın "
-"(%(count)s satıcı)."
+"Her satıra bir akış. Yerleşik listeyi kullanmak için boş bırakın (%(count)s "
+"satıcı)."
 
 #: app/templates/auth/settings.html:1352
 msgid "Save UK Fuel Price Settings"
@@ -3091,7 +3116,8 @@ msgstr "E-posta henüz ayarlanmadı. Bir yöneticiden ayarlamasını isteyin."
 
 #: app/templates/auth/settings.html:1445
 msgid "is a simple pub-sub notification service. Enter your topic below."
-msgstr "basit bir yayınla-abone ol bildirim servisidir. Konunuzu aşağıya girin."
+msgstr ""
+"basit bir yayınla-abone ol bildirim servisidir. Konunuzu aşağıya girin."
 
 #: app/templates/auth/settings.html:1448
 msgid "ntfy Topic or Server URL"
@@ -3102,8 +3128,8 @@ msgid ""
 "For ntfy.sh, just enter your topic name. For self-hosted, enter the full "
 "URL."
 msgstr ""
-"ntfy.sh için yalnızca konu adınızı girin. Kendi sunucunuz için tam URL'yi"
-" girin."
+"ntfy.sh için yalnızca konu adınızı girin. Kendi sunucunuz için tam URL'yi "
+"girin."
 
 #: app/templates/auth/settings.html:1456
 msgid "ntfy Access Token"
@@ -3118,9 +3144,8 @@ msgid ""
 "Optional — only needed for self-hosted ntfy servers with authentication "
 "enabled. Leave blank to keep the saved token."
 msgstr ""
-"İsteğe bağlı — yalnızca kimlik doğrulaması etkin, kendi barındırdığınız "
-"ntfy sunucuları için gereklidir. Kayıtlı belirteci korumak için boş "
-"bırakın."
+"İsteğe bağlı — yalnızca kimlik doğrulaması etkin, kendi barındırdığınız ntfy"
+" sunucuları için gereklidir. Kayıtlı belirteci korumak için boş bırakın."
 
 #: app/templates/auth/settings.html:1466
 msgid "Remove the saved token"
@@ -3128,7 +3153,8 @@ msgstr "Kayıtlı belirteci kaldır"
 
 #: app/templates/auth/settings.html:1476
 msgid "sends notifications to your devices. Enter your User Key below."
-msgstr "bildirimleri cihazlarınıza gönderir. Kullanıcı Anahtarınızı aşağıya girin."
+msgstr ""
+"bildirimleri cihazlarınıza gönderir. Kullanıcı Anahtarınızı aşağıya girin."
 
 #: app/templates/auth/settings.html:1479
 msgid "Pushover User Key"
@@ -3140,7 +3166,8 @@ msgstr "Kullanıcı Anahtarınızı Pushover panelinizde bulabilirsiniz."
 
 #: app/templates/auth/settings.html:1491
 msgid "Notifications will be sent as JSON POST requests to your webhook URL."
-msgstr "Bildirimler, webhook URL'nize JSON POST istekleri olarak gönderilecektir."
+msgstr ""
+"Bildirimler, webhook URL'nize JSON POST istekleri olarak gönderilecektir."
 
 #: app/templates/auth/settings.html:1494
 msgid "Webhook URL"
@@ -3161,7 +3188,8 @@ msgstr "Bildirim Servisleri"
 
 #: app/templates/auth/settings.html:1537
 msgid "Configure notification services available to all users"
-msgstr "Tüm kullanıcılar için kullanılabilir bildirim servislerini yapılandırın"
+msgstr ""
+"Tüm kullanıcılar için kullanılabilir bildirim servislerini yapılandırın"
 
 #: app/templates/auth/settings.html:1546
 msgid "Email provider"
@@ -3169,11 +3197,11 @@ msgstr "E-posta sağlayıcısı"
 
 #: app/templates/auth/settings.html:1547
 msgid ""
-"Reminder emails, password resets and test emails are sent with the "
-"provider chosen here."
+"Reminder emails, password resets and test emails are sent with the provider "
+"chosen here."
 msgstr ""
-"Hatırlatma, parola sıfırlama ve test e-postaları burada seçilen "
-"sağlayıcıyla gönderilir."
+"Hatırlatma, parola sıfırlama ve test e-postaları burada seçilen sağlayıcıyla"
+" gönderilir."
 
 #: app/templates/auth/settings.html:1549
 msgid "SMTP server"
@@ -3277,12 +3305,11 @@ msgstr "Webhook"
 
 #: app/templates/auth/settings.html:1739
 msgid ""
-"Webhooks allow users to integrate with any service that accepts HTTP POST"
-" requests (Home Assistant, Discord, Slack, etc.)"
+"Webhooks allow users to integrate with any service that accepts HTTP POST "
+"requests (Home Assistant, Discord, Slack, etc.)"
 msgstr ""
-"Webhook'lar, kullanıcıların HTTP POST isteklerini kabul eden herhangi bir"
-" servisle entegrasyon kurmasını sağlar (Home Assistant, Discord, Slack "
-"vb.)"
+"Webhook'lar, kullanıcıların HTTP POST isteklerini kabul eden herhangi bir "
+"servisle entegrasyon kurmasını sağlar (Home Assistant, Discord, Slack vb.)"
 
 #: app/templates/auth/settings.html:1746
 msgid "Save Notification Settings"
@@ -3446,7 +3473,7 @@ msgid "Edit Charging Session"
 msgstr "Şarj Seansını Düzenle"
 
 #: app/templates/charging/form.html:2 app/templates/charging/form.html:11
-#: app/templates/charging/form.html:164
+#: app/templates/charging/form.html:181
 msgid "Log Charging Session"
 msgstr "Şarj Seansı Kaydet"
 
@@ -3506,14 +3533,48 @@ msgstr "Başlangıç Şarj Yüzdesi"
 msgid "End SOC"
 msgstr "Bitiş Şarj Yüzdesi"
 
-#: app/templates/charging/form.html:131 app/templates/expenses/form.html:69
-#: app/templates/expenses/index.html:33 app/templates/fuel/index.html:96
+#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
+#: app/templates/fuel/index.html:210
+msgid "Partial charge"
+msgstr "Kısmi şarj"
+
+#: app/templates/charging/form.html:135
+msgid ""
+"Below your usual reference level. Energy accumulates until the next "
+"reference charge; percentages are optional."
+msgstr ""
+"Alışılmış referans seviyenizin altında. Enerji bir sonraki referans şarjına "
+"kadar birikir; yüzdeler isteğe bağlıdır."
+
+#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
+#: app/templates/fuel/index.html:211
+msgid "Missed charge"
+msgstr "Eksik şarj"
+
+#: app/templates/charging/form.html:141
+msgid ""
+"An unrecorded charge occurred before this one. Exclude the affected interval"
+" from consumption."
+msgstr ""
+"Bundan önce kaydedilmemiş bir şarj yapıldı. Etkilenen aralık tüketim "
+"hesabından çıkarılır."
+
+#: app/templates/charging/form.html:143
+msgid ""
+"Leave partial unchecked when you reach your usual reference level. It does "
+"not have to be fully charged."
+msgstr ""
+"Alışılmış referans seviyenize ulaştığınızda kısmi şarjı işaretlemeyin. "
+"Tamamen şarj olması gerekmez."
+
+#: app/templates/charging/form.html:148 app/templates/expenses/form.html:69
+#: app/templates/expenses/index.html:62 app/templates/fuel/index.html:96
 #: app/templates/fuel/index.html:201 app/templates/tires/form.html:65
 #: app/templates/tires/index.html:62
 msgid "Cost"
 msgstr "Maliyet"
 
-#: app/templates/charging/form.html:134
+#: app/templates/charging/form.html:151
 msgid "Cost per kWh"
 msgstr "kWh Başına Maliyet"
 
@@ -3535,7 +3596,8 @@ msgid "Total Energy"
 msgstr "Toplam Enerji"
 
 #: app/templates/charging/index.html:40 app/templates/documents/index.html:25
-#: app/templates/fuel/index.html:45 app/templates/maintenance/history.html:8
+#: app/templates/expenses/index.html:42 app/templates/fuel/index.html:45
+#: app/templates/maintenance/history.html:8
 #: app/templates/reminders/index.html:29 app/templates/trips/index.html:55
 msgid "All Vehicles"
 msgstr "Tüm Araçlar"
@@ -3550,17 +3612,24 @@ msgstr "Filtrele"
 msgid "Clear"
 msgstr "Temizle"
 
-#: app/templates/charging/index.html:145
+#: app/templates/charging/index.html:92 app/templates/fuel/index.html:97
+#: app/templates/vehicles/statistics.html:116
+#: app/templates/vehicles/statistics.html:118
+#: app/templates/vehicles/statistics.html:136
+msgid "Consumption"
+msgstr "Tüketim"
+
+#: app/templates/charging/index.html:151
 msgid "No charging sessions"
 msgstr "Şarj seansı yok"
 
-#: app/templates/charging/index.html:146
+#: app/templates/charging/index.html:152
 msgid "Start tracking your EV charging to monitor energy usage and costs."
 msgstr ""
-"Enerji kullanımını ve maliyetleri takip etmek için elektrikli araç "
-"şarjınızı kaydetmeye başlayın."
+"Enerji kullanımını ve maliyetleri takip etmek için elektrikli araç şarjınızı"
+" kaydetmeye başlayın."
 
-#: app/templates/charging/index.html:154
+#: app/templates/charging/index.html:160
 msgid "Log Your First Charge"
 msgstr "İlk Şarjınızı Kaydedin"
 
@@ -3569,7 +3638,8 @@ msgid "Edit Document"
 msgstr "Belgeyi Düzenle"
 
 #: app/templates/documents/form.html:2 app/templates/documents/form.html:13
-#: app/templates/documents/index.html:16 app/templates/documents/index.html:111
+#: app/templates/documents/index.html:16
+#: app/templates/documents/index.html:137
 msgid "Upload Document"
 msgstr "Belge Yükle"
 
@@ -3577,7 +3647,7 @@ msgstr "Belge Yükle"
 msgid "Back to Documents"
 msgstr "Belgelere dön"
 
-#: app/templates/documents/form.html:33 app/templates/documents/view.html:72
+#: app/templates/documents/form.html:33 app/templates/documents/view.html:82
 msgid "File"
 msgstr "Dosya"
 
@@ -3597,11 +3667,11 @@ msgstr "ör. Sigorta Poliçesi 2024"
 #: app/templates/documents/form.html:56 app/templates/maintenance/form.html:54
 #: app/templates/reminders/form.html:53 app/templates/reminders/index.html:36
 #: app/templates/tires/form.html:47 app/templates/vehicles/form.html:28
-#: app/templates/vehicles/view.html:91
+#: app/templates/vehicles/view.html:98
 msgid "Type"
 msgstr "Tür"
 
-#: app/templates/documents/form.html:68 app/templates/documents/view.html:66
+#: app/templates/documents/form.html:68 app/templates/documents/view.html:76
 msgid "Reference Number"
 msgstr "Referans Numarası"
 
@@ -3609,11 +3679,11 @@ msgstr "Referans Numarası"
 msgid "e.g., Policy number, certificate ID"
 msgstr "ör. Poliçe numarası, belge kimliği"
 
-#: app/templates/documents/form.html:77 app/templates/documents/view.html:81
+#: app/templates/documents/form.html:77 app/templates/documents/view.html:91
 msgid "Issue Date"
 msgstr "Düzenlenme Tarihi"
 
-#: app/templates/documents/form.html:83 app/templates/documents/view.html:88
+#: app/templates/documents/form.html:83 app/templates/documents/view.html:98
 msgid "Expiry Date"
 msgstr "Son Kullanma Tarihi"
 
@@ -3629,7 +3699,7 @@ msgstr "Son kullanma tarihinden önce hatırlat"
 msgid "Days before to remind"
 msgstr "Kaç gün önce hatırlatılacağı"
 
-#: app/templates/documents/form.html:126 app/templates/vehicles/view.html:313
+#: app/templates/documents/form.html:126 app/templates/vehicles/view.html:320
 msgid "Upload"
 msgstr "Yükle"
 
@@ -3641,35 +3711,60 @@ msgstr "Bu belge silinsin mi?"
 msgid "Vehicle documents, insurance, MOT certificates"
 msgstr "Araç belgeleri, sigorta, muayene belgeleri"
 
-#: app/templates/documents/index.html:76
+#: app/templates/documents/index.html:37
+msgid "Search documents (title, description, filename)..."
+msgstr "Belgelerde ara (başlık, açıklama, dosya adı)..."
+
+#: app/templates/documents/index.html:39
+msgid "Clear search"
+msgstr "Aramayı temizle"
+
+#: app/templates/documents/index.html:45
+msgid "No documents match your search."
+msgstr "Aramanızla eşleşen belge yok."
+
+#: app/templates/documents/index.html:92
 msgid "Expires"
 msgstr "Son Kullanma"
 
-#: app/templates/documents/index.html:84 app/templates/documents/view.html:26
+#: app/templates/documents/index.html:101
+msgid "View online"
+msgstr "Çevrimiçi görüntüle"
+
+#: app/templates/documents/index.html:110 app/templates/documents/view.html:36
 msgid "Download"
 msgstr "İndir"
 
-#: app/templates/documents/index.html:102
+#: app/templates/documents/index.html:128
 msgid "No documents"
 msgstr "Belge yok"
 
-#: app/templates/documents/index.html:103
-msgid "Store your vehicle documents, insurance policies, and MOT certificates."
+#: app/templates/documents/index.html:129
+msgid ""
+"Store your vehicle documents, insurance policies, and MOT certificates."
 msgstr ""
 "Araç belgelerinizi, sigorta poliçelerinizi ve muayene belgelerinizi "
 "saklayın."
 
-#: app/templates/documents/view.html:46
+#: app/templates/documents/view.html:28 app/templates/vehicles/mileage.html:13
+msgid "View"
+msgstr "Görünüm"
+
+#: app/templates/documents/view.html:56
 msgid "This document has expired!"
 msgstr "Bu belgenin süresi doldu!"
 
-#: app/templates/documents/view.html:57
+#: app/templates/documents/view.html:67
 msgid "This document is expiring soon."
 msgstr "Bu belgenin süresi yakında dolacak."
 
-#: app/templates/documents/view.html:106
+#: app/templates/documents/view.html:116 app/templates/documents/view.html:124
 msgid "Preview"
 msgstr "Önizleme"
+
+#: app/templates/documents/view.html:127
+msgid "Open in new tab"
+msgstr "Yeni sekmede aç"
 
 #: app/templates/expenses/form.html:2 app/templates/expenses/form.html:11
 msgid "Edit Expense"
@@ -3677,7 +3772,7 @@ msgstr "Gideri Düzenle"
 
 #: app/templates/expenses/form.html:2 app/templates/expenses/form.html:11
 #: app/templates/expenses/form.html:149 app/templates/expenses/index.html:16
-#: app/templates/expenses/index.html:125 app/templates/vehicles/view.html:272
+#: app/templates/expenses/index.html:162 app/templates/vehicles/view.html:279
 msgid "Add Expense"
 msgstr "Gider Ekle"
 
@@ -3694,8 +3789,10 @@ msgstr "Bu gideri kaydetmek \"%(title)s\" hatırlatmasını da tamamlar."
 msgid "Its next occurrence will be scheduled."
 msgstr "Bir sonraki tekrarı planlanacak."
 
-#: app/templates/expenses/form.html:51 app/templates/expenses/index.html:30
+#: app/templates/expenses/form.html:51 app/templates/expenses/index.html:49
 #: app/templates/recurring/form.html:42
+#: app/templates/vehicles/statistics.html:182
+#: app/templates/vehicles/statistics.html:227
 msgid "Category"
 msgstr "Kategori"
 
@@ -3716,7 +3813,8 @@ msgid "Mark Maintenance as Performed"
 msgstr "Bakımı yapıldı olarak işaretle"
 
 #: app/templates/expenses/form.html:106
-msgid "Optional — records each selected schedule as performed on the expense date"
+msgid ""
+"Optional — records each selected schedule as performed on the expense date"
 msgstr ""
 "İsteğe bağlı — seçilen her bakım planını gider tarihinde yapılmış olarak "
 "kaydeder"
@@ -3737,42 +3835,68 @@ msgstr "Birden fazla dosya seçebilirsiniz"
 msgid "Track maintenance, repairs, insurance, and other costs"
 msgstr "Bakım, onarım, sigorta ve diğer maliyetleri takip edin"
 
-#: app/templates/expenses/index.html:68 app/templates/vehicles/view.html:1046
+#: app/templates/expenses/index.html:28 app/templates/reminders/index.html:53
+msgid "Clear filters"
+msgstr "Filtreleri temizle"
+
+#: app/templates/expenses/index.html:30
+#: app/templates/partials/garage_selector.html:10
+#: app/templates/stations/prices.html:33
+#: app/templates/vehicles/mileage.html:12
+msgid "Apply"
+msgstr "Uygula"
+
+#: app/templates/expenses/index.html:51
+msgid "All categories"
+msgstr "Tüm kategoriler"
+
+#: app/templates/expenses/index.html:70
+msgid "No matching expenses"
+msgstr "Eşleşen gider yok"
+
+#: app/templates/expenses/index.html:71
+msgid "Try changing or clearing the filters."
+msgstr "Filtreleri değiştirmeyi veya temizlemeyi deneyin."
+
+#: app/templates/expenses/index.html:105 app/templates/vehicles/view.html:1053
 msgid "Delete this expense?"
 msgstr "Bu gider silinsin mi?"
 
-#: app/templates/expenses/index.html:82
+#: app/templates/expenses/index.html:119
 msgid "Vendor / Provider:"
 msgstr "Satıcı / Sağlayıcı:"
 
-#: app/templates/expenses/index.html:88
+#: app/templates/expenses/index.html:125
 msgid "Notes:"
 msgstr "Notlar:"
 
-#: app/templates/expenses/index.html:94
+#: app/templates/expenses/index.html:131
 msgid "Receipts:"
 msgstr "Fişler:"
 
-#: app/templates/expenses/index.html:116
+#: app/templates/expenses/index.html:153
 msgid "No expenses"
 msgstr "Gider yok"
 
-#: app/templates/expenses/index.html:117
+#: app/templates/expenses/index.html:154
 msgid "Start tracking your vehicle expenses."
 msgstr "Araç giderlerinizi kaydetmeye başlayın."
 
-#: app/templates/expenses/index.html:136
+#: app/templates/expenses/index.html:173
 msgid "Spend by Vendor"
 msgstr "Satıcıya göre harcama"
 
-#: app/templates/expenses/index.html:142
+#: app/templates/expenses/index.html:179
 #: app/templates/maintenance/index.html:152
 msgid "Vendor"
 msgstr "Satıcı"
 
-#: app/templates/expenses/index.html:144
+#: app/templates/expenses/index.html:181
 #: app/templates/import/backup_preview.html:55
 #: app/templates/trips/report.html:126
+#: app/templates/vehicles/statistics.html:195
+#: app/templates/vehicles/statistics.html:210
+#: app/templates/vehicles/statistics.html:274
 msgid "Total"
 msgstr "Toplam"
 
@@ -3782,17 +3906,17 @@ msgstr "Yakıt Kaydını Düzenle"
 
 #: app/templates/fuel/form.html:2 app/templates/fuel/form.html:11
 #: app/templates/fuel/form.html:228 app/templates/fuel/index.html:17
-#: app/templates/fuel/index.html:169 app/templates/vehicles/view.html:242
+#: app/templates/fuel/index.html:169 app/templates/vehicles/view.html:249
 msgid "Add Fuel Log"
 msgstr "Yakıt Kaydı Ekle"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:236
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:185
+#: app/templates/trips/form.html:57 app/templates/trips/form.html:189
 msgid "Last engine hours"
 msgstr "Son motor saati"
 
 #: app/templates/fuel/form.html:40 app/templates/fuel/form.html:235
-#: app/templates/trips/form.html:56 app/templates/trips/form.html:184
+#: app/templates/trips/form.html:57 app/templates/trips/form.html:188
 msgid "Last odometer"
 msgstr "Son kilometre sayacı"
 
@@ -3802,8 +3926,8 @@ msgstr "Tessie'den"
 
 #: app/templates/fuel/form.html:63
 msgid ""
-"Leave blank if the reading was not recorded. Enter 0 to confirm a genuine"
-" zero reading."
+"Leave blank if the reading was not recorded. Enter 0 to confirm a genuine "
+"zero reading."
 msgstr ""
 "Sayaç değeri kaydedilmediyse boş bırakın. Gerçek bir sıfır değerini "
 "onaylamak için 0 girin."
@@ -3811,11 +3935,11 @@ msgstr ""
 #: app/templates/fuel/form.html:65
 msgid "Odometer is automatically tracked via Tessie for this vehicle."
 msgstr ""
-"Bu araç için kilometre sayacı Tessie üzerinden otomatik olarak takip "
-"edilir."
+"Bu araç için kilometre sayacı Tessie üzerinden otomatik olarak takip edilir."
 
 #: app/templates/fuel/form.html:78 app/templates/fuel/quick.html:67
-#: app/templates/vehicles/view.html:1269
+#: app/templates/vehicles/statistics.html:137
+#: app/templates/vehicles/view.html:1276
 msgid "Price per"
 msgstr "Birim Fiyat"
 
@@ -3840,6 +3964,7 @@ msgstr ""
 "Birden fazla vergi varsa tutarları toplayın."
 
 #: app/templates/fuel/form.html:114 app/templates/fuel/quick.html:96
+#: app/templates/vehicles/statistics.html:163
 msgid "Station"
 msgstr "İstasyon"
 
@@ -3878,13 +4003,12 @@ msgstr "Bu yakıtla gidilen mesafe"
 
 #: app/templates/fuel/form.html:168
 msgid ""
-"Distance run on this fuel since your last fill-up of it. The odometer "
-"can’t tell the fuels apart, so consumption for a dual-fuel vehicle needs "
-"this."
+"Distance run on this fuel since your last fill-up of it. The odometer can’t "
+"tell the fuels apart, so consumption for a dual-fuel vehicle needs this."
 msgstr ""
-"Bu yakıtı en son doldurduğunuzdan beri bu yakıtla gidilen mesafe. "
-"Kilometre sayacı yakıtları ayırt edemez, bu yüzden çift yakıtlı araçlarda"
-" tüketim için bu gerekir."
+"Bu yakıtı en son doldurduğunuzdan beri bu yakıtla gidilen mesafe. Kilometre "
+"sayacı yakıtları ayırt edemez, bu yüzden çift yakıtlı araçlarda tüketim için"
+" bu gerekir."
 
 #: app/templates/fuel/form.html:177
 msgid "Full tank fill-up"
@@ -3895,8 +4019,8 @@ msgid ""
 "Consumption is measured between full tanks. Leave unticked for a partial "
 "fill-up — its fuel counts towards the next full tank."
 msgstr ""
-"Tüketim tam depolar arasında ölçülür. Kısmi dolumda işaretlemeden bırakın"
-" — yakıtı bir sonraki tam depoya sayılır."
+"Tüketim tam depolar arasında ölçülür. Kısmi dolumda işaretlemeden bırakın — "
+"yakıtı bir sonraki tam depoya sayılır."
 
 #: app/templates/fuel/form.html:186
 msgid "Missed fill-up (incomplete data)"
@@ -3915,20 +4039,29 @@ msgid "Sales Tax Paid"
 msgstr "Ödenen vergi"
 
 #: app/templates/fuel/index.html:53 app/templates/search/index.html:19
-#: app/templates/stations/prices.html:26 app/templates/vehicles/mileage.html:10
+#: app/templates/stations/prices.html:26
+#: app/templates/vehicles/mileage.html:10
+#: app/templates/vehicles/statistics.html:91
 msgid "From"
 msgstr "Başlangıç"
 
 #: app/templates/fuel/index.html:57 app/templates/search/index.html:24
-#: app/templates/stations/prices.html:30 app/templates/vehicles/mileage.html:11
+#: app/templates/stations/prices.html:30
+#: app/templates/vehicles/mileage.html:11
+#: app/templates/vehicles/statistics.html:92
 msgid "To"
 msgstr "Bitiş"
 
 #: app/templates/fuel/index.html:68 app/templates/stations/prices.html:42
+#: app/templates/vehicles/statistics.html:131
+#: app/templates/vehicles/statistics.html:134
+#: app/templates/vehicles/statistics.html:146
+#: app/templates/vehicles/statistics.html:163
 msgid "Fill-ups"
 msgstr "Yakıt alımları"
 
 #: app/templates/fuel/index.html:72 app/templates/stations/prices.html:46
+#: app/templates/vehicles/statistics.html:147
 msgid "Total volume"
 msgstr "Toplam hacim"
 
@@ -3939,10 +4072,6 @@ msgstr "Toplam harcama"
 #: app/templates/fuel/index.html:95
 msgid "Price/Unit"
 msgstr "Fiyat/birim"
-
-#: app/templates/fuel/index.html:97
-msgid "Consumption"
-msgstr "Tüketim"
 
 #: app/templates/fuel/index.html:115
 msgid "Full"
@@ -3957,7 +4086,7 @@ msgstr "Eksik"
 msgid "incl. tax %(amount)s"
 msgstr "vergi dahil %(amount)s"
 
-#: app/templates/fuel/index.html:138 app/templates/vehicles/view.html:997
+#: app/templates/fuel/index.html:138 app/templates/vehicles/view.html:1004
 msgid "Delete this fuel log?"
 msgstr "Bu yakıt kaydı silinsin mi?"
 
@@ -3979,7 +4108,8 @@ msgstr "Şarj Geçmişi"
 
 #: app/templates/fuel/index.html:180
 msgid "Sessions logged for your electric and plug-in hybrid vehicles"
-msgstr "Elektrikli ve şarj edilebilir hibrit araçlarınız için kaydedilen seanslar"
+msgstr ""
+"Elektrikli ve şarj edilebilir hibrit araçlarınız için kaydedilen seanslar"
 
 #: app/templates/fuel/index.html:188
 msgid "Add Charging Session"
@@ -4055,8 +4185,7 @@ msgstr "Mevcut araç ekle"
 
 #: app/templates/garages/view.html:21
 msgid ""
-"Sharing follows garage membership. Previous sharing returns when "
-"ungrouped."
+"Sharing follows garage membership. Previous sharing returns when ungrouped."
 msgstr ""
 "Paylaşım garaj üyeliğine bağlıdır. Gruptan çıkarılınca önceki paylaşım "
 "ayarları geri gelir."
@@ -4117,7 +4246,8 @@ msgid "Restore Preview"
 msgstr "Geri yükleme önizlemesi"
 
 #: app/templates/import/backup_preview.html:12
-msgid "Nothing has been changed yet. This is what will be added to your account."
+msgid ""
+"Nothing has been changed yet. This is what will be added to your account."
 msgstr "Henüz hiçbir şey değişmedi. Hesabınıza eklenecek olanlar şunlar."
 
 #: app/templates/import/backup_preview.html:19
@@ -4190,22 +4320,21 @@ msgstr ""
 
 #: app/templates/import/backup_upload.html:14
 msgid ""
-"The backup is merged into your account. Nothing is deleted or "
-"overwritten, and records that are already here are skipped rather than "
-"duplicated. You will see a summary of what will be added before anything "
-"is written."
+"The backup is merged into your account. Nothing is deleted or overwritten, "
+"and records that are already here are skipped rather than duplicated. You "
+"will see a summary of what will be added before anything is written."
 msgstr ""
-"Yedek hesabınızla birleştirilir. Hiçbir şey silinmez veya üzerine "
-"yazılmaz; hâlihazırda burada olan kayıtlar çoğaltılmak yerine atlanır. "
-"Hiçbir şey yazılmadan önce nelerin ekleneceğinin özetini görürsünüz."
+"Yedek hesabınızla birleştirilir. Hiçbir şey silinmez veya üzerine yazılmaz; "
+"hâlihazırda burada olan kayıtlar çoğaltılmak yerine atlanır. Hiçbir şey "
+"yazılmadan önce nelerin ekleneceğinin özetini görürsünüz."
 
 #: app/templates/import/backup_upload.html:17
 msgid ""
-"Documents, attachments and vehicle images can only be restored from a "
-"full backup ZIP, because a JSON export does not contain the files."
+"Documents, attachments and vehicle images can only be restored from a full "
+"backup ZIP, because a JSON export does not contain the files."
 msgstr ""
-"Belgeler, ekler ve araç görselleri yalnızca tam yedek ZIP dosyasından "
-"geri yüklenebilir, çünkü JSON dışa aktarımı dosyaları içermez."
+"Belgeler, ekler ve araç görselleri yalnızca tam yedek ZIP dosyasından geri "
+"yüklenebilir, çünkü JSON dışa aktarımı dosyaları içermez."
 
 #: app/templates/import/backup_upload.html:24
 msgid "Backup File"
@@ -4223,11 +4352,13 @@ msgstr "Sonraki: önizleme"
 msgid "CSV Import - Map Columns"
 msgstr "CSV İçe Aktarma - Sütunları Eşleştir"
 
-#: app/templates/maintenance/form.html:2 app/templates/maintenance/form.html:12
+#: app/templates/maintenance/form.html:2
+#: app/templates/maintenance/form.html:12
 msgid "Edit Maintenance Schedule"
 msgstr "Bakım Planını Düzenle"
 
-#: app/templates/maintenance/form.html:2 app/templates/maintenance/form.html:12
+#: app/templates/maintenance/form.html:2
+#: app/templates/maintenance/form.html:12
 msgid "New Maintenance Schedule"
 msgstr "Yeni Bakım Planı"
 
@@ -4237,7 +4368,8 @@ msgstr "Bakıma dön"
 
 #: app/templates/maintenance/form.html:45 app/templates/recurring/form.html:34
 #: app/templates/stations/form.html:20 app/templates/tires/form.html:39
-#: app/templates/vehicles/form.html:20 app/templates/vehicles/part_form.html:29
+#: app/templates/vehicles/form.html:20
+#: app/templates/vehicles/part_form.html:29
 msgid "Name"
 msgstr "Ad"
 
@@ -4255,11 +4387,11 @@ msgstr "Servis Aralığı"
 
 #: app/templates/maintenance/form.html:77
 msgid ""
-"Set how often this maintenance should be performed. You can set distance,"
-" time, or both."
+"Set how often this maintenance should be performed. You can set distance, "
+"time, or both."
 msgstr ""
-"Bu bakımın ne sıklıkla yapılması gerektiğini ayarlayın. Mesafe, süre veya"
-" ikisini birden belirleyebilirsiniz."
+"Bu bakımın ne sıklıkla yapılması gerektiğini ayarlayın. Mesafe, süre veya "
+"ikisini birden belirleyebilirsiniz."
 
 #: app/templates/maintenance/form.html:81
 msgid "Every (hours)"
@@ -4271,11 +4403,11 @@ msgstr "ör. 250"
 
 #: app/templates/maintenance/form.html:86
 msgid ""
-"This vehicle is metered in engine hours, so its service interval is "
-"counted in hours."
+"This vehicle is metered in engine hours, so its service interval is counted "
+"in hours."
 msgstr ""
-"Bu araç motor saati ile ölçülür, bu nedenle servis aralığı saat cinsinden"
-" sayılır."
+"Bu araç motor saati ile ölçülür, bu nedenle servis aralığı saat cinsinden "
+"sayılır."
 
 #: app/templates/maintenance/form.html:89
 msgid "Every (km)"
@@ -4349,11 +4481,11 @@ msgstr "Bakım geçmişi"
 
 #: app/templates/maintenance/history.html:13
 msgid ""
-"History includes recorded completions and the latest saved service "
-"details. Earlier overwritten details cannot be recovered."
+"History includes recorded completions and the latest saved service details. "
+"Earlier overwritten details cannot be recovered."
 msgstr ""
-"Geçmiş, kaydedilen bakımları ve son kaydedilen servis bilgilerini içerir."
-" Daha önce üzerine yazılmış bilgiler kurtarılamaz."
+"Geçmiş, kaydedilen bakımları ve son kaydedilen servis bilgilerini içerir. "
+"Daha önce üzerine yazılmış bilgiler kurtarılamaz."
 
 #: app/templates/maintenance/history.html:21
 msgid "No maintenance history yet."
@@ -4448,8 +4580,7 @@ msgstr "Ne oldu?"
 
 #: app/templates/notes/index.html:8
 msgid ""
-"Record events and observations that don't fit fuel, expenses or "
-"maintenance"
+"Record events and observations that don't fit fuel, expenses or maintenance"
 msgstr ""
 "Yakıt, gider veya bakım kategorilerine uymayan olayları ve gözlemleri "
 "kaydedin"
@@ -4479,11 +4610,6 @@ msgstr "Erişilebilir tüm araçlar"
 #: app/templates/vehicles/form.html:13
 msgid "Ungrouped vehicles"
 msgstr "Gruplandırılmamış araçlar"
-
-#: app/templates/partials/garage_selector.html:10
-#: app/templates/stations/prices.html:33 app/templates/vehicles/mileage.html:12
-msgid "Apply"
-msgstr "Uygula"
 
 #: app/templates/partials/garage_selector.html:12
 msgid "Manage garages"
@@ -4583,8 +4709,10 @@ msgid "No recurring expenses"
 msgstr "Tekrarlanan gider yok"
 
 #: app/templates/recurring/index.html:127
-msgid "Set up recurring expenses like insurance, road tax, or parking permits."
-msgstr "Sigorta, taşıt vergisi veya park izni gibi tekrarlanan giderler ayarlayın."
+msgid ""
+"Set up recurring expenses like insurance, road tax, or parking permits."
+msgstr ""
+"Sigorta, taşıt vergisi veya park izni gibi tekrarlanan giderler ayarlayın."
 
 #: app/templates/reminders/_reminder_row.html:67
 #: app/templates/reminders/index.html:116
@@ -4597,12 +4725,12 @@ msgid "%(num)d days overdue"
 msgstr "%(num)d gün gecikmiş"
 
 #: app/templates/reminders/_reminder_row.html:71
-#: app/templates/vehicles/view.html:702
+#: app/templates/vehicles/view.html:709
 msgid "Due today"
 msgstr "Bugün vadesi doluyor"
 
 #: app/templates/reminders/_reminder_row.html:73
-#: app/templates/vehicles/view.html:704
+#: app/templates/vehicles/view.html:711
 msgid "Due tomorrow"
 msgstr "Yarın vadesi doluyor"
 
@@ -4675,8 +4803,8 @@ msgstr "Hatırlatıcı Oluştur"
 msgid "Keep track of important dates for your vehicles"
 msgstr "Araçlarınızla ilgili önemli tarihleri takip edin"
 
-#: app/templates/reminders/index.html:17 app/templates/reminders/index.html:141
-#: app/templates/vehicles/view.html:281
+#: app/templates/reminders/index.html:17
+#: app/templates/reminders/index.html:141 app/templates/vehicles/view.html:288
 msgid "Add Reminder"
 msgstr "Hatırlatıcı Ekle"
 
@@ -4688,11 +4816,7 @@ msgstr "Tüm Türler"
 msgid "Show completed"
 msgstr "Tamamlananları göster"
 
-#: app/templates/reminders/index.html:53
-msgid "Clear filters"
-msgstr "Filtreleri temizle"
-
-#: app/templates/reminders/index.html:65 app/templates/vehicles/view.html:787
+#: app/templates/reminders/index.html:65 app/templates/vehicles/view.html:794
 msgid "Overdue"
 msgstr "Vadesi Geçmiş"
 
@@ -4713,7 +4837,8 @@ msgid "Get started by adding a reminder for your vehicle."
 msgstr "Aracınız için bir hatırlatıcı ekleyerek başlayın."
 
 #: app/templates/search/index.html:7
-msgid "Find expenses, fuel logs, documents, notes, trips, and charging sessions"
+msgid ""
+"Find expenses, fuel logs, documents, notes, trips, and charging sessions"
 msgstr ""
 "Giderleri, yakıt kayıtlarını, belgeleri, notları, yolculukları ve şarj "
 "seanslarını bul"
@@ -4743,7 +4868,8 @@ msgstr "Sonuç bulunamadı"
 msgid "Try a different search term or a wider date range."
 msgstr "Farklı bir arama terimi veya daha geniş bir tarih aralığı deneyin."
 
-#: app/templates/stations/cheapest.html:6 app/templates/stations/prices.html:11
+#: app/templates/stations/cheapest.html:6
+#: app/templates/stations/prices.html:11
 msgid "Back to stations"
 msgstr "İstasyonlara dön"
 
@@ -4859,13 +4985,15 @@ msgstr "Yakıt istasyonu yok"
 
 #: app/templates/stations/index.html:99
 msgid "Save your favorite stations for quick access when logging fuel."
-msgstr "Yakıt kaydı girerken hızlı erişim için favori istasyonlarınızı kaydedin."
+msgstr ""
+"Yakıt kaydı girerken hızlı erişim için favori istasyonlarınızı kaydedin."
 
 #: app/templates/stations/prices.html:23
 msgid "Your fill-ups here"
 msgstr "Buradaki yakıt alımlarınız"
 
 #: app/templates/stations/prices.html:35
+#: app/templates/vehicles/statistics.html:82
 msgid "All time"
 msgstr "Tüm zamanlar"
 
@@ -4905,10 +5033,9 @@ msgstr "Bu istasyon için fiyat geçmişi yok."
 #: app/templates/stations/prices.html:127
 msgid "Prices are automatically recorded when you log fuel at this station."
 msgstr ""
-"Bu istasyonda yakıt kaydı girdiğinizde fiyatlar otomatik olarak "
-"kaydedilir."
+"Bu istasyonda yakıt kaydı girdiğinizde fiyatlar otomatik olarak kaydedilir."
 
-#: app/templates/timeline/index.html:2 app/templates/vehicles/view.html:296
+#: app/templates/timeline/index.html:2 app/templates/vehicles/view.html:303
 msgid "Timeline"
 msgstr "Zaman Çizelgesi"
 
@@ -4951,8 +5078,7 @@ msgstr "Aracın son sayaç değerini kullan"
 #: app/templates/tires/_tread_form.html:40
 msgid "If you moved a tire, select its existing label at the new position."
 msgstr ""
-"Bir lastiğin yerini değiştirdiyseniz yeni konumunda mevcut etiketini "
-"seçin."
+"Bir lastiğin yerini değiştirdiyseniz yeni konumunda mevcut etiketini seçin."
 
 #: app/templates/tires/_tread_form.html:45
 msgid "Wheel positions"
@@ -5082,8 +5208,8 @@ msgstr "Satın alındığındaki kilometre"
 
 #: app/templates/tires/form.html:83
 msgid ""
-"Optional. Kept for reference; the distance covered comes from when the "
-"set is on the vehicle."
+"Optional. Kept for reference; the distance covered comes from when the set "
+"is on the vehicle."
 msgstr ""
 "İsteğe bağlı. Bilgi amaçlı tutulur; gidilen mesafe, takım araçtayken "
 "hesaplanır."
@@ -5096,7 +5222,8 @@ msgstr "Kullanımdan kaldırıldı (yıprandı veya satıldı)"
 msgid ""
 "Track each set of tires on and off the vehicle, and the distance it has "
 "covered"
-msgstr "Her lastik takımının takılıp sökülmesini ve gittiği mesafeyi takip edin"
+msgstr ""
+"Her lastik takımının takılıp sökülmesini ve gittiği mesafeyi takip edin"
 
 #: app/templates/tires/index.html:34
 msgid "Fitted"
@@ -5182,8 +5309,8 @@ msgid "Edit Trip"
 msgstr "Yolculuğu Düzenle"
 
 #: app/templates/trips/form.html:2 app/templates/trips/form.html:13
-#: app/templates/trips/form.html:156 app/templates/trips/index.html:31
-#: app/templates/vehicles/view.html:263
+#: app/templates/trips/form.html:157 app/templates/trips/index.html:31
+#: app/templates/vehicles/view.html:270
 msgid "Log Trip"
 msgstr "Yolculuk Kaydet"
 
@@ -5204,57 +5331,57 @@ msgstr "— bir şablon seçin —"
 msgid "Manage"
 msgstr "Yönet"
 
-#: app/templates/trips/form.html:74 app/templates/trips/index.html:62
+#: app/templates/trips/form.html:75 app/templates/trips/index.html:62
 #: app/templates/trips/report.html:100
 #: app/templates/trips/template_form.html:42
 msgid "Purpose"
 msgstr "Amaç"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:187
+#: app/templates/trips/form.html:85 app/templates/trips/form.html:191
 msgid "Start Hours"
 msgstr "Başlangıç motor saati"
 
-#: app/templates/trips/form.html:84 app/templates/trips/form.html:186
+#: app/templates/trips/form.html:85 app/templates/trips/form.html:190
 msgid "Start Odometer"
 msgstr "Başlangıç Kilometre Sayacı"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:189
+#: app/templates/trips/form.html:93 app/templates/trips/form.html:193
 msgid "End Hours"
 msgstr "Bitiş motor saati"
 
-#: app/templates/trips/form.html:92 app/templates/trips/form.html:188
+#: app/templates/trips/form.html:93 app/templates/trips/form.html:192
 msgid "End Odometer"
 msgstr "Bitiş Kilometre Sayacı"
 
-#: app/templates/trips/form.html:101
+#: app/templates/trips/form.html:102
 msgid "Start Fuel Level"
 msgstr "Başlangıç yakıt seviyesi"
 
-#: app/templates/trips/form.html:109
+#: app/templates/trips/form.html:110
 msgid "End Fuel Level"
 msgstr "Bitiş yakıt seviyesi"
 
-#: app/templates/trips/form.html:114 app/templates/trips/index.html:125
+#: app/templates/trips/form.html:115 app/templates/trips/index.html:125
 msgid "Fuel used"
 msgstr "Kullanılan yakıt"
 
-#: app/templates/trips/form.html:118 app/templates/trips/template_form.html:52
+#: app/templates/trips/form.html:119 app/templates/trips/template_form.html:52
 msgid "Start Location"
 msgstr "Başlangıç Konumu"
 
-#: app/templates/trips/form.html:121 app/templates/trips/template_form.html:55
+#: app/templates/trips/form.html:122 app/templates/trips/template_form.html:55
 msgid "e.g., Home, Office"
 msgstr "ör. Ev, Ofis"
 
-#: app/templates/trips/form.html:126 app/templates/trips/template_form.html:60
+#: app/templates/trips/form.html:127 app/templates/trips/template_form.html:60
 msgid "End Location"
 msgstr "Bitiş Konumu"
 
-#: app/templates/trips/form.html:129 app/templates/trips/template_form.html:63
+#: app/templates/trips/form.html:130 app/templates/trips/template_form.html:63
 msgid "e.g., Client Site, Airport"
 msgstr "ör. Müşteri Sahası, Havalimanı"
 
-#: app/templates/trips/form.html:137
+#: app/templates/trips/form.html:138
 msgid "e.g., Client meeting, Site visit"
 msgstr "ör. Müşteri toplantısı, Saha ziyareti"
 
@@ -5279,6 +5406,7 @@ msgid "All Purposes"
 msgstr "Tüm Amaçlar"
 
 #: app/templates/trips/index.html:71 app/templates/vehicles/form.html:100
+#: app/templates/vehicles/statistics.html:270
 msgid "Year"
 msgstr "Yıl"
 
@@ -5406,8 +5534,8 @@ msgstr "Henüz şablon yok"
 #: app/templates/trips/templates_index.html:87
 msgid "Save common routes as templates to log trips faster."
 msgstr ""
-"Yolculukları daha hızlı kaydetmek için sık kullanılan güzergahları şablon"
-" olarak kaydedin."
+"Yolculukları daha hızlı kaydetmek için sık kullanılan güzergahları şablon "
+"olarak kaydedin."
 
 #: app/templates/trips/templates_index.html:95
 msgid "Create Your First Template"
@@ -5430,7 +5558,7 @@ msgstr "Araçlara dön"
 msgid "Add New Vehicle"
 msgstr "Yeni Araç Ekle"
 
-#: app/templates/vehicles/form.html:14 app/templates/vehicles/view.html:956
+#: app/templates/vehicles/form.html:14 app/templates/vehicles/view.html:963
 msgid "Custodian"
 msgstr "Sorumlu kişi"
 
@@ -5464,8 +5592,8 @@ msgstr "Hesap varsayılanını kullan"
 
 #: app/templates/vehicles/form.html:57
 msgid ""
-"Override the odometer unit for this vehicle. Useful when you have "
-"vehicles with different odometer units."
+"Override the odometer unit for this vehicle. Useful when you have vehicles "
+"with different odometer units."
 msgstr ""
 "Bu araç için kilometre sayacı birimini geçersiz kılın. Farklı kilometre "
 "sayacı birimlerine sahip araçlarınız olduğunda kullanışlıdır."
@@ -5479,8 +5607,8 @@ msgid ""
 "Optional. Use for vehicles with a secondary fluid to track, e.g. AdBlue "
 "alongside Diesel."
 msgstr ""
-"İsteğe bağlı. Takip edilecek ikincil bir sıvısı olan araçlar için "
-"kullanın, ör. Dizel yanında AdBlue."
+"İsteğe bağlı. Takip edilecek ikincil bir sıvısı olan araçlar için kullanın, "
+"ör. Dizel yanında AdBlue."
 
 #: app/templates/vehicles/form.html:84
 msgid "Make"
@@ -5513,11 +5641,11 @@ msgstr "örn. 16000"
 #: app/templates/vehicles/form.html:115
 #, python-format
 msgid ""
-"Optional. Used to calculate distance and cost per %(unit)s since tracking"
-" began."
+"Optional. Used to calculate distance and cost per %(unit)s since tracking "
+"began."
 msgstr ""
-"İsteğe bağlı. Takibin başlangıcından itibaren mesafeyi ve %(unit)s başına"
-" maliyeti hesaplamak için kullanılır."
+"İsteğe bağlı. Takibin başlangıcından itibaren mesafeyi ve %(unit)s başına "
+"maliyeti hesaplamak için kullanılır."
 
 #: app/templates/vehicles/form.html:118
 msgid "Tank Capacity (L)"
@@ -5539,7 +5667,7 @@ msgstr "Tescil / Plaka"
 msgid "e.g., ABC 123"
 msgstr "ör. 34 ABC 123"
 
-#: app/templates/vehicles/form.html:140 app/templates/vehicles/view.html:537
+#: app/templates/vehicles/form.html:140 app/templates/vehicles/view.html:544
 msgid "VIN"
 msgstr "Şasi Numarası (VIN)"
 
@@ -5555,7 +5683,7 @@ msgstr "Fotoğraf"
 msgid "Vehicle Image"
 msgstr "Araç Görseli"
 
-#: app/templates/vehicles/form.html:167 app/templates/vehicles/view.html:739
+#: app/templates/vehicles/form.html:167 app/templates/vehicles/view.html:746
 msgid "Specifications"
 msgstr "Teknik Özellikler"
 
@@ -5573,11 +5701,11 @@ msgstr "Yıllık Kilometre Takibi"
 
 #: app/templates/vehicles/form.html:208
 msgid ""
-"Set a yearly distance limit to track progress — useful for leasing "
-"contracts or insurance policies."
+"Set a yearly distance limit to track progress — useful for leasing contracts"
+" or insurance policies."
 msgstr ""
-"İlerlemeyi takip etmek için yıllık bir mesafe sınırı belirleyin — "
-"kiralama sözleşmeleri veya sigorta poliçeleri için kullanışlıdır."
+"İlerlemeyi takip etmek için yıllık bir mesafe sınırı belirleyin — kiralama "
+"sözleşmeleri veya sigorta poliçeleri için kullanışlıdır."
 
 #: app/templates/vehicles/form.html:213
 msgid "Annual Limit"
@@ -5620,7 +5748,8 @@ msgid "Active (show in lists and calculations)"
 msgstr "Aktif (listelerde ve hesaplamalarda göster)"
 
 #: app/templates/vehicles/form.html:268
-msgid "Shared — all users on this instance can view and log against this vehicle"
+msgid ""
+"Shared — all users on this instance can view and log against this vehicle"
 msgstr ""
 "Paylaşılan — bu sunucudaki tüm kullanıcılar bu aracı görüntüleyebilir ve "
 "buna kayıt girebilir"
@@ -5663,8 +5792,7 @@ msgstr "Arşivlenmiş Araçlar"
 #: app/templates/vehicles/index.html:8
 msgid "Manage your cars, vans, motorbikes, and scooters"
 msgstr ""
-"Otomobillerinizi, van'larınızı, motosikletlerinizi ve skuterlerinizi "
-"yönetin"
+"Otomobillerinizi, van'larınızı, motosikletlerinizi ve skuterlerinizi yönetin"
 
 #: app/templates/vehicles/index.html:18
 msgid "Active Vehicles"
@@ -5691,17 +5819,13 @@ msgid "Get started by adding your first vehicle."
 msgstr "İlk aracınızı ekleyerek başlayın."
 
 #: app/templates/vehicles/mileage.html:2 app/templates/vehicles/mileage.html:6
-#: app/templates/vehicles/mileage.html:16 app/templates/vehicles/view.html:953
+#: app/templates/vehicles/mileage.html:16 app/templates/vehicles/view.html:960
 msgid "Mileage history"
 msgstr "Kilometre geçmişi"
 
 #: app/templates/vehicles/mileage.html:7
 msgid "Highest reading per day, from all recorded sources."
 msgstr "Kaydedilen tüm kaynaklardan günün en yüksek sayaç değeri."
-
-#: app/templates/vehicles/mileage.html:13
-msgid "View"
-msgstr "Görünüm"
 
 #: app/templates/vehicles/mileage.html:13
 msgid "Weekly hours"
@@ -5712,48 +5836,51 @@ msgid "Weekly distance"
 msgstr "Haftalık mesafe"
 
 #: app/templates/vehicles/mileage.html:13
+#: app/templates/vehicles/statistics.html:12
 msgid "Monthly hours"
 msgstr "Aylık saat"
 
 #: app/templates/vehicles/mileage.html:13
+#: app/templates/vehicles/statistics.html:12
 msgid "Monthly distance"
 msgstr "Aylık mesafe"
 
 #: app/templates/vehicles/mileage.html:17
+#: app/templates/vehicles/mileage.html:18
+#: app/templates/vehicles/statistics.html:246
 msgid "No meter readings in this period."
 msgstr "Bu dönemde sayaç okuması yok."
 
-#: app/templates/vehicles/mileage.html:18
-msgid ""
-"Period distances are estimates spread evenly between readings. Decreases "
-"are excluded."
-msgstr ""
-"Dönem mesafeleri okumalar arasına eşit dağıtılarak tahmin edilir. "
-"Azalmalar dahil edilmez."
-
 #: app/templates/vehicles/mileage.html:19
-msgid "Readings decrease. Check for a reset or an incorrect entry."
+msgid ""
+"Period distances are estimates spread evenly between readings. Decreases are"
+" excluded."
 msgstr ""
-"Okumalar azalıyor. Sıfırlama veya hatalı giriş olup olmadığını kontrol "
-"edin."
+"Dönem mesafeleri okumalar arasına eşit dağıtılarak tahmin edilir. Azalmalar "
+"dahil edilmez."
 
 #: app/templates/vehicles/mileage.html:20
+msgid "Readings decrease. Check for a reset or an incorrect entry."
+msgstr ""
+"Okumalar azalıyor. Sıfırlama veya hatalı giriş olup olmadığını kontrol edin."
+
+#: app/templates/vehicles/mileage.html:21
 msgid "Recorded readings"
 msgstr "Kayıtlı okumalar"
 
-#: app/templates/vehicles/mileage.html:25
+#: app/templates/vehicles/mileage.html:26
 msgid "Add meter reading"
 msgstr "Sayaç okuması ekle"
 
-#: app/templates/vehicles/mileage.html:29
+#: app/templates/vehicles/mileage.html:30
 msgid "Save reading"
 msgstr "Okumayı kaydet"
 
-#: app/templates/vehicles/mileage.html:34
+#: app/templates/vehicles/mileage.html:35
 msgid "Delete this reading?"
 msgstr "Bu okuma silinsin mi?"
 
-#: app/templates/vehicles/mileage.html:35
+#: app/templates/vehicles/mileage.html:36
 msgid "No standalone readings yet."
 msgstr "Henüz bağımsız okuma yok."
 
@@ -5765,7 +5892,7 @@ msgstr "Parçayı Düzenle"
 #: app/templates/vehicles/part_form.html:2
 #: app/templates/vehicles/part_form.html:8
 #: app/templates/vehicles/part_form.html:102
-#: app/templates/vehicles/parts.html:20 app/templates/vehicles/view.html:883
+#: app/templates/vehicles/parts.html:20 app/templates/vehicles/view.html:890
 msgid "Add Part"
 msgstr "Parça Ekle"
 
@@ -5842,7 +5969,7 @@ msgid "Link to purchase this part"
 msgstr "Bu parçayı satın almak için bağlantı"
 
 #: app/templates/vehicles/parts.html:2 app/templates/vehicles/parts.html:11
-#: app/templates/vehicles/view.html:830
+#: app/templates/vehicles/view.html:837
 msgid "Parts & Consumables"
 msgstr "Parçalar ve Sarf Malzemeleri"
 
@@ -5856,14 +5983,16 @@ msgstr "Parça eklenmedi"
 
 #: app/templates/vehicles/parts.html:101
 msgid "Track the parts and consumables needed for servicing this vehicle."
-msgstr "Bu aracın servisi için gereken parçaları ve sarf malzemelerini takip edin."
+msgstr ""
+"Bu aracın servisi için gereken parçaları ve sarf malzemelerini takip edin."
 
 #: app/templates/vehicles/parts.html:109
 msgid "Add First Part"
 msgstr "İlk Parçayı Ekle"
 
 #: app/templates/vehicles/share.html:2 app/templates/vehicles/share.html:20
-#: app/templates/vehicles/view.html:83
+#: app/templates/vehicles/statistics.html:182
+#: app/templates/vehicles/view.html:90
 msgid "Share"
 msgstr "Paylaş"
 
@@ -5873,7 +6002,8 @@ msgstr "Aracı Paylaş"
 
 #: app/templates/vehicles/share.html:9
 msgid "Allow other users to view and add logs to this vehicle"
-msgstr "Diğer kullanıcıların bu aracı görüntülemesine ve kayıt eklemesine izin ver"
+msgstr ""
+"Diğer kullanıcıların bu aracı görüntülemesine ve kayıt eklemesine izin ver"
 
 #: app/templates/vehicles/share.html:13
 msgid "Add User"
@@ -5891,6 +6021,210 @@ msgstr "Şununla Paylaşıldı"
 msgid "This vehicle is not shared with anyone yet."
 msgstr "Bu araç henüz kimseyle paylaşılmadı."
 
+#: app/templates/vehicles/statistics.html:2
+#: app/templates/vehicles/statistics.html:65
+#: app/templates/vehicles/view.html:63
+msgid "Statistics"
+msgstr "İstatistikler"
+
+#: app/templates/vehicles/statistics.html:66
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s gün"
+
+#: app/templates/vehicles/statistics.html:69
+msgid "Nothing has been logged for this vehicle yet."
+msgstr "Bu araç için henüz hiçbir şey kaydedilmedi."
+
+#: app/templates/vehicles/statistics.html:82
+msgid "Last 12 months"
+msgstr "Son 12 ay"
+
+#: app/templates/vehicles/statistics.html:82
+msgid "This year"
+msgstr "Bu yıl"
+
+#: app/templates/vehicles/statistics.html:93
+msgid "Show"
+msgstr "Göster"
+
+#: app/templates/vehicles/statistics.html:98
+#, python-format
+msgid "%(amount)s per day"
+msgstr "Günde %(amount)s"
+
+#: app/templates/vehicles/statistics.html:99
+#, python-format
+msgid "Cost per %(unit)s"
+msgstr "%(unit)s başına maliyet"
+
+#: app/templates/vehicles/statistics.html:99
+msgid "Fuel and every expense"
+msgstr "Yakıt ve tüm giderler"
+
+#: app/templates/vehicles/statistics.html:101
+#: app/templates/vehicles/view.html:181
+msgid "Avg. Consumption"
+msgstr "Ort. Tüketim"
+
+#: app/templates/vehicles/statistics.html:103
+#, python-format
+msgid "%(value)s %(unit)s per day"
+msgstr "Günde %(value)s %(unit)s"
+
+#: app/templates/vehicles/statistics.html:105
+#: app/templates/vehicles/statistics.html:148
+#: app/templates/vehicles/statistics.html:272
+msgid "Fuel cost"
+msgstr "Yakıt maliyeti"
+
+#: app/templates/vehicles/statistics.html:117
+msgid ""
+"Each point is one full-tank span. The dashed line is the average for the "
+"period."
+msgstr ""
+"Her nokta iki tam depo arasındaki bir aralıktır. Kesikli çizgi dönemin "
+"ortalamasıdır."
+
+#: app/templates/vehicles/statistics.html:118
+msgid "Not enough full-tank fill-ups in this period."
+msgstr "Bu dönemde yeterli tam depo dolumu yok."
+
+#: app/templates/vehicles/statistics.html:122
+#: app/templates/vehicles/statistics.html:124
+msgid "Monthly costs"
+msgstr "Aylık maliyetler"
+
+#: app/templates/vehicles/statistics.html:123
+#, python-format
+msgid "The dashed line is the monthly average: %(amount)s."
+msgstr "Kesikli çizgi aylık ortalamadır: %(amount)s."
+
+#: app/templates/vehicles/statistics.html:134
+msgid "Average"
+msgstr "Ortalama"
+
+#: app/templates/vehicles/statistics.html:134
+msgid "Lowest"
+msgstr "En düşük"
+
+#: app/templates/vehicles/statistics.html:134
+msgid "Highest"
+msgstr "En yüksek"
+
+#: app/templates/vehicles/statistics.html:134
+msgid "Latest"
+msgstr "Son"
+
+#: app/templates/vehicles/statistics.html:138
+msgid "Days between fill-ups"
+msgstr "Dolumlar arası gün"
+
+#: app/templates/vehicles/statistics.html:138
+msgid "days"
+msgstr "gün"
+
+#: app/templates/vehicles/statistics.html:139
+msgid "Hours between fill-ups"
+msgstr "Dolumlar arası saat"
+
+#: app/templates/vehicles/statistics.html:139
+msgid "Distance between fill-ups"
+msgstr "Dolumlar arası mesafe"
+
+#: app/templates/vehicles/statistics.html:140
+msgid "Volume per fill-up"
+msgstr "Dolum başına hacim"
+
+#: app/templates/vehicles/statistics.html:141
+msgid "Cost per fill-up"
+msgstr "Dolum başına maliyet"
+
+#: app/templates/vehicles/statistics.html:146
+#, python-format
+msgid "%(total)s (%(full)s full, %(partial)s partial, %(missed)s missed)"
+msgstr "%(total)s (%(full)s tam, %(partial)s kısmi, %(missed)s atlanan)"
+
+#: app/templates/vehicles/statistics.html:149
+msgid "Fuel cost per day"
+msgstr "Günlük yakıt maliyeti"
+
+#: app/templates/vehicles/statistics.html:150
+#, python-format
+msgid "Fuel cost per %(unit)s"
+msgstr "%(unit)s başına yakıt maliyeti"
+
+#: app/templates/vehicles/statistics.html:155
+#: app/templates/vehicles/statistics.html:156
+#: app/templates/vehicles/view.html:933
+msgid "Fuel Price Trend"
+msgstr "Yakıt fiyatı trendi"
+
+#: app/templates/vehicles/statistics.html:156
+msgid "Not enough fill-ups in this period."
+msgstr "Bu dönemde yeterli dolum yok."
+
+#: app/templates/vehicles/statistics.html:160
+msgid "Fuel stations"
+msgstr "Akaryakıt istasyonları"
+
+#: app/templates/vehicles/statistics.html:179
+msgid "Cost breakdown"
+msgstr "Maliyet dağılımı"
+
+#: app/templates/vehicles/statistics.html:182
+#: app/templates/vehicles/statistics.html:251
+msgid "Per day"
+msgstr "Günlük"
+
+#: app/templates/vehicles/statistics.html:182
+#: app/templates/vehicles/statistics.html:275
+#, python-format
+msgid "Per %(unit)s"
+msgstr "%(unit)s başına"
+
+#: app/templates/vehicles/statistics.html:201
+#: app/templates/vehicles/statistics.html:202
+#: app/templates/vehicles/statistics.html:310
+msgid "Cumulative cost"
+msgstr "Kümülatif maliyet"
+
+#: app/templates/vehicles/statistics.html:202
+msgid "Not enough entries in this period."
+msgstr "Bu dönemde yeterli kayıt yok."
+
+#: app/templates/vehicles/statistics.html:207
+msgid "Monthly costs as a table"
+msgstr "Aylık maliyetler tablosu"
+
+#: app/templates/vehicles/statistics.html:210
+msgid "Month"
+msgstr "Ay"
+
+#: app/templates/vehicles/statistics.html:224
+msgid "Largest expenses"
+msgstr "En büyük giderler"
+
+#: app/templates/vehicles/statistics.html:252
+msgid "Estimated per month"
+msgstr "Aylık tahmini"
+
+#: app/templates/vehicles/statistics.html:253
+msgid "Estimated per year"
+msgstr "Yıllık tahmini"
+
+#: app/templates/vehicles/statistics.html:264
+msgid "Year by year"
+msgstr "Yıllara göre"
+
+#: app/templates/vehicles/statistics.html:265
+msgid "Whole calendar years, whatever period is selected above."
+msgstr "Yukarıda seçilen dönemden bağımsız olarak tam takvim yılları."
+
+#: app/templates/vehicles/statistics.html:273
+msgid "Costs"
+msgstr "Maliyetler"
+
 #: app/templates/vehicles/view.html:33
 msgid "Previous photo"
 msgstr "Önceki fotoğraf"
@@ -5899,284 +6233,272 @@ msgstr "Önceki fotoğraf"
 msgid "Next photo"
 msgstr "Sonraki fotoğraf"
 
-#: app/templates/vehicles/view.html:60
+#: app/templates/vehicles/view.html:67
 msgid "Download PDF Report"
 msgstr "PDF Rapor İndir"
 
-#: app/templates/vehicles/view.html:68
+#: app/templates/vehicles/view.html:75
 msgid "Download PDF Report with receipt images"
 msgstr "Fiş görselleriyle PDF raporunu indir"
 
-#: app/templates/vehicles/view.html:72
+#: app/templates/vehicles/view.html:79
 msgid "PDF + Receipts"
 msgstr "PDF + fişler"
 
-#: app/templates/vehicles/view.html:96 app/templates/vehicles/view.html:100
+#: app/templates/vehicles/view.html:103 app/templates/vehicles/view.html:107
 msgid "Not set"
 msgstr "Ayarlanmadı"
 
-#: app/templates/vehicles/view.html:99
+#: app/templates/vehicles/view.html:106
 msgid "Registration plate"
 msgstr "Plaka"
 
-#: app/templates/vehicles/view.html:103
+#: app/templates/vehicles/view.html:110
 msgid "Last Odometer"
 msgstr "Son Kilometre Sayacı"
 
-#: app/templates/vehicles/view.html:164
+#: app/templates/vehicles/view.html:171
 msgid "Total Hours"
 msgstr "Toplam Saat"
 
-#: app/templates/vehicles/view.html:174
-msgid "Avg. Consumption"
-msgstr "Ort. Tüketim"
-
-#: app/templates/vehicles/view.html:181
+#: app/templates/vehicles/view.html:188
 msgid "A missed fill-up in the range means we can’t calculate this honestly."
 msgstr ""
-"Aralıktaki eksik bir dolum, bunu doğru hesaplayamayacağımız anlamına "
-"gelir."
+"Aralıktaki eksik bir dolum, bunu doğru hesaplayamayacağımız anlamına gelir."
 
-#: app/templates/vehicles/view.html:183
+#: app/templates/vehicles/view.html:190
 msgid ""
 "Consumption can’t be worked out until the distance run on each fuel is "
-"recorded — the odometer can’t tell petrol from LPG. Add it to your fill-"
-"ups."
+"recorded — the odometer can’t tell petrol from LPG. Add it to your fill-ups."
 msgstr ""
-"Her yakıtla gidilen mesafe kaydedilmeden tüketim hesaplanamaz — kilometre"
-" sayacı benzinle LPG'yi ayırt edemez. Bunu yakıt alımlarınıza ekleyin."
+"Her yakıtla gidilen mesafe kaydedilmeden tüketim hesaplanamaz — kilometre "
+"sayacı benzinle LPG'yi ayırt edemez. Bunu yakıt alımlarınıza ekleyin."
 
-#: app/templates/vehicles/view.html:185
+#: app/templates/vehicles/view.html:192
 msgid "Not enough distance or fuel data yet to calculate this."
 msgstr "Bunu hesaplamak için henüz yeterli mesafe veya yakıt verisi yok."
 
-#: app/templates/vehicles/view.html:187
+#: app/templates/vehicles/view.html:194
 msgid "Needs at least two full-tank fill-ups."
 msgstr "En az iki tam depo dolumu gereklidir."
 
-#: app/templates/vehicles/view.html:197
+#: app/templates/vehicles/view.html:204
 msgid "Avg. Charging"
 msgstr "Ort. Şarj"
 
-#: app/templates/vehicles/view.html:216
+#: app/templates/vehicles/view.html:223
 msgid "Fuel Used"
 msgstr "Kullanılan yakıt"
 
-#: app/templates/vehicles/view.html:221
+#: app/templates/vehicles/view.html:228
 msgid "CO₂ Emissions"
 msgstr "CO₂ emisyonları"
 
-#: app/templates/vehicles/view.html:224
+#: app/templates/vehicles/view.html:231
 msgid "tonnes (estimated)"
 msgstr "ton (tahmini)"
 
-#: app/templates/vehicles/view.html:227
+#: app/templates/vehicles/view.html:234
 msgid "kg (estimated)"
 msgstr "kg (tahmini)"
 
-#: app/templates/vehicles/view.html:253
+#: app/templates/vehicles/view.html:260
 msgid "Add Charging"
 msgstr "Şarj Ekle"
 
-#: app/templates/vehicles/view.html:289
+#: app/templates/vehicles/view.html:296
 msgid "Parts"
 msgstr "Parçalar"
 
-#: app/templates/vehicles/view.html:303
+#: app/templates/vehicles/view.html:310
 msgid "Photos"
 msgstr "Fotoğraflar"
 
-#: app/templates/vehicles/view.html:330
+#: app/templates/vehicles/view.html:337
 msgid "Main"
 msgstr "Ana"
 
-#: app/templates/vehicles/view.html:335
+#: app/templates/vehicles/view.html:342
 msgid "Set as main"
 msgstr "Ana fotoğraf yap"
 
-#: app/templates/vehicles/view.html:344
+#: app/templates/vehicles/view.html:351
 msgid "Delete this photo?"
 msgstr "Bu fotoğraf silinsin mi?"
 
-#: app/templates/vehicles/view.html:356
+#: app/templates/vehicles/view.html:363
 msgid "No photos yet."
 msgstr "Henüz fotoğraf yok."
 
-#: app/templates/vehicles/view.html:369
+#: app/templates/vehicles/view.html:376
 msgid "DVLA Status"
 msgstr "DVLA Durumu"
 
-#: app/templates/vehicles/view.html:376 app/templates/vehicles/view.html:485
+#: app/templates/vehicles/view.html:383 app/templates/vehicles/view.html:492
 msgid "Refresh"
 msgstr "Yenile"
 
-#: app/templates/vehicles/view.html:383
+#: app/templates/vehicles/view.html:390
 msgid "MOT Status"
 msgstr "Muayene Durumu"
 
-#: app/templates/vehicles/view.html:401
+#: app/templates/vehicles/view.html:408
 msgid "MOT Expiry"
 msgstr "Muayene Bitiş Tarihi"
 
-#: app/templates/vehicles/view.html:411
+#: app/templates/vehicles/view.html:418
 msgid "Tax Status"
 msgstr "Vergi Durumu"
 
-#: app/templates/vehicles/view.html:429
+#: app/templates/vehicles/view.html:436
 msgid "Tax Due"
 msgstr "Vergi Vadesi"
 
-#: app/templates/vehicles/view.html:440 app/templates/vehicles/view.html:542
+#: app/templates/vehicles/view.html:447 app/templates/vehicles/view.html:549
 msgid "Last updated"
 msgstr "Son güncelleme"
 
-#: app/templates/vehicles/view.html:444
+#: app/templates/vehicles/view.html:451
 msgid "No DVLA data available for this vehicle."
 msgstr "Bu araç için DVLA verisi yok."
 
-#: app/templates/vehicles/view.html:450
+#: app/templates/vehicles/view.html:457
 msgid "Fetch from DVLA"
 msgstr "DVLA'dan Getir"
 
-#: app/templates/vehicles/view.html:467
+#: app/templates/vehicles/view.html:474
 msgid "Tessie Status"
 msgstr "Tessie Durumu"
 
-#: app/templates/vehicles/view.html:469
+#: app/templates/vehicles/view.html:476
 msgid "Live"
 msgstr "Canlı"
 
-#: app/templates/vehicles/view.html:478
+#: app/templates/vehicles/view.html:485
 msgid "Import Charges"
 msgstr "Şarjları İçe Aktar"
 
-#: app/templates/vehicles/view.html:507
+#: app/templates/vehicles/view.html:514
 msgid "Battery Level"
 msgstr "Batarya Seviyesi"
 
-#: app/templates/vehicles/view.html:523
+#: app/templates/vehicles/view.html:530
 msgid "Est. Range"
 msgstr "Tahmini Menzil"
 
-#: app/templates/vehicles/view.html:546
+#: app/templates/vehicles/view.html:553
 msgid "No Tessie data available for this vehicle yet."
 msgstr "Bu araç için henüz Tessie verisi yok."
 
-#: app/templates/vehicles/view.html:552
+#: app/templates/vehicles/view.html:559
 msgid "Fetch from Tessie"
 msgstr "Tessie'den Getir"
 
-#: app/templates/vehicles/view.html:567
+#: app/templates/vehicles/view.html:574
 msgid ""
-"This vehicle is archived. It won't appear in regular lists or "
-"calculations."
+"This vehicle is archived. It won't appear in regular lists or calculations."
 msgstr ""
-"Bu araç arşivlenmiş. Normal listelerde veya hesaplamalarda "
-"görünmeyecektir."
+"Bu araç arşivlenmiş. Normal listelerde veya hesaplamalarda görünmeyecektir."
 
-#: app/templates/vehicles/view.html:581
+#: app/templates/vehicles/view.html:588
 msgid "Annual Mileage"
 msgstr "Yıllık Kilometre"
 
-#: app/templates/vehicles/view.html:586
+#: app/templates/vehicles/view.html:593
 msgid "Over limit"
 msgstr "Sınırı Aştı"
 
-#: app/templates/vehicles/view.html:590
+#: app/templates/vehicles/view.html:597
 msgid "Approaching limit"
 msgstr "Sınıra Yaklaşıyor"
 
-#: app/templates/vehicles/view.html:594
+#: app/templates/vehicles/view.html:601
 msgid "On pace"
 msgstr "Hedefte"
 
-#: app/templates/vehicles/view.html:598
+#: app/templates/vehicles/view.html:605
 msgid "Over pace"
 msgstr "Hedefin Üzerinde"
 
-#: app/templates/vehicles/view.html:616 app/templates/vehicles/view.html:623
+#: app/templates/vehicles/view.html:623 app/templates/vehicles/view.html:630
 msgid "Time elapsed"
 msgstr "Geçen Süre"
 
-#: app/templates/vehicles/view.html:623
+#: app/templates/vehicles/view.html:630
 msgid "of year elapsed"
 msgstr "yılın geçen kısmı"
 
-#: app/templates/vehicles/view.html:632
+#: app/templates/vehicles/view.html:639
 msgid "remaining"
 msgstr "kaldı"
 
-#: app/templates/vehicles/view.html:636
+#: app/templates/vehicles/view.html:643
 msgid "days remaining"
 msgstr "gün kaldı"
 
-#: app/templates/vehicles/view.html:640
+#: app/templates/vehicles/view.html:647
 msgid "projected year-end"
 msgstr "yıl sonu tahmini"
 
-#: app/templates/vehicles/view.html:644
+#: app/templates/vehicles/view.html:651
 msgid "expected at this point"
 msgstr "bu noktada beklenen"
 
-#: app/templates/vehicles/view.html:659
+#: app/templates/vehicles/view.html:666
 msgid "Upcoming Reminders"
 msgstr "Yaklaşan Hatırlatıcılar"
 
-#: app/templates/vehicles/view.html:672
+#: app/templates/vehicles/view.html:679
 msgid "Mark as completed"
 msgstr "Tamamlandı olarak işaretle"
 
-#: app/templates/vehicles/view.html:700
+#: app/templates/vehicles/view.html:707
 #, python-format
 msgid "%(days)s days overdue"
 msgstr "%(days)s gün gecikti"
 
-#: app/templates/vehicles/view.html:706
+#: app/templates/vehicles/view.html:713
 #, python-format
 msgid "In %(days)s days"
 msgstr "%(days)s gün içinde"
 
-#: app/templates/vehicles/view.html:773
+#: app/templates/vehicles/view.html:780
 msgid "Upcoming Maintenance"
 msgstr "Yaklaşan Bakım"
 
-#: app/templates/vehicles/view.html:789
+#: app/templates/vehicles/view.html:796
 msgid "Due soon"
 msgstr "Yakında vadesi doluyor"
 
-#: app/templates/vehicles/view.html:823
+#: app/templates/vehicles/view.html:830
 msgid "Toggle section"
 msgstr "Bölümü aç/kapat"
 
-#: app/templates/vehicles/view.html:876
+#: app/templates/vehicles/view.html:883
 msgid "No parts added yet."
 msgstr "Henüz parça eklenmedi."
 
-#: app/templates/vehicles/view.html:913
+#: app/templates/vehicles/view.html:920
 msgid "Fuel Consumption Trend"
 msgstr "Yakıt Tüketimi Eğilimi"
 
-#: app/templates/vehicles/view.html:926
-msgid "Fuel Price Trend"
-msgstr "Yakıt fiyatı trendi"
-
-#: app/templates/vehicles/view.html:954
+#: app/templates/vehicles/view.html:961
 msgid "Export summary as PNG"
 msgstr "Özeti PNG olarak dışa aktar"
 
-#: app/templates/vehicles/view.html:955
+#: app/templates/vehicles/view.html:962
 msgid "Export summary as JPEG"
 msgstr "Özeti JPEG olarak dışa aktar"
 
-#: app/templates/vehicles/view.html:977
+#: app/templates/vehicles/view.html:984
 msgid "(Full)"
 msgstr "(Tam)"
 
-#: app/templates/vehicles/view.html:1078
+#: app/templates/vehicles/view.html:1085
 msgid "Archive this vehicle"
 msgstr "Bu aracı arşivle"
 
-#: app/templates/vehicles/view.html:1079
+#: app/templates/vehicles/view.html:1086
 msgid ""
 "Archived vehicles won't appear in regular lists or calculations. You can "
 "restore them later."
@@ -6184,280 +6506,54 @@ msgstr ""
 "Arşivlenmiş araçlar normal listelerde veya hesaplamalarda görünmez. Daha "
 "sonra geri yükleyebilirsiniz."
 
-#: app/templates/vehicles/view.html:1081
+#: app/templates/vehicles/view.html:1088
 msgid "Restore this vehicle"
 msgstr "Bu aracı geri yükle"
 
-#: app/templates/vehicles/view.html:1082
+#: app/templates/vehicles/view.html:1089
 msgid ""
-"Restore this vehicle to make it active again and include it in "
-"calculations."
+"Restore this vehicle to make it active again and include it in calculations."
 msgstr ""
-"Bu aracı tekrar aktif hale getirmek ve hesaplamalara dahil etmek için "
-"geri yükleyin."
+"Bu aracı tekrar aktif hale getirmek ve hesaplamalara dahil etmek için geri "
+"yükleyin."
 
-#: app/templates/vehicles/view.html:1091
+#: app/templates/vehicles/view.html:1098
 msgid "Archive Vehicle"
 msgstr "Aracı Arşivle"
 
-#: app/templates/vehicles/view.html:1101
+#: app/templates/vehicles/view.html:1108
 msgid "Restore Vehicle"
 msgstr "Aracı Geri Yükle"
 
-#: app/templates/vehicles/view.html:1112
+#: app/templates/vehicles/view.html:1119
 msgid "Delete this vehicle"
 msgstr "Bu aracı sil"
 
-#: app/templates/vehicles/view.html:1113
+#: app/templates/vehicles/view.html:1120
 msgid ""
-"Once you delete a vehicle, there is no going back. This will also delete "
-"all associated fuel logs and expenses."
+"Once you delete a vehicle, there is no going back. This will also delete all"
+" associated fuel logs and expenses."
 msgstr ""
 "Bir aracı sildiğinizde geri dönüş yoktur. Bu işlem, araçla ilişkili tüm "
 "yakıt kayıtlarını ve giderleri de siler."
 
-#: app/templates/vehicles/view.html:1117
+#: app/templates/vehicles/view.html:1124
 msgid ""
-"Are you sure you want to delete this vehicle? This action cannot be "
-"undone."
+"Are you sure you want to delete this vehicle? This action cannot be undone."
 msgstr "Bu aracı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz."
 
-#: app/templates/vehicles/view.html:1121
+#: app/templates/vehicles/view.html:1128
 msgid "Delete Vehicle"
 msgstr "Aracı Sil"
 
-#: app/templates/vehicles/view.html:1259
+#: app/templates/vehicles/view.html:1266
 msgid ""
-"Not enough data to show consumption trend. Add more fuel logs with full "
-"tank fills."
+"Not enough data to show consumption trend. Add more fuel logs with full tank"
+" fills."
 msgstr ""
-"Tüketim eğilimini göstermek için yeterli veri yok. Depoyu tam dolduran "
-"daha fazla yakıt kaydı ekleyin."
+"Tüketim eğilimini göstermek için yeterli veri yok. Depoyu tam dolduran daha "
+"fazla yakıt kaydı ekleyin."
 
-#: app/templates/vehicles/view.html:1297
+#: app/templates/vehicles/view.html:1304
 msgid "No fuel prices recorded yet."
 msgstr "Henüz kaydedilmiş yakıt fiyatı yok."
-
-#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
-msgid "Partial charge"
-msgstr "Kısmi şarj"
-
-#: app/templates/charging/form.html:135
-msgid ""
-"Below your usual reference level. Energy accumulates until the next reference charge; percentages"
-" are optional."
-msgstr ""
-"Alışılmış referans seviyenizin altında. Enerji bir sonraki referans şarjına kadar birikir; "
-"yüzdeler isteğe bağlıdır."
-
-#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
-msgid "Missed charge"
-msgstr "Eksik şarj"
-
-#: app/templates/charging/form.html:141
-msgid "An unrecorded charge occurred before this one. Exclude the affected interval from consumption."
-msgstr "Bundan önce kaydedilmemiş bir şarj yapıldı. Etkilenen aralık tüketim hesabından çıkarılır."
-
-#: app/templates/charging/form.html:143
-msgid ""
-"Leave partial unchecked when you reach your usual reference level. It does not have to be fully "
-"charged."
-msgstr ""
-"Alışılmış referans seviyenize ulaştığınızda kısmi şarjı işaretlemeyin. Tamamen şarj olması "
-"gerekmez."
-
-#: app/templates/expenses/index.html:51
-msgid "All categories"
-msgstr "Tüm kategoriler"
-
-#: app/templates/expenses/index.html:70
-msgid "No matching expenses"
-msgstr "Eşleşen gider yok"
-
-#: app/templates/expenses/index.html:71
-msgid "Try changing or clearing the filters."
-msgstr "Filtreleri değiştirmeyi veya temizlemeyi deneyin."
-
-#: app/templates/vehicles/statistics.html:2 app/templates/vehicles/statistics.html:42
-#: app/templates/vehicles/view.html:63
-msgid "Statistics"
-msgstr "İstatistikler"
-
-#: app/templates/vehicles/statistics.html:43
-#, python-format
-msgid "%(days)s days"
-msgstr "%(days)s gün"
-
-#: app/templates/vehicles/statistics.html:46
-msgid "Nothing has been logged for this vehicle yet."
-msgstr "Bu araç için henüz hiçbir şey kaydedilmedi."
-
-#: app/templates/vehicles/statistics.html:53
-msgid "Last 12 months"
-msgstr "Son 12 ay"
-
-#: app/templates/vehicles/statistics.html:53
-msgid "This year"
-msgstr "Bu yıl"
-
-#: app/templates/vehicles/statistics.html:64
-msgid "Show"
-msgstr "Göster"
-
-
-#: app/templates/vehicles/statistics.html:73
-#, python-format
-msgid "%(amount)s per day"
-msgstr "Günde %(amount)s"
-
-#: app/templates/vehicles/statistics.html:74
-#, python-format
-msgid "Cost per %(unit)s"
-msgstr "%(unit)s başına maliyet"
-
-#: app/templates/vehicles/statistics.html:74
-msgid "Fuel and every expense"
-msgstr "Yakıt ve tüm giderler"
-
-#: app/templates/vehicles/statistics.html:78
-#, python-format
-msgid "%(value)s %(unit)s per day"
-msgstr "Günde %(value)s %(unit)s"
-
-#: app/templates/vehicles/statistics.html:80 app/templates/vehicles/statistics.html:120
-#: app/templates/vehicles/statistics.html:234
-msgid "Fuel cost"
-msgstr "Yakıt maliyeti"
-
-#: app/templates/vehicles/statistics.html:89
-msgid "Each point is one full-tank span. The dashed line is the average for the period."
-msgstr "Her nokta iki tam depo arasındaki bir aralıktır. Kesikli çizgi dönemin ortalamasıdır."
-
-#: app/templates/vehicles/statistics.html:90
-msgid "Not enough full-tank fill-ups in this period."
-msgstr "Bu dönemde yeterli tam depo dolumu yok."
-
-#: app/templates/vehicles/statistics.html:94 app/templates/vehicles/statistics.html:96
-msgid "Monthly costs"
-msgstr "Aylık maliyetler"
-
-#: app/templates/vehicles/statistics.html:95
-#, python-format
-msgid "The dashed line is the monthly average: %(amount)s."
-msgstr "Kesikli çizgi aylık ortalamadır: %(amount)s."
-
-#: app/templates/vehicles/statistics.html:106
-msgid "Average"
-msgstr "Ortalama"
-
-#: app/templates/vehicles/statistics.html:106
-msgid "Lowest"
-msgstr "En düşük"
-
-#: app/templates/vehicles/statistics.html:106
-msgid "Highest"
-msgstr "En yüksek"
-
-#: app/templates/vehicles/statistics.html:106
-msgid "Latest"
-msgstr "Son"
-
-#: app/templates/vehicles/statistics.html:110
-msgid "Days between fill-ups"
-msgstr "Dolumlar arası gün"
-
-#: app/templates/vehicles/statistics.html:110
-msgid "days"
-msgstr "gün"
-
-#: app/templates/vehicles/statistics.html:111
-msgid "Hours between fill-ups"
-msgstr "Dolumlar arası saat"
-
-#: app/templates/vehicles/statistics.html:111
-msgid "Distance between fill-ups"
-msgstr "Dolumlar arası mesafe"
-
-#: app/templates/vehicles/statistics.html:112
-msgid "Volume per fill-up"
-msgstr "Dolum başına hacim"
-
-#: app/templates/vehicles/statistics.html:113
-msgid "Cost per fill-up"
-msgstr "Dolum başına maliyet"
-
-#: app/templates/vehicles/statistics.html:118
-#, python-format
-msgid "%(total)s (%(full)s full, %(partial)s partial, %(missed)s missed)"
-msgstr "%(total)s (%(full)s tam, %(partial)s kısmi, %(missed)s atlanan)"
-
-#: app/templates/vehicles/statistics.html:121
-msgid "Fuel cost per day"
-msgstr "Günlük yakıt maliyeti"
-
-#: app/templates/vehicles/statistics.html:122
-#, python-format
-msgid "Fuel cost per %(unit)s"
-msgstr "%(unit)s başına yakıt maliyeti"
-
-#: app/templates/vehicles/statistics.html:127
-msgid "Not enough fill-ups in this period."
-msgstr "Bu dönemde yeterli dolum yok."
-
-#: app/templates/vehicles/statistics.html:129
-msgid "Fuel stations"
-msgstr "Akaryakıt istasyonları"
-
-#: app/templates/vehicles/statistics.html:145 app/templates/vehicles/statistics.html:235
-msgid "Costs"
-msgstr "Maliyetler"
-
-#: app/templates/vehicles/statistics.html:148
-msgid "Cost breakdown"
-msgstr "Maliyet dağılımı"
-
-#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:216
-msgid "Per day"
-msgstr "Günlük"
-
-#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:237
-#, python-format
-msgid "Per %(unit)s"
-msgstr "%(unit)s başına"
-
-#: app/templates/vehicles/statistics.html:167
-msgid "Monthly costs as a table"
-msgstr "Aylık maliyetler tablosu"
-
-#: app/templates/vehicles/statistics.html:170
-msgid "Month"
-msgstr "Ay"
-
-#: app/templates/vehicles/statistics.html:183 app/templates/vehicles/statistics.html:184
-#: app/templates/vehicles/statistics.html:271
-msgid "Cumulative cost"
-msgstr "Kümülatif maliyet"
-
-#: app/templates/vehicles/statistics.html:184
-msgid "Not enough entries in this period."
-msgstr "Bu dönemde yeterli kayıt yok."
-
-#: app/templates/vehicles/statistics.html:188
-msgid "Largest expenses"
-msgstr "En büyük giderler"
-
-#: app/templates/vehicles/statistics.html:217
-msgid "Estimated per month"
-msgstr "Aylık tahmini"
-
-#: app/templates/vehicles/statistics.html:218
-msgid "Estimated per year"
-msgstr "Yıllık tahmini"
-
-#: app/templates/vehicles/statistics.html:227
-msgid "Year by year"
-msgstr "Yıllara göre"
-
-#: app/templates/vehicles/statistics.html:258
-msgid "Whole calendar years, whatever period is selected above."
-msgstr "Yukarıda seçilen dönemden bağımsız olarak tam takvim yılları."
