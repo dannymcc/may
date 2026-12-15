@@ -61,6 +61,8 @@ def index():
                            sessions=sessions,
                            consumption_by_id={key: value for vehicle in vehicles
                                               for key, value in vehicle.get_charging_consumption_by_id().items()},
+                           soc_estimates_by_id={key: value for vehicle in vehicles
+                                                for key, value in vehicle.get_charging_soc_estimates().items()},
                            vehicles=ev_vehicles,
                            charger_types=CHARGER_TYPES,
                            vehicle_filter=vehicle_filter,

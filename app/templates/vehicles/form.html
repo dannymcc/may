@@ -121,6 +121,15 @@
                            placeholder="{{ _('e.g., 50') }}"
                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                 </div>
+                <div id="battery-capacity-field" class="{% if not vehicle or not vehicle.is_electric() %}hidden{% endif %}">
+                    <label for="battery_capacity" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Usable battery capacity (kWh)') }}</label>
+                    <input type="number" name="battery_capacity" id="battery_capacity" step="0.1" min="0"
+                           value="{{ vehicle.battery_capacity if vehicle and vehicle.battery_capacity is not none else '' }}"
+                           placeholder="{{ _('e.g., 75') }}"
+                           aria-describedby="battery-capacity-help"
+                           class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    <p id="battery-capacity-help" class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _('The usable (net) capacity, not the gross figure. Used with the state of charge to estimate consumption between charges.') }}</p>
+                </div>
             </div>
         </div>
 
@@ -440,6 +449,10 @@ function selectTessieVehicle(vin, name) {
 function updateTessieVisibility() {
     const fuelType = document.getElementById('fuel_type').value;
     const tessieSection = document.getElementById('tessie-section');
+    const batteryField = document.getElementById('battery-capacity-field');
+    if (batteryField) {
+        batteryField.classList.toggle('hidden', !['electric', 'plugin_hybrid', 'hybrid'].includes(fuelType));
+    }
     if (tessieSection) {
         if (fuelType === 'electric') {
             tessieSection.classList.remove('hidden');

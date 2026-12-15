@@ -464,7 +464,8 @@ def api_create_vehicle():
     Create a new vehicle
 
     Required fields: name, vehicle_type
-    Optional fields: make, model, year, registration, vin, fuel_type, tank_capacity
+    Optional fields: make, model, year, registration, vin, fuel_type, tank_capacity,
+    battery_capacity (usable kWh)
     """
     user = get_api_user()
     data = request.get_json()
@@ -491,7 +492,8 @@ def api_create_vehicle():
         registration=data.get('registration'),
         vin=data.get('vin'),
         fuel_type=data.get('fuel_type', 'petrol'),
-        tank_capacity=data.get('tank_capacity')
+        tank_capacity=data.get('tank_capacity'),
+        battery_capacity=data.get('battery_capacity')
     )
 
     db.session.add(vehicle)
@@ -538,6 +540,8 @@ def api_update_vehicle(vehicle_id):
         vehicle.fuel_type = data['fuel_type']
     if 'tank_capacity' in data:
         vehicle.tank_capacity = data['tank_capacity']
+    if 'battery_capacity' in data:
+        vehicle.battery_capacity = data['battery_capacity']
     if 'is_active' in data:
         vehicle.is_active = data['is_active']
 
