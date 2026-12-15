@@ -40,16 +40,18 @@ def _add_months_keeping_month_end(base_date, months, anchor=None):
     right for the short month but wrong for the ones after it: a schedule on the
     31st lands on the 28th in February and then stays on the 28th for every
     later month. ``anchor`` is the date that carries the intended day of month
-    (the schedule's start, or the base date itself when that is all there is).
-    A schedule anchored on a month's last day keeps landing on the last day, so
+    (the schedule's start, or the base date itself when that is all there is),
+    and each step lands on that day, clamped to the target month's length. So
     the 31st goes 28/31/30/31 rather than 28/28/28/28, and a yearly schedule
     started on 29 February returns to the 29th in a leap year.
+
+    The anchor's day is kept rather than "the last day of the month": a bill
+    started on 28 February, or on 30 April, is due on the 28th or the 30th,
+    not on the 31st of the months that have one.
     """
     anchor = anchor or base_date
     target = base_date + relativedelta(months=months)
     target_last_day = calendar.monthrange(target.year, target.month)[1]
-    if anchor.day == calendar.monthrange(anchor.year, anchor.month)[1]:
-        return target.replace(day=target_last_day)
     return target.replace(day=min(anchor.day, target_last_day))
 
 

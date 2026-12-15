@@ -87,8 +87,25 @@ class TestRecurringMonthEnd:
 
         assert _advance(recurring, 3) == [
             date(2027, 2, 28),
-            date(2027, 5, 31),
-            date(2027, 8, 31),
+            date(2027, 5, 30),
+            date(2027, 8, 30),
+        ]
+
+    def test_monthly_from_28_february_stays_on_the_28th(self, app, test_user, sample_vehicle):
+        """The last day of a short month is not a month-end anchor.
+
+        A bill started on 28 February is due on the 28th, not on the 31st of
+        the months that have one.
+        """
+        recurring = _recurring(
+            test_user, sample_vehicle,
+            start_date=date(2027, 2, 28), next_due=date(2027, 2, 28),
+        )
+
+        assert _advance(recurring, 3) == [
+            date(2027, 3, 28),
+            date(2027, 4, 28),
+            date(2027, 5, 28),
         ]
 
     def test_yearly_on_29_february_returns_in_a_leap_year(self, app, test_user, sample_vehicle):
@@ -139,7 +156,12 @@ class TestMaintenanceMonthEnd:
         db.session.commit()
         return schedule
 
-    def test_monthly_service_keeps_the_last_day(self, app, test_user, sample_vehicle):
+    def test_monthly_service_is_due_a_month_after_it_was_done(self, app, test_user, sample_vehicle):
+        """A maintenance schedule counts from the day the work was done.
+
+        It keeps no start date of its own, so a service done on 28 February
+        is next due on 28 March rather than being pushed to month end.
+        """
         schedule = self._schedule(test_user, sample_vehicle)
 
         schedule.calculate_next_due()
@@ -147,7 +169,7 @@ class TestMaintenanceMonthEnd:
 
         schedule.last_performed_date = schedule.next_due_date
         schedule.calculate_next_due()
-        assert schedule.next_due_date == date(2026, 3, 31)
+        assert schedule.next_due_date == date(2026, 3, 28)
 
     def test_yearly_service_returns_to_29_february(self, app, test_user, sample_vehicle):
         schedule = self._schedule(
@@ -167,9 +189,8 @@ class TestMaintenanceNewRoute:
     def test_no_last_performed_anchors_on_today(self, auth_client, sample_vehicle, monkeypatch):
         """Creating a schedule without a service date follows the same rule.
 
-        Today is frozen on the last day of a short month, which is the only kind
-        of day the two rules disagree on: adding a month to 28 February lands on
-        28 March by the day-of-month rule and on 31 March by the month-end one.
+        Today is frozen on the last day of a short month: adding a month to
+        28 February lands on 28 March, not on month end.
         """
 
         class FrozenDate(date):
@@ -189,12 +210,13 @@ class TestMaintenanceNewRoute:
         assert resp.status_code == 200
         schedule = MaintenanceSchedule.query.filter_by(name='Brake fluid').first()
         assert schedule is not None
-        assert schedule.next_due_date == date(2026, 3, 31)
+        assert schedule.next_due_date == date(2026, 3, 28)
 
 
 @pytest.mark.parametrize('base, months, expected', [
     (date(2026, 1, 31), 1, date(2026, 2, 28)),
-    (date(2026, 2, 28), 1, date(2026, 3, 31)),
+    (date(2026, 2, 28), 1, date(2026, 3, 28)),
+    (date(2026, 3, 31), 1, date(2026, 4, 30)),
     (date(2026, 12, 31), 1, date(2027, 1, 31)),
     (date(2026, 1, 15), 1, date(2026, 2, 15)),
     (date(2026, 1, 31), 12, date(2027, 1, 31)),
@@ -203,3 +225,12 @@ def test_add_months_keeping_month_end(app, base, months, expected):
     from app.models import _add_months_keeping_month_end
 
     assert _add_months_keeping_month_end(base, months) == expected
+
+
+def test_anchor_restores_the_day_after_a_short_month(app):
+    from app.models import _add_months_keeping_month_end
+
+    assert _add_months_keeping_month_end(
+        date(2026, 2, 28), 1, anchor=date(2026, 1, 31)) == date(2026, 3, 31)
+    assert _add_months_keeping_month_end(
+        date(2026, 2, 28), 1, anchor=date(2026, 1, 30)) == date(2026, 3, 30)
