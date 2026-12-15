@@ -94,6 +94,16 @@
                 </div>
 
                 <div>
+                    <label for="discount_amount" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Flat discount') }} ({{ current_user.currency }})</label>
+                    <input type="number" name="discount_amount" id="discount_amount" step="0.01" min="0"
+                           value="{{ log.discount_amount if log and log.discount_amount is not none else '' }}"
+                           onchange="calculateFuelAmounts()"
+                           placeholder="0.00"
+                           class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ _('Optional amount taken off the whole fill-up, such as a loyalty-card reward.') }}</p>
+                </div>
+
+                <div>
                     <label for="total_cost" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Total Cost') }} ({{ current_user.currency }})</label>
                     <input type="number" name="total_cost" id="total_cost" step="0.01"
                            value="{{ log.total_cost if log else '' }}"
@@ -377,13 +387,15 @@ function calculateFuelAmounts() {
     const priceInput = document.getElementById('price_per_unit');
     const totalInput = document.getElementById('total_cost');
     const discountPerUnit = parseDecimal(document.getElementById('discount_per_unit').value) || 0;
+    const discountAmount = parseDecimal(document.getElementById('discount_amount').value) || 0;
 
     // Preserve an explicitly entered total cost when the unit price is derived from it.
     // Keep the derived-state flag until the user edits the price manually.
     if ((pricePerUnitWasDerived || !priceInput.value) && volume && totalInput.value) {
         const totalCost = parseDecimal(totalInput.value);
         if (totalCost !== null) {
-            const pricePerUnit = (totalCost / volume) + discountPerUnit;
+            // Both discounts came off before the total was paid (#209, #416).
+            const pricePerUnit = ((totalCost + discountAmount) / volume) + discountPerUnit;
             priceInput.value = pricePerUnit.toFixed(3);
             pricePerUnitWasDerived = true;
             return;
@@ -397,7 +409,7 @@ function calculateFuelAmounts() {
 
     if (volume && pricePerUnit) {
         const effectivePrice = Math.max(pricePerUnit - discountPerUnit, 0);
-        totalInput.value = (volume * effectivePrice).toFixed(2);
+        totalInput.value = Math.max(volume * effectivePrice - discountAmount, 0).toFixed(2);
     }
 }
 

@@ -95,6 +95,25 @@ def parse_fuel_level(value, default=None):
     return level
 
 
+def fuel_total_cost(volume, price_per_unit, discount_per_unit=None, discount_amount=None):
+    """Amount paid for a fill-up, after its discounts (#209, #416).
+
+    The per-unit discount comes off the pump price and the flat discount off
+    the whole fill-up: ``volume x (price - per-unit discount) - flat discount``.
+    The result never goes below zero.
+    """
+    effective_price = price_per_unit - (discount_per_unit or 0)
+    return round(max(volume * effective_price - (discount_amount or 0), 0), 2)
+
+
+def fuel_price_per_unit(volume, total_cost, discount_per_unit=None, discount_amount=None):
+    """Pump price derived from the amount paid: :func:`fuel_total_cost` reversed.
+
+    Both discounts were taken off before ``total_cost`` was paid, so they are
+    added back to recover the price per unit shown at the pump.
+    """
+    return round((total_cost + (discount_amount or 0)) / volume + (discount_per_unit or 0), 3)
+
 # Locales whose calendars conventionally start the week on Sunday. Everything
 # else (the ISO 8601 default used across most of Europe) starts on Monday.
 _SUNDAY_FIRST_LOCALES = {'en', 'ja', 'ko', 'zh', 'pt'}
@@ -160,3 +179,4 @@ def shared_reading_unit(vehicles, distance_unit):
     if len(metering) != 1:
         return None
     return 'h' if metering.pop() else distance_unit
+

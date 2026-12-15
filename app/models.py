@@ -1201,6 +1201,9 @@ class FuelLog(db.Model):
     volume = db.Column(db.Float)  # stored in liters
     price_per_unit = db.Column(db.Float)  # price per the user's volume unit, as entered
     discount_per_unit = db.Column(db.Float)  # optional loyalty discount per liter (issue #209)
+    # Optional flat discount off the whole fill-up, e.g. a loyalty-card reward (#416).
+    # It comes off after the per-unit discount: total = volume x (price - per-unit) - flat.
+    discount_amount = db.Column(db.Float)
     total_cost = db.Column(db.Float)
     sales_tax = db.Column(db.Float)  # sales tax paid, included in total_cost (issue #225)
 
@@ -1373,6 +1376,7 @@ class FuelLog(db.Model):
             'volume': self.volume,
             'price_per_unit': self.price_per_unit,
             'discount_per_unit': self.discount_per_unit,
+            'discount_amount': self.discount_amount,
             'total_cost': self.total_cost,
             'sales_tax': self.sales_tax,
             'fuel_type': self.effective_fuel_type,

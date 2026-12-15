@@ -50,7 +50,7 @@ from app.services.tessie import TessieService
 from app.services.backup_restore import (
     BackupError, SECTION_LABELS, describe_backup, read_backup, restore_backup
 )
-from app.utils import parse_decimal, parse_fuel_level, utcnow
+from app.utils import parse_decimal, parse_fuel_level, utcnow, fuel_total_cost
 from flask_babel import gettext as _
 from config import APP_VERSION
 
@@ -615,8 +615,9 @@ def api_create_fuel_log(vehicle_id):
     Create a fuel log
 
     Required fields: date, odometer
-    Optional fields: volume, price_per_unit, total_cost, sales_tax, fuel_type,
-    fuel_distance, is_full_tank, is_missed, station, notes
+    Optional fields: volume, price_per_unit, discount_per_unit, discount_amount,
+    total_cost, sales_tax, fuel_type, fuel_distance, is_full_tank, is_missed,
+    station, notes
     """
     user = get_api_user()
     vehicle = db.get_or_404(Vehicle, vehicle_id)
@@ -650,6 +651,8 @@ def api_create_fuel_log(vehicle_id):
         odometer=parse_decimal(data['odometer']),
         volume=parse_decimal(data['volume']) if data.get('volume') else None,
         price_per_unit=parse_decimal(data['price_per_unit']) if data.get('price_per_unit') else None,
+        discount_per_unit=parse_decimal(data['discount_per_unit']) if data.get('discount_per_unit') else None,
+        discount_amount=parse_decimal(data['discount_amount']) if data.get('discount_amount') else None,
         total_cost=parse_decimal(data['total_cost']) if data.get('total_cost') else None,
         sales_tax=parse_decimal(data['sales_tax']) if data.get('sales_tax') else None,
         fuel_type=data.get('fuel_type') or None,
@@ -662,9 +665,10 @@ def api_create_fuel_log(vehicle_id):
         notes=data.get('notes')
     )
 
-    # Auto-calculate total cost if not provided
+    # Auto-calculate total cost if not provided, allowing for any discounts (#209, #416)
     if log.volume and log.price_per_unit and not log.total_cost:
-        log.total_cost = round(log.volume * log.price_per_unit, 2)
+        log.total_cost = fuel_total_cost(log.volume, log.price_per_unit,
+                                         log.discount_per_unit, log.discount_amount)
 
     db.session.add(log)
     db.session.commit()
@@ -717,6 +721,10 @@ def api_update_fuel_log(log_id):
         log.volume = parse_decimal(data['volume']) if data['volume'] else None
     if 'price_per_unit' in data:
         log.price_per_unit = parse_decimal(data['price_per_unit']) if data['price_per_unit'] else None
+    if 'discount_per_unit' in data:
+        log.discount_per_unit = parse_decimal(data['discount_per_unit']) if data['discount_per_unit'] else None
+    if 'discount_amount' in data:
+        log.discount_amount = parse_decimal(data['discount_amount']) if data['discount_amount'] else None
     if 'total_cost' in data:
         log.total_cost = parse_decimal(data['total_cost']) if data['total_cost'] else None
     if 'sales_tax' in data:
@@ -2298,7 +2306,8 @@ def export_csv():
         writer = csv.writer(fuel_csv)
         writer.writerow([
             'id', 'vehicle_id', 'vehicle_name', 'date', 'odometer', 'odometer_unit',
-            'volume', 'price_per_unit', 'total_cost', 'sales_tax', 'fuel_type',
+            'volume', 'price_per_unit', 'discount_per_unit', 'discount_amount',
+            'total_cost', 'sales_tax', 'fuel_type',
             'fuel_grade', 'fuel_distance', 'is_full_tank', 'is_missed', 'station', 'notes',
             'created_at'
         ])
@@ -2311,7 +2320,8 @@ def export_csv():
                 writer.writerow([
                     log.id, vehicle.id, vehicle.name, log.date.isoformat(),
                     log.odometer if log.has_recorded_odometer else '', odometer_unit,
-                    log.volume, log.price_per_unit, log.total_cost, log.sales_tax,
+                    log.volume, log.price_per_unit, log.discount_per_unit, log.discount_amount,
+                    log.total_cost, log.sales_tax,
                     log.fuel_type, log.fuel_grade, log.fuel_distance,
                     log.is_full_tank, log.is_missed, log.station, log.notes,
                     log.created_at.isoformat() if log.created_at else ''
@@ -2632,6 +2642,8 @@ def export_json():
                 'odometer_confirmed': log.odometer_confirmed,
                 'volume': log.volume,
                 'price_per_unit': log.price_per_unit,
+                'discount_per_unit': log.discount_per_unit,
+                'discount_amount': log.discount_amount,
                 'total_cost': log.total_cost,
                 'sales_tax': log.sales_tax,
                 'fuel_type': log.fuel_type,
@@ -2951,6 +2963,8 @@ def export_full_backup():
                 'odometer_confirmed': log.odometer_confirmed,
                 'volume': log.volume,
                 'price_per_unit': log.price_per_unit,
+                'discount_per_unit': log.discount_per_unit,
+                'discount_amount': log.discount_amount,
                 'total_cost': log.total_cost,
                 'sales_tax': log.sales_tax,
                 'fuel_type': log.fuel_type,
@@ -3885,6 +3899,8 @@ def get_import_fields(data_type):
             {'name': 'odometer', 'label': 'Odometer', 'required': False, 'type': 'float'},
             {'name': 'volume', 'label': 'Volume', 'required': False, 'type': 'float'},
             {'name': 'price_per_unit', 'label': 'Price per Unit', 'required': False, 'type': 'float'},
+            {'name': 'discount_per_unit', 'label': _('Discount per Unit'), 'required': False, 'type': 'float'},
+            {'name': 'discount_amount', 'label': _('Flat discount'), 'required': False, 'type': 'float'},
             {'name': 'total_cost', 'label': 'Total Cost', 'required': False, 'type': 'float'},
             {'name': 'sales_tax', 'label': 'Sales Tax', 'required': False, 'type': 'float'},
             {'name': 'is_full_tank', 'label': 'Full Tank', 'required': False, 'type': 'bool'},
@@ -3943,6 +3959,9 @@ _COLUMN_ALIASES = {
     'volume': ['volume', 'litres', 'liters', 'gallons', 'gal', 'fuel', 'qty', 'quantity',
                'spritmenge', 'menge', 'liter', 'tankmenge'],
     'price_per_unit': ['price per unit', 'unit price', 'price/l', 'price/gal', 'price', 'rate'],
+    'discount_per_unit': ['discount per unit', 'discount/l', 'discount per litre', 'discount per liter',
+                          'discount per gallon'],
+    'discount_amount': ['discount amount', 'flat discount', 'loyalty discount'],
     'total_cost': ['total cost', 'total', 'cost', 'price paid', 'total price',
                    'kosten', 'gesamtkosten', 'betrag'],
     'sales_tax': ['sales tax', 'sales taxes', 'tax', 'taxes', 'vat', 'gst', 'hst', 'pst', 'qst'],
@@ -4164,8 +4183,15 @@ def create_record(data_type, mapped_row, vehicle_id, user_id, date_format, user_
         volume = parse_float_value(mapped_row.get('volume'))
         price_per_unit = parse_float_value(mapped_row.get('price_per_unit'))
         total_cost = parse_float_value(mapped_row.get('total_cost'))
+        discount_per_unit = parse_float_value(mapped_row.get('discount_per_unit'))
+        discount_amount = parse_float_value(mapped_row.get('discount_amount'))
+        for discount in (discount_per_unit, discount_amount):
+            if discount is not None and (not math.isfinite(discount) or discount < 0):
+                raise ValueError('Invalid discount')
         if price_per_unit is None and volume not in (None, 0) and total_cost is not None:
-            price_per_unit = round(total_cost / volume, 4)
+            # The total was paid after any discounts, so add them back (#209, #416)
+            price_per_unit = round((total_cost + (discount_amount or 0)) / volume
+                                   + (discount_per_unit or 0), 4)
         return FuelLog(
             vehicle_id=vehicle_id,
             user_id=user_id,
@@ -4174,6 +4200,8 @@ def create_record(data_type, mapped_row, vehicle_id, user_id, date_format, user_
             odometer_confirmed=odometer is not None,
             volume=volume,
             price_per_unit=price_per_unit,
+            discount_per_unit=discount_per_unit,
+            discount_amount=discount_amount,
             total_cost=total_cost,
             sales_tax=parse_float_value(mapped_row.get('sales_tax')),
             is_full_tank=parse_bool_value(mapped_row.get('is_full_tank')) if mapped_row.get('is_full_tank') else True,
