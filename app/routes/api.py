@@ -464,7 +464,8 @@ def api_create_vehicle():
     Create a new vehicle
 
     Required fields: name, vehicle_type
-    Optional fields: make, model, year, registration, vin, fuel_type, tank_capacity
+    Optional fields: make, model, year, registration, vin, fuel_type, tank_capacity,
+    battery_capacity (usable kWh)
     """
     user = get_api_user()
     data = request.get_json()
@@ -481,6 +482,12 @@ def api_create_vehicle():
     if data['vehicle_type'] not in API_VEHICLE_TYPES:
         return _vehicle_type_error()
 
+    try:
+        battery_capacity = _api_number(data.get('battery_capacity'), 'battery_capacity',
+                                       maximum=MAX_BATTERY_CAPACITY_KWH)
+    except ValueError as exc:
+        return jsonify({'error': str(exc), 'code': 'validation_error'}), 400
+
     vehicle = Vehicle(
         owner_id=user.id,
         name=data['name'],
@@ -491,7 +498,8 @@ def api_create_vehicle():
         registration=data.get('registration'),
         vin=data.get('vin'),
         fuel_type=data.get('fuel_type', 'petrol'),
-        tank_capacity=data.get('tank_capacity')
+        tank_capacity=data.get('tank_capacity'),
+        battery_capacity=battery_capacity
     )
 
     db.session.add(vehicle)
@@ -538,6 +546,12 @@ def api_update_vehicle(vehicle_id):
         vehicle.fuel_type = data['fuel_type']
     if 'tank_capacity' in data:
         vehicle.tank_capacity = data['tank_capacity']
+    if 'battery_capacity' in data:
+        try:
+            vehicle.battery_capacity = _api_number(data['battery_capacity'], 'battery_capacity',
+                                                   maximum=MAX_BATTERY_CAPACITY_KWH)
+        except ValueError as exc:
+            return jsonify({'error': str(exc), 'code': 'validation_error'}), 400
     if 'is_active' in data:
         vehicle.is_active = data['is_active']
 
@@ -1293,9 +1307,8 @@ def api_create_charging_session(vehicle_id):
     except (TypeError, ValueError):
         return jsonify({'error': 'Numeric fields must be valid numbers', 'code': 'validation_error'}), 400
 
-    # Auto-calculate total cost if not provided
-    if session.kwh_added and session.cost_per_kwh and not session.total_cost:
-        session.total_cost = round(session.kwh_added * session.cost_per_kwh, 2)
+    # Auto-calculate total cost, or price per kWh, if not provided (#420)
+    session.fill_derived_costs()
 
     db.session.add(session)
     db.session.commit()
@@ -1378,6 +1391,9 @@ def api_update_charging_session(session_id):
         if flag in data:
             setattr(charge, flag, data[flag])
 
+    # Fill a blank total or price per kWh from the other (#420)
+    charge.fill_derived_costs()
+
     db.session.commit()
     return jsonify(charge.to_dict())
 
@@ -1416,6 +1432,10 @@ def _api_date(value, field):
         return datetime.strptime(value, '%Y-%m-%d').date()
     except (TypeError, ValueError):
         raise ValueError(f'{field} must be a date in YYYY-MM-DD format')
+
+
+# Usable battery capacity sanity limit (#420): far above any road vehicle.
+MAX_BATTERY_CAPACITY_KWH = 1000
 
 
 def _api_number(value, field, maximum=None):

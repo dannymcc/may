@@ -101,6 +101,20 @@ def _starting_odometer_input():
     return number
 
 
+def _battery_capacity_input():
+    """Usable battery capacity in kWh (#420); blank or nonsensical clears it."""
+    value = request.form.get('battery_capacity', '').strip()
+    if not value:
+        return None
+    try:
+        number = parse_decimal(value)
+    except (TypeError, ValueError):
+        return None
+    if number is None or not math.isfinite(number) or number <= 0:
+        return None
+    return number
+
+
 @bp.route('/new', methods=['GET', 'POST'])
 @login_required
 def new():
@@ -127,6 +141,7 @@ def new():
             fuel_type=request.form.get('fuel_type'),
             secondary_fuel_type=request.form.get('secondary_fuel_type') or None,
             tank_capacity=parse_decimal(request.form.get('tank_capacity')) if request.form.get('tank_capacity') else None,
+            battery_capacity=_battery_capacity_input(),
             custodian=request.form.get('custodian', '').strip()[:100] or None,
             notes=request.form.get('notes'),
             annual_mileage_limit=parse_decimal(request.form.get('annual_mileage_limit')) if request.form.get('annual_mileage_limit') else None,
@@ -350,6 +365,7 @@ def edit(vehicle_id):
         vehicle.fuel_type = request.form.get('fuel_type')
         vehicle.secondary_fuel_type = request.form.get('secondary_fuel_type') or None
         vehicle.tank_capacity = parse_decimal(request.form.get('tank_capacity')) if request.form.get('tank_capacity') else None
+        vehicle.battery_capacity = _battery_capacity_input()
         vehicle.notes = request.form.get('notes')
         vehicle.annual_mileage_limit = parse_decimal(request.form.get('annual_mileage_limit')) if request.form.get('annual_mileage_limit') else None
         vehicle.annual_mileage_start_date = datetime.strptime(request.form.get('annual_mileage_start_date'), '%Y-%m-%d').date() if request.form.get('annual_mileage_start_date') else None

@@ -929,17 +929,16 @@ class Vehicle(db.Model):
         """Total energy delivered across all charging sessions (kWh)."""
         return sum(s.kwh_added for s in self.charging_sessions.all() if s.kwh_added) or 0
 
-    def _charging_consumption_segments(self):
-        """Completed reference-charge spans, with partial energy accumulated.
+    def _ordered_charging_sessions(self):
+        """This vehicle's charging sessions in recorded order, plus unsafe dates.
 
-        The opening purchase predates the driving span and is excluded. Missed
-        charges, unknown energy/readings and non-increasing spans cannot yield
-        a trustworthy consumption figure. Other completed spans remain usable.
-        As with fuel, a missing reading on an endpoint day is ambiguous, so
-        every span touching that date is excluded rather than guessed.
+        Sessions are ordered by date, then by start time when every session
+        that day has one, otherwise by odometer (legacy date-only records).
+        A day whose order cannot be established - duplicate start times, or a
+        mix of timed and untimed sessions - is returned in the second value so
+        callers can refuse to draw conclusions across it.
         """
         import math
-        from bisect import bisect_left
         from itertools import groupby
         rows = self.charging_sessions.order_by(
             ChargingSession.date, ChargingSession.id).all()
@@ -964,7 +963,24 @@ class Vehicle(db.Model):
                     ambiguous_dates.add(day)
                 entries.sort(key=lambda row: (row.odometer if has_reading(row) else math.inf, row.id))
             ordered.extend(entries)
-        rows = ordered
+        return ordered, ambiguous_dates
+
+    def _charging_consumption_segments(self):
+        """Completed reference-charge spans, with partial energy accumulated.
+
+        The opening purchase predates the driving span and is excluded. Missed
+        charges, unknown energy/readings and non-increasing spans cannot yield
+        a trustworthy consumption figure. Other completed spans remain usable.
+        As with fuel, a missing reading on an endpoint day is ambiguous, so
+        every span touching that date is excluded rather than guessed.
+        """
+        import math
+        from bisect import bisect_left
+
+        def has_reading(row):
+            return row.odometer is not None and math.isfinite(row.odometer) and row.odometer >= 0
+
+        rows, ambiguous_dates = self._ordered_charging_sessions()
         known = [row for row in rows if has_reading(row)]
         if sum(not row.is_partial for row in known) < 2:
             return None
@@ -1025,6 +1041,60 @@ class Vehicle(db.Model):
         return self._charging_consumption_value(
             sum(distance for _, distance, _ in segments),
             sum(energy for _, _, energy in segments), distance_unit)
+
+    def get_charging_soc_estimates(self, distance_unit=None):
+        """Per-session consumption estimated from the battery's state of charge (#420).
+
+        For each session whose immediate predecessor (in recorded order) ended
+        at a known SoC, the drop to this session's starting SoC times the
+        vehicle's usable ``battery_capacity`` approximates the energy used over
+        the distance driven between the two odometer readings. It is only an
+        estimate: displayed SoC is not linear and excludes charging losses.
+
+        Returns ``{session_id: {'distance', 'kwh_used', 'consumption', 'unit'}}``
+        with distance and consumption in ``distance_unit`` (default: the
+        vehicle's odometer unit), or engine hours for hours-tracked machines.
+        Pairs are skipped when anything is missing, the SoC did not fall, the
+        reading did not rise, this session follows a missed charge, or the
+        order of either day's sessions is ambiguous.
+        """
+        import math
+        capacity = self.battery_capacity
+        if not capacity or not math.isfinite(capacity) or capacity <= 0:
+            return {}
+        if self.tracks_hours():
+            unit = 'h'
+        else:
+            unit = distance_unit or self.get_effective_odometer_unit()
+        rows, ambiguous_dates = self._ordered_charging_sessions()
+        estimates = {}
+        for previous, current in zip(rows, rows[1:]):
+            if current.is_missed:
+                continue
+            if previous.date in ambiguous_dates or current.date in ambiguous_dates:
+                continue
+            if None in (previous.odometer, current.odometer, previous.end_soc, current.start_soc):
+                continue
+            # The API and CSV import store SoC unchecked; outside 0-100 it is
+            # not a percentage and would scale the capacity into nonsense.
+            if not (0 <= previous.end_soc <= 100 and 0 <= current.start_soc <= 100):
+                continue
+            if not (math.isfinite(previous.odometer) and math.isfinite(current.odometer)):
+                continue
+            soc_drop = previous.end_soc - current.start_soc
+            distance = current.odometer - previous.odometer
+            if soc_drop <= 0 or distance <= 0:
+                continue
+            if not self.tracks_hours():
+                distance = _distance_in(distance, self.get_effective_odometer_unit(), unit)
+            kwh_used = soc_drop / 100 * capacity
+            estimates[current.id] = {
+                'distance': distance,
+                'kwh_used': kwh_used,
+                'consumption': kwh_used / distance * 100,
+                'unit': unit,
+            }
+        return estimates
 
     def get_cost_per_kwh(self):
         """Average cost per kWh across all charging sessions with data."""
@@ -1171,6 +1241,7 @@ class Vehicle(db.Model):
             'fuel_type': self.fuel_type,
             'secondary_fuel_type': self.secondary_fuel_type,
             'tank_capacity': self.tank_capacity,
+            'battery_capacity': self.battery_capacity,
             'starting_odometer': self.starting_odometer,
             'custodian': self.custodian,
             'garage_id': self.garage_id,
@@ -2537,6 +2608,28 @@ class ChargingSession(db.Model):
 
     # Relationships
     user = db.relationship('User', backref=db.backref('charging_sessions', lazy='dynamic'))
+
+    def fill_derived_costs(self):
+        """Complete whichever of total cost / price per kWh was left blank.
+
+        The total has always been worked out from kWh x price. The reverse -
+        price per kWh from the total, as the fuel form does for price per
+        unit (#420) - applies when the price is blank but kWh and total are
+        known. Values that were entered are never overwritten, and nothing
+        is derived from a non-finite or negative figure (the API and imports
+        accept ``inf``/``nan`` text), so a nonsense price never gets saved.
+        """
+        import math
+
+        def usable(value, allow_zero=False):
+            return (value is not None and math.isfinite(value)
+                    and (value >= 0 if allow_zero else value > 0))
+
+        if usable(self.kwh_added) and usable(self.cost_per_kwh) and not self.total_cost:
+            self.total_cost = round(self.kwh_added * self.cost_per_kwh, 2)
+        elif (self.cost_per_kwh is None and usable(self.total_cost, allow_zero=True)
+              and usable(self.kwh_added)):
+            self.cost_per_kwh = round(self.total_cost / self.kwh_added, 3)
 
     def get_consumption(self, distance_unit=None):
         """kWh/100 units for this completed interval, otherwise unavailable."""
