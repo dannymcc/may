@@ -123,3 +123,30 @@ class TestLocationSuggestions:
         html = auth_client.get('/charging/new').get_data(as_text=True)
         assert _location_defaults(html) == {}
         assert '<datalist id="location-suggestions">' not in html
+
+
+class TestSuggestionRobustness:
+    @pytest.mark.parametrize('price', [float('inf'), float('nan'), -1.0])
+    def test_unusable_price_not_prefilled(self, auth_client, ev, price):
+        _add(ev, location='Weird', network='Net', cost_per_kwh=price)
+        html = auth_client.get('/charging/new').get_data(as_text=True)
+        assert _location_defaults(html)['weird'] == {'network': 'Net'}
+
+    def test_read_only_garage_vehicle_not_suggested(self, auth_client, test_user, ev):
+        from app.models import Garage, GarageMember
+        owner = User(username='garage-owner-sugg', email='garage-owner-sugg@example.com')
+        owner.set_password('TestPass123!')
+        db.session.add(owner)
+        db.session.flush()
+        garage = Garage(owner_id=owner.id, name='Shared garage')
+        db.session.add(garage)
+        db.session.flush()
+        db.session.add(GarageMember(garage_id=garage.id, user_id=test_user.id, role='viewer'))
+        shared = Vehicle(owner_id=owner.id, name='Shared EV', vehicle_type='car',
+                         fuel_type='electric', garage_id=garage.id)
+        db.session.add(shared)
+        db.session.commit()
+        _add(shared, location='Owner only spot', network='Owner Net')
+        html = auth_client.get('/charging/new').get_data(as_text=True)
+        assert 'Owner only spot' not in html
+        assert 'Owner Net' not in html

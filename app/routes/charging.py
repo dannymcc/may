@@ -1,3 +1,5 @@
+import math
+
 from app.services.garage_access import selected_vehicles
 from datetime import datetime
 from flask import Blueprint, render_template, redirect, url_for, flash, request
@@ -78,7 +80,8 @@ def _location_defaults(vehicle_ids):
             entry['network'] = network
         if charger_type in charger_type_values and 'charger_type' not in entry:
             entry['charger_type'] = charger_type
-        if cost_per_kwh is not None and 'cost_per_kwh' not in entry:
+        if (cost_per_kwh is not None and math.isfinite(cost_per_kwh) and cost_per_kwh >= 0
+                and 'cost_per_kwh' not in entry):
             entry['cost_per_kwh'] = cost_per_kwh
     return sorted(names.values(), key=str.lower), defaults
 

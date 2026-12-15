@@ -110,3 +110,33 @@ class TestDuplicate:
         html = auth_client.get(f'/charging/{source.id}/edit').get_data(as_text=True)
         assert _value(html, 'odometer') == '12345.0'
         assert 'Copied from the charging session on' not in html
+
+
+class TestDuplicateAccess:
+    def test_read_only_garage_session_denied(self, auth_client, test_user, ev):
+        from app.models import Garage, GarageMember
+        owner = User(username='dup-garage-owner', email='dup-garage-owner@example.com')
+        owner.set_password('TestPass123!')
+        db.session.add(owner)
+        db.session.flush()
+        garage = Garage(owner_id=owner.id, name='Read-only garage')
+        db.session.add(garage)
+        db.session.flush()
+        db.session.add(GarageMember(garage_id=garage.id, user_id=test_user.id, role='viewer'))
+        shared = Vehicle(owner_id=owner.id, name='Viewed EV', vehicle_type='car',
+                         fuel_type='electric', garage_id=garage.id)
+        db.session.add(shared)
+        db.session.flush()
+        charge = ChargingSession(vehicle_id=shared.id, user_id=owner.id,
+                                 date=date(2026, 1, 1), location='Viewed spot')
+        db.session.add(charge)
+        db.session.commit()
+        resp = auth_client.get(f'/charging/new?duplicate={charge.id}')
+        assert resp.status_code == 302
+        html = auth_client.get('/charging/').get_data(as_text=True)
+        assert f'/charging/new?duplicate={charge.id}' not in html
+
+    def test_duplicate_get_changes_nothing(self, auth_client, source):
+        before = ChargingSession.query.count()
+        assert auth_client.get(f'/charging/new?duplicate={source.id}').status_code == 200
+        assert ChargingSession.query.count() == before
