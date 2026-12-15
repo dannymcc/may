@@ -991,6 +991,9 @@
                     <div class="flex items-center gap-3">
                         <div class="text-right">
                             <p class="text-sm font-medium text-gray-900 dark:text-white">{{ (log.total_cost or 0)|money }} {{ current_user.currency }}</p>
+                            {% if log.has_currency_conversion and log.original_total_cost is not none %}
+                            <p class="text-xs text-gray-500 dark:text-gray-400">{{ _('paid %(amount)s %(currency)s at %(rate)s', amount=log.original_total_cost|money, currency=log.original_currency, rate=log.exchange_rate_display) }}</p>
+                            {% endif %}
                             {% set consumption = log.get_consumption(current_user.consumption_unit, current_user.volume_unit) %}
                             {% if consumption %}
                             <p class="text-sm text-gray-500 dark:text-gray-400">{{ "%.1f"|format(consumption) }} {{ vehicle.get_consumption_unit() or current_user.consumption_unit }}</p>

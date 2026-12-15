@@ -28,6 +28,7 @@ from app.models import (
     VehiclePart, FuelStation, FuelPriceHistory, Attachment, TireSet, TireFitment,
     Tire, TireMeasurement, TIRE_POSITIONS, Garage, OdometerReading,
 )
+from app.utils import clean_currency_code, parse_exchange_rate
 
 logger = logging.getLogger(__name__)
 
@@ -148,7 +149,25 @@ def _parse_str(value):
     return text or None
 
 
+def _parse_currency(value):
+    """A three-letter currency code (#417); anything else is dropped."""
+    try:
+        return clean_currency_code(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _parse_exchange_rate(value):
+    """An exchange rate within range (#417); anything else is dropped."""
+    try:
+        return parse_exchange_rate(value)
+    except (TypeError, ValueError):
+        return None
+
+
 PARSERS = {
+    'currency': _parse_currency,
+    'exchange_rate': _parse_exchange_rate,
     'date': _parse_date,
     'datetime': _parse_datetime,
     'time': _parse_time,
@@ -231,6 +250,8 @@ VEHICLE_SECTIONS = [
             {'date': 'date', 'odometer': 'float', 'odometer_confirmed': 'bool', 'volume': 'float',
              'price_per_unit': 'float', 'discount_per_unit': 'float',
              'discount_amount': 'float', 'total_cost': 'float', 'sales_tax': 'float',
+             'original_currency': 'currency', 'exchange_rate': 'exchange_rate',
+             'original_total_cost': 'float',
              'fuel_type': 'str', 'fuel_grade': 'str', 'fuel_distance': 'float', 'is_full_tank': 'bool',
              'is_missed': 'bool', 'station': 'str', 'notes': 'str',
              'created_at': 'datetime'},
