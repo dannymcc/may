@@ -67,7 +67,7 @@ bp = Blueprint('api', __name__, url_prefix='/api')
 @login_required
 def docs():
     """API Documentation page"""
-    return render_template('api/docs.html')
+    return render_template('api/docs.html', expense_categories=EXPENSE_CATEGORIES)
 
 
 # =============================================================================

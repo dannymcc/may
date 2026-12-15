@@ -1657,6 +1657,8 @@ VEHICLE_SPEC_TYPES = [
 # Expense categories
 EXPENSE_CATEGORIES = [
     ('maintenance', _l('Maintenance')),
+    ('service', _l('Service')),  # #385
+    ('mot', _l('MOT')),  # #385
     ('repairs', _l('Repairs')),
     ('parts', _l('Spare Parts')),  # #441
     ('tires', _l('Tires')),  # #446
@@ -1843,8 +1845,8 @@ REMINDER_TYPES = [
 # Which expense category to pre-select when an expense is logged against a
 # reminder (#296). Types with no obvious equivalent fall back to 'other'.
 REMINDER_EXPENSE_CATEGORIES = {
-    'mot': 'inspection',
-    'service': 'maintenance',
+    'mot': 'mot',  # #385
+    'service': 'service',  # #385
     'insurance': 'insurance',
     'tax': 'tax',
     'registration': 'registration',
@@ -1908,6 +1910,12 @@ MAINTENANCE_TYPES = [
     ('full_service', _l('Full Service')),
     ('custom', _l('Custom')),
 ]
+
+# Which expense category an expense created from a completed maintenance
+# schedule is filed under. Anything not listed is plain maintenance (#385).
+MAINTENANCE_EXPENSE_CATEGORIES = {
+    'full_service': 'service',
+}
 
 # Document types
 DOCUMENT_TYPES = [

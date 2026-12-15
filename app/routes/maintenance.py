@@ -8,7 +8,7 @@ from app import db
 from app.utils import parse_decimal
 from app.models import (
     Vehicle, MaintenanceSchedule, MaintenanceEvent, Expense, MAINTENANCE_TYPES, EXPENSE_CATEGORIES,
-    _add_months_keeping_month_end,
+    _add_months_keeping_month_end, MAINTENANCE_EXPENSE_CATEGORIES,
 )
 
 bp = Blueprint('maintenance', __name__, url_prefix='/maintenance')
@@ -47,9 +47,11 @@ def history():
         ids = [vehicle_id]
     events = MaintenanceEvent.query.filter(MaintenanceEvent.vehicle_id.in_(ids)).order_by(
         MaintenanceEvent.performed_date.desc(), MaintenanceEvent.id.desc()).all()
-    # Existing maintenance expenses are also historical service records.
+    # Existing maintenance and service expenses are also historical service
+    # records (#385).
     known = {(e.vehicle_id, e.name, e.performed_date, e.odometer) for e in events}
-    for expense in Expense.query.filter(Expense.vehicle_id.in_(ids), Expense.category == 'maintenance').all():
+    for expense in Expense.query.filter(Expense.vehicle_id.in_(ids),
+                                        Expense.category.in_(('maintenance', 'service'))).all():
         key = (expense.vehicle_id, expense.description, expense.date, expense.odometer)
         if key not in known:
             events.append(SimpleNamespace(
@@ -236,7 +238,7 @@ def complete(schedule_id):
             vehicle_id=schedule.vehicle_id,
             user_id=current_user.id,
             date=performed_date,
-            category='maintenance',
+            category=MAINTENANCE_EXPENSE_CATEGORIES.get(schedule.maintenance_type, 'maintenance'),
             description=schedule.name,
             cost=cost,
             odometer=schedule.last_performed_odometer,
