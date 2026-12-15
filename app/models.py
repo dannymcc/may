@@ -1138,8 +1138,59 @@ class Vehicle(db.Model):
         return self.fuel_type in ('electric', 'plugin_hybrid')
 
     def uses_fuel(self):
-        """Check if vehicle uses liquid fuel (not pure electric)"""
-        return self.fuel_type != 'electric'
+        """Check if vehicle uses liquid fuel (not pure electric, nor unpowered)"""
+        return self.fuel_type not in ('electric', NO_FUEL_TYPE)
+
+    def is_unpowered(self):
+        """True for a vehicle with no fuel at all, such as a trailer (#398).
+
+        Such a vehicle has no fuel logs, charging sessions or consumption
+        figures; tires, expenses, documents, maintenance and reminders work
+        as for any other vehicle.
+        """
+        return self.fuel_type == NO_FUEL_TYPE
+
+    @staticmethod
+    def last_odometers(vehicles):
+        """``{vehicle.id: get_last_odometer()}`` for many vehicles at once (#482).
+
+        The vehicle list shows every card's reading, and calling
+        :meth:`get_last_odometer` per card costs six queries each. This runs
+        one grouped ``max`` per source instead, so the list costs the same
+        whatever the number of vehicles. A Tessie reading comes from the
+        vehicle row itself and is resolved exactly as the single version does.
+        """
+        result = {}
+        ids = []
+        for vehicle in vehicles:
+            if vehicle.tessie_enabled and vehicle.tessie_vin and vehicle.tessie_last_odometer \
+                    and vehicle.uses_tessie_odometer():
+                result[vehicle.id] = vehicle.get_last_odometer()
+            else:
+                ids.append(vehicle.id)
+                result[vehicle.id] = 0
+        if not ids:
+            return result
+        sources = (
+            db.session.query(FuelLog.vehicle_id, db.func.max(FuelLog.odometer))
+            .filter(FuelLog.vehicle_id.in_(ids)).group_by(FuelLog.vehicle_id),
+            db.session.query(Trip.vehicle_id, db.func.max(Trip.end_odometer))
+            .filter(Trip.vehicle_id.in_(ids)).group_by(Trip.vehicle_id),
+            db.session.query(ChargingSession.vehicle_id, db.func.max(ChargingSession.odometer))
+            .filter(ChargingSession.vehicle_id.in_(ids)).group_by(ChargingSession.vehicle_id),
+            db.session.query(Expense.vehicle_id, db.func.max(Expense.odometer))
+            .filter(Expense.vehicle_id.in_(ids)).group_by(Expense.vehicle_id),
+            db.session.query(TireSet.vehicle_id, db.func.max(TireMeasurement.odometer))
+            .select_from(TireMeasurement).join(Tire).join(TireSet)
+            .filter(TireSet.vehicle_id.in_(ids)).group_by(TireSet.vehicle_id),
+            db.session.query(OdometerReading.vehicle_id, db.func.max(OdometerReading.reading))
+            .filter(OdometerReading.vehicle_id.in_(ids)).group_by(OdometerReading.vehicle_id),
+        )
+        for query in sources:
+            for vehicle_id, reading in query:
+                if reading is not None and reading > result[vehicle_id]:
+                    result[vehicle_id] = reading
+        return result
 
     def get_dated_readings(self):
         """Every (date, reading) pair logged for this vehicle, oldest first.
@@ -1759,8 +1810,16 @@ VEHICLE_TYPES = [
     ('tractor', _l('Tractor')),
     ('atv_utv', _l('ATV/UTV')),
     ('boat', _l('Boat')),
+    # Towed, so usually paired with the "No fuel" fuel type (#398).
+    ('trailer', _l('Trailer')),
+    ('caravan', _l('Caravan')),
     ('other', _l('Other'))
 ]
+
+#: Vehicle types that are towed rather than driven (#398). The vehicle form
+#: and the API suggest "No fuel" for them, though the owner may pick a fuel
+#: (a trailer with a generator, say).
+TOWED_VEHICLE_TYPES = ('trailer', 'caravan')
 
 # Tracking unit options
 TRACKING_UNITS = [
@@ -1773,6 +1832,9 @@ ODOMETER_UNITS = [
     ('km', _l('Kilometres (km)')),
     ('mi', _l('Miles (mi)')),
 ]
+
+#: Fuel type of a vehicle with no engine, such as a trailer or caravan (#398).
+NO_FUEL_TYPE = 'none'
 
 # Fuel types
 FUEL_TYPES = [
@@ -1788,7 +1850,11 @@ FUEL_TYPES = [
     # AdBlue propels nothing — it is an auxiliary fluid a diesel tracks
     # alongside its fuel, so it belongs here only as a secondary type (#319).
     ('adblue', _l('AdBlue/DEF')),
-    ('other', _l('Other'))
+    ('other', _l('Other')),
+    # A trailer or caravan burns nothing and plugs into nothing (#398). The
+    # value is an ordinary string in the existing column, so it needs no
+    # migration; Vehicle.uses_fuel() and uses_charging() both say no to it.
+    (NO_FUEL_TYPE, _l('No fuel')),
 ]
 
 # Some vehicle "fuel types" describe how the vehicle is propelled rather than
@@ -1809,7 +1875,11 @@ def resolve_price_fuel_type(log_fuel_type, vehicle_fuel_type):
     type is used. Either way a propulsion type is mapped to the fuel it
     burns so the station price charts only ever show real fuels.
     """
-    fuel_type = log_fuel_type or vehicle_fuel_type
+    # "No fuel" describes a vehicle, never a fuel: it names no price series
+    # (#398), so a fill-up kept from before the vehicle was switched to it
+    # falls back to the default like any untyped one.
+    fuel_type = next((value for value in (log_fuel_type, vehicle_fuel_type)
+                      if value and value != NO_FUEL_TYPE), None)
     return PROPULSION_TO_FUEL.get(fuel_type, fuel_type) or 'petrol'
 
 

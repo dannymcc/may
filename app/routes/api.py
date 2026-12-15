@@ -21,6 +21,7 @@ from app.models import (
     Reminder, MaintenanceSchedule, RecurringExpense, FuelStation,
     Document, Trip, ChargingSession, VehiclePart, FuelPriceHistory, Attachment,
     TRIP_PURPOSES, CHARGER_TYPES, VEHICLE_TYPES, FUEL_GRADES, clean_fuel_grade,
+    NO_FUEL_TYPE, TOWED_VEHICLE_TYPES,
     fuel_type_label, TireSet, TireFitment, Tire, TireMeasurement, TIRE_TYPES, TIRE_POSITIONS,
 )
 from app.routes.tires import (
@@ -38,6 +39,20 @@ def _invalid_fuel_grade(data):
     grade = data.get('fuel_grade')
     if grade not in (None, '') and grade not in dict(FUEL_GRADES):
         return jsonify({'error': 'fuel_grade must be one of: ' + ', '.join(dict(FUEL_GRADES)),
+                        'code': 'validation_error'}), 400
+    return None
+
+
+def _no_fuel_error(kind):
+    """A 400 for a fill-up or charge sent for a vehicle with no fuel (#398)."""
+    return jsonify({'error': f'{kind} cannot be logged for this vehicle: its fuel type is none',
+                    'code': 'no_fuel'}), 400
+
+
+def _no_fuel_fill_up_error(data):
+    """"none" describes a vehicle, never what went into a tank (#398)."""
+    if data.get('fuel_type') == NO_FUEL_TYPE:
+        return jsonify({'error': 'fuel_type "none" is a vehicle fuel type, not a fill-up fuel',
                         'code': 'validation_error'}), 400
     return None
 
@@ -497,7 +512,9 @@ def api_create_vehicle():
         year=data.get('year'),
         registration=data.get('registration'),
         vin=data.get('vin'),
-        fuel_type=data.get('fuel_type', 'petrol'),
+        # A trailer or caravan sent without a fuel type takes none (#398).
+        fuel_type=data.get('fuel_type',
+                           NO_FUEL_TYPE if data['vehicle_type'] in TOWED_VEHICLE_TYPES else 'petrol'),
         tank_capacity=data.get('tank_capacity'),
         battery_capacity=battery_capacity
     )
@@ -639,9 +656,16 @@ def api_create_fuel_log(vehicle_id):
     if vehicle not in user.get_all_vehicles():
         return jsonify({'error': 'Vehicle not found or access denied', 'code': 'not_found'}), 404
 
+    if vehicle.is_unpowered():
+        return _no_fuel_error('Fuel')
+
     data = request.get_json()
     if not data:
         return jsonify({'error': 'JSON body required', 'code': 'invalid_request'}), 400
+
+    no_fuel_error = _no_fuel_fill_up_error(data)
+    if no_fuel_error:
+        return no_fuel_error
 
     if not data.get('date'):
         return jsonify({'error': 'date is required (YYYY-MM-DD)', 'code': 'validation_error'}), 400
@@ -716,6 +740,10 @@ def api_update_fuel_log(log_id):
     data = request.get_json()
     if not data:
         return jsonify({'error': 'JSON body required', 'code': 'invalid_request'}), 400
+
+    no_fuel_error = _no_fuel_fill_up_error(data)
+    if no_fuel_error:
+        return no_fuel_error
 
     if 'date' in data:
         try:
@@ -1253,6 +1281,9 @@ def api_create_charging_session(vehicle_id):
 
     if vehicle not in user.get_all_vehicles():
         return jsonify({'error': 'Vehicle not found or access denied', 'code': 'not_found'}), 404
+
+    if vehicle.is_unpowered():
+        return _no_fuel_error('Charging')
 
     data = request.get_json()
     if not data:
@@ -4331,6 +4362,18 @@ DATA_TYPE_LABELS = {
     'charging_sessions': 'Charging Sessions',
 }
 
+#: CSV data types a vehicle with no fuel cannot take (#398).
+NO_FUEL_DATA_TYPES = {'fuel_logs', 'charging_sessions'}
+
+
+def _no_fuel_import_refused(vehicle, data_type):
+    """Flash and return True if ``data_type`` cannot go on ``vehicle`` (#398)."""
+    if vehicle.is_unpowered() and data_type in NO_FUEL_DATA_TYPES:
+        flash(_('%(name)s has no fuel, so fuel logs and charging sessions cannot be imported for it.',
+                name=vehicle.name), 'error')
+        return True
+    return False
+
 
 @bp.route('/import/csv')
 @login_required
@@ -4357,6 +4400,9 @@ def csv_import_preview():
     vehicle = db.session.get(Vehicle, vehicle_id)
     if not vehicle or vehicle not in current_user.get_all_vehicles():
         flash(_('Vehicle not found.'), 'error')
+        return redirect(url_for('api.csv_import_upload'))
+
+    if _no_fuel_import_refused(vehicle, data_type):
         return redirect(url_for('api.csv_import_upload'))
 
     if 'file' not in request.files or not request.files['file'].filename:
@@ -4443,6 +4489,9 @@ def csv_import_execute():
     if not vehicle or vehicle not in current_user.get_all_vehicles():
         flash(_('Vehicle not found.'), 'error')
         return redirect(url_for('auth.settings') + '#integrations')
+
+    if _no_fuel_import_refused(vehicle, data_type):
+        return redirect(url_for('api.csv_import_upload'))
 
     if not temp_file or not os.path.exists(temp_file):
         flash(_('CSV file expired. Please upload again.'), 'error')

@@ -158,6 +158,11 @@ def new():
             flash(_('Access denied'), 'error')
             return redirect(url_for('charging.index'))
 
+        # A trailer or caravan with no fuel plugs into nothing (#398).
+        if vehicle.is_unpowered():
+            flash(_('%(name)s has no fuel, so charging cannot be logged for it.', name=vehicle.name), 'error')
+            return redirect(url_for('vehicles.view', vehicle_id=vehicle.id))
+
         date_str = request.form.get('date')
         date = datetime.strptime(date_str, '%Y-%m-%d').date() if date_str else datetime.now().date()
 

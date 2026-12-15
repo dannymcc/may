@@ -10,7 +10,7 @@ from app import db
 from app.utils import parse_decimal, fuel_price_per_unit, fuel_total_cost
 from app.models import (
     Vehicle, FuelLog, Attachment, FuelStation, FuelPriceHistory, FUEL_TYPES, FUEL_GRADES_BY_FUEL,
-    clean_fuel_grade,
+    clean_fuel_grade, NO_FUEL_TYPE,
 )
 from app.security import (
     validate_file_upload, secure_filename_with_uuid, validate_positive_number,
@@ -26,6 +26,32 @@ MAX_PRICE_PER_UNIT = 1_000_000
 MAX_TOTAL_COST = 100_000_000
 
 bp = Blueprint('fuel', __name__, url_prefix='/fuel')
+
+
+def fuel_vehicles(vehicles):
+    """The vehicles a fill-up can be logged against: not a no-fuel one (#398)."""
+    return [v for v in vehicles if not v.is_unpowered()]
+
+
+def no_fuel_message(vehicle):
+    """Why a fill-up was refused for a vehicle with no fuel (#398)."""
+    return _('%(name)s has no fuel, so fuel cannot be logged for it.', name=vehicle.name)
+
+
+def _posted_fuel_type():
+    """The fill-up's fuel from the form. "No fuel" describes a vehicle,
+    never what went into a tank (#398), so it counts as none given."""
+    value = request.form.get('fuel_type') or None
+    return None if value == NO_FUEL_TYPE else value
+
+
+def _no_fuel_vehicles_redirect(writable):
+    """Where to send someone with no vehicle a fill-up can go against."""
+    if not writable:
+        flash(_('Please add a vehicle first'), 'info')
+        return redirect(url_for('vehicles.new'))
+    flash(_('None of your vehicles takes fuel.'), 'info')
+    return redirect(url_for('vehicles.index'))
 
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf'}
 
@@ -121,9 +147,14 @@ def index():
     sales_tax_by_year = [(year, round(total, 2))
                          for year, total in sorted(sales_tax_by_year.items(), reverse=True)]
 
+    # A no-fuel vehicle is only worth filtering by if it has fill-ups from
+    # before it was switched to no fuel (#398).
+    filter_vehicles = [v for v in vehicles
+                       if not v.is_unpowered() or v.id == vehicle_filter or v.fuel_logs.first()]
+
     return render_template('fuel/index.html',
                            logs=logs,
-                           vehicles=vehicles,
+                           vehicles=filter_vehicles,
                            vehicle_filter=vehicle_filter,
                            period_from=period_from,
                            period_to=period_to,
@@ -136,15 +167,21 @@ def index():
 @bp.route('/new', methods=['GET', 'POST'])
 @login_required
 def new():
-    vehicles = current_user.get_writable_vehicles()
+    # A trailer or caravan with no fuel takes no fill-ups (#398).
+    writable = current_user.get_writable_vehicles()
+    vehicles = fuel_vehicles(writable)
 
     if not vehicles:
-        flash(_('Please add a vehicle first'), 'info')
-        return redirect(url_for('vehicles.new'))
+        return _no_fuel_vehicles_redirect(writable)
 
     if request.method == 'POST':
         vehicle_id = int(request.form.get('vehicle_id'))
         vehicle = db.get_or_404(Vehicle, vehicle_id)
+
+        # Only name the vehicle to someone who may write to it anyway.
+        if vehicle in writable and vehicle.is_unpowered():
+            flash(no_fuel_message(vehicle), 'error')
+            return redirect(url_for('vehicles.view', vehicle_id=vehicle.id))
 
         # Check access
         if vehicle not in vehicles:
@@ -232,9 +269,9 @@ def new():
             discount_amount=discount_amount,
             total_cost=total_cost,
             sales_tax=sales_tax,
-            fuel_type=request.form.get('fuel_type') or None,
+            fuel_type=_posted_fuel_type(),
             fuel_grade=clean_fuel_grade(request.form.get('fuel_grade'),
-                                        request.form.get('fuel_type') or None, vehicle.fuel_type),
+                                        _posted_fuel_type(), vehicle.fuel_type),
             fuel_distance=fuel_distance,
             is_full_tank=request.form.get('is_full_tank') == 'on',
             is_missed=request.form.get('is_missed') == 'on',
@@ -354,6 +391,12 @@ def edit(log_id):
         new_vehicle_id = request.form.get('vehicle_id', type=int)
         if new_vehicle_id:
             new_vehicle = db.get_or_404(Vehicle, new_vehicle_id)
+            # A fill-up can stay on a vehicle later switched to no fuel, but
+            # cannot be moved onto one (#398).
+            if new_vehicle in vehicles and new_vehicle.is_unpowered() and new_vehicle_id != log.vehicle_id:
+                db.session.rollback()
+                flash(no_fuel_message(new_vehicle), 'error')
+                return redirect(url_for('fuel.edit', log_id=log.id, next=next_url))
             if new_vehicle in vehicles:
                 log.vehicle_id = new_vehicle_id
         date_str = request.form.get('date')
@@ -371,7 +414,7 @@ def edit(log_id):
         log.discount_amount = parse_decimal(request.form.get('discount_amount')) if request.form.get('discount_amount') else None
         log.total_cost = parse_decimal(request.form.get('total_cost')) if request.form.get('total_cost') else None
         log.sales_tax = parse_decimal(request.form.get('sales_tax')) if request.form.get('sales_tax') else None
-        log.fuel_type = request.form.get('fuel_type') or None
+        log.fuel_type = _posted_fuel_type()
         log.fuel_grade = clean_fuel_grade(request.form.get('fuel_grade'),
                                           log.fuel_type, log.vehicle.fuel_type)
         log.fuel_distance = parse_decimal(request.form.get('fuel_distance')) if request.form.get('fuel_distance') else None
@@ -476,7 +519,7 @@ def edit(log_id):
     return render_template('fuel/form.html',
                            next_url=next_url,
                            log=log,
-                           vehicles=vehicles,
+                           vehicles=[v for v in vehicles if not v.is_unpowered() or v.id == log.vehicle_id],
                            stations=stations,
                            fuel_types=FUEL_TYPES, fuel_grades_by_fuel=FUEL_GRADES_BY_FUEL,
                            selected_vehicle_id=log.vehicle_id)
@@ -581,11 +624,12 @@ def quick():
     """Quick entry mode - simplified single-screen fuel entry for mobile"""
     from app.models import FuelStation
 
-    vehicles = current_user.get_writable_vehicles()
+    # A trailer or caravan with no fuel takes no fill-ups (#398).
+    writable = current_user.get_writable_vehicles()
+    vehicles = fuel_vehicles(writable)
 
     if not vehicles:
-        flash(_('Please add a vehicle first'), 'info')
-        return redirect(url_for('vehicles.new'))
+        return _no_fuel_vehicles_redirect(writable)
 
     # Get all fuel stations for dropdown (stations are system-wide)
     stations = FuelStation.query.order_by(
@@ -596,6 +640,10 @@ def quick():
     if request.method == 'POST':
         vehicle_id = int(request.form.get('vehicle_id'))
         vehicle = db.get_or_404(Vehicle, vehicle_id)
+
+        if vehicle in writable and vehicle.is_unpowered():
+            flash(no_fuel_message(vehicle), 'error')
+            return redirect(url_for('fuel.quick'))
 
         if vehicle not in vehicles:
             flash(_('Access denied'), 'error')
@@ -619,9 +667,9 @@ def quick():
             volume=volume,
             total_cost=total_cost,
             price_per_unit=price_per_unit,
-            fuel_type=request.form.get('fuel_type') or None,
+            fuel_type=_posted_fuel_type(),
             fuel_grade=clean_fuel_grade(request.form.get('fuel_grade'),
-                                        request.form.get('fuel_type') or None, vehicle.fuel_type),
+                                        _posted_fuel_type(), vehicle.fuel_type),
             is_full_tank=request.form.get('is_full_tank') == 'on',
             station=request.form.get('station'),
         )

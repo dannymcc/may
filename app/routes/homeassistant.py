@@ -400,6 +400,10 @@ def add_fuel(user):
     if not vehicle:
         return jsonify({'error': 'Vehicle not found'}), 404
 
+    # A trailer or caravan with no fuel takes no fill-ups (#398).
+    if vehicle.is_unpowered():
+        return jsonify({'error': 'Fuel cannot be logged for this vehicle: its fuel type is none'}), 400
+
     try:
         fuel_log = FuelLog(
             vehicle_id=data['vehicle_id'],
