@@ -50,7 +50,7 @@
                     </a>
                     {% if reminder.description %}
                     <span>&bull;</span>
-                    <span class="truncate max-w-xs">{{ reminder.description }}</span>
+                    <span class="truncate max-w-xs">{{ reminder.description|linkify }}</span>
                     {% endif %}
                 </div>
             </div>

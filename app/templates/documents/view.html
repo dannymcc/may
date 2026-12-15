@@ -96,7 +96,7 @@
             {% if document.description %}
             <div>
                 <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ _('Description') }}</dt>
-                <dd class="mt-1 text-sm text-gray-900 dark:text-white">{{ document.description }}</dd>
+                <dd class="mt-1 text-sm text-gray-900 dark:text-white whitespace-pre-line">{{ document.description|linkify }}</dd>
             </div>
             {% endif %}
 

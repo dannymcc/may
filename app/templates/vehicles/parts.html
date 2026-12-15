@@ -53,7 +53,7 @@
                             {% endif %}
                         </div>
                         {% if part.notes %}
-                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 truncate">{{ part.notes }}</p>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400 truncate">{{ part.notes|linkify }}</p>
                         {% endif %}
                     </div>
                     <div class="ml-4 flex items-center space-x-3">

@@ -109,7 +109,7 @@
                     </div>
                     <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
                         {{ trip.vehicle.name }}
-                        {% if trip.description %}&middot; {{ trip.description }}{% endif %}
+                        {% if trip.description %}&middot; {{ trip.description|linkify }}{% endif %}
                     </p>
                     {% if trip.start_location or trip.end_location %}
                     <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">
