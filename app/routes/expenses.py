@@ -6,7 +6,7 @@ from flask import Blueprint, render_template, redirect, url_for, flash, request,
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from flask_babel import gettext as _
-from sqlalchemy import func
+from sqlalchemy import case, func
 from app import db
 from app.utils import parse_decimal
 from app.models import Vehicle, Expense, Attachment, MaintenanceSchedule, Reminder, EXPENSE_CATEGORIES
@@ -122,6 +122,50 @@ def _open_reminder(reminder_id, vehicle_ids, vehicle_id=None):
     return reminder
 
 
+# Columns the expense list can be sorted by (#421). Anything else in the
+# ``sort`` query parameter falls back to the default, newest first.
+SORT_COLUMNS = ('date', 'vehicle', 'category', 'description', 'odometer', 'cost')
+DEFAULT_SORT = 'date'
+DEFAULT_DIRECTION = 'desc'
+
+
+def _sort_params():
+    """The requested sort column and direction, whitelisted (#421)."""
+    sort = request.args.get('sort', '').strip()
+    direction = request.args.get('dir', '').strip().lower()
+    if sort not in SORT_COLUMNS:
+        sort, direction = DEFAULT_SORT, DEFAULT_DIRECTION
+    if direction not in ('asc', 'desc'):
+        direction = 'asc' if sort in ('vehicle', 'category', 'description') else 'desc'
+    return sort, direction
+
+
+def _sorted(query, sort, direction):
+    """Apply the list ordering. Ties fall back to newest first, then id."""
+    def ordered(column):
+        return column.asc() if direction == 'asc' else column.desc()
+
+    if sort == 'date':
+        return query.order_by(ordered(Expense.date), ordered(Expense.id))
+
+    if sort == 'vehicle':
+        query = query.join(Vehicle, Vehicle.id == Expense.vehicle_id)
+        keys = [ordered(func.lower(Vehicle.name)), ordered(Vehicle.id)]
+    elif sort == 'category':
+        # Order by the label the user reads, so each category's rows sit
+        # together in the order the column shows them.
+        labels = {key: str(label).lower() for key, label in EXPENSE_CATEGORIES}
+        keys = [ordered(case(labels, value=Expense.category, else_=func.lower(Expense.category)))]
+    elif sort == 'description':
+        keys = [ordered(func.lower(Expense.description))]
+    elif sort == 'odometer':
+        # Expenses with no reading go last whichever way the column runs.
+        keys = [Expense.odometer.is_(None), ordered(Expense.odometer)]
+    else:  # cost
+        keys = [ordered(Expense.cost)]
+    return query.order_by(*keys, Expense.date.desc(), Expense.id.desc())
+
+
 @bp.route('/')
 @login_required
 def index():
@@ -145,7 +189,8 @@ def index():
         query = query.filter(Expense.category == filter_category)
     if filter_description:
         query = query.filter(Expense.description.icontains(filter_description, autoescape=True))
-    expenses = query.order_by(Expense.date.desc(), Expense.id.desc()).all()
+    sort, direction = _sort_params()
+    expenses = _sorted(query, sort, direction).all()
 
     # Spend per vendor (#213)
     vendor_rows = query.with_entities(
@@ -159,6 +204,8 @@ def index():
                            has_expenses=has_expenses, categories=EXPENSE_CATEGORIES,
                            filter_vehicle_id=filter_vehicle_id, filter_category=filter_category,
                            filter_description=filter_description,
+                           sort=sort, sort_dir=direction,
+                           default_sort=(sort, direction) == (DEFAULT_SORT, DEFAULT_DIRECTION),
                            vendor_totals=vendor_rows,
                            expense_attachments=_attachments_by_expense([e.id for e in expenses]))
 

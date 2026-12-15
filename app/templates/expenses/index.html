@@ -18,14 +18,28 @@
     {% endif %}
 </div>
 
+{# Column-header sorting (#421). Each link keeps the active filters, and the
+   filter form keeps the active sort, so neither undoes the other. #}
+{% macro sort_header(column, label) -%}
+{%- set active = sort == column -%}
+{%- if active -%}{%- set next_dir = 'desc' if sort_dir == 'asc' else 'asc' -%}
+{%- else -%}{%- set next_dir = 'asc' if column in ('vehicle', 'category', 'description') else 'desc' -%}{%- endif -%}
+<a href="{{ url_for('expenses.index', vehicle=filter_vehicle_id or None, category=filter_category or None, description=filter_description or None, sort=column, dir=next_dir) }}"
+   data-sort="{{ column }}" class="inline-flex items-center gap-1 hover:text-gray-700 dark:hover:text-gray-200 {% if active %}text-gray-900 dark:text-white{% endif %}">{{ label }}{% if active %}<span aria-hidden="true">{{ '&#9650;'|safe if sort_dir == 'asc' else '&#9660;'|safe }}</span>{% endif %}</a>
+{%- endmacro %}
+{% macro aria_sort(column) %}{% if sort == column %}aria-sort="{{ 'ascending' if sort_dir == 'asc' else 'descending' }}"{% endif %}{% endmacro %}
 {% set filters_active = filter_vehicle_id or filter_category or filter_description %}
 {% if has_expenses or filters_active %}
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
     <div class="px-6 py-3 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-3">
         <p class="text-sm text-gray-500 dark:text-gray-400">{{ _('Expenses') }}: {{ expenses|length }}</p>
         <form id="expense-filters" method="GET" action="{{ url_for('expenses.index') }}" class="flex items-center gap-4">
+            {% if not default_sort %}
+            <input type="hidden" name="sort" value="{{ sort }}">
+            <input type="hidden" name="dir" value="{{ sort_dir }}">
+            {% endif %}
             {% if filters_active %}
-            <a href="{{ url_for('expenses.index') }}" class="text-sm text-primary-600 hover:text-primary-500">{{ _('Clear filters') }}</a>
+            <a href="{{ url_for('expenses.index', sort=None if default_sort else sort, dir=None if default_sort else sort_dir) }}" class="text-sm text-primary-600 hover:text-primary-500">{{ _('Clear filters') }}</a>
             {% endif %}
             <button type="submit" class="px-3 py-2 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600">{{ _('Apply') }}</button>
         </form>
@@ -35,9 +49,10 @@
             <thead class="bg-gray-50 dark:bg-gray-700">
                 <tr>
                     <th class="w-8 px-3 py-3"></th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Date') }}</th>
-                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                        <label for="expense-vehicle">{{ _('Vehicle') }}</label>
+                    <th scope="col" {{ aria_sort('date') }} class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ sort_header('date', _('Date')) }}</th>
+                    <th scope="col" {{ aria_sort('vehicle') }} class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ sort_header('vehicle', _('Vehicle')) }}
+                        <label for="expense-vehicle" class="sr-only">{{ _('Vehicle') }}</label>
                         <select id="expense-vehicle" name="vehicle" form="expense-filters" class="mt-2 block w-full min-w-[10rem] rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm font-normal normal-case tracking-normal focus:border-primary-500 focus:ring-primary-500">
                             <option value="">{{ _('All Vehicles') }}</option>
                             {% for vehicle in vehicles %}
@@ -45,8 +60,9 @@
                             {% endfor %}
                         </select>
                     </th>
-                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                        <label for="expense-category">{{ _('Category') }}</label>
+                    <th scope="col" {{ aria_sort('category') }} class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ sort_header('category', _('Category')) }}
+                        <label for="expense-category" class="sr-only">{{ _('Category') }}</label>
                         <select id="expense-category" name="category" form="expense-filters" class="mt-2 block w-full min-w-[10rem] rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm font-normal normal-case tracking-normal focus:border-primary-500 focus:ring-primary-500">
                             <option value="">{{ _('All categories') }}</option>
                             {% for value, label in categories %}
@@ -54,12 +70,13 @@
                             {% endfor %}
                         </select>
                     </th>
-                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                        <label for="expense-description">{{ _('Description') }}</label>
+                    <th scope="col" {{ aria_sort('description') }} class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ sort_header('description', _('Description')) }}
+                        <label for="expense-description" class="sr-only">{{ _('Description') }}</label>
                         <input id="expense-description" type="search" name="description" form="expense-filters" value="{{ filter_description }}" placeholder="{{ _('Search') }}" class="mt-2 block w-full min-w-[12rem] rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm font-normal normal-case tracking-normal focus:border-primary-500 focus:ring-primary-500">
                     </th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Odometer') }}</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Cost') }}</th>
+                    <th scope="col" {{ aria_sort('odometer') }} class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ sort_header('odometer', _('Odometer')) }}</th>
+                    <th scope="col" {{ aria_sort('cost') }} class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ sort_header('cost', _('Cost')) }}</th>
                     <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ _('Actions') }}</th>
                 </tr>
             </thead>
