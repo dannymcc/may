@@ -1075,6 +1075,10 @@ class Vehicle(db.Model):
                 continue
             if None in (previous.odometer, current.odometer, previous.end_soc, current.start_soc):
                 continue
+            # The API and CSV import store SoC unchecked; outside 0-100 it is
+            # not a percentage and would scale the capacity into nonsense.
+            if not (0 <= previous.end_soc <= 100 and 0 <= current.start_soc <= 100):
+                continue
             if not (math.isfinite(previous.odometer) and math.isfinite(current.odometer)):
                 continue
             soc_drop = previous.end_soc - current.start_soc
@@ -2603,12 +2607,20 @@ class ChargingSession(db.Model):
         The total has always been worked out from kWh x price. The reverse -
         price per kWh from the total, as the fuel form does for price per
         unit (#420) - applies when the price is blank but kWh and total are
-        known. Values that were entered are never overwritten.
+        known. Values that were entered are never overwritten, and nothing
+        is derived from a non-finite or negative figure (the API and imports
+        accept ``inf``/``nan`` text), so a nonsense price never gets saved.
         """
-        if self.kwh_added and self.cost_per_kwh and not self.total_cost:
+        import math
+
+        def usable(value, allow_zero=False):
+            return (value is not None and math.isfinite(value)
+                    and (value >= 0 if allow_zero else value > 0))
+
+        if usable(self.kwh_added) and usable(self.cost_per_kwh) and not self.total_cost:
             self.total_cost = round(self.kwh_added * self.cost_per_kwh, 2)
-        elif (self.cost_per_kwh is None and self.total_cost is not None
-              and self.kwh_added and self.kwh_added > 0):
+        elif (self.cost_per_kwh is None and usable(self.total_cost, allow_zero=True)
+              and usable(self.kwh_added)):
             self.cost_per_kwh = round(self.total_cost / self.kwh_added, 3)
 
     def get_consumption(self, distance_unit=None):

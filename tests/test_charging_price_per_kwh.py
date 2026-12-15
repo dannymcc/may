@@ -115,3 +115,32 @@ class TestApiDerivesPrice:
                             headers=api_headers)
         assert resp.get_json()['cost_per_kwh'] == 0.3
         assert resp.get_json()['total_cost'] == 20.0
+
+
+class TestDerivationRejectsNonsense:
+    """Nothing is derived from non-finite or negative figures (review of #420)."""
+
+    @pytest.mark.parametrize('total', [float('inf'), float('nan'), -5.0])
+    def test_no_price_from_unusable_total(self, app, test_user, ev, total):
+        charge = _session(test_user, ev, kwh_added=20.0, total_cost=total)
+        charge.fill_derived_costs()
+        assert charge.cost_per_kwh is None
+
+    @pytest.mark.parametrize('kwh', [float('inf'), float('nan'), -20.0])
+    def test_no_price_from_unusable_energy(self, app, test_user, ev, kwh):
+        charge = _session(test_user, ev, kwh_added=kwh, total_cost=10.0)
+        charge.fill_derived_costs()
+        assert charge.cost_per_kwh is None
+
+    @pytest.mark.parametrize('price', [float('inf'), float('nan'), -0.3])
+    def test_no_total_from_unusable_price(self, app, test_user, ev, price):
+        charge = _session(test_user, ev, kwh_added=20.0, cost_per_kwh=price)
+        charge.fill_derived_costs()
+        assert charge.total_cost is None
+
+    def test_api_does_not_store_infinite_price(self, client, api_headers, ev):
+        resp = client.post(f'/api/v1/vehicles/{ev.id}/charging',
+                           json={'date': '2026-05-01', 'kwh_added': 20, 'total_cost': 'inf'},
+                           headers=api_headers)
+        assert resp.status_code == 201
+        assert resp.get_json()['cost_per_kwh'] is None

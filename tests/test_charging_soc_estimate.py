@@ -158,3 +158,53 @@ class TestBatteryCapacityField:
                             headers=api_headers)
         assert resp.status_code == 200
         assert resp.get_json()['battery_capacity'] == 77.4
+
+
+class TestSocEstimateRejectsNonsense:
+    """SoC outside 0-100 (unchecked by the API and CSV import) is skipped."""
+
+    @pytest.mark.parametrize('first_end, second_start', [(150, 30), (80, -10)])
+    def test_out_of_range_soc_skipped(self, app, test_user, ev, first_end, second_start):
+        _add(test_user, ev, date(2026, 5, 1), odometer=1000, end_soc=first_end)
+        current = _add(test_user, ev, date(2026, 5, 5), odometer=1200, start_soc=second_start)
+        assert current.id not in ev.get_charging_soc_estimates()
+
+    @pytest.mark.parametrize('value', [-5, 'abc', 'inf', 5000])
+    def test_api_rejects_bad_capacity(self, client, api_headers, ev, value):
+        resp = client.patch(f'/api/v1/vehicles/{ev.id}', json={'battery_capacity': value},
+                            headers=api_headers)
+        assert resp.status_code == 400
+        db.session.refresh(ev)
+        assert ev.battery_capacity == 60.0
+
+    def test_api_create_rejects_bad_capacity(self, client, api_headers):
+        resp = client.post('/api/v1/vehicles', json={
+            'name': 'Bad EV', 'vehicle_type': 'car', 'fuel_type': 'electric',
+            'battery_capacity': 'lots'}, headers=api_headers)
+        assert resp.status_code == 400
+        assert Vehicle.query.filter_by(name='Bad EV').first() is None
+
+    def test_api_create_accepts_capacity(self, client, api_headers):
+        resp = client.post('/api/v1/vehicles', json={
+            'name': 'Good EV', 'vehicle_type': 'car', 'fuel_type': 'electric',
+            'battery_capacity': '64.5'}, headers=api_headers)
+        assert resp.status_code == 201
+        assert resp.get_json()['battery_capacity'] == 64.5
+
+    def test_api_null_clears_capacity(self, client, api_headers, ev):
+        resp = client.patch(f'/api/v1/vehicles/{ev.id}', json={'battery_capacity': None},
+                            headers=api_headers)
+        assert resp.status_code == 200
+        db.session.refresh(ev)
+        assert ev.battery_capacity is None
+
+
+class TestSocEstimateHours:
+    def test_hours_tracked_vehicle_not_converted(self, app, test_user, ev):
+        ev.tracking_unit = 'hours'
+        db.session.commit()
+        _, second = _pair(test_user, ev, odometer=1010)
+        estimate = ev.get_charging_soc_estimates('mi')[second.id]
+        assert estimate['unit'] == 'h'
+        assert estimate['distance'] == 10
+        assert estimate['consumption'] == pytest.approx(300.0)
