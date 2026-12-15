@@ -67,3 +67,59 @@ class TestNetworkSuggestions:
     def test_no_datalist_without_history(self, auth_client, ev):
         html = auth_client.get('/charging/new').get_data(as_text=True)
         assert '<datalist id="network-suggestions">' not in html
+
+
+def _location_defaults(html):
+    import json
+    match = re.search(r'const locationDefaults = (.*?);\n', html)
+    return json.loads(match.group(1))
+
+
+class TestLocationSuggestions:
+    def test_suggests_own_locations_once(self, auth_client, ev, stranger_ev):
+        _add(ev, location='Home')
+        _add(ev, location='home ')
+        _add(ev, location='Office car park')
+        _add(stranger_ev, location='Stranger driveway')
+        html = auth_client.get('/charging/new').get_data(as_text=True)
+        assert 'list="location-suggestions"' in html
+        locations = _datalist(html, 'location-suggestions')
+        assert len(locations) == 2
+        assert locations[0].lower() == 'home'
+        assert locations[1] == 'Office car park'
+        assert 'stranger driveway' not in _location_defaults(html)
+
+    def test_defaults_come_from_most_recent_session(self, auth_client, ev):
+        _add(ev, date(2026, 1, 1), location='Work', network='Old Net',
+             charger_type='level2', cost_per_kwh=0.30)
+        _add(ev, date(2026, 3, 1), location='Work', network='Pod Point',
+             charger_type='dcfc', cost_per_kwh=0.45)
+        _add(ev, date(2026, 2, 1), location='Work', network='Middle Net')
+        defaults = _location_defaults(auth_client.get('/charging/new').get_data(as_text=True))
+        assert defaults['work'] == {'network': 'Pod Point', 'charger_type': 'dcfc',
+                                    'cost_per_kwh': 0.45}
+
+    def test_missing_fields_fall_back_to_earlier_sessions(self, auth_client, ev):
+        _add(ev, date(2026, 1, 1), location='Home', network='Octopus',
+             charger_type='home', cost_per_kwh=0.07)
+        _add(ev, date(2026, 3, 1), location='Home', cost_per_kwh=0.09)
+        defaults = _location_defaults(auth_client.get('/charging/new').get_data(as_text=True))
+        assert defaults['home'] == {'network': 'Octopus', 'charger_type': 'home',
+                                    'cost_per_kwh': 0.09}
+
+    def test_unknown_charger_type_not_prefilled(self, auth_client, ev):
+        _add(ev, location='Odd', charger_type='tessie-import-thing')
+        defaults = _location_defaults(auth_client.get('/charging/new').get_data(as_text=True))
+        assert defaults['odd'] == {}
+
+    def test_form_only_fills_empty_fields(self, auth_client, ev):
+        _add(ev, location='Home', network='Octopus')
+        html = auth_client.get('/charging/new').get_data(as_text=True)
+        assert "addEventListener('change', applyLocationDefaults)" in html
+        for field in ('network', 'chargerType', 'price'):
+            assert f'!{field}.value' in html
+
+    def test_no_history_gives_empty_defaults(self, auth_client, ev):
+        html = auth_client.get('/charging/new').get_data(as_text=True)
+        assert _location_defaults(html) == {}
+        assert '<datalist id="location-suggestions">' not in html

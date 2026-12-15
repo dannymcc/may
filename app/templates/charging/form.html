@@ -68,10 +68,19 @@
 
                 <div>
                     <label for="location" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Location') }}</label>
-                    <input type="text" name="location" id="location"
+                    <input type="text" name="location" id="location" list="location-suggestions"
                            value="{{ session.location if session else '' }}"
                            placeholder="{{ _('e.g., Home, Walmart, ChargePoint Station') }}"
+                           {% if known_locations %}aria-describedby="location-help"{% endif %}
                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    {% if known_locations %}
+                    <datalist id="location-suggestions">
+                        {% for loc in known_locations %}
+                        <option value="{{ loc }}"></option>
+                        {% endfor %}
+                    </datalist>
+                    <p id="location-help" class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ _('Picking a previous location fills in its network, charger type and price per kWh if those are empty.') }}</p>
+                    {% endif %}
                 </div>
 
                 <div>
@@ -255,7 +264,35 @@ function updateVehicleOdometer(vehicleId) {
     }
 }
 
+// Network, charger type and price per kWh last used at each location (#382),
+// keyed by the lower-cased name. Only empty fields are filled in.
+const locationDefaults = {{ location_defaults|default({})|tojson }};
+
+function applyLocationDefaults() {
+    const name = document.getElementById('location').value.trim().toLowerCase();
+    const defaults = locationDefaults[name];
+    if (!defaults) {
+        return;
+    }
+    const network = document.getElementById('network');
+    const chargerType = document.getElementById('charger_type');
+    const price = document.getElementById('cost_per_kwh');
+    if (defaults.network && !network.value) {
+        network.value = defaults.network;
+    }
+    if (defaults.charger_type && !chargerType.value) {
+        chargerType.value = defaults.charger_type;
+    }
+    if (defaults.cost_per_kwh !== undefined && !price.value) {
+        price.value = defaults.cost_per_kwh;
+        costPerKwhWasDerived = false;
+        calculateChargeCosts();
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('location').addEventListener('change', applyLocationDefaults);
+
     // Initialize odometer for selected vehicle
     const vehicleSelect = document.getElementById('vehicle_id');
     updateVehicleOdometer(vehicleSelect.value);

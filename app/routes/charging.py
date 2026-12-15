@@ -44,6 +44,56 @@ def _known_networks(vehicle_ids):
     return [r[0] for r in rows]
 
 
+def _location_defaults(vehicle_ids):
+    """Previously used charging locations and what to prefill for each (#382).
+
+    Returns ``(locations, defaults)``: the distinct location names, sorted,
+    for the form's suggestions, and per location (keyed case-insensitively)
+    the network, charger type and price per kWh from the most recent
+    session there that recorded each. The form copies those only into
+    fields that are still empty. Scoped like :func:`_known_networks`.
+    """
+    if not vehicle_ids:
+        return [], {}
+    rows = db.session.query(
+        ChargingSession.location, ChargingSession.network,
+        ChargingSession.charger_type, ChargingSession.cost_per_kwh,
+    ).filter(
+        ChargingSession.vehicle_id.in_(vehicle_ids),
+        ChargingSession.location.isnot(None),
+        ChargingSession.location != '',
+    ).order_by(ChargingSession.date.desc(), ChargingSession.start_time.desc(),
+               ChargingSession.id.desc()).all()
+    charger_type_values = {value for value, _label in CHARGER_TYPES}
+    names = {}
+    defaults = {}
+    for location, network, charger_type, cost_per_kwh in rows:
+        name = location.strip()
+        if not name:
+            continue
+        key = name.lower()
+        names.setdefault(key, name)
+        entry = defaults.setdefault(key, {})
+        if network and 'network' not in entry:
+            entry['network'] = network
+        if charger_type in charger_type_values and 'charger_type' not in entry:
+            entry['charger_type'] = charger_type
+        if cost_per_kwh is not None and 'cost_per_kwh' not in entry:
+            entry['cost_per_kwh'] = cost_per_kwh
+    return sorted(names.values(), key=str.lower), defaults
+
+
+def _form_suggestions(vehicles):
+    """Template context for the charging form's autocomplete fields."""
+    vehicle_ids = [v.id for v in vehicles]
+    known_locations, location_defaults = _location_defaults(vehicle_ids)
+    return {
+        'known_networks': _known_networks(vehicle_ids),
+        'known_locations': known_locations,
+        'location_defaults': location_defaults,
+    }
+
+
 bp = Blueprint('charging', __name__, url_prefix='/charging')
 
 
@@ -151,7 +201,7 @@ def new():
                            session=None,
                            vehicles=ev_vehicles,
                            charger_types=CHARGER_TYPES,
-                           known_networks=_known_networks([v.id for v in vehicles]),
+                           **_form_suggestions(vehicles),
                            selected_vehicle_id=selected_vehicle_id)
 
 
@@ -216,7 +266,7 @@ def edit(session_id):
                            next_url=next_url,
                            vehicles=ev_vehicles,
                            charger_types=CHARGER_TYPES,
-                           known_networks=_known_networks([v.id for v in vehicles]),
+                           **_form_suggestions(vehicles),
                            selected_vehicle_id=session.vehicle_id)
 
 
