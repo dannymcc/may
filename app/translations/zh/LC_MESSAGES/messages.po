@@ -6065,3 +6065,187 @@ msgstr "没有匹配的支出"
 #: app/templates/expenses/index.html:71
 msgid "Try changing or clearing the filters."
 msgstr "请尝试更改或清除筛选条件。"
+
+#: app/templates/vehicles/statistics.html:2 app/templates/vehicles/statistics.html:42
+#: app/templates/vehicles/view.html:63
+msgid "Statistics"
+msgstr "统计"
+
+#: app/templates/vehicles/statistics.html:43
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s 天"
+
+#: app/templates/vehicles/statistics.html:46
+msgid "Nothing has been logged for this vehicle yet."
+msgstr "此车辆尚无任何记录。"
+
+#: app/templates/vehicles/statistics.html:53
+msgid "Last 12 months"
+msgstr "最近 12 个月"
+
+#: app/templates/vehicles/statistics.html:53
+msgid "This year"
+msgstr "今年"
+
+#: app/templates/vehicles/statistics.html:64
+msgid "Show"
+msgstr "显示"
+
+
+#: app/templates/vehicles/statistics.html:73
+#, python-format
+msgid "%(amount)s per day"
+msgstr "每天 %(amount)s"
+
+#: app/templates/vehicles/statistics.html:74
+#, python-format
+msgid "Cost per %(unit)s"
+msgstr "每%(unit)s费用"
+
+#: app/templates/vehicles/statistics.html:74
+msgid "Fuel and every expense"
+msgstr "燃油及所有开支"
+
+#: app/templates/vehicles/statistics.html:78
+#, python-format
+msgid "%(value)s %(unit)s per day"
+msgstr "每天 %(value)s %(unit)s"
+
+#: app/templates/vehicles/statistics.html:80 app/templates/vehicles/statistics.html:120
+#: app/templates/vehicles/statistics.html:234
+msgid "Fuel cost"
+msgstr "燃油费用"
+
+#: app/templates/vehicles/statistics.html:89
+msgid "Each point is one full-tank span. The dashed line is the average for the period."
+msgstr "每个点是两次加满之间的一段。虚线为该时段平均值。"
+
+#: app/templates/vehicles/statistics.html:90
+msgid "Not enough full-tank fill-ups in this period."
+msgstr "此时段内加满记录不足。"
+
+#: app/templates/vehicles/statistics.html:94 app/templates/vehicles/statistics.html:96
+msgid "Monthly costs"
+msgstr "每月费用"
+
+#: app/templates/vehicles/statistics.html:95
+#, python-format
+msgid "The dashed line is the monthly average: %(amount)s."
+msgstr "虚线为月平均值：%(amount)s。"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Average"
+msgstr "平均"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Lowest"
+msgstr "最低"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Highest"
+msgstr "最高"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Latest"
+msgstr "最近"
+
+#: app/templates/vehicles/statistics.html:110
+msgid "Days between fill-ups"
+msgstr "加油间隔天数"
+
+#: app/templates/vehicles/statistics.html:110
+msgid "days"
+msgstr "天"
+
+#: app/templates/vehicles/statistics.html:111
+msgid "Hours between fill-ups"
+msgstr "加油间隔小时数"
+
+#: app/templates/vehicles/statistics.html:111
+msgid "Distance between fill-ups"
+msgstr "加油间隔里程"
+
+#: app/templates/vehicles/statistics.html:112
+msgid "Volume per fill-up"
+msgstr "每次加油量"
+
+#: app/templates/vehicles/statistics.html:113
+msgid "Cost per fill-up"
+msgstr "每次加油费用"
+
+#: app/templates/vehicles/statistics.html:118
+#, python-format
+msgid "%(total)s (%(full)s full, %(partial)s partial, %(missed)s missed)"
+msgstr "%(total)s（加满 %(full)s，部分 %(partial)s，遗漏 %(missed)s）"
+
+#: app/templates/vehicles/statistics.html:121
+msgid "Fuel cost per day"
+msgstr "每天燃油费用"
+
+#: app/templates/vehicles/statistics.html:122
+#, python-format
+msgid "Fuel cost per %(unit)s"
+msgstr "每%(unit)s燃油费用"
+
+#: app/templates/vehicles/statistics.html:127
+msgid "Not enough fill-ups in this period."
+msgstr "此时段内加油记录不足。"
+
+#: app/templates/vehicles/statistics.html:129
+msgid "Fuel stations"
+msgstr "加油站"
+
+#: app/templates/vehicles/statistics.html:145 app/templates/vehicles/statistics.html:235
+msgid "Costs"
+msgstr "费用"
+
+#: app/templates/vehicles/statistics.html:148
+msgid "Cost breakdown"
+msgstr "费用构成"
+
+#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:216
+msgid "Per day"
+msgstr "每天"
+
+#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:237
+#, python-format
+msgid "Per %(unit)s"
+msgstr "每%(unit)s"
+
+#: app/templates/vehicles/statistics.html:167
+msgid "Monthly costs as a table"
+msgstr "每月费用表格"
+
+#: app/templates/vehicles/statistics.html:170
+msgid "Month"
+msgstr "月份"
+
+#: app/templates/vehicles/statistics.html:183 app/templates/vehicles/statistics.html:184
+#: app/templates/vehicles/statistics.html:271
+msgid "Cumulative cost"
+msgstr "累计费用"
+
+#: app/templates/vehicles/statistics.html:184
+msgid "Not enough entries in this period."
+msgstr "此时段内记录不足。"
+
+#: app/templates/vehicles/statistics.html:188
+msgid "Largest expenses"
+msgstr "最大开支"
+
+#: app/templates/vehicles/statistics.html:217
+msgid "Estimated per month"
+msgstr "每月估计"
+
+#: app/templates/vehicles/statistics.html:218
+msgid "Estimated per year"
+msgstr "每年估计"
+
+#: app/templates/vehicles/statistics.html:227
+msgid "Year by year"
+msgstr "逐年"
+
+#: app/templates/vehicles/statistics.html:258
+msgid "Whole calendar years, whatever period is selected above."
+msgstr "按完整自然年统计，与上方所选时段无关。"

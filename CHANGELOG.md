@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [Unreleased]
+
+### Added
+- A Statistics page per vehicle, opened from the vehicle page, with detailed fuel, cost and distance figures for all time, the last 12 months, this year, any year or a custom range: average, lowest, highest and latest consumption, fuel price, fill-up interval, volume and cost; monthly and cumulative costs by category; cost per day and per distance; largest expenses; monthly distance and estimates; a year-by-year table; and fuel stations used.
+
+### Upgrade compatibility
+- No database migration or data conversion is required. Consumption figures on the vehicle page are unchanged; the Statistics page reuses the same full-tank spans.
+
 ## [0.51.0] - 2026-12-13
 
 ### Added

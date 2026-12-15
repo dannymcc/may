@@ -6325,3 +6325,189 @@ msgstr "Aucune dépense correspondante"
 #: app/templates/expenses/index.html:71
 msgid "Try changing or clearing the filters."
 msgstr "Essayez de modifier ou de réinitialiser les filtres."
+
+#: app/templates/vehicles/statistics.html:2 app/templates/vehicles/statistics.html:42
+#: app/templates/vehicles/view.html:63
+msgid "Statistics"
+msgstr "Statistiques"
+
+#: app/templates/vehicles/statistics.html:43
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s jours"
+
+#: app/templates/vehicles/statistics.html:46
+msgid "Nothing has been logged for this vehicle yet."
+msgstr "Rien n’a encore été enregistré pour ce véhicule."
+
+#: app/templates/vehicles/statistics.html:53
+msgid "Last 12 months"
+msgstr "12 derniers mois"
+
+#: app/templates/vehicles/statistics.html:53
+msgid "This year"
+msgstr "Cette année"
+
+#: app/templates/vehicles/statistics.html:64
+msgid "Show"
+msgstr "Afficher"
+
+
+#: app/templates/vehicles/statistics.html:73
+#, python-format
+msgid "%(amount)s per day"
+msgstr "%(amount)s par jour"
+
+#: app/templates/vehicles/statistics.html:74
+#, python-format
+msgid "Cost per %(unit)s"
+msgstr "Coût par %(unit)s"
+
+#: app/templates/vehicles/statistics.html:74
+msgid "Fuel and every expense"
+msgstr "Carburant et toutes les dépenses"
+
+#: app/templates/vehicles/statistics.html:78
+#, python-format
+msgid "%(value)s %(unit)s per day"
+msgstr "%(value)s %(unit)s par jour"
+
+#: app/templates/vehicles/statistics.html:80 app/templates/vehicles/statistics.html:120
+#: app/templates/vehicles/statistics.html:234
+msgid "Fuel cost"
+msgstr "Coût du carburant"
+
+#: app/templates/vehicles/statistics.html:89
+msgid "Each point is one full-tank span. The dashed line is the average for the period."
+msgstr ""
+"Chaque point correspond à un intervalle entre deux pleins. La ligne pointillée est la moyenne de "
+"la période."
+
+#: app/templates/vehicles/statistics.html:90
+msgid "Not enough full-tank fill-ups in this period."
+msgstr "Pas assez de pleins sur cette période."
+
+#: app/templates/vehicles/statistics.html:94 app/templates/vehicles/statistics.html:96
+msgid "Monthly costs"
+msgstr "Coûts mensuels"
+
+#: app/templates/vehicles/statistics.html:95
+#, python-format
+msgid "The dashed line is the monthly average: %(amount)s."
+msgstr "La ligne pointillée est la moyenne mensuelle : %(amount)s."
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Average"
+msgstr "Moyenne"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Lowest"
+msgstr "Minimum"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Highest"
+msgstr "Maximum"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Latest"
+msgstr "Dernier"
+
+#: app/templates/vehicles/statistics.html:110
+msgid "Days between fill-ups"
+msgstr "Jours entre les pleins"
+
+#: app/templates/vehicles/statistics.html:110
+msgid "days"
+msgstr "jours"
+
+#: app/templates/vehicles/statistics.html:111
+msgid "Hours between fill-ups"
+msgstr "Heures entre les pleins"
+
+#: app/templates/vehicles/statistics.html:111
+msgid "Distance between fill-ups"
+msgstr "Distance entre les pleins"
+
+#: app/templates/vehicles/statistics.html:112
+msgid "Volume per fill-up"
+msgstr "Volume par plein"
+
+#: app/templates/vehicles/statistics.html:113
+msgid "Cost per fill-up"
+msgstr "Coût par plein"
+
+#: app/templates/vehicles/statistics.html:118
+#, python-format
+msgid "%(total)s (%(full)s full, %(partial)s partial, %(missed)s missed)"
+msgstr "%(total)s (%(full)s pleins, %(partial)s partiels, %(missed)s manqués)"
+
+#: app/templates/vehicles/statistics.html:121
+msgid "Fuel cost per day"
+msgstr "Coût du carburant par jour"
+
+#: app/templates/vehicles/statistics.html:122
+#, python-format
+msgid "Fuel cost per %(unit)s"
+msgstr "Coût du carburant par %(unit)s"
+
+#: app/templates/vehicles/statistics.html:127
+msgid "Not enough fill-ups in this period."
+msgstr "Pas assez de pleins sur cette période."
+
+#: app/templates/vehicles/statistics.html:129
+msgid "Fuel stations"
+msgstr "Stations-service"
+
+#: app/templates/vehicles/statistics.html:145 app/templates/vehicles/statistics.html:235
+msgid "Costs"
+msgstr "Coûts"
+
+#: app/templates/vehicles/statistics.html:148
+msgid "Cost breakdown"
+msgstr "Répartition des coûts"
+
+#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:216
+msgid "Per day"
+msgstr "Par jour"
+
+#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:237
+#, python-format
+msgid "Per %(unit)s"
+msgstr "Par %(unit)s"
+
+#: app/templates/vehicles/statistics.html:167
+msgid "Monthly costs as a table"
+msgstr "Coûts mensuels sous forme de tableau"
+
+#: app/templates/vehicles/statistics.html:170
+msgid "Month"
+msgstr "Mois"
+
+#: app/templates/vehicles/statistics.html:183 app/templates/vehicles/statistics.html:184
+#: app/templates/vehicles/statistics.html:271
+msgid "Cumulative cost"
+msgstr "Coût cumulé"
+
+#: app/templates/vehicles/statistics.html:184
+msgid "Not enough entries in this period."
+msgstr "Pas assez d’entrées sur cette période."
+
+#: app/templates/vehicles/statistics.html:188
+msgid "Largest expenses"
+msgstr "Dépenses les plus importantes"
+
+#: app/templates/vehicles/statistics.html:217
+msgid "Estimated per month"
+msgstr "Estimation par mois"
+
+#: app/templates/vehicles/statistics.html:218
+msgid "Estimated per year"
+msgstr "Estimation par an"
+
+#: app/templates/vehicles/statistics.html:227
+msgid "Year by year"
+msgstr "Année par année"
+
+#: app/templates/vehicles/statistics.html:258
+msgid "Whole calendar years, whatever period is selected above."
+msgstr "Années civiles complètes, quelle que soit la période choisie ci-dessus."
