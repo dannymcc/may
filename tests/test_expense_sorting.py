@@ -115,3 +115,62 @@ class TestSortLinks:
         assert '<input type="hidden" name="dir" value="asc">' in body
         clear = re.search(r'<a href="([^"]+)"[^>]*>Clear filters</a>', body).group(1)
         assert 'sort=vehicle' in clear and 'category' not in clear
+
+
+class TestCategoryFilter:
+    def test_filters_by_category(self, auth_client, expenses):
+        assert sorted(_order(auth_client, '?category=maintenance')) == ['Brake pads', 'Wipers']
+
+    def test_combines_with_vehicle_filter_and_sort(self, auth_client, expenses):
+        van = Vehicle.query.filter_by(name='Alpha Van').one()
+        assert _order(auth_client, f'?vehicle={van.id}&category=maintenance&sort=description&dir=desc') == [
+            'Wipers', 'Brake pads']
+        assert _order(auth_client, f'?vehicle={van.id}&category=tolls') == []
+
+    def test_dropdown_marks_selected_category(self, auth_client, expenses):
+        body = auth_client.get('/expenses/?category=mot').get_data(as_text=True)
+        assert '<option value="mot" selected>' in body
+
+
+class TestListStateKept:
+    """Editing or deleting from a filtered, sorted list returns to it."""
+    QUERY = '?category=maintenance&sort=cost&dir=asc'
+
+    def _expense(self, description):
+        return Expense.query.filter_by(description=description).one()
+
+    def test_edit_link_and_form_carry_the_list_state(self, auth_client, expenses):
+        body = auth_client.get('/expenses/' + self.QUERY).get_data(as_text=True)
+        expense = self._expense('Wipers')
+        link = re.search(rf'href="(/expenses/{expense.id}/edit[^"]*)"', body).group(1)
+        assert 'list_category=maintenance' in link and 'list_sort=cost' in link
+        form = auth_client.get(link.replace('&amp;', '&')).get_data(as_text=True)
+        assert '<input type="hidden" name="list_category" value="maintenance">' in form
+        assert '<input type="hidden" name="list_dir" value="asc">' in form
+
+    def test_edit_returns_to_filtered_list(self, auth_client, expenses):
+        expense = self._expense('Wipers')
+        resp = auth_client.post(f'/expenses/{expense.id}/edit', data={
+            'vehicle_id': str(expense.vehicle_id), 'date': '2026-02-20', 'category': 'repairs',
+            'description': 'Wipers', 'cost': '16', 'list_category': 'maintenance',
+            'list_sort': 'cost', 'list_dir': 'asc'})
+        location = resp.headers['Location']
+        assert 'category=maintenance' in location and 'sort=cost' in location
+        assert 'list_' not in location
+        # The list state never leaks into the expense itself.
+        db.session.refresh(expense)
+        assert expense.category == 'repairs'
+
+    def test_delete_returns_to_filtered_list(self, auth_client, expenses):
+        body = auth_client.get('/expenses/' + self.QUERY).get_data(as_text=True)
+        assert '<input type="hidden" name="list_category" value="maintenance">' in body
+        expense = self._expense('Wipers')
+        resp = auth_client.post(f'/expenses/{expense.id}/delete', data={
+            'list_category': 'maintenance', 'list_sort': 'cost', 'list_dir': 'asc'})
+        location = resp.headers['Location']
+        assert location.startswith('/expenses/?') and 'category=maintenance' in location
+
+    def test_without_state_returns_to_plain_list(self, auth_client, expenses):
+        expense = self._expense('Wipers')
+        resp = auth_client.post(f'/expenses/{expense.id}/delete')
+        assert resp.headers['Location'] == '/expenses/'

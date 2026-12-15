@@ -263,6 +263,28 @@ def _sorted(query, sort, direction):
     return query.order_by(*keys, Expense.date.desc(), Expense.id.desc())
 
 
+# The list's filter and sort parameters (#421). Edit and delete carry them
+# as ``list_<key>`` so they cannot clash with the expense's own form fields
+# (category, description), and return to the list as it was.
+LIST_STATE_KEYS = ('vehicle', 'category', 'description', 'sort', 'dir')
+
+
+def _list_params(source, prefix=''):
+    """The non-empty list parameters in ``source``, keyed ``list_<key>``."""
+    params = {}
+    for key in LIST_STATE_KEYS:
+        value = (source.get(prefix + key) or '').strip()
+        if value:
+            params['list_' + key] = value
+    return params
+
+
+def _back_to_list(source):
+    """The expense list with the filters and sort the user left it with."""
+    return url_for('expenses.index', **{key[len('list_'):]: value
+                                        for key, value in _list_params(source, 'list_').items()})
+
+
 @bp.route('/')
 @login_required
 def index():
@@ -302,6 +324,7 @@ def index():
                            filter_vehicle_id=filter_vehicle_id, filter_category=filter_category,
                            filter_description=filter_description,
                            sort=sort, sort_dir=direction,
+                           list_params=_list_params(request.args),
                            default_sort=(sort, direction) == (DEFAULT_SORT, DEFAULT_DIRECTION),
                            vendor_totals=vendor_rows,
                            expense_attachments=_attachments_by_expense([e.id for e in expenses]))
@@ -428,6 +451,7 @@ def edit(expense_id):
                                    vehicles=vehicles,
                                    categories=EXPENSE_CATEGORIES,
                                    maintenance_schedules=_schedule_options([v.id for v in vehicles]),
+                                   list_params=_list_params(request.form, 'list_'),
                                    selected_vehicle_id=expense.vehicle_id)
 
         maintenance_messages = _apply_maintenance(expense, expense.vehicle)
@@ -445,13 +469,14 @@ def edit(expense_id):
         if request.form.get('return_to') == 'vehicle':
             return redirect(url_for('vehicles.view', vehicle_id=expense.vehicle_id))
 
-        return redirect(url_for('expenses.index'))
+        return redirect(_back_to_list(request.form))
 
     return render_template('expenses/form.html',
                            expense=expense,
                            vehicles=vehicles,
                            categories=EXPENSE_CATEGORIES,
                            maintenance_schedules=_schedule_options([v.id for v in vehicles]),
+                           list_params=_list_params(request.args, 'list_'),
                            selected_vehicle_id=expense.vehicle_id)
 
 
@@ -482,7 +507,7 @@ def delete(expense_id):
     if request.args.get('return_to') == 'vehicle':
         return redirect(url_for('vehicles.view', vehicle_id=vehicle_id))
 
-    return redirect(url_for('expenses.index'))
+    return redirect(_back_to_list(request.form))
 
 
 @bp.route('/<int:expense_id>/attachments/<int:attachment_id>/delete', methods=['POST'])

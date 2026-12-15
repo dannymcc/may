@@ -13,6 +13,10 @@
 
     <form method="POST" enctype="multipart/form-data" class="space-y-6">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {# Return to the expense list as it was filtered and sorted (#421) #}
+        {% for key, value in (list_params or {}).items() %}
+        <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endfor %}
         {% if reminder %}
         <!-- Logging this expense against a reminder (#296) -->
         <input type="hidden" name="reminder_id" id="reminder_id" value="{{ reminder.id }}" data-vehicle-id="{{ reminder.vehicle_id }}">
