@@ -31,7 +31,7 @@
 </form>
 {% endif %}
 <section class="mt-6 bg-white dark:bg-gray-800 shadow rounded-lg p-5"><h2 class="font-semibold mb-3 dark:text-white">{{ _('Standalone readings') }}</h2>
-{% for reading in readings %}<div class="flex flex-wrap justify-between gap-3 py-3 border-b dark:border-gray-700 text-sm dark:text-white"><div>{{ reading.date|format_date }} · {{ reading.reading|groupnum(1) }} {{ vehicle.get_reading_unit() }}{% if reading.notes %}<p class="text-gray-500">{{ reading.notes }}</p>{% endif %}</div>
+{% for reading in readings %}<div class="flex flex-wrap justify-between gap-3 py-3 border-b dark:border-gray-700 text-sm dark:text-white"><div>{{ reading.date|format_date }} · {{ reading.reading|groupnum(1) }} {{ vehicle.get_reading_unit() }}{% if reading.notes %}<p class="text-gray-500">{{ reading.notes|linkify }}</p>{% endif %}</div>
 {% if can_write('vehicles', vehicle) %}<form method="post" action="{{ url_for('odometer.delete', vehicle_id=vehicle.id, reading_id=reading.id) }}" onsubmit="return confirm({{ _('Delete this reading?')|tojson|forceescape }})"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-red-600">{{ _('Delete') }}</button></form>{% endif %}</div>
 {% else %}<p class="text-sm text-gray-500">{{ _('No standalone readings yet.') }}</p>{% endfor %}
 </section>

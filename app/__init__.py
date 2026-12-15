@@ -406,6 +406,10 @@ def create_app(config_class=Config):
         from app.models import EXPENSE_CATEGORIES
         return dict(EXPENSE_CATEGORIES).get(value) or (value or '').replace('_', ' ').title()
 
+    # Clickable http(s) links in free-text notes and descriptions (#395)
+    from app.utils import linkify
+    app.add_template_filter(linkify, 'linkify')
+
     @app.template_filter('fuel_type_label')
     def fuel_type_label_filter(value):
         from app.models import fuel_type_label

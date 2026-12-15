@@ -7,7 +7,7 @@ from flask import Blueprint, render_template, redirect, url_for, flash, request,
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from app import db
-from app.utils import parse_decimal
+from app.utils import parse_decimal, fuel_price_per_unit, fuel_total_cost
 from app.models import (
     Vehicle, FuelLog, Attachment, FuelStation, FuelPriceHistory, FUEL_TYPES, FUEL_GRADES_BY_FUEL,
     clean_fuel_grade,
@@ -178,6 +178,14 @@ def new():
                 flash(err, 'error')
                 return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
 
+        # Flat discount off the whole fill-up, e.g. a loyalty-card reward (#416)
+        discount_amount = None
+        if request.form.get('discount_amount'):
+            discount_amount, err = validate_positive_number(request.form.get('discount_amount'), 'Discount amount', max_value=MAX_TOTAL_COST)
+            if err:
+                flash(err, 'error')
+                return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
+
         total_cost, err = validate_positive_number(request.form.get('total_cost'), 'Total cost', max_value=MAX_TOTAL_COST)
         if err:
             flash(err, 'error')
@@ -201,10 +209,10 @@ def new():
                 return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
 
         # Derive the unit price from the amount paid when it was omitted.
-        # Add the discount back because total_cost represents the amount paid
-        # after the per-unit discount has been applied (#209).
+        # Add the discounts back because total_cost represents the amount paid
+        # after the per-unit (#209) and flat (#416) discounts were applied.
         if price_per_unit is None and volume and total_cost is not None:
-            price_per_unit = round(total_cost / volume + (discount_per_unit or 0), 3)
+            price_per_unit = fuel_price_per_unit(volume, total_cost, discount_per_unit, discount_amount)
             price_per_unit, err = validate_positive_number(
                 price_per_unit, 'Price per unit', max_value=MAX_PRICE_PER_UNIT
             )
@@ -221,6 +229,7 @@ def new():
             volume=volume,
             price_per_unit=price_per_unit,
             discount_per_unit=discount_per_unit,
+            discount_amount=discount_amount,
             total_cost=total_cost,
             sales_tax=sales_tax,
             fuel_type=request.form.get('fuel_type') or None,
@@ -233,10 +242,10 @@ def new():
             notes=request.form.get('notes')
         )
 
-        # Calculate total cost if not provided, applying any per-unit discount (#209)
+        # Calculate total cost if not provided, applying any discounts (#209, #416)
         if log.volume and log.price_per_unit and not log.total_cost:
-            effective_price = log.price_per_unit - (log.discount_per_unit or 0)
-            log.total_cost = round(log.volume * effective_price, 2)
+            log.total_cost = fuel_total_cost(log.volume, log.price_per_unit,
+                                             log.discount_per_unit, log.discount_amount)
 
         db.session.add(log)
         db.session.commit()
@@ -322,6 +331,7 @@ def edit(log_id):
                 ('volume', 'Volume', 10000),
                 ('total_cost', 'Total cost', MAX_TOTAL_COST),
                 ('discount_per_unit', 'Discount per unit', MAX_PRICE_PER_UNIT),
+                ('discount_amount', 'Discount amount', MAX_TOTAL_COST),
             ):
                 values[field], err = validate_positive_number(
                     request.form.get(field), label, max_value=maximum)
@@ -330,8 +340,8 @@ def edit(log_id):
                     return redirect(url_for('fuel.edit', log_id=log.id, next=next_url))
             if values['volume'] and values['total_cost'] is not None:
                 derived_price, err = validate_positive_number(
-                    round(values['total_cost'] / values['volume']
-                          + (values['discount_per_unit'] or 0), 3),
+                    fuel_price_per_unit(values['volume'], values['total_cost'],
+                                        values['discount_per_unit'], values['discount_amount']),
                     'Price per unit', max_value=MAX_PRICE_PER_UNIT)
                 if err:
                     flash(err, 'error')
@@ -358,6 +368,7 @@ def edit(log_id):
         log.volume = parse_decimal(request.form.get('volume')) if request.form.get('volume') else None
         log.price_per_unit = parse_decimal(request.form.get('price_per_unit')) if request.form.get('price_per_unit') else derived_price
         log.discount_per_unit = parse_decimal(request.form.get('discount_per_unit')) if request.form.get('discount_per_unit') else None
+        log.discount_amount = parse_decimal(request.form.get('discount_amount')) if request.form.get('discount_amount') else None
         log.total_cost = parse_decimal(request.form.get('total_cost')) if request.form.get('total_cost') else None
         log.sales_tax = parse_decimal(request.form.get('sales_tax')) if request.form.get('sales_tax') else None
         log.fuel_type = request.form.get('fuel_type') or None
@@ -369,10 +380,10 @@ def edit(log_id):
         log.station = request.form.get('station')
         log.notes = request.form.get('notes')
 
-        # Calculate total cost if not provided, applying any per-unit discount (#209)
+        # Calculate total cost if not provided, applying any discounts (#209, #416)
         if log.volume and log.price_per_unit and not log.total_cost:
-            effective_price = log.price_per_unit - (log.discount_per_unit or 0)
-            log.total_cost = round(log.volume * effective_price, 2)
+            log.total_cost = fuel_total_cost(log.volume, log.price_per_unit,
+                                             log.discount_per_unit, log.discount_amount)
 
         # Reconcile fuel price history with the edited log.
         # Issue #170: linking a station to an existing log via edit must
