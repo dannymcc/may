@@ -1080,6 +1080,48 @@ class Vehicle(db.Model):
         """
         return self.fuel_type == NO_FUEL_TYPE
 
+    @staticmethod
+    def last_odometers(vehicles):
+        """``{vehicle.id: get_last_odometer()}`` for many vehicles at once (#482).
+
+        The vehicle list shows every card's reading, and calling
+        :meth:`get_last_odometer` per card costs six queries each. This runs
+        one grouped ``max`` per source instead, so the list costs the same
+        whatever the number of vehicles. A Tessie reading comes from the
+        vehicle row itself and is resolved exactly as the single version does.
+        """
+        result = {}
+        ids = []
+        for vehicle in vehicles:
+            if vehicle.tessie_enabled and vehicle.tessie_vin and vehicle.tessie_last_odometer \
+                    and vehicle.uses_tessie_odometer():
+                result[vehicle.id] = vehicle.get_last_odometer()
+            else:
+                ids.append(vehicle.id)
+                result[vehicle.id] = 0
+        if not ids:
+            return result
+        sources = (
+            db.session.query(FuelLog.vehicle_id, db.func.max(FuelLog.odometer))
+            .filter(FuelLog.vehicle_id.in_(ids)).group_by(FuelLog.vehicle_id),
+            db.session.query(Trip.vehicle_id, db.func.max(Trip.end_odometer))
+            .filter(Trip.vehicle_id.in_(ids)).group_by(Trip.vehicle_id),
+            db.session.query(ChargingSession.vehicle_id, db.func.max(ChargingSession.odometer))
+            .filter(ChargingSession.vehicle_id.in_(ids)).group_by(ChargingSession.vehicle_id),
+            db.session.query(Expense.vehicle_id, db.func.max(Expense.odometer))
+            .filter(Expense.vehicle_id.in_(ids)).group_by(Expense.vehicle_id),
+            db.session.query(TireSet.vehicle_id, db.func.max(TireMeasurement.odometer))
+            .select_from(TireMeasurement).join(Tire).join(TireSet)
+            .filter(TireSet.vehicle_id.in_(ids)).group_by(TireSet.vehicle_id),
+            db.session.query(OdometerReading.vehicle_id, db.func.max(OdometerReading.reading))
+            .filter(OdometerReading.vehicle_id.in_(ids)).group_by(OdometerReading.vehicle_id),
+        )
+        for query in sources:
+            for vehicle_id, reading in query:
+                if reading is not None and reading > result[vehicle_id]:
+                    result[vehicle_id] = reading
+        return result
+
     def get_dated_readings(self):
         """Every (date, reading) pair logged for this vehicle, oldest first.
 
