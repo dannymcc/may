@@ -113,13 +113,20 @@ def _schedule_options(vehicle_ids):
     return _active_schedules(vehicle_ids)
 
 
-def _positive_int(value):
-    """A whole interval of at least 1 from a form field, or None."""
+# Upper bounds for an interval typed on the expense form. Anything larger is
+# a typo, and would overflow the date arithmetic (months) or the integer
+# column (distance) rather than describe real maintenance.
+MAX_INTERVAL_MONTHS = 1200
+MAX_INTERVAL_DISTANCE = 10_000_000
+
+
+def _positive_int(value, maximum):
+    """A whole interval from 1 to ``maximum`` from a form field, or None."""
     try:
         number = int(parse_decimal(value)) if value not in (None, '') else None
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
-    return number if number and number > 0 else None
+    return number if number and 0 < number <= maximum else None
 
 
 def _apply_maintenance(expense, vehicle):
@@ -141,16 +148,26 @@ def _apply_maintenance(expense, vehicle):
         if not schedule_id:
             continue
         schedule = db.session.get(MaintenanceSchedule, schedule_id)
-        if schedule and schedule.vehicle_id == vehicle.id and schedule.is_active:
-            mark_performed(schedule, expense.date, odometer)
-            messages.append(('success', _('Maintenance "%(name)s" marked as completed')
+        if not (schedule and schedule.vehicle_id == vehicle.id and schedule.is_active):
+            continue
+        if schedule.last_performed_date and expense.date < schedule.last_performed_date:
+            # An older expense must not wind the schedule back past work
+            # already recorded, which would bring its next due point forward.
+            messages.append(('warning', _('Maintenance "%(name)s" was not changed: it was last '
+                                          'done after this expense\'s date.')
                              % {'name': schedule.name}))
+            continue
+        mark_performed(schedule, expense.date, odometer)
+        messages.append(('success', _('Maintenance "%(name)s" marked as completed')
+                         % {'name': schedule.name}))
 
     if request.form.get('create_schedule') != 'on':
         return messages
 
-    interval_distance = _positive_int(request.form.get('schedule_interval_distance'))
-    interval_months = _positive_int(request.form.get('schedule_interval_months'))
+    interval_distance = _positive_int(request.form.get('schedule_interval_distance'),
+                                      MAX_INTERVAL_DISTANCE)
+    interval_months = _positive_int(request.form.get('schedule_interval_months'),
+                                    MAX_INTERVAL_MONTHS)
     if not interval_distance and not interval_months:
         messages.append(('warning', _('No maintenance schedule was created: give it an '
                                       'interval in distance, months or both.')))

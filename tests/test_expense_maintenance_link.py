@@ -104,6 +104,26 @@ class TestLinkExistingSchedule:
         db.session.refresh(reminder)
         assert reminder.is_completed
 
+    def test_older_expense_does_not_wind_schedule_back(self, auth_client, sample_vehicle, test_user):
+        schedule = _schedule(sample_vehicle, test_user, last_performed_date=date(2026, 11, 1),
+                             last_performed_odometer=97000)
+        resp = auth_client.post('/expenses/new', data=_form(
+            sample_vehicle, maintenance_schedule_id=str(schedule.id)), follow_redirects=True)
+        assert resp.status_code == 200
+        db.session.refresh(schedule)
+        assert schedule.last_performed_date == date(2026, 11, 1)
+        assert schedule.last_performed_odometer == 97000
+        assert 'was not changed' in resp.get_data(as_text=True)
+        assert Expense.query.filter_by(description='Transmission oil change').count() == 1
+
+    def test_same_day_expense_still_resets(self, auth_client, sample_vehicle, test_user):
+        schedule = _schedule(sample_vehicle, test_user, last_performed_date=date(2026, 10, 1),
+                             last_performed_odometer=95000)
+        auth_client.post('/expenses/new', data=_form(
+            sample_vehicle, maintenance_schedule_id=str(schedule.id)))
+        db.session.refresh(schedule)
+        assert schedule.last_performed_odometer == 96000
+
     def test_edit_can_link_a_schedule(self, auth_client, sample_vehicle, test_user, sample_expense):
         schedule = _schedule(sample_vehicle, test_user)
         resp = auth_client.post(f'/expenses/{sample_expense.id}/edit', data=_form(
@@ -215,7 +235,8 @@ class TestCreateSchedule:
             schedule_interval_months='12'))
         assert MaintenanceSchedule.query.one().maintenance_type == 'full_service'
 
-    @pytest.mark.parametrize('distance,months', [('', ''), ('0', '-3'), ('abc', '')])
+    @pytest.mark.parametrize('distance,months', [('', ''), ('0', '-3'), ('abc', ''),
+                                                 ('1e400', ''), ('', '99999'), ('', 'inf')])
     def test_needs_an_interval(self, auth_client, sample_vehicle, distance, months):
         resp = auth_client.post('/expenses/new', data=_form(
             sample_vehicle, create_schedule='on', schedule_interval_distance=distance,
