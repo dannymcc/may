@@ -6277,3 +6277,187 @@ msgstr "Eşleşen gider yok"
 #: app/templates/expenses/index.html:71
 msgid "Try changing or clearing the filters."
 msgstr "Filtreleri değiştirmeyi veya temizlemeyi deneyin."
+
+#: app/templates/vehicles/statistics.html:2 app/templates/vehicles/statistics.html:42
+#: app/templates/vehicles/view.html:63
+msgid "Statistics"
+msgstr "İstatistikler"
+
+#: app/templates/vehicles/statistics.html:43
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s gün"
+
+#: app/templates/vehicles/statistics.html:46
+msgid "Nothing has been logged for this vehicle yet."
+msgstr "Bu araç için henüz hiçbir şey kaydedilmedi."
+
+#: app/templates/vehicles/statistics.html:53
+msgid "Last 12 months"
+msgstr "Son 12 ay"
+
+#: app/templates/vehicles/statistics.html:53
+msgid "This year"
+msgstr "Bu yıl"
+
+#: app/templates/vehicles/statistics.html:64
+msgid "Show"
+msgstr "Göster"
+
+
+#: app/templates/vehicles/statistics.html:73
+#, python-format
+msgid "%(amount)s per day"
+msgstr "Günde %(amount)s"
+
+#: app/templates/vehicles/statistics.html:74
+#, python-format
+msgid "Cost per %(unit)s"
+msgstr "%(unit)s başına maliyet"
+
+#: app/templates/vehicles/statistics.html:74
+msgid "Fuel and every expense"
+msgstr "Yakıt ve tüm giderler"
+
+#: app/templates/vehicles/statistics.html:78
+#, python-format
+msgid "%(value)s %(unit)s per day"
+msgstr "Günde %(value)s %(unit)s"
+
+#: app/templates/vehicles/statistics.html:80 app/templates/vehicles/statistics.html:120
+#: app/templates/vehicles/statistics.html:234
+msgid "Fuel cost"
+msgstr "Yakıt maliyeti"
+
+#: app/templates/vehicles/statistics.html:89
+msgid "Each point is one full-tank span. The dashed line is the average for the period."
+msgstr "Her nokta iki tam depo arasındaki bir aralıktır. Kesikli çizgi dönemin ortalamasıdır."
+
+#: app/templates/vehicles/statistics.html:90
+msgid "Not enough full-tank fill-ups in this period."
+msgstr "Bu dönemde yeterli tam depo dolumu yok."
+
+#: app/templates/vehicles/statistics.html:94 app/templates/vehicles/statistics.html:96
+msgid "Monthly costs"
+msgstr "Aylık maliyetler"
+
+#: app/templates/vehicles/statistics.html:95
+#, python-format
+msgid "The dashed line is the monthly average: %(amount)s."
+msgstr "Kesikli çizgi aylık ortalamadır: %(amount)s."
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Average"
+msgstr "Ortalama"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Lowest"
+msgstr "En düşük"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Highest"
+msgstr "En yüksek"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Latest"
+msgstr "Son"
+
+#: app/templates/vehicles/statistics.html:110
+msgid "Days between fill-ups"
+msgstr "Dolumlar arası gün"
+
+#: app/templates/vehicles/statistics.html:110
+msgid "days"
+msgstr "gün"
+
+#: app/templates/vehicles/statistics.html:111
+msgid "Hours between fill-ups"
+msgstr "Dolumlar arası saat"
+
+#: app/templates/vehicles/statistics.html:111
+msgid "Distance between fill-ups"
+msgstr "Dolumlar arası mesafe"
+
+#: app/templates/vehicles/statistics.html:112
+msgid "Volume per fill-up"
+msgstr "Dolum başına hacim"
+
+#: app/templates/vehicles/statistics.html:113
+msgid "Cost per fill-up"
+msgstr "Dolum başına maliyet"
+
+#: app/templates/vehicles/statistics.html:118
+#, python-format
+msgid "%(total)s (%(full)s full, %(partial)s partial, %(missed)s missed)"
+msgstr "%(total)s (%(full)s tam, %(partial)s kısmi, %(missed)s atlanan)"
+
+#: app/templates/vehicles/statistics.html:121
+msgid "Fuel cost per day"
+msgstr "Günlük yakıt maliyeti"
+
+#: app/templates/vehicles/statistics.html:122
+#, python-format
+msgid "Fuel cost per %(unit)s"
+msgstr "%(unit)s başına yakıt maliyeti"
+
+#: app/templates/vehicles/statistics.html:127
+msgid "Not enough fill-ups in this period."
+msgstr "Bu dönemde yeterli dolum yok."
+
+#: app/templates/vehicles/statistics.html:129
+msgid "Fuel stations"
+msgstr "Akaryakıt istasyonları"
+
+#: app/templates/vehicles/statistics.html:145 app/templates/vehicles/statistics.html:235
+msgid "Costs"
+msgstr "Maliyetler"
+
+#: app/templates/vehicles/statistics.html:148
+msgid "Cost breakdown"
+msgstr "Maliyet dağılımı"
+
+#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:216
+msgid "Per day"
+msgstr "Günlük"
+
+#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:237
+#, python-format
+msgid "Per %(unit)s"
+msgstr "%(unit)s başına"
+
+#: app/templates/vehicles/statistics.html:167
+msgid "Monthly costs as a table"
+msgstr "Aylık maliyetler tablosu"
+
+#: app/templates/vehicles/statistics.html:170
+msgid "Month"
+msgstr "Ay"
+
+#: app/templates/vehicles/statistics.html:183 app/templates/vehicles/statistics.html:184
+#: app/templates/vehicles/statistics.html:271
+msgid "Cumulative cost"
+msgstr "Kümülatif maliyet"
+
+#: app/templates/vehicles/statistics.html:184
+msgid "Not enough entries in this period."
+msgstr "Bu dönemde yeterli kayıt yok."
+
+#: app/templates/vehicles/statistics.html:188
+msgid "Largest expenses"
+msgstr "En büyük giderler"
+
+#: app/templates/vehicles/statistics.html:217
+msgid "Estimated per month"
+msgstr "Aylık tahmini"
+
+#: app/templates/vehicles/statistics.html:218
+msgid "Estimated per year"
+msgstr "Yıllık tahmini"
+
+#: app/templates/vehicles/statistics.html:227
+msgid "Year by year"
+msgstr "Yıllara göre"
+
+#: app/templates/vehicles/statistics.html:258
+msgid "Whole calendar years, whatever period is selected above."
+msgstr "Yukarıda seçilen dönemden bağımsız olarak tam takvim yılları."

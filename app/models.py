@@ -683,6 +683,17 @@ class Vehicle(db.Model):
     def _valid_consumption_segments(self, fuel_type=None):
         """Collect (distance, fuel) spans usable for the consumption average.
 
+        A thin view over :meth:`get_consumption_spans`, which documents the
+        rules and also says when each span ended.
+        """
+        spans = self.get_consumption_spans(fuel_type)
+        if spans is None:
+            return None
+        return [(span['distance'], span['fuel']) for span in spans]
+
+    def get_consumption_spans(self, fuel_type=None):
+        """Fill-to-fill spans usable for consumption, each with the day it ended.
+
         Each span runs between consecutive full-tank fill-ups, counting every
         litre poured within it so partial fills are included (issue #169).
         A span containing a log flagged ``is_missed`` is discarded — there is
@@ -701,7 +712,8 @@ class Vehicle(db.Model):
         dropped rather than guessed at (issue #221).
 
         Returns ``None`` when there are fewer than two full-tank anchors,
-        otherwise a (possibly empty) list of ``(distance, fuel)`` tuples.
+        otherwise a (possibly empty) list of ``{'date', 'distance', 'fuel'}``
+        dicts in odometer order, ``date`` being the closing fill-up's day.
         The span is expressed in the vehicle's own ``tracking_unit`` — km or
         miles for a distance-tracked vehicle, engine hours for one tracked by
         hours (#323) — and is never converted here.
@@ -740,7 +752,7 @@ class Vehicle(db.Model):
             else:
                 distance = end.odometer - start.odometer
             if distance > 0 and fuel > 0:
-                segments.append((distance, fuel))
+                segments.append({'date': end.date, 'distance': distance, 'fuel': fuel})
         return segments
 
     def get_average_consumption(self, consumption_unit=None, volume_unit='L', fuel_type=None):
@@ -765,21 +777,28 @@ class Vehicle(db.Model):
 
         total_distance = sum(distance for distance, _ in segments)
         total_fuel = sum(fuel for _, fuel in segments)
+        return self.consumption_figure(total_distance, total_fuel, consumption_unit, volume_unit)
 
-        if total_distance > 0 and total_fuel > 0:
+    def consumption_figure(self, distance, fuel, consumption_unit=None, volume_unit='L'):
+        """Express ``fuel`` used over ``distance`` in the unit the user reads.
+
+        ``distance`` is in this vehicle's own reading unit and ``fuel`` in the
+        unit it was logged in. Returns None when either is not positive.
+        """
+        if distance > 0 and fuel > 0:
             if self.tracks_hours():
-                return _to_litres(total_fuel, volume_unit) / total_distance
+                return _to_litres(fuel, volume_unit) / distance
             odometer_unit = self.get_effective_odometer_unit()
             if consumption_unit == 'mpg':
-                miles = _distance_in(total_distance, odometer_unit, 'mi')
-                gallons = _to_uk_gallons(total_fuel, volume_unit)
+                miles = _distance_in(distance, odometer_unit, 'mi')
+                gallons = _to_uk_gallons(fuel, volume_unit)
                 return miles / gallons if gallons > 0 else None
             if consumption_unit == 'mpg_us':
-                miles = _distance_in(total_distance, odometer_unit, 'mi')
-                gallons = _to_us_gallons(total_fuel, volume_unit)
+                miles = _distance_in(distance, odometer_unit, 'mi')
+                gallons = _to_us_gallons(fuel, volume_unit)
                 return miles / gallons if gallons > 0 else None
-            km = _distance_in(total_distance, odometer_unit, 'km')
-            litres = _to_litres(total_fuel, volume_unit)
+            km = _distance_in(distance, odometer_unit, 'km')
+            litres = _to_litres(fuel, volume_unit)
             if consumption_unit == 'km/L':
                 return km / litres if litres > 0 else None
             return (litres / km) * 100  # L/100km
@@ -1050,6 +1069,24 @@ class Vehicle(db.Model):
         """Check if vehicle uses liquid fuel (not pure electric)"""
         return self.fuel_type != 'electric'
 
+    def get_dated_readings(self):
+        """Every (date, reading) pair logged for this vehicle, oldest first.
+
+        Every dated reading counts, whichever kind of entry carried it: an
+        electric vehicle logs charging sessions and trips, never fuel (#412).
+        Readings are in the vehicle's own unit (or engine hours).
+        """
+        dated = [(log.date, log.odometer) for log in
+                 self.fuel_logs.filter(FuelLog.recorded_odometer_filter()).all()]
+        dated += [(row.date, row.reading) for row in self.odometer_readings.all()]
+        dated += [(session.date, session.odometer) for session in
+                  self.charging_sessions.filter(ChargingSession.odometer.isnot(None),
+                                                ChargingSession.odometer > 0).all()]
+        for trip in self.trips.all():
+            dated += [(trip.date, value) for value in (trip.start_odometer, trip.end_odometer)
+                      if value is not None and value > 0]
+        return sorted((day, reading) for day, reading in dated if day is not None)
+
     def get_annual_mileage_stats(self):
         """Return mileage tracking stats for the current annual period, or None if not configured."""
         if not self.annual_mileage_limit or not self.annual_mileage_start_date:
@@ -1084,18 +1121,7 @@ class Vehicle(db.Model):
         days_elapsed = max(0, (today - period_start).days)
         days_remaining = max(0, (period_end - today).days)
 
-        # Every dated reading counts, whichever kind of entry carried it: an
-        # electric vehicle logs charging sessions and trips, never fuel (#412).
-        dated = [(log.date, log.odometer) for log in
-                 self.fuel_logs.filter(FuelLog.recorded_odometer_filter()).all()]
-        dated += [(row.date, row.reading) for row in self.odometer_readings.all()]
-        dated += [(session.date, session.odometer) for session in
-                  self.charging_sessions.filter(ChargingSession.odometer.isnot(None),
-                                                ChargingSession.odometer > 0).all()]
-        for trip in self.trips.all():
-            dated += [(trip.date, value) for value in (trip.start_odometer, trip.end_odometer)
-                      if value is not None and value > 0]
-        dated = sorted((day, reading) for day, reading in dated if day is not None and day <= today)
+        dated = [(day, reading) for day, reading in self.get_dated_readings() if day <= today]
 
         # Baseline: last odometer reading before this period, else the first in it
         before = [reading for day, reading in dated if day < period_start]

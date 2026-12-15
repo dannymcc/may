@@ -40,6 +40,7 @@ Named after James May, completing the trio of Top Gear presenters (alongside [Cl
 - **🔐 User Roles**: Give each account full access, fuel-and-charging only, or read-only
 - **🔑 Single Sign-On**: Sign in through any OpenID Connect provider (Pocket ID, Authelia, Authentik, Keycloak), with optional admin rights from a provider group
 - **📊 Analytics Dashboard**: View spending trends and consumption statistics with interactive charts
+- **📈 Vehicle Statistics**: Detailed fuel, cost and distance figures per vehicle for any period, with a year-by-year comparison
 - **📎 Attachment Support**: Upload receipts and documents to fuel logs and expenses
 - **📄 PDF Reports**: Generate comprehensive vehicle reports for record-keeping, optionally with receipt images attached
 - **🔧 Customizable Units**: Support for metric/imperial, multiple currencies
@@ -255,6 +256,7 @@ Add and manage your vehicles with detailed information:
 - **PDF Report**: The "PDF" button downloads a summary of the vehicle, its specifications, its parts and consumables, its fuel logs and its expenses. "PDF + Receipts" does the same and appends the receipt images attached to those entries, which is the version to hand to an accountant or employer. Non-image attachments (PDF scans, for example) are listed at the end of the report rather than embedded.
 - **Service Timeline**: Combined history of fuel, expenses, and charging, including any notes recorded against an entry and links to its attachments
 - **Expenses by Category**: A collapsible bar chart on the vehicle page breaking that vehicle's expenses down by category, alongside the dashboard chart covering the whole fleet. Vehicles with no expenses recorded do not show it.
+- **Statistics**: The "Statistics" button on the vehicle page opens a detailed breakdown for all time, the last 12 months, this year, any single year or a custom date range. It shows consumption, fuel price, days and distance between fill-ups, and volume and cost per fill-up as average, lowest, highest and latest values; fill-up counts and fuel cost per day and per distance; monthly costs by category with a cumulative total; cost per category per day and per distance; the largest expenses; distance per month with monthly and yearly estimates; a year-by-year table; and the fuel stations used. Consumption uses the same full-tank spans as the vehicle page, so a missed fill-up removes only its own span. Distances follow the vehicle's readings from fill-ups, charging sessions, trips and odometer readings, interpolated at the period's edges. Bi-fuel vehicles get a section per fuel.
 
 #### Starting odometer
 

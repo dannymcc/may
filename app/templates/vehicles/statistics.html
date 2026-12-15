@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Statistics') }} · {{ vehicle.name }}{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+{% endblock %}
+
+{# Styles follow the rest of May: stat cards from the vehicle page, chart
+   cards from its trend charts, tables from the list pages. Table cells are
+   tighter than on the list pages so the tables fit their half-width cards. #}
+{% set reading_unit = vehicle.get_reading_unit() %}
+{% set monthly_span = _('Monthly hours') if vehicle.tracks_hours() else _('Monthly distance') %}
+{% set card = 'bg-white dark:bg-gray-800 shadow rounded-lg p-4 sm:p-6 min-w-0' %}
+{% set table_card = 'bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden min-w-0' %}
+{% set card_title = 'text-lg font-medium text-gray-900 dark:text-white' %}
+{% set table_head = 'px-4 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700' %}
+{% set th = 'px-1.5 sm:px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase sm:tracking-wider' %}
+{% set th_left = 'px-2 sm:px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase sm:tracking-wider' %}
+{% set row_th = 'pl-2 pr-1 sm:px-4 py-3 text-left text-xs sm:text-sm font-medium text-gray-900 dark:text-white' %}
+{% set td = 'px-1.5 sm:px-4 py-3 text-right whitespace-nowrap tabular-nums text-xs sm:text-sm text-gray-900 dark:text-white' %}
+{% set td_left = 'px-2 sm:px-4 py-3 text-xs sm:text-sm text-gray-500 dark:text-gray-400' %}
+{% set note = 'text-sm text-gray-500 dark:text-gray-400' %}
+{# One colour per cost group, taken from the colours May's own charts use:
+   fuel as on the dashboard, charging as the electric consumption line, the
+   rest from the expenses-by-category chart. #}
+{% set slot_colours = {
+    1: '250, 204, 21', 2: '16, 185, 129', 3: '14, 165, 233', 4: '239, 68, 68',
+    5: '168, 85, 247', 6: '20, 184, 166', 7: '236, 72, 153', 8: '107, 114, 128',
+} %}
+
+{% macro summary_row(label, unit, row, decimals) %}
+<tr>
+    <th scope="row" class="{{ row_th }}">{{ label }} <span class="block text-xs font-normal text-gray-500 dark:text-gray-400">{{ unit }}</span></th>
+    {% if row %}
+    {% for key in ('avg', 'min', 'max', 'last') %}<td class="{{ td }}">{{ row[key]|groupnum(decimals) }}</td>{% endfor %}
+    {% else %}
+    <td colspan="4" class="{{ td }} text-gray-400">&mdash;</td>
+    {% endif %}
+</tr>
+{% endmacro %}
+
+{% macro figure(label, value, unit='', detail='') %}
+<div class="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
+    <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ label }}</dt>
+    <dd class="mt-1 text-xl font-semibold text-gray-900 dark:text-white">{{ value }}</dd>
+    {% if unit %}<dd class="text-sm text-gray-500 dark:text-gray-400">{{ unit }}</dd>{% endif %}
+    {% if detail %}<dd class="text-sm text-gray-500 dark:text-gray-400">{{ detail }}</dd>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro chart(id, label, height=300) %}
+<div class="mt-4" style="position: relative; height: {{ height }}px;"><canvas id="{{ id }}" role="img" aria-label="{{ label }}"></canvas></div>
+{% endmacro %}
+
+{% macro empty(message) %}
+<p class="mt-4 py-8 text-center {{ note }}">{{ message }}</p>
+{% endmacro %}
+
+{% macro detail_row(label, value) %}
+<div class="flex justify-between gap-4 py-2"><dt class="text-gray-500 dark:text-gray-400">{{ label }}</dt><dd class="text-right text-gray-900 dark:text-white tabular-nums">{{ value }}</dd></div>
+{% endmacro %}
+
+{% block content %}
+<a href="{{ url_for('vehicles.view', vehicle_id=vehicle.id) }}" class="text-sm text-primary-600 hover:text-primary-500">&larr; {{ vehicle.name }}</a>
+<h1 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white">{{ _('Statistics') }}</h1>
+<p class="mt-2 {{ note }}">{{ vehicle.name }}{% if stats %} · {{ stats.period.start|format_date }} – {{ stats.period.end|format_date }} · {{ _('%(days)s days', days=stats.period.days) }}{% endif %}</p>
+
+{% if not stats %}
+<div class="{{ card }} mt-6 {{ note }}">{{ _('Nothing has been logged for this vehicle yet.') }}</div>
+{% else %}
+{% set period = stats.period %}
+{% set costs = stats.costs %}
+{% set dist = stats.distance %}
+{% set primary = stats.fuels[0] if stats.fuels else None %}
+{% set several_fuels = stats.fuels|length > 1 %}
+
+{% set period_link = 'px-3 py-2 rounded-md text-sm font-medium' %}
+{% set period_on = 'bg-primary-600 text-white shadow-sm' %}
+{% set period_off = 'border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-600' %}
+<div class="mt-6 bg-white dark:bg-gray-800 shadow rounded-lg px-6 py-4 flex flex-wrap items-end justify-between gap-4">
+    <nav class="flex flex-wrap gap-2" aria-label="{{ _('Period') }}">
+        {% for key, label in [('all', _('All time')), ('12m', _('Last 12 months')), ('ytd', _('This year'))] %}
+        <a class="{{ period_link }} {{ period_on if period.key == key else period_off }}" href="{{ url_for('vehicles.statistics', vehicle_id=vehicle.id, period=key) }}"{% if period.key == key %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+        {% for year in stats.years %}
+        <a class="{{ period_link }} {{ period_on if period.key == year|string else period_off }}" href="{{ url_for('vehicles.statistics', vehicle_id=vehicle.id, period=year) }}"{% if period.key == year|string %} aria-current="page"{% endif %}>{{ year }}</a>
+        {% endfor %}
+    </nav>
+    <form method="get" class="flex flex-wrap items-end gap-2">
+        <input type="hidden" name="period" value="custom">
+        <div><label for="statistics-from" class="block text-xs text-gray-500 dark:text-gray-400">{{ _('From') }}</label><input id="statistics-from" name="from" type="date" value="{{ period.start.isoformat() }}" class="border border-gray-300 rounded-md p-2 text-sm dark:bg-gray-700 dark:text-white dark:border-gray-600"></div>
+        <div><label for="statistics-to" class="block text-xs text-gray-500 dark:text-gray-400">{{ _('To') }}</label><input id="statistics-to" name="to" type="date" value="{{ period.end.isoformat() }}" class="border border-gray-300 rounded-md p-2 text-sm dark:bg-gray-700 dark:text-white dark:border-gray-600"></div>
+        <button type="submit" class="{{ period_link }} {{ period_off }}">{{ _('Show') }}</button>
+    </form>
+</div>
+
+<dl class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    {{ figure(_('Total cost'), costs.total|money, current_user.currency, _('%(amount)s per day', amount=costs.per_day|money)) }}
+    {{ figure(_('Cost per %(unit)s', unit=reading_unit), costs.per_distance|money if costs.per_distance is not none else '—', current_user.currency, _('Fuel and every expense')) }}
+    {% if primary %}
+    {{ figure(_('Avg. Consumption'), primary.rows.consumption.avg|groupnum(2) if primary.rows.consumption else '—', primary.consumption_unit, primary.label if several_fuels else '') }}
+    {% endif %}
+    {{ figure(vehicle.get_span_label(), dist.distance|groupnum, reading_unit, _('%(value)s %(unit)s per day', value=dist.per_day|groupnum(1), unit=reading_unit) if dist.per_day is not none else '') }}
+    {% for fuel in stats.fuels %}
+    {{ figure(_('Fuel cost') ~ (' · ' ~ fuel.label if several_fuels else ''), fuel.cost|money, current_user.currency, fuel.volume|groupnum(1) ~ ' ' ~ current_user.volume_unit) }}
+    {% endfor %}
+    {% if costs.charging %}
+    {{ figure(_('Total Charging Cost'), costs.charging|money, current_user.currency) }}
+    {% endif %}
+    {{ figure(_('Other Expenses'), (costs.total - costs.fuel - costs.charging)|money, current_user.currency) }}
+</dl>
+
+<div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+    {% if primary %}
+    <div class="{{ card }}">
+        <h2 class="{{ card_title }}">{{ _('Consumption') }}{% if several_fuels %} · {{ primary.label }}{% endif %}</h2>
+        <p class="mt-1 {{ note }}">{{ _('Each point is one full-tank span. The dashed line is the average for the period.') }}</p>
+        {% if primary.consumption_chart|length > 1 %}{{ chart('statistics-consumption', _('Consumption')) }}{% else %}{{ empty(_('Not enough full-tank fill-ups in this period.')) }}{% endif %}
+    </div>
+    {% endif %}
+    <div class="{{ card }}">
+        <h2 class="{{ card_title }}">{{ _('Monthly costs') }}</h2>
+        <p class="mt-1 {{ note }}">{{ _('The dashed line is the monthly average: %(amount)s.', amount=costs.per_month|money ~ ' ' ~ current_user.currency) }}</p>
+        {{ chart('statistics-monthly-costs', _('Monthly costs')) }}
+    </div>
+</div>
+
+{% for fuel in stats.fuels %}
+<div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+    <div class="{{ table_card }}">
+        <div class="{{ table_head }}"><h2 class="{{ card_title }}">{{ _('Fill-ups') }}{% if several_fuels %} · {{ fuel.label }}{% endif %}</h2></div>
+        <div class="overflow-x-auto">
+            <table class="w-full divide-y divide-gray-200 dark:divide-gray-700">
+                <thead class="bg-gray-50 dark:bg-gray-700"><tr><th scope="col" class="{{ th_left }}"><span class="sr-only">{{ _('Fill-ups') }}</span></th><th scope="col" class="{{ th }}">{{ _('Average') }}</th><th scope="col" class="{{ th }}">{{ _('Lowest') }}</th><th scope="col" class="{{ th }}">{{ _('Highest') }}</th><th scope="col" class="{{ th }}">{{ _('Latest') }}</th></tr></thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    {{ summary_row(_('Consumption'), fuel.consumption_unit, fuel.rows.consumption, 2) }}
+                    {{ summary_row(_('Price per') ~ ' ' ~ current_user.volume_unit, current_user.currency, fuel.rows.price, 2) }}
+                    {{ summary_row(_('Days between fill-ups'), _('days'), fuel.rows.days_between, 1) }}
+                    {{ summary_row(_('Hours between fill-ups') if vehicle.tracks_hours() else _('Distance between fill-ups'), reading_unit, fuel.rows.distance_between, 0) }}
+                    {{ summary_row(_('Volume per fill-up'), current_user.volume_unit, fuel.rows.volume, 2) }}
+                    {{ summary_row(_('Cost per fill-up'), current_user.currency, fuel.rows.cost, 0) }}
+                </tbody>
+            </table>
+        </div>
+        <dl class="px-4 sm:px-6 py-2 border-t border-gray-200 dark:border-gray-700 divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+            {{ detail_row(_('Fill-ups'), _('%(total)s (%(full)s full, %(partial)s partial, %(missed)s missed)', total=fuel.fill_ups, full=fuel.full, partial=fuel.fill_ups - fuel.full, missed=fuel.missed)) }}
+            {{ detail_row(_('Total volume'), fuel.volume|groupnum(2) ~ ' ' ~ current_user.volume_unit) }}
+            {{ detail_row(_('Fuel cost'), fuel.cost|money ~ ' ' ~ current_user.currency) }}
+            {{ detail_row(_('Fuel cost per day'), fuel.cost_per_day|money ~ ' ' ~ current_user.currency) }}
+            {{ detail_row(_('Fuel cost per %(unit)s', unit=reading_unit), (fuel.cost_per_distance|money ~ ' ' ~ current_user.currency) if fuel.cost_per_distance is not none else '—') }}
+        </dl>
+    </div>
+    <div class="flex flex-col gap-8 min-w-0">
+        <div class="{{ card }}">
+            <h2 class="{{ card_title }}">{{ _('Fuel Price Trend') }}{% if several_fuels %} · {{ fuel.label }}{% endif %}</h2>
+            {% if fuel.price_chart|length > 1 %}{{ chart('statistics-price-' ~ loop.index0, _('Fuel Price Trend')) }}{% else %}{{ empty(_('Not enough fill-ups in this period.')) }}{% endif %}
+        </div>
+        {% if fuel.stations %}
+        <div class="{{ table_card }}">
+            <div class="{{ table_head }}"><h2 class="{{ card_title }}">{{ _('Fuel stations') }}</h2></div>
+            <div class="overflow-x-auto">
+                <table class="w-full divide-y divide-gray-200 dark:divide-gray-700">
+                    <thead class="bg-gray-50 dark:bg-gray-700"><tr><th scope="col" class="{{ th_left }}">{{ _('Station') }}</th><th scope="col" class="{{ th }}">{{ _('Fill-ups') }}</th><th scope="col" class="{{ th }}">{{ current_user.volume_unit }}</th><th scope="col" class="{{ th }}">{{ current_user.currency }}</th><th scope="col" class="{{ th }}">{{ current_user.currency }}/{{ current_user.volume_unit }}</th></tr></thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    {% for station in fuel.stations %}
+                        <tr><th scope="row" class="{{ row_th }}">{{ station.name or '—' }}</th><td class="{{ td }}">{{ station.fill_ups }}</td><td class="{{ td }}">{{ station.volume|groupnum(1) }}</td><td class="{{ td }}">{{ station.cost|money }}</td><td class="{{ td }}">{% if station.average_price is not none %}{{ station.average_price|groupnum(2) }}{% else %}&mdash;{% endif %}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+<div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+    <div class="{{ table_card }}">
+        <div class="{{ table_head }}"><h2 class="{{ card_title }}">{{ _('Cost breakdown') }}</h2></div>
+        <div class="overflow-x-auto">
+            <table class="w-full divide-y divide-gray-200 dark:divide-gray-700">
+                <thead class="bg-gray-50 dark:bg-gray-700"><tr><th scope="col" class="{{ th_left }}">{{ _('Category') }}</th><th scope="col" class="{{ th }}">{{ _('Share') }}</th><th scope="col" class="{{ th }}">{{ current_user.currency }}</th><th scope="col" class="{{ th }}">{{ _('Per day') }}</th><th scope="col" class="{{ th }}">{{ _('Per %(unit)s', unit=reading_unit) }}</th></tr></thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                {% for group in costs.breakdown %}
+                    <tr>
+                        <th scope="row" class="{{ row_th }}"><span class="inline-block w-3 h-3 rounded-sm mr-2 align-middle" style="background-color: rgba({{ slot_colours[group.slot] }}, 0.8)" aria-hidden="true"></span>{{ group.label }}</th>
+                        <td class="{{ td }}">{{ (group.share or 0)|groupnum(1) }}%</td>
+                        <td class="{{ td }}">{{ group.total|money }}</td>
+                        <td class="{{ td }}">{{ group.per_day|money }}</td>
+                        <td class="{{ td }}">{% if group.per_distance is not none %}{{ group.per_distance|money }}{% else %}&mdash;{% endif %}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+                <tfoot class="bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700">
+                    <tr class="font-semibold"><th scope="row" class="{{ row_th }}">{{ _('Total') }}</th><td class="{{ td }}">100%</td><td class="{{ td }}">{{ costs.total|money }}</td><td class="{{ td }}">{{ costs.per_day|money }}</td><td class="{{ td }}">{% if costs.per_distance is not none %}{{ costs.per_distance|money }}{% else %}&mdash;{% endif %}</td></tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <div class="{{ card }}">
+        <h2 class="{{ card_title }}">{{ _('Cumulative cost') }}</h2>
+        {% if costs.cumulative|length > 1 %}{{ chart('statistics-cumulative', _('Cumulative cost')) }}{% else %}{{ empty(_('Not enough entries in this period.')) }}{% endif %}
+    </div>
+</div>
+
+<details class="mt-8 {{ table_card }}">
+    <summary class="{{ table_head }} cursor-pointer {{ card_title }}">{{ _('Monthly costs as a table') }}</summary>
+    <div class="overflow-x-auto">
+        <table class="w-full divide-y divide-gray-200 dark:divide-gray-700">
+            <thead class="bg-gray-50 dark:bg-gray-700"><tr><th scope="col" class="{{ th_left }}">{{ _('Month') }}</th>{% for series in costs.monthly_series %}<th scope="col" class="{{ th }}">{{ series.label }}</th>{% endfor %}<th scope="col" class="{{ th }}">{{ _('Total') }}</th></tr></thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+            {% for month in costs.months %}{% set i = loop.index0 %}
+                <tr><th scope="row" class="{{ row_th }} whitespace-nowrap">{{ month }}</th>
+                {% for series in costs.monthly_series %}<td class="{{ td }}">{{ series['values'][i]|money if series['values'][i] else '' }}</td>{% endfor %}
+                <td class="{{ td }} font-semibold">{{ costs.monthly_totals[i]|money }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</details>
+
+{% if costs.biggest_expenses %}
+<div class="mt-8 {{ table_card }}">
+    <div class="{{ table_head }}"><h2 class="{{ card_title }}">{{ _('Largest expenses') }}</h2></div>
+    <div class="overflow-x-auto">
+        <table class="w-full divide-y divide-gray-200 dark:divide-gray-700">
+            <thead class="bg-gray-50 dark:bg-gray-700"><tr><th scope="col" class="{{ th_left }}">{{ _('Date') }}</th><th scope="col" class="{{ th_left }} hidden sm:table-cell">{{ _('Category') }}</th><th scope="col" class="{{ th_left }}">{{ _('Description') }}</th><th scope="col" class="{{ th }}">{{ current_user.currency }}</th></tr></thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+            {% for expense in costs.biggest_expenses %}
+                <tr>
+                    <td class="{{ td_left }} whitespace-nowrap text-gray-900 dark:text-white">{{ expense.date|format_date }}<span class="block sm:hidden text-gray-500 dark:text-gray-400">{{ expense.category|category_label }}</span></td>
+                    <td class="{{ td_left }} hidden sm:table-cell">{{ expense.category|category_label }}</td>
+                    <td class="{{ td_left }}">{{ expense.description }}{% if expense.vendor %}<span class="block text-xs">{{ expense.vendor }}</span>{% endif %}</td>
+                    <td class="{{ td }}">{{ expense.cost|money }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
+    <div class="{{ card }}">
+        <h2 class="{{ card_title }}">{{ vehicle.get_reading_label() }}</h2>
+        {% if dist.readings|length > 1 %}{{ chart('statistics-readings', vehicle.get_reading_label()) }}{% else %}{{ empty(_('No meter readings in this period.')) }}{% endif %}
+        <dl class="mt-4 divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+            {{ detail_row(period.start|format_date, (dist.start_reading|groupnum ~ ' ' ~ reading_unit) if dist.start_reading is not none else '—') }}
+            {{ detail_row(period.end|format_date, (dist.end_reading|groupnum ~ ' ' ~ reading_unit) if dist.end_reading is not none else '—') }}
+            {{ detail_row(vehicle.get_span_label(), dist.distance|groupnum ~ ' ' ~ reading_unit) }}
+            {{ detail_row(_('Per day'), (dist.per_day|groupnum(1) ~ ' ' ~ reading_unit) if dist.per_day is not none else '—') }}
+            {{ detail_row(_('Estimated per month'), (dist.per_month|groupnum ~ ' ' ~ reading_unit) if dist.per_month is not none else '—') }}
+            {{ detail_row(_('Estimated per year'), (dist.per_year|groupnum ~ ' ' ~ reading_unit) if dist.per_year is not none else '—') }}
+        </dl>
+    </div>
+    <div class="{{ card }}">
+        <h2 class="{{ card_title }}">{{ monthly_span }}</h2>
+        {{ chart('statistics-monthly-distance', monthly_span) }}
+    </div>
+</div>
+
+<div class="mt-8 {{ table_card }}">
+    <div class="{{ table_head }}">
+        <h2 class="{{ card_title }}">{{ _('Year by year') }}</h2>
+        <p class="mt-1 {{ note }}">{{ _('Whole calendar years, whatever period is selected above.') }}</p>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full divide-y divide-gray-200 dark:divide-gray-700">
+            <thead class="bg-gray-50 dark:bg-gray-700"><tr>
+                <th scope="col" class="{{ th_left }}">{{ _('Year') }}</th>
+                <th scope="col" class="{{ th }}">{{ reading_unit }}</th>
+                {% if stats.fuels %}<th scope="col" class="{{ th }}">{{ current_user.volume_unit }}</th><th scope="col" class="{{ th }}">{{ stats.fuels[0].consumption_unit }}</th><th scope="col" class="{{ th }}">{{ current_user.currency }}/{{ current_user.volume_unit }}</th><th scope="col" class="{{ th }}">{{ _('Fuel cost') }}</th>{% endif %}
+                <th scope="col" class="{{ th }}">{{ _('Other Expenses') if stats.fuels else _('Costs') }}</th>
+                <th scope="col" class="{{ th }}">{{ _('Total') }}</th>
+                <th scope="col" class="{{ th }}">{{ _('Per %(unit)s', unit=reading_unit) }}</th>
+            </tr></thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+            {% for row in stats.yearly|reverse %}
+                <tr>
+                    <th scope="row" class="{{ row_th }}"><a class="text-primary-600 hover:text-primary-500" href="{{ url_for('vehicles.statistics', vehicle_id=vehicle.id, period=row.year) }}">{{ row.year }}</a></th>
+                    <td class="{{ td }}">{{ row.distance|groupnum }}</td>
+                    {% if stats.fuels %}
+                    <td class="{{ td }}">{{ row.volume|groupnum }}</td>
+                    <td class="{{ td }}">{% if row.consumption is not none %}{{ row.consumption|groupnum(2) }}{% else %}&mdash;{% endif %}</td>
+                    <td class="{{ td }}">{% if row.average_price is not none %}{{ row.average_price|groupnum(2) }}{% else %}&mdash;{% endif %}</td>
+                    <td class="{{ td }}">{{ row.fuel_cost|money }}</td>
+                    {% endif %}
+                    <td class="{{ td }}">{{ row.other_cost|money if stats.fuels else row.total|money }}</td>
+                    <td class="{{ td }} font-semibold">{{ row.total|money }}</td>
+                    <td class="{{ td }}">{% if row.per_distance is not none %}{{ row.per_distance|money }}{% else %}&mdash;{% endif %}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% set chart_data = {
+    'consumption': (primary.consumption_chart if primary else []),
+    'consumption_average': (primary.rows.consumption.avg if primary and primary.rows.consumption else none),
+    'consumption_unit': (primary.consumption_unit if primary else ''),
+    'fuel_type': (primary.fuel_type if primary else none),
+    'prices': stats.fuels|map(attribute='price_chart')|list,
+    'price_unit': current_user.currency ~ '/' ~ current_user.volume_unit,
+    'currency': current_user.currency,
+    'months': costs.months,
+    'monthly_series': costs.monthly_series,
+    'monthly_average': costs.per_month,
+    'cumulative': costs.cumulative,
+    'cumulative_label': _('Cumulative cost'),
+    'readings': dist.readings,
+    'readings_label': vehicle.get_reading_label()|string,
+    'reading_unit': reading_unit,
+    'monthly_distance': dist.monthly,
+    'monthly_distance_label': monthly_span,
+    'slot_colours': slot_colours,
+} %}
+<script id="statistics-data" type="application/json">{{ chart_data|tojson }}</script>
+<script>
+// Chart options mirror the vehicle page and dashboard charts: line charts
+// with a light fill and tension 0.3, bars at 0.8 opacity with rounded ends,
+// the unit as the y-axis title, and a legend at the bottom only when there
+// is more than one series. The dashed average lines are the one addition.
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof Chart === 'undefined') return;
+    const data = JSON.parse(document.getElementById('statistics-data').textContent);
+    const userDateFormat = (document.querySelector('meta[name="date-format"]') || {}).content || 'DD/MM/YYYY';
+    function formatChartDate(iso) {
+        const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return iso;
+        const [, y, mo, d] = m;
+        switch (userDateFormat) {
+            case 'MM/DD/YYYY': return `${mo}/${d}/${y}`;
+            case 'YYYY-MM-DD': return `${y}-${mo}-${d}`;
+            case 'DD.MM.YYYY': return `${d}.${mo}.${y}`;
+            default: return `${d}/${mo}/${y}`;
+        }
+    }
+    // The vehicle page's consumption colours, so a fuel keeps its colour.
+    const fuelColours = {
+        petrol: '14, 165, 233', diesel: '234, 88, 12', electric: '16, 185, 129',
+        hybrid: '250, 204, 21', plugin_hybrid: '132, 204, 22', lpg: '168, 85, 247',
+        cng: '236, 72, 153', hydrogen: '6, 182, 212', e85: '217, 70, 239', other: '100, 116, 139'
+    };
+    const averageColour = 'rgb(107, 114, 128)';
+    const number = (value, unit) => value.toLocaleString(undefined, { maximumFractionDigits: 2 }) + ' ' + unit;
+    const averageLine = (count, value) => ({
+        type: 'line', label: '', data: Array(count).fill(value), borderColor: averageColour,
+        borderDash: [6, 4], borderWidth: 1, pointRadius: 0, pointHitRadius: 0, fill: false
+    });
+    const options = (unit, beginAtZero, stacked) => ({
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false, position: 'bottom', labels: { filter: (item) => item.text } },
+            tooltip: {
+                filter: (item) => item.dataset.label !== '' && item.raw !== 0,
+                callbacks: { label: (context) => (context.dataset.label ? context.dataset.label + ': ' : '') + number(context.raw, unit) }
+            }
+        },
+        scales: {
+            x: { stacked: !!stacked },
+            y: { stacked: !!stacked, beginAtZero: beginAtZero, title: { display: true, text: unit } }
+        }
+    });
+    function line(id, points, label, colour, unit, average, beginAtZero) {
+        const el = document.getElementById(id);
+        if (!el || points.length < 2) return;
+        const datasets = [{
+            label: label, data: points.map(p => p.value),
+            borderColor: 'rgb(' + colour + ')', backgroundColor: 'rgba(' + colour + ', 0.1)',
+            tension: 0.3, fill: true
+        }];
+        if (average !== null && average !== undefined) datasets.push(averageLine(points.length, average));
+        new Chart(el.getContext('2d'), {
+            type: 'line',
+            data: { labels: points.map(p => formatChartDate(p.date)), datasets: datasets },
+            options: options(unit, beginAtZero)
+        });
+    }
+    function bars(id, labels, series, unit, average) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const datasets = series.map(s => ({
+            type: 'bar', label: s.label, data: s.values,
+            backgroundColor: 'rgba(' + s.colour + ', 0.8)', borderRadius: 4, stack: 'total'
+        }));
+        if (average) datasets.push(averageLine(labels.length, average));
+        const chartOptions = options(unit, true, true);
+        chartOptions.plugins.legend.display = series.length > 1;
+        new Chart(el.getContext('2d'), { data: { labels: labels, datasets: datasets }, options: chartOptions });
+    }
+
+    const fuelColour = fuelColours[data.fuel_type] || fuelColours.other;
+    line('statistics-consumption', data.consumption, data.consumption_unit, fuelColour, data.consumption_unit, data.consumption_average, false);
+    data.prices.forEach((points, index) => line('statistics-price-' + index, points, data.price_unit, '245, 158, 11', data.price_unit, null, false));
+    bars('statistics-monthly-costs', data.months,
+         data.monthly_series.map(s => ({ label: s.label, values: s.values, colour: data.slot_colours[s.slot] })),
+         data.currency, data.monthly_average);
+    line('statistics-cumulative', data.cumulative, data.cumulative_label, '239, 68, 68', data.currency, null, true);
+    line('statistics-readings', data.readings, data.readings_label, '2, 132, 199', data.reading_unit, null, false);
+    const perMonth = data.monthly_distance.length ? data.monthly_distance.reduce((a, b) => a + b, 0) / data.monthly_distance.length : null;
+    bars('statistics-monthly-distance', data.months,
+         [{ label: data.monthly_distance_label, values: data.monthly_distance, colour: '14, 165, 233' }],
+         data.reading_unit, perMonth);
+});
+</script>
+{% endif %}
+{% endblock %}

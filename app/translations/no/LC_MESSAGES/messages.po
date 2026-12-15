@@ -6256,3 +6256,189 @@ msgstr "Ingen samsvarende utgifter"
 #: app/templates/expenses/index.html:71
 msgid "Try changing or clearing the filters."
 msgstr "Prøv å endre eller nullstille filtrene."
+
+#: app/templates/vehicles/statistics.html:2 app/templates/vehicles/statistics.html:42
+#: app/templates/vehicles/view.html:63
+msgid "Statistics"
+msgstr "Statistikk"
+
+#: app/templates/vehicles/statistics.html:43
+#, python-format
+msgid "%(days)s days"
+msgstr "%(days)s dager"
+
+#: app/templates/vehicles/statistics.html:46
+msgid "Nothing has been logged for this vehicle yet."
+msgstr "Ingenting er registrert for dette kjøretøyet ennå."
+
+#: app/templates/vehicles/statistics.html:53
+msgid "Last 12 months"
+msgstr "Siste 12 måneder"
+
+#: app/templates/vehicles/statistics.html:53
+msgid "This year"
+msgstr "I år"
+
+#: app/templates/vehicles/statistics.html:64
+msgid "Show"
+msgstr "Vis"
+
+
+#: app/templates/vehicles/statistics.html:73
+#, python-format
+msgid "%(amount)s per day"
+msgstr "%(amount)s per dag"
+
+#: app/templates/vehicles/statistics.html:74
+#, python-format
+msgid "Cost per %(unit)s"
+msgstr "Kostnad per %(unit)s"
+
+#: app/templates/vehicles/statistics.html:74
+msgid "Fuel and every expense"
+msgstr "Drivstoff og alle utgifter"
+
+#: app/templates/vehicles/statistics.html:78
+#, python-format
+msgid "%(value)s %(unit)s per day"
+msgstr "%(value)s %(unit)s per dag"
+
+#: app/templates/vehicles/statistics.html:80 app/templates/vehicles/statistics.html:120
+#: app/templates/vehicles/statistics.html:234
+msgid "Fuel cost"
+msgstr "Drivstoffkostnad"
+
+#: app/templates/vehicles/statistics.html:89
+msgid "Each point is one full-tank span. The dashed line is the average for the period."
+msgstr ""
+"Hvert punkt er ett spenn mellom fulle tankinger. Den stiplede linjen er gjennomsnittet for "
+"perioden."
+
+#: app/templates/vehicles/statistics.html:90
+msgid "Not enough full-tank fill-ups in this period."
+msgstr "Ikke nok fulle tankinger i denne perioden."
+
+#: app/templates/vehicles/statistics.html:94 app/templates/vehicles/statistics.html:96
+msgid "Monthly costs"
+msgstr "Månedlige kostnader"
+
+#: app/templates/vehicles/statistics.html:95
+#, python-format
+msgid "The dashed line is the monthly average: %(amount)s."
+msgstr "Den stiplede linjen er månedsgjennomsnittet: %(amount)s."
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Average"
+msgstr "Gjennomsnitt"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Lowest"
+msgstr "Lavest"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Highest"
+msgstr "Høyest"
+
+#: app/templates/vehicles/statistics.html:106
+msgid "Latest"
+msgstr "Siste"
+
+#: app/templates/vehicles/statistics.html:110
+msgid "Days between fill-ups"
+msgstr "Dager mellom tankinger"
+
+#: app/templates/vehicles/statistics.html:110
+msgid "days"
+msgstr "dager"
+
+#: app/templates/vehicles/statistics.html:111
+msgid "Hours between fill-ups"
+msgstr "Timer mellom tankinger"
+
+#: app/templates/vehicles/statistics.html:111
+msgid "Distance between fill-ups"
+msgstr "Distanse mellom tankinger"
+
+#: app/templates/vehicles/statistics.html:112
+msgid "Volume per fill-up"
+msgstr "Mengde per tanking"
+
+#: app/templates/vehicles/statistics.html:113
+msgid "Cost per fill-up"
+msgstr "Kostnad per tanking"
+
+#: app/templates/vehicles/statistics.html:118
+#, python-format
+msgid "%(total)s (%(full)s full, %(partial)s partial, %(missed)s missed)"
+msgstr "%(total)s (%(full)s fulle, %(partial)s delvise, %(missed)s manglende)"
+
+#: app/templates/vehicles/statistics.html:121
+msgid "Fuel cost per day"
+msgstr "Drivstoffkostnad per dag"
+
+#: app/templates/vehicles/statistics.html:122
+#, python-format
+msgid "Fuel cost per %(unit)s"
+msgstr "Drivstoffkostnad per %(unit)s"
+
+#: app/templates/vehicles/statistics.html:127
+msgid "Not enough fill-ups in this period."
+msgstr "Ikke nok tankinger i denne perioden."
+
+#: app/templates/vehicles/statistics.html:129
+msgid "Fuel stations"
+msgstr "Bensinstasjoner"
+
+#: app/templates/vehicles/statistics.html:145 app/templates/vehicles/statistics.html:235
+msgid "Costs"
+msgstr "Kostnader"
+
+#: app/templates/vehicles/statistics.html:148
+msgid "Cost breakdown"
+msgstr "Kostnadsfordeling"
+
+#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:216
+msgid "Per day"
+msgstr "Per dag"
+
+#: app/templates/vehicles/statistics.html:151 app/templates/vehicles/statistics.html:237
+#, python-format
+msgid "Per %(unit)s"
+msgstr "Per %(unit)s"
+
+#: app/templates/vehicles/statistics.html:167
+msgid "Monthly costs as a table"
+msgstr "Månedlige kostnader som tabell"
+
+#: app/templates/vehicles/statistics.html:170
+msgid "Month"
+msgstr "Måned"
+
+#: app/templates/vehicles/statistics.html:183 app/templates/vehicles/statistics.html:184
+#: app/templates/vehicles/statistics.html:271
+msgid "Cumulative cost"
+msgstr "Akkumulert kostnad"
+
+#: app/templates/vehicles/statistics.html:184
+msgid "Not enough entries in this period."
+msgstr "Ikke nok oppføringer i denne perioden."
+
+#: app/templates/vehicles/statistics.html:188
+msgid "Largest expenses"
+msgstr "Største utgifter"
+
+#: app/templates/vehicles/statistics.html:217
+msgid "Estimated per month"
+msgstr "Anslått per måned"
+
+#: app/templates/vehicles/statistics.html:218
+msgid "Estimated per year"
+msgstr "Anslått per år"
+
+#: app/templates/vehicles/statistics.html:227
+msgid "Year by year"
+msgstr "År for år"
+
+#: app/templates/vehicles/statistics.html:258
+msgid "Whole calendar years, whatever period is selected above."
+msgstr "Hele kalenderår, uansett hvilken periode som er valgt ovenfor."

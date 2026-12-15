@@ -292,6 +292,20 @@ def view(vehicle_id):
                            annual_mileage_stats=vehicle.get_annual_mileage_stats())
 
 
+@bp.route('/<int:vehicle_id>/statistics')
+@login_required
+def statistics(vehicle_id):
+    """Detailed fuel, cost and distance statistics for any period."""
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+    if vehicle not in current_user.get_all_vehicles():
+        flash(_('Access denied'), 'error')
+        return redirect(url_for('vehicles.index'))
+
+    from app.vehicle_statistics import build_statistics
+    return render_template('vehicles/statistics.html', vehicle=vehicle,
+                           stats=build_statistics(vehicle, current_user, request.args))
+
+
 @bp.route('/<int:vehicle_id>/edit', methods=['GET', 'POST'])
 @login_required
 def edit(vehicle_id):
