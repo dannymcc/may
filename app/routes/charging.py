@@ -28,6 +28,22 @@ def _soc_input(field):
     return int(round(value))
 
 
+def _known_networks(vehicle_ids):
+    """Distinct charging networks already used on these vehicles (#420).
+
+    Scoped like the expense form's vendor suggestions: only sessions on
+    vehicles the user may log against, so nothing leaks between accounts.
+    """
+    if not vehicle_ids:
+        return []
+    rows = db.session.query(ChargingSession.network).filter(
+        ChargingSession.vehicle_id.in_(vehicle_ids),
+        ChargingSession.network.isnot(None),
+        ChargingSession.network != '',
+    ).distinct().order_by(ChargingSession.network).all()
+    return [r[0] for r in rows]
+
+
 bp = Blueprint('charging', __name__, url_prefix='/charging')
 
 
@@ -135,6 +151,7 @@ def new():
                            session=None,
                            vehicles=ev_vehicles,
                            charger_types=CHARGER_TYPES,
+                           known_networks=_known_networks([v.id for v in vehicles]),
                            selected_vehicle_id=selected_vehicle_id)
 
 
@@ -199,6 +216,7 @@ def edit(session_id):
                            next_url=next_url,
                            vehicles=ev_vehicles,
                            charger_types=CHARGER_TYPES,
+                           known_networks=_known_networks([v.id for v in vehicles]),
                            selected_vehicle_id=session.vehicle_id)
 
 

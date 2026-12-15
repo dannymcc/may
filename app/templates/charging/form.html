@@ -76,10 +76,17 @@
 
                 <div>
                     <label for="network" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Network') }}</label>
-                    <input type="text" name="network" id="network"
+                    <input type="text" name="network" id="network" list="network-suggestions"
                            value="{{ session.network if session else '' }}"
                            placeholder="{{ _('e.g., ChargePoint, Electrify America') }}"
                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    {% if known_networks %}
+                    <datalist id="network-suggestions">
+                        {% for n in known_networks %}
+                        <option value="{{ n }}"></option>
+                        {% endfor %}
+                    </datalist>
+                    {% endif %}
                 </div>
 
                 <div>
