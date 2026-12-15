@@ -42,6 +42,43 @@ def _invalid_fuel_grade(data):
     return None
 
 
+def _apply_fuel_currency(log, data, user):
+    """Set what a fill-up was paid in from an API body (#417), or an error response.
+
+    ``original_currency``, ``exchange_rate`` and ``original_total_cost`` are
+    read from ``data`` where present and otherwise kept from ``log``. A
+    conversion needs both a code and a rate, and is dropped when the code is
+    the user's own currency. The amounts themselves stay in the user's
+    currency; a missing ``total_cost`` is worked out from the original total,
+    and a missing original total from ``total_cost``.
+    """
+    keys = ('original_currency', 'exchange_rate', 'original_total_cost')
+    if not any(key in data for key in keys):
+        return None
+    current = {key: data[key] if key in data else getattr(log, key) for key in keys}
+    try:
+        code, rate = currency_conversion(current['original_currency'], current['exchange_rate'],
+                                         user.currency)
+    except (ValueError, TypeError):
+        return jsonify({'error': 'original_currency must be a three-letter code and exchange_rate '
+                                 f'a number above 0 and no more than {MAX_EXCHANGE_RATE}',
+                        'code': 'validation_error'}), 400
+    from app.security import validate_positive_number
+    original_total, error = validate_positive_number(current['original_total_cost'], 'original_total_cost',
+                                                     max_value=100_000_000)
+    if error:
+        return jsonify({'error': error, 'code': 'validation_error'}), 400
+    if code is None:
+        log.original_currency = log.exchange_rate = log.original_total_cost = None
+        return None
+    if log.total_cost is None and original_total is not None:
+        log.total_cost = convert_currency(original_total, rate)
+    elif original_total is None and log.total_cost is not None:
+        original_total = round(log.total_cost / rate, 2)
+    log.original_currency, log.exchange_rate, log.original_total_cost = code, rate, original_total
+    return None
+
+
 def _vehicle_type_error():
     return jsonify({'error': 'vehicle_type must be one of: ' + ', '.join(API_VEHICLE_TYPES),
                     'code': 'validation_error'}), 400
@@ -50,7 +87,10 @@ from app.services.tessie import TessieService
 from app.services.backup_restore import (
     BackupError, SECTION_LABELS, describe_backup, read_backup, restore_backup
 )
-from app.utils import parse_decimal, parse_fuel_level, utcnow, fuel_total_cost
+from app.utils import (
+    parse_decimal, parse_fuel_level, utcnow, fuel_total_cost, currency_conversion, convert_currency,
+    MAX_EXCHANGE_RATE,
+)
 from flask_babel import gettext as _
 from config import APP_VERSION
 
@@ -616,8 +656,8 @@ def api_create_fuel_log(vehicle_id):
 
     Required fields: date, odometer
     Optional fields: volume, price_per_unit, discount_per_unit, discount_amount,
-    total_cost, sales_tax, fuel_type, fuel_distance, is_full_tank, is_missed,
-    station, notes
+    total_cost, sales_tax, original_currency, exchange_rate, original_total_cost,
+    fuel_type, fuel_distance, is_full_tank, is_missed, station, notes
     """
     user = get_api_user()
     vehicle = db.get_or_404(Vehicle, vehicle_id)
@@ -669,6 +709,11 @@ def api_create_fuel_log(vehicle_id):
     if log.volume and log.price_per_unit and not log.total_cost:
         log.total_cost = fuel_total_cost(log.volume, log.price_per_unit,
                                          log.discount_per_unit, log.discount_amount)
+
+    # Paid in another currency (#417)
+    currency_error = _apply_fuel_currency(log, data, user)
+    if currency_error:
+        return currency_error
 
     db.session.add(log)
     db.session.commit()
@@ -749,6 +794,12 @@ def api_update_fuel_log(log_id):
         log.station = data['station']
     if 'notes' in data:
         log.notes = data['notes']
+
+    # Paid in another currency (#417)
+    currency_error = _apply_fuel_currency(log, data, user)
+    if currency_error:
+        db.session.rollback()
+        return currency_error
 
     db.session.commit()
     return jsonify(log.to_dict())
@@ -2307,7 +2358,8 @@ def export_csv():
         writer.writerow([
             'id', 'vehicle_id', 'vehicle_name', 'date', 'odometer', 'odometer_unit',
             'volume', 'price_per_unit', 'discount_per_unit', 'discount_amount',
-            'total_cost', 'sales_tax', 'fuel_type',
+            'total_cost', 'sales_tax', 'original_currency', 'exchange_rate',
+            'original_total_cost', 'fuel_type',
             'fuel_grade', 'fuel_distance', 'is_full_tank', 'is_missed', 'station', 'notes',
             'created_at'
         ])
@@ -2322,6 +2374,7 @@ def export_csv():
                     log.odometer if log.has_recorded_odometer else '', odometer_unit,
                     log.volume, log.price_per_unit, log.discount_per_unit, log.discount_amount,
                     log.total_cost, log.sales_tax,
+                    log.original_currency, log.exchange_rate, log.original_total_cost,
                     log.fuel_type, log.fuel_grade, log.fuel_distance,
                     log.is_full_tank, log.is_missed, log.station, log.notes,
                     log.created_at.isoformat() if log.created_at else ''
@@ -2646,6 +2699,9 @@ def export_json():
                 'discount_amount': log.discount_amount,
                 'total_cost': log.total_cost,
                 'sales_tax': log.sales_tax,
+                'original_currency': log.original_currency,
+                'exchange_rate': log.exchange_rate,
+                'original_total_cost': log.original_total_cost,
                 'fuel_type': log.fuel_type,
                 'fuel_grade': log.fuel_grade,
                 'fuel_distance': log.fuel_distance,
@@ -2967,6 +3023,9 @@ def export_full_backup():
                 'discount_amount': log.discount_amount,
                 'total_cost': log.total_cost,
                 'sales_tax': log.sales_tax,
+                'original_currency': log.original_currency,
+                'exchange_rate': log.exchange_rate,
+                'original_total_cost': log.original_total_cost,
                 'fuel_type': log.fuel_type,
                 'fuel_grade': log.fuel_grade,
                 'fuel_distance': log.fuel_distance,

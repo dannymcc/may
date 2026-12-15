@@ -121,6 +121,9 @@
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{% if log.price_per_unit %}{{ "%.3f"|format(log.price_per_unit) }}{% else %}-{% endif %}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
                         {{ (log.total_cost or 0)|money }} {{ current_user.currency }}
+                        {% if log.has_currency_conversion and log.original_total_cost is not none %}
+                        <span class="block text-xs text-gray-500 dark:text-gray-400">{{ _('paid %(amount)s %(currency)s at %(rate)s', amount=log.original_total_cost|money, currency=log.original_currency, rate=log.exchange_rate_display) }}</span>
+                        {% endif %}
                         {% if log.sales_tax %}
                         <span class="block text-xs text-gray-500 dark:text-gray-400">{{ _('incl. tax %(amount)s', amount=log.sales_tax|money) }}</span>
                         {% endif %}

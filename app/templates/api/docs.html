@@ -261,6 +261,9 @@
       "price_per_unit": 1.45,
       "total_cost": 65.98,
       "sales_tax": 8.58,
+      "original_currency": null,
+      "exchange_rate": null,
+      "original_total_cost": null,
       "fuel_type": "petrol",
       "fuel_distance": null,
       "is_full_tank": true,
@@ -308,6 +311,9 @@
                                 <tr class="border-b"><td class="py-2 pr-4"><code>price_per_unit</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Price per liter</td></tr>
                                 <tr class="border-b"><td class="py-2 pr-4"><code>total_cost</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Total cost (auto-calculated if not provided)</td></tr>
                                 <tr class="border-b"><td class="py-2 pr-4"><code>sales_tax</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Sales tax included in the total cost</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>original_currency</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">Three-letter code of the currency the fill-up was paid in, when not your own (e.g. <code>EUR</code>). Needs <code>exchange_rate</code>; ignored if it is your own currency</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>exchange_rate</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">How many units of your currency one unit of <code>original_currency</code> was worth (above 0, at most 1,000,000). Without it nothing is converted</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>original_total_cost</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Total paid in <code>original_currency</code>. All other amounts stay in your currency; <code>total_cost</code> is worked out from this and the rate when omitted, and this from <code>total_cost</code></td></tr>
                                 <tr class="border-b"><td class="py-2 pr-4"><code>fuel_type</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">Fuel this fill-up put in; defaults to the vehicle's own fuel type</td></tr>
                                 <tr class="border-b"><td class="py-2 pr-4"><code>fuel_distance</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Distance run on this fuel since the previous fill-up of it, in the vehicle's unit (dual-fuel vehicles only)</td></tr>
                                 <tr class="border-b"><td class="py-2 pr-4"><code>is_full_tank</code></td><td class="py-2 pr-4">boolean</td><td class="py-2 pr-4">No</td><td class="py-2">Was tank filled completely? (default: true)</td></tr>

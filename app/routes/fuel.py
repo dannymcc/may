@@ -7,10 +7,13 @@ from flask import Blueprint, render_template, redirect, url_for, flash, request,
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from app import db
-from app.utils import parse_decimal, fuel_price_per_unit, fuel_total_cost
+from app.utils import (
+    parse_decimal, fuel_price_per_unit, fuel_total_cost, clean_currency_code, parse_exchange_rate,
+    convert_currency, MAX_EXCHANGE_RATE,
+)
 from app.models import (
     Vehicle, FuelLog, Attachment, FuelStation, FuelPriceHistory, FUEL_TYPES, FUEL_GRADES_BY_FUEL,
-    clean_fuel_grade,
+    CURRENCY_SYMBOLS, clean_fuel_grade,
 )
 from app.security import (
     validate_file_upload, secure_filename_with_uuid, validate_positive_number,
@@ -33,6 +36,88 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf'}
 def allowed_file(filename):
     """Legacy function - use validate_file_upload for new code"""
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+
+# Amounts the full form takes in another currency (#417): the field each one
+# converts into, its ceiling in the currency paid, and the decimal places the
+# converted amount keeps (unit prices carry three, money two).
+FOREIGN_AMOUNT_FIELDS = (
+    ('price_per_unit', MAX_PRICE_PER_UNIT, 3),
+    ('discount_per_unit', MAX_PRICE_PER_UNIT, 3),
+    ('discount_amount', MAX_TOTAL_COST, 2),
+    ('total_cost', MAX_TOTAL_COST, 2),
+    ('sales_tax', MAX_TOTAL_COST, 2),
+)
+
+
+def converted_fuel_form():
+    """The submitted fuel form with any foreign-currency amounts converted (#417).
+
+    Returns ``(form, conversion, error)``. ``form`` is a mutable copy of the
+    request form in which each ``foreign_<field>`` amount that was given
+    replaces ``<field>``, converted into the user's own currency; a field left
+    blank in the other currency keeps whatever the main form holds.
+    ``conversion`` is None when nothing was converted (no rate, or the code is
+    the user's own currency), else a dict of the code, the rate and the total
+    in the currency paid (None if not given). ``error`` is a message to flash.
+    """
+    form = request.form.copy()
+    try:
+        rate = parse_exchange_rate(form.get('exchange_rate'))
+    except (ValueError, TypeError):
+        return form, None, _('The exchange rate must be a number above 0 and no more than %(max)s.',
+                             max=f'{MAX_EXCHANGE_RATE:,}')
+    if rate is None:
+        # Without a rate there is nothing to convert with
+        return form, None, None
+    try:
+        code = clean_currency_code(form.get('original_currency'))
+    except ValueError:
+        return form, None, _('A currency code must be three letters, such as EUR.')
+    if code is None:
+        return form, None, _('Enter the three-letter code of the currency you paid in, such as EUR.')
+    if code == (current_user.currency or '').strip().upper():
+        # Paid in the user's own currency: nothing to convert
+        return form, None, None
+
+    original_total = None
+    for field, maximum, places in FOREIGN_AMOUNT_FIELDS:
+        raw = form.get('foreign_' + field)
+        if raw is None or not str(raw).strip():
+            continue
+        amount, err = validate_positive_number(raw, field, max_value=maximum)
+        if err:
+            return form, None, _('Amounts paid in %(currency)s must be numbers of zero or more.',
+                                 currency=code)
+        converted = convert_currency(amount, rate, places)
+        if converted > maximum:
+            msg = _('Converted at that rate, an amount comes to more than %(max)s %(currency)s. Check the exchange rate.',
+                    max=f'{maximum:,}', currency=current_user.currency)
+            return form, None, msg
+        if field == 'total_cost':
+            original_total = round(amount, 2)
+        form[field] = f'{converted:.{places}f}'
+    return form, {'currency': code, 'rate': rate, 'total': original_total}, None
+
+
+def apply_currency_conversion(log, conversion):
+    """Record on ``log`` what it was paid in, or clear it when not converted (#417)."""
+    if not conversion:
+        log.original_currency = log.exchange_rate = log.original_total_cost = None
+        return
+    log.original_currency = conversion['currency']
+    log.exchange_rate = conversion['rate']
+    total = conversion['total']
+    if total is None and log.total_cost is not None:
+        # The total was worked out from the converted price, so take it back
+        total = round(log.total_cost / conversion['rate'], 2)
+    log.original_total_cost = total
+
+
+def _currency_codes():
+    """Common currency codes to suggest, other than the user's own (#417)."""
+    own = (current_user.currency or '').upper()
+    return [code for code in sorted(CURRENCY_SYMBOLS) if code != own]
 
 
 def _parse_iso_date(value):
@@ -151,6 +236,12 @@ def new():
             flash(_('Access denied'), 'error')
             return redirect(url_for('fuel.index'))
 
+        # Amounts paid in another currency become the user's own here (#417)
+        form, conversion, err = converted_fuel_form()
+        if err:
+            flash(err, 'error')
+            return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
+
         date_str = request.form.get('date')
         date = datetime.strptime(date_str, '%Y-%m-%d').date() if date_str else datetime.now().date()
 
@@ -166,35 +257,35 @@ def new():
             flash(err, 'error')
             return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
 
-        price_per_unit, err = validate_positive_number(request.form.get('price_per_unit'), 'Price per unit', max_value=MAX_PRICE_PER_UNIT)
+        price_per_unit, err = validate_positive_number(form.get('price_per_unit'), 'Price per unit', max_value=MAX_PRICE_PER_UNIT)
         if err:
             flash(err, 'error')
             return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
 
         discount_per_unit = None
-        if request.form.get('discount_per_unit'):
-            discount_per_unit, err = validate_positive_number(request.form.get('discount_per_unit'), 'Discount per unit', max_value=MAX_PRICE_PER_UNIT)
+        if form.get('discount_per_unit'):
+            discount_per_unit, err = validate_positive_number(form.get('discount_per_unit'), 'Discount per unit', max_value=MAX_PRICE_PER_UNIT)
             if err:
                 flash(err, 'error')
                 return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
 
         # Flat discount off the whole fill-up, e.g. a loyalty-card reward (#416)
         discount_amount = None
-        if request.form.get('discount_amount'):
-            discount_amount, err = validate_positive_number(request.form.get('discount_amount'), 'Discount amount', max_value=MAX_TOTAL_COST)
+        if form.get('discount_amount'):
+            discount_amount, err = validate_positive_number(form.get('discount_amount'), 'Discount amount', max_value=MAX_TOTAL_COST)
             if err:
                 flash(err, 'error')
                 return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
 
-        total_cost, err = validate_positive_number(request.form.get('total_cost'), 'Total cost', max_value=MAX_TOTAL_COST)
+        total_cost, err = validate_positive_number(form.get('total_cost'), 'Total cost', max_value=MAX_TOTAL_COST)
         if err:
             flash(err, 'error')
             return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
 
         # Sales tax paid on the fill-up, already included in the total cost (#225)
         sales_tax = None
-        if request.form.get('sales_tax'):
-            sales_tax, err = validate_positive_number(request.form.get('sales_tax'), 'Sales tax', max_value=MAX_TOTAL_COST)
+        if form.get('sales_tax'):
+            sales_tax, err = validate_positive_number(form.get('sales_tax'), 'Sales tax', max_value=MAX_TOTAL_COST)
             if err:
                 flash(err, 'error')
                 return redirect(url_for('fuel.new', vehicle_id=vehicle_id))
@@ -246,6 +337,7 @@ def new():
         if log.volume and log.price_per_unit and not log.total_cost:
             log.total_cost = fuel_total_cost(log.volume, log.price_per_unit,
                                              log.discount_per_unit, log.discount_amount)
+        apply_currency_conversion(log, conversion)
 
         db.session.add(log)
         db.session.commit()
@@ -306,6 +398,7 @@ def new():
                            vehicles=vehicles,
                            stations=stations,
                            fuel_types=FUEL_TYPES, fuel_grades_by_fuel=FUEL_GRADES_BY_FUEL,
+                           currency_codes=_currency_codes(),
                            selected_vehicle_id=selected_vehicle_id)
 
 
@@ -322,10 +415,16 @@ def edit(log_id):
         return redirect(url_for('fuel.index'))
 
     if request.method == 'POST':
+        # Amounts paid in another currency become the user's own here (#417)
+        form, conversion, err = converted_fuel_form()
+        if err:
+            flash(err, 'error')
+            return redirect(url_for('fuel.edit', log_id=log.id, next=next_url))
+
         # Validate a derived price before mutating the log or its station history.
         derived_price = None
         # An explicit blank still means clear the price (and its history).
-        if 'price_per_unit' not in request.form:
+        if 'price_per_unit' not in form:
             values = {}
             for field, label, maximum in (
                 ('volume', 'Volume', 10000),
@@ -334,7 +433,7 @@ def edit(log_id):
                 ('discount_amount', 'Discount amount', MAX_TOTAL_COST),
             ):
                 values[field], err = validate_positive_number(
-                    request.form.get(field), label, max_value=maximum)
+                    form.get(field), label, max_value=maximum)
                 if err:
                     flash(err, 'error')
                     return redirect(url_for('fuel.edit', log_id=log.id, next=next_url))
@@ -366,11 +465,11 @@ def edit(log_id):
         log.odometer = reading or 0
         log.odometer_confirmed = reading is not None
         log.volume = parse_decimal(request.form.get('volume')) if request.form.get('volume') else None
-        log.price_per_unit = parse_decimal(request.form.get('price_per_unit')) if request.form.get('price_per_unit') else derived_price
-        log.discount_per_unit = parse_decimal(request.form.get('discount_per_unit')) if request.form.get('discount_per_unit') else None
-        log.discount_amount = parse_decimal(request.form.get('discount_amount')) if request.form.get('discount_amount') else None
-        log.total_cost = parse_decimal(request.form.get('total_cost')) if request.form.get('total_cost') else None
-        log.sales_tax = parse_decimal(request.form.get('sales_tax')) if request.form.get('sales_tax') else None
+        log.price_per_unit = parse_decimal(form.get('price_per_unit')) if form.get('price_per_unit') else derived_price
+        log.discount_per_unit = parse_decimal(form.get('discount_per_unit')) if form.get('discount_per_unit') else None
+        log.discount_amount = parse_decimal(form.get('discount_amount')) if form.get('discount_amount') else None
+        log.total_cost = parse_decimal(form.get('total_cost')) if form.get('total_cost') else None
+        log.sales_tax = parse_decimal(form.get('sales_tax')) if form.get('sales_tax') else None
         log.fuel_type = request.form.get('fuel_type') or None
         log.fuel_grade = clean_fuel_grade(request.form.get('fuel_grade'),
                                           log.fuel_type, log.vehicle.fuel_type)
@@ -384,6 +483,7 @@ def edit(log_id):
         if log.volume and log.price_per_unit and not log.total_cost:
             log.total_cost = fuel_total_cost(log.volume, log.price_per_unit,
                                              log.discount_per_unit, log.discount_amount)
+        apply_currency_conversion(log, conversion)
 
         # Reconcile fuel price history with the edited log.
         # Issue #170: linking a station to an existing log via edit must
@@ -479,6 +579,7 @@ def edit(log_id):
                            vehicles=vehicles,
                            stations=stations,
                            fuel_types=FUEL_TYPES, fuel_grades_by_fuel=FUEL_GRADES_BY_FUEL,
+                           currency_codes=_currency_codes(),
                            selected_vehicle_id=log.vehicle_id)
 
 

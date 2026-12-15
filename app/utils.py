@@ -1,6 +1,8 @@
 """Shared utility helpers for May."""
 
+import math
 import re
+from decimal import Decimal, ROUND_HALF_UP
 from datetime import datetime, timezone
 
 from markupsafe import Markup, escape
@@ -115,6 +117,88 @@ def fuel_price_per_unit(volume, total_cost, discount_per_unit=None, discount_amo
     added back to recover the price per unit shown at the pump.
     """
     return round((total_cost + (discount_amount or 0)) / volume + (discount_per_unit or 0), 3)
+
+
+# Ceiling for a fill-up's exchange rate (#417). Rates span roughly 1e-5 (a
+# Vietnamese dong in pounds) to 1e5 (a Kuwaiti dinar in dong), so this only
+# catches a slipped decimal point or a pasted number that is not a rate at all.
+MAX_EXCHANGE_RATE = 1_000_000
+
+_CURRENCY_CODE_RE = re.compile(r'[A-Z]{3}')
+
+
+def clean_currency_code(value):
+    """A currency code as three upper-case letters, or None when blank (#417).
+
+    Raises ``ValueError`` for anything that is not three letters A-Z.
+    """
+    if value is None:
+        return None
+    code = str(value).strip().upper()
+    if not code:
+        return None
+    if not _CURRENCY_CODE_RE.fullmatch(code):
+        raise ValueError(f"Invalid currency code {value!r}")
+    return code
+
+
+def parse_exchange_rate(value):
+    """An exchange rate as a float, or None when blank (#417).
+
+    The rate is how many units of the user's own currency one unit of the
+    currency paid in is worth. It has to be finite, above zero and no more
+    than :data:`MAX_EXCHANGE_RATE`; anything else raises ``ValueError``.
+    """
+    rate = parse_decimal(value)
+    if rate is None:
+        return None
+    if not math.isfinite(rate) or rate <= 0 or rate > MAX_EXCHANGE_RATE:
+        raise ValueError(f"Exchange rate {value!r} is out of range")
+    return rate
+
+
+def currency_conversion(code, rate, home_currency):
+    """The ``(code, rate)`` a fill-up was converted with, or ``(None, None)``.
+
+    A conversion needs both a valid code and a valid rate, and does not apply
+    when the code is the user's own currency. Invalid values raise
+    ``ValueError`` from :func:`clean_currency_code` or
+    :func:`parse_exchange_rate`.
+    """
+    rate = parse_exchange_rate(rate)
+    if rate is None:
+        return None, None
+    code = clean_currency_code(code)
+    if code is None:
+        raise ValueError("A currency code is required with an exchange rate")
+    if code == (home_currency or '').strip().upper():
+        return None, None
+    return code, rate
+
+
+def convert_currency(amount, rate, places=2):
+    """``amount`` converted at ``rate``, rounded half up to ``places`` (#417).
+
+    Works in decimal so that 52.30 at 0.85 comes to 44.46, as on paper,
+    rather than the 44.45 binary floating point would round 44.455 down to.
+    """
+    exact = Decimal(repr(float(amount))) * Decimal(repr(float(rate)))
+    return float(exact.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
+
+
+def format_exchange_rate(rate):
+    """An exchange rate for display, with no trailing zeros (#417).
+
+    Keeps four significant figures for rates below one, so a rate such as
+    0.0000312 still reads as a rate rather than as zero.
+    """
+    if rate is None:
+        return ''
+    if rate >= 1:
+        places = 4
+    else:
+        places = 3 - math.floor(math.log10(rate))
+    return f'{rate:.{places}f}'.rstrip('0').rstrip('.')
 
 # Locales whose calendars conventionally start the week on Sunday. Everything
 # else (the ISO 8601 default used across most of Europe) starts on Monday.

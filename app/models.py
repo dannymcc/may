@@ -1,5 +1,6 @@
 from uuid import uuid4
 import calendar
+import math
 import secrets
 from datetime import date, datetime, timedelta
 from dateutil.relativedelta import relativedelta
@@ -8,7 +9,7 @@ from flask_login import UserMixin
 from flask_babel import lazy_gettext as _l
 from sqlalchemy.ext.hybrid import hybrid_property
 from app import db
-from app.utils import utcnow
+from app.utils import utcnow, format_exchange_rate
 
 # Currency symbols for display in UI
 CURRENCY_SYMBOLS = {
@@ -1256,6 +1257,13 @@ class FuelLog(db.Model):
     discount_amount = db.Column(db.Float)
     total_cost = db.Column(db.Float)
     sales_tax = db.Column(db.Float)  # sales tax paid, included in total_cost (issue #225)
+    # A fill-up paid in another currency (#417). The amounts above are always
+    # in the user's own currency; these record what was actually paid: the
+    # three-letter code, the rate (units of the user's currency that one unit
+    # of the paid currency is worth) and the total in that currency.
+    original_currency = db.Column(db.String(3))
+    exchange_rate = db.Column(db.Float)
+    original_total_cost = db.Column(db.Float)
 
     fuel_type = db.Column(db.String(20), nullable=True)  # overrides vehicle primary; set when vehicle has secondary fuel type
     # Fuel grade for this fill-up: 'e10' or 'e5' for petrol (#268),
@@ -1414,6 +1422,22 @@ class FuelLog(db.Model):
             return (litres / km) * 100  # L/100km
         return None
 
+    @property
+    def has_currency_conversion(self):
+        """Whether this fill-up was paid in another currency and converted (#417)."""
+        rate = self.exchange_rate
+        return bool(self.original_currency and rate and math.isfinite(rate) and rate > 0)
+
+    def in_original_currency(self, amount, places=2):
+        """``amount`` (in the user's currency) back in the currency paid, or None."""
+        if amount is None or not self.has_currency_conversion:
+            return None
+        return round(amount / self.exchange_rate, places)
+
+    @property
+    def exchange_rate_display(self):
+        return format_exchange_rate(self.exchange_rate) if self.has_currency_conversion else ''
+
     def to_dict(self, consumption_unit=None, volume_unit='L'):
         """Serialize fuel log to dictionary for API"""
         consumption = self.get_consumption(consumption_unit, volume_unit)
@@ -1429,6 +1453,9 @@ class FuelLog(db.Model):
             'discount_amount': self.discount_amount,
             'total_cost': self.total_cost,
             'sales_tax': self.sales_tax,
+            'original_currency': self.original_currency,
+            'exchange_rate': self.exchange_rate,
+            'original_total_cost': self.original_total_cost,
             'fuel_type': self.effective_fuel_type,
             'fuel_grade': self.fuel_grade,
             'fuel_distance': self.fuel_distance,

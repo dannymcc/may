@@ -120,6 +120,55 @@
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ _('Optional. Sales tax shown on the receipt, already included in the total cost. Add the amounts together where more than one tax applies.') }}</p>
                 </div>
 
+                {# Paid in another currency (#417): the amounts are entered as paid and
+                   converted into the user's own currency, which is what is stored. #}
+                {% set converted = log is not none and log.has_currency_conversion %}
+                <details id="foreign-currency" class="sm:col-span-2 rounded-md border border-gray-200 dark:border-gray-700 p-4" {% if converted %}open{% endif %}>
+                    <summary class="cursor-pointer text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Paid in another currency') }}</summary>
+                    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ _('Enter the amounts as paid and May converts them into %(currency)s, which is what your statistics use.', currency=current_user.currency) }}</p>
+                    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                            <label for="original_currency" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Currency paid in') }}</label>
+                            <input type="text" name="original_currency" id="original_currency" list="currency-codes"
+                                   maxlength="3" pattern="[A-Za-z]{3}" autocomplete="off" placeholder="EUR"
+                                   value="{{ log.original_currency if converted else '' }}"
+                                   class="mt-1 block w-full uppercase rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                            <datalist id="currency-codes">
+                                {% for code in currency_codes %}<option value="{{ code }}">{% endfor %}
+                            </datalist>
+                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ _('Three-letter code, such as EUR or USD.') }}</p>
+                        </div>
+                        <div>
+                            <label for="exchange_rate" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Exchange rate (%(currency)s per 1 unit of that currency)', currency=current_user.currency) }}</label>
+                            <input type="number" step="any" min="0" name="exchange_rate" id="exchange_rate" autocomplete="off"
+                                   value="{{ ('%.10f'|format(log.exchange_rate)).rstrip('0').rstrip('.') if converted else '' }}"
+                                   placeholder="0.85"
+                                   class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                            <p id="exchange-rate-example" class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ _('How many %(currency)s one unit of the currency you paid in is worth. Leave it blank to enter amounts in %(currency)s.', currency=current_user.currency) }}</p>
+                        </div>
+                        {% set foreign_inputs = [
+                            ('price_per_unit', _('Price per') ~ ' ' ~ current_user.volume_unit, '0.001', 3),
+                            ('discount_per_unit', _('Discount per') ~ ' ' ~ current_user.volume_unit, '0.001', 3),
+                            ('discount_amount', _('Flat discount'), '0.01', 2),
+                            ('total_cost', _('Total Cost'), '0.01', 2),
+                            ('sales_tax', _('Sales Tax'), '0.01', 2),
+                        ] %}
+                        {% for field, label, step, places in foreign_inputs %}
+                        {% if converted %}
+                            {% set foreign_value = log.original_total_cost if field == 'total_cost' and log.original_total_cost is not none else log.in_original_currency(log[field], places) %}
+                        {% endif %}
+                        <div>
+                            <label for="foreign_{{ field }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ label }} (<span class="foreign-currency-code">{{ log.original_currency if converted else '—' }}</span>)</label>
+                            <input type="number" name="foreign_{{ field }}" id="foreign_{{ field }}" step="{{ step }}" min="0"
+                                   data-converts="{{ field }}" data-places="{{ places }}"
+                                   value="{{ foreign_value if converted and foreign_value is not none else '' }}"
+                                   class="foreign-amount mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <p id="foreign-currency-note" class="mt-3 text-xs text-gray-500 dark:text-gray-400 hidden">{{ _('The amounts above are worked out from these. Clear the exchange rate to enter them directly.') }}</p>
+                </details>
+
                 <div>
                     <label for="station_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Station') }}</label>
                     {% if stations %}
@@ -246,6 +295,9 @@ const T_LAST_ODOMETER = {{ _('Last odometer')|tojson }};
 const T_LAST_HOURS = {{ _('Last engine hours')|tojson }};
 let pricePerUnitWasDerived = false;
 const isEditing = {{ (log is not none)|tojson }};
+const HOME_CURRENCY = {{ (current_user.currency or '')|upper|tojson }};
+const T_RATE_EXAMPLE = {{ _('1 %(foreign)s = %(rate)s %(home)s.', foreign='__FOREIGN__', rate='__RATE__', home=current_user.currency)|tojson }};
+const T_TOTAL_EXAMPLE = {{ _('%(amount)s %(foreign)s paid comes to %(converted)s %(home)s.', amount='__AMOUNT__', foreign='__FOREIGN__', converted='__CONVERTED__', home=current_user.currency)|tojson }};
 
 function updateVehicleOdometer(vehicleId) {
     const select = document.getElementById('vehicle_id');
@@ -413,6 +465,75 @@ function calculateFuelAmounts() {
     }
 }
 
+// Paid in another currency (#417): the conversion that applies, or null when
+// there is no valid rate and code, or the code is the user's own currency.
+function foreignConversion() {
+    const code = document.getElementById('original_currency').value.trim().toUpperCase();
+    const rate = parseDecimal(document.getElementById('exchange_rate').value);
+    if (!/^[A-Z]{3}$/.test(code) || code === HOME_CURRENCY) return null;
+    if (!isFinite(rate) || rate <= 0) return null;
+    return {code: code, rate: rate};
+}
+
+// Round half up as the server does: 52.30 at 0.85 is 44.46, although the
+// binary product 44.4549999... would round down with toFixed alone.
+function convertAmount(amount, rate, places) {
+    const product = Number((amount * rate).toPrecision(12));
+    const text = String(product);
+    const shifted = text.indexOf('e') === -1 ? Number(text + 'e' + places) : product * Math.pow(10, places);
+    return (Math.round(shifted) / Math.pow(10, places)).toFixed(places);
+}
+
+// Work the main amounts out from those paid in another currency. While a
+// conversion applies they are read-only, so they cannot drift from the
+// amounts they are derived from; the server converts the same way.
+function convertForeignAmounts() {
+    const conversion = foreignConversion();
+    const codeInput = document.getElementById('original_currency');
+    const typedCode = codeInput.value.trim().toUpperCase();
+    document.querySelectorAll('.foreign-currency-code').forEach(function(el) {
+        el.textContent = /^[A-Z]{3}$/.test(typedCode) ? typedCode : '\u2014';
+    });
+    const example = document.getElementById('exchange-rate-example');
+    if (!example.dataset.help) example.dataset.help = example.textContent;
+    const note = document.getElementById('foreign-currency-note');
+    const inputs = Array.from(document.querySelectorAll('.foreign-amount'));
+
+    if (!conversion) {
+        example.textContent = example.dataset.help;
+        note.classList.add('hidden');
+        inputs.forEach(function(input) {
+            document.getElementById(input.dataset.converts).readOnly = false;
+        });
+        return;
+    }
+
+    let text = T_RATE_EXAMPLE.replace('__FOREIGN__', conversion.code).replace('__RATE__', String(conversion.rate));
+    const foreignTotal = parseDecimal(document.getElementById('foreign_total_cost').value);
+    if (isFinite(foreignTotal)) {
+        text += ' ' + T_TOTAL_EXAMPLE
+            .replace('__AMOUNT__', foreignTotal.toFixed(2))
+            .replace('__FOREIGN__', conversion.code)
+            .replace('__CONVERTED__', convertAmount(foreignTotal, conversion.rate, 2));
+    }
+    example.textContent = text;
+    note.classList.remove('hidden');
+
+    const given = {};
+    inputs.forEach(function(input) {
+        const target = document.getElementById(input.dataset.converts);
+        const amount = parseDecimal(input.value);
+        given[input.dataset.converts] = isFinite(amount);
+        target.value = isFinite(amount) ? convertAmount(amount, conversion.rate, parseInt(input.dataset.places, 10)) : '';
+        target.readOnly = true;
+    });
+    // Fill in the price or the total from the other, as the server does.
+    pricePerUnitWasDerived = !given.price_per_unit;
+    if (given.price_per_unit !== given.total_cost) {
+        calculateFuelAmounts();
+    }
+}
+
 function updateStationName(select) {
     const stationInput = document.getElementById('station');
     const selectedOption = select.options[select.selectedIndex];
@@ -436,6 +557,14 @@ document.addEventListener('DOMContentLoaded', function() {
             calculateFuelAmounts();
         }
     });
+
+    ['original_currency', 'exchange_rate'].forEach(function(id) {
+        document.getElementById(id).addEventListener('input', convertForeignAmounts);
+    });
+    document.querySelectorAll('.foreign-amount').forEach(function(input) {
+        input.addEventListener('input', convertForeignAmounts);
+    });
+    if (foreignConversion()) convertForeignAmounts();
 
     updateVehicleOdometer(vehicleSelect.value);
     const selectedOption = vehicleSelect.options[vehicleSelect.selectedIndex];
