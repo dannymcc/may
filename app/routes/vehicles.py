@@ -12,7 +12,7 @@ from sqlalchemy import func
 from werkzeug.utils import secure_filename
 from app import db
 from app.utils import parse_decimal, utcnow
-from app.models import Garage, Vehicle, VehicleSpec, VehiclePart, FuelLog, Expense, User, Reminder, MaintenanceSchedule, Attachment, VEHICLE_TYPES, FUEL_TYPES, VEHICLE_SPEC_TYPES, REMINDER_TYPES, PART_TYPES, TRACKING_UNITS, ODOMETER_UNITS, TRIP_PURPOSES, EXPENSE_CATEGORIES, NO_FUEL_TYPE, AppSettings
+from app.models import Garage, Vehicle, VehicleSpec, VehiclePart, FuelLog, Expense, User, Reminder, MaintenanceSchedule, Attachment, VEHICLE_TYPES, TOWED_VEHICLE_TYPES, FUEL_TYPES, VEHICLE_SPEC_TYPES, REMINDER_TYPES, PART_TYPES, TRACKING_UNITS, ODOMETER_UNITS, TRIP_PURPOSES, EXPENSE_CATEGORIES, NO_FUEL_TYPE, AppSettings
 from app.services.tessie import TessieService
 
 bp = Blueprint('vehicles', __name__, url_prefix='/vehicles')
@@ -189,6 +189,7 @@ def new():
                            vehicle=None,
                            vehicle_types=VEHICLE_TYPES,
                            fuel_types=FUEL_TYPES,
+                           towed_vehicle_types=TOWED_VEHICLE_TYPES,
                            tracking_units=TRACKING_UNITS,
                            odometer_units=ODOMETER_UNITS,
                            spec_types=VEHICLE_SPEC_TYPES,
@@ -412,6 +413,7 @@ def edit(vehicle_id):
                            vehicle=vehicle,
                            vehicle_types=VEHICLE_TYPES,
                            fuel_types=FUEL_TYPES,
+                           towed_vehicle_types=TOWED_VEHICLE_TYPES,
                            tracking_units=TRACKING_UNITS,
                            odometer_units=ODOMETER_UNITS,
                            spec_types=VEHICLE_SPEC_TYPES,

@@ -1701,6 +1701,11 @@ VEHICLE_TYPES = [
     ('other', _l('Other'))
 ]
 
+#: Vehicle types that are towed rather than driven (#398). The vehicle form
+#: and the API suggest "No fuel" for them, though the owner may pick a fuel
+#: (a trailer with a generator, say).
+TOWED_VEHICLE_TYPES = ('trailer', 'caravan')
+
 # Tracking unit options
 TRACKING_UNITS = [
     ('mileage', _l('Mileage (km/mi)')),
@@ -1755,7 +1760,11 @@ def resolve_price_fuel_type(log_fuel_type, vehicle_fuel_type):
     type is used. Either way a propulsion type is mapped to the fuel it
     burns so the station price charts only ever show real fuels.
     """
-    fuel_type = log_fuel_type or vehicle_fuel_type
+    # "No fuel" describes a vehicle, never a fuel: it names no price series
+    # (#398), so a fill-up kept from before the vehicle was switched to it
+    # falls back to the default like any untyped one.
+    fuel_type = next((value for value in (log_fuel_type, vehicle_fuel_type)
+                      if value and value != NO_FUEL_TYPE), None)
     return PROPULSION_TO_FUEL.get(fuel_type, fuel_type) or 'petrol'
 
 
