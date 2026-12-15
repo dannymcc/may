@@ -67,7 +67,7 @@ bp = Blueprint('api', __name__, url_prefix='/api')
 @login_required
 def docs():
     """API Documentation page"""
-    return render_template('api/docs.html')
+    return render_template('api/docs.html', expense_categories=EXPENSE_CATEGORIES)
 
 
 # =============================================================================
@@ -2061,6 +2061,7 @@ def refresh_vehicle_dvla(vehicle_id):
 
     if success:
         # Update vehicle with DVLA data
+        previous_mot_expiry = vehicle.mot_expiry
         vehicle.mot_status = result.get('mot_status')
         vehicle.mot_expiry = result.get('mot_expiry_date')
         vehicle.tax_status = result.get('tax_status')
@@ -2076,10 +2077,18 @@ def refresh_vehicle_dvla(vehicle_id):
         if not vehicle.year and result.get('year_of_manufacture'):
             vehicle.year = result['year_of_manufacture']
 
+        # Keep an MOT reminder on the expiry date (#386), for an account
+        # that may change both this vehicle and reminders.
+        mot_reminder = None
+        if current_user.can_write('reminders') and current_user.can_write_vehicle(vehicle):
+            from app.services.mot_reminder import sync_mot_reminder
+            mot_reminder = sync_mot_reminder(vehicle, previous_mot_expiry, current_user.id)
+
         db.session.commit()
 
         return jsonify({
             'success': True,
+            'mot_reminder_id': mot_reminder.id if mot_reminder else None,
             'mot_status': vehicle.mot_status,
             'mot_expiry': vehicle.mot_expiry.isoformat() if vehicle.mot_expiry else None,
             'tax_status': vehicle.tax_status,

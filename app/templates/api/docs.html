@@ -422,16 +422,10 @@
 
                     <h4 class="font-medium text-gray-900 dark:text-white mt-6 mb-2">Expense Categories</h4>
                     <div class="flex flex-wrap gap-2">
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">maintenance</code>
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">repairs</code>
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">insurance</code>
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">tax</code>
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">registration</code>
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">parking</code>
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">tolls</code>
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">cleaning</code>
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">accessories</code>
-                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">other</code>
+                        {# Generated from EXPENSE_CATEGORIES so the list cannot drift (#385) #}
+                        {% for value, label in expense_categories %}
+                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">{{ value }}</code>
+                        {% endfor %}
                     </div>
                 </div>
             </div>
