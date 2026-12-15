@@ -197,8 +197,21 @@ def new():
     # Pre-select vehicle if provided
     selected_vehicle_id = request.args.get('vehicle_id', type=int)
 
+    # Duplicating a session starts the form from its vehicle, location,
+    # network, charger type and price per kWh (#382). Access is checked as
+    # the edit route does: only sessions on vehicles the user can write to.
+    duplicate_of = None
+    duplicate_id = request.args.get('duplicate', type=int)
+    if duplicate_id:
+        duplicate_of = db.get_or_404(ChargingSession, duplicate_id)
+        if duplicate_of.vehicle not in vehicles:
+            flash(_('Access denied'), 'error')
+            return redirect(url_for('charging.index'))
+        selected_vehicle_id = duplicate_of.vehicle_id
+
     return render_template('charging/form.html',
                            session=None,
+                           duplicate_of=duplicate_of,
                            vehicles=ev_vehicles,
                            charger_types=CHARGER_TYPES,
                            **_form_suggestions(vehicles),
