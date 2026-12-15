@@ -18,9 +18,9 @@
     {% endif %}
 </div>
 
-<!-- Filter by vehicle -->
-<div class="mb-4">
-    <select onchange="window.location.href='?vehicle=' + this.value"
+<!-- Filter by vehicle and search -->
+<form method="GET" action="{{ url_for('documents.index') }}" class="mb-4 flex flex-wrap items-center gap-3">
+    <select name="vehicle" onchange="this.form.submit()"
             class="rounded-md border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
         <option value="">{{ _('All Vehicles') }}</option>
         {% for vehicle in vehicles %}
@@ -29,6 +29,20 @@
         </option>
         {% endfor %}
     </select>
+    <div class="relative flex-1 min-w-[220px] max-w-md">
+        <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+        </svg>
+        <input id="document-search" name="q" type="text" autocomplete="off" value="{{ search_query or '' }}"
+               placeholder="{{ _('Search documents (title, description, filename)...') }}"
+               class="w-full pl-9 pr-8 py-2 rounded-md border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+        <button id="document-search-clear" type="button" aria-label="{{ _('Clear search') }}"
+                class="{% if not search_query %}hidden {% endif %}absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 px-1 text-base leading-none">&times;</button>
+    </div>
+    <span id="document-search-count" class="text-xs text-gray-500 dark:text-gray-400"></span>
+</form>
+<div id="document-search-empty" class="hidden text-center py-10 bg-white dark:bg-gray-800 rounded-lg shadow mb-6">
+    <p class="text-sm text-gray-500 dark:text-gray-400">{{ _('No documents match your search.') }}</p>
 </div>
 
 {% if documents %}
@@ -42,7 +56,9 @@
         </div>
         <ul class="divide-y divide-gray-200 dark:divide-gray-700">
             {% for doc in type_docs %}
-            <li class="p-4 hover:bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-700 {% if doc.is_expired() %}bg-red-50 dark:bg-red-900/20{% elif doc.is_expiring_soon() %}bg-amber-50 dark:bg-amber-900/20{% endif %}">
+            <li data-document-row
+                data-search="{{ (doc.title ~ ' ' ~ (doc.description or '') ~ ' ' ~ (doc.original_filename or '') ~ ' ' ~ (doc.reference_number or '') ~ ' ' ~ (doc.vehicle.name if doc.vehicle else '') ~ ' ' ~ (doc.issue_date.strftime('%Y-%m-%d %d/%m/%Y') if doc.issue_date else '') ~ ' ' ~ dict(document_types).get(type_id, type_id))|e }}"
+                class="p-4 hover:bg-gray-50 dark:bg-gray-700 dark:hover:bg-gray-700 {% if doc.is_expired() %}bg-red-50 dark:bg-red-900/20{% elif doc.is_expiring_soon() %}bg-amber-50 dark:bg-amber-900/20{% endif %}">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center min-w-0">
                         <div class="flex-shrink-0">
@@ -79,6 +95,16 @@
                             </p>
                         </div>
                         {% endif %}
+                        {% if doc.file_type and doc.file_type.lower() in previewable_extensions %}
+                        <a href="{{ url_for('documents.preview', document_id=doc.id) }}" target="_blank" rel="noopener"
+                           class="p-2 text-gray-400 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400"
+                           title="{{ _('View online') }}">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </a>
+                        {% endif %}
                         <a href="{{ url_for('documents.download', document_id=doc.id) }}"
                            class="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300"
                            title="{{ _('Download') }}">
@@ -114,4 +140,58 @@
     </div>
 </div>
 {% endif %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const input = document.getElementById('document-search');
+    const clearBtn = document.getElementById('document-search-clear');
+    const countEl = document.getElementById('document-search-count');
+    const emptyEl = document.getElementById('document-search-empty');
+    if (!input) return;
+
+    const norm = (s) => (s || '').toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    const rows = Array.from(document.querySelectorAll('li[data-document-row]')).map((li) => ({
+        li,
+        card: li.closest('div.bg-white'),
+        text: norm(li.getAttribute('data-search') || li.textContent),
+    }));
+    const cards = Array.from(new Set(rows.map((r) => r.card).filter(Boolean)));
+
+    function applyFilter() {
+        const q = norm(input.value).trim();
+        const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+        clearBtn.classList.toggle('hidden', !q);
+
+        if (rows.length === 0) return;
+
+        let visible = 0;
+        const cardCounts = new Map(cards.map((c) => [c, 0]));
+        for (const r of rows) {
+            const match = terms.every((t) => r.text.includes(t));
+            r.li.style.display = match ? '' : 'none';
+            if (match) {
+                visible++;
+                if (r.card) cardCounts.set(r.card, (cardCounts.get(r.card) || 0) + 1);
+            }
+        }
+        for (const [card, n] of cardCounts.entries()) {
+            card.style.display = n > 0 ? '' : 'none';
+        }
+        countEl.textContent = q ? `${visible} / ${rows.length}` : `${rows.length}`;
+        emptyEl.classList.toggle('hidden', visible > 0);
+    }
+
+    input.addEventListener('input', applyFilter);
+    clearBtn.addEventListener('click', function() {
+        input.value = '';
+        if (new URLSearchParams(window.location.search).has('q')) {
+            input.form.submit();
+            return;
+        }
+        applyFilter();
+        input.focus();
+    });
+    applyFilter();
+});
+</script>
 {% endblock %}
