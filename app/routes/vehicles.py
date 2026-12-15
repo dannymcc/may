@@ -12,7 +12,7 @@ from sqlalchemy import func
 from werkzeug.utils import secure_filename
 from app import db
 from app.utils import parse_decimal, utcnow
-from app.models import Garage, Vehicle, VehicleSpec, VehiclePart, FuelLog, Expense, User, Reminder, MaintenanceSchedule, Attachment, VEHICLE_TYPES, FUEL_TYPES, VEHICLE_SPEC_TYPES, REMINDER_TYPES, PART_TYPES, TRACKING_UNITS, ODOMETER_UNITS, TRIP_PURPOSES, EXPENSE_CATEGORIES, AppSettings
+from app.models import Garage, Vehicle, VehicleSpec, VehiclePart, FuelLog, Expense, User, Reminder, MaintenanceSchedule, Attachment, VEHICLE_TYPES, FUEL_TYPES, VEHICLE_SPEC_TYPES, REMINDER_TYPES, PART_TYPES, TRACKING_UNITS, ODOMETER_UNITS, TRIP_PURPOSES, EXPENSE_CATEGORIES, NO_FUEL_TYPE, AppSettings
 from app.services.tessie import TessieService
 
 bp = Blueprint('vehicles', __name__, url_prefix='/vehicles')
@@ -101,6 +101,14 @@ def _starting_odometer_input():
     return number
 
 
+def _secondary_fuel_input():
+    """The submitted secondary fuel, dropped for a vehicle with no fuel (#398)."""
+    if request.form.get('fuel_type') == NO_FUEL_TYPE:
+        return None
+    secondary = request.form.get('secondary_fuel_type') or None
+    return None if secondary == NO_FUEL_TYPE else secondary
+
+
 @bp.route('/new', methods=['GET', 'POST'])
 @login_required
 def new():
@@ -125,7 +133,7 @@ def new():
             registration=request.form.get('registration'),
             vin=request.form.get('vin'),
             fuel_type=request.form.get('fuel_type'),
-            secondary_fuel_type=request.form.get('secondary_fuel_type') or None,
+            secondary_fuel_type=_secondary_fuel_input(),
             tank_capacity=parse_decimal(request.form.get('tank_capacity')) if request.form.get('tank_capacity') else None,
             custodian=request.form.get('custodian', '').strip()[:100] or None,
             notes=request.form.get('notes'),
@@ -348,7 +356,7 @@ def edit(vehicle_id):
         vehicle.registration = request.form.get('registration')
         vehicle.vin = request.form.get('vin')
         vehicle.fuel_type = request.form.get('fuel_type')
-        vehicle.secondary_fuel_type = request.form.get('secondary_fuel_type') or None
+        vehicle.secondary_fuel_type = _secondary_fuel_input()
         vehicle.tank_capacity = parse_decimal(request.form.get('tank_capacity')) if request.form.get('tank_capacity') else None
         vehicle.notes = request.form.get('notes')
         vehicle.annual_mileage_limit = parse_decimal(request.form.get('annual_mileage_limit')) if request.form.get('annual_mileage_limit') else None

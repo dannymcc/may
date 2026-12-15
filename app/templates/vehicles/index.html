@@ -68,6 +68,13 @@
                 <circle cx="19" cy="16" r="3"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13h4l2-4h4l1 4h3M9 9l2-3h2"/>
             </svg>
+            {% elif vehicle.vehicle_type in ('trailer', 'caravan') %}
+            <!-- Trailer/caravan icon (#398) -->
+            <svg class="h-20 w-20 text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="10" cy="17" r="2"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15V7a1 1 0 011-1h12a1 1 0 011 1v8H3zm5 2H3m9 0h5m0-2h4"/>
+                {% if vehicle.vehicle_type == 'caravan' %}<path stroke-linecap="round" stroke-linejoin="round" d="M6 9h3v3H6zm6 0h2v6"/>{% endif %}
+            </svg>
             {% else %}
             <!-- Scooter icon -->
             <svg class="h-20 w-20 text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">

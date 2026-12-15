@@ -136,7 +136,8 @@ def index():
 @bp.route('/new', methods=['GET', 'POST'])
 @login_required
 def new():
-    vehicles = current_user.get_writable_vehicles()
+    # A trailer or caravan with no fuel takes no fill-ups (#398).
+    vehicles = [v for v in current_user.get_writable_vehicles() if not v.is_unpowered()]
 
     if not vehicles:
         flash(_('Please add a vehicle first'), 'info')
@@ -581,7 +582,8 @@ def quick():
     """Quick entry mode - simplified single-screen fuel entry for mobile"""
     from app.models import FuelStation
 
-    vehicles = current_user.get_writable_vehicles()
+    # A trailer or caravan with no fuel takes no fill-ups (#398).
+    vehicles = [v for v in current_user.get_writable_vehicles() if not v.is_unpowered()]
 
     if not vehicles:
         flash(_('Please add a vehicle first'), 'info')

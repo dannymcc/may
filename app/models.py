@@ -1068,8 +1068,17 @@ class Vehicle(db.Model):
         return self.fuel_type in ('electric', 'plugin_hybrid')
 
     def uses_fuel(self):
-        """Check if vehicle uses liquid fuel (not pure electric)"""
-        return self.fuel_type != 'electric'
+        """Check if vehicle uses liquid fuel (not pure electric, nor unpowered)"""
+        return self.fuel_type not in ('electric', NO_FUEL_TYPE)
+
+    def is_unpowered(self):
+        """True for a vehicle with no fuel at all, such as a trailer (#398).
+
+        Such a vehicle has no fuel logs, charging sessions or consumption
+        figures; tires, expenses, documents, maintenance and reminders work
+        as for any other vehicle.
+        """
+        return self.fuel_type == NO_FUEL_TYPE
 
     def get_dated_readings(self):
         """Every (date, reading) pair logged for this vehicle, oldest first.
@@ -1686,6 +1695,9 @@ VEHICLE_TYPES = [
     ('tractor', _l('Tractor')),
     ('atv_utv', _l('ATV/UTV')),
     ('boat', _l('Boat')),
+    # Towed, so usually paired with the "No fuel" fuel type (#398).
+    ('trailer', _l('Trailer')),
+    ('caravan', _l('Caravan')),
     ('other', _l('Other'))
 ]
 
@@ -1701,6 +1713,9 @@ ODOMETER_UNITS = [
     ('mi', _l('Miles (mi)')),
 ]
 
+#: Fuel type of a vehicle with no engine, such as a trailer or caravan (#398).
+NO_FUEL_TYPE = 'none'
+
 # Fuel types
 FUEL_TYPES = [
     ('petrol', _l('Petrol/Gasoline')),
@@ -1715,7 +1730,11 @@ FUEL_TYPES = [
     # AdBlue propels nothing — it is an auxiliary fluid a diesel tracks
     # alongside its fuel, so it belongs here only as a secondary type (#319).
     ('adblue', _l('AdBlue/DEF')),
-    ('other', _l('Other'))
+    ('other', _l('Other')),
+    # A trailer or caravan burns nothing and plugs into nothing (#398). The
+    # value is an ordinary string in the existing column, so it needs no
+    # migration; Vehicle.uses_fuel() and uses_charging() both say no to it.
+    (NO_FUEL_TYPE, _l('No fuel')),
 ]
 
 # Some vehicle "fuel types" describe how the vehicle is propelled rather than

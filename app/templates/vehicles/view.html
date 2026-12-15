@@ -964,7 +964,11 @@
 {% if vehicle.garage %}<a class="text-primary-600" href="{{ url_for('garages.view', garage_id=vehicle.garage_id) }}">{{ vehicle.garage.name }}</a>{% endif %}
 </div>
 <!-- Recent Activity -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+{# A vehicle with no fuel (#398) has no fuel logs panel, unless logs were
+   recorded before its fuel type was changed. #}
+{% set show_fuel_logs = not vehicle.is_unpowered() or recent_logs %}
+<div class="grid grid-cols-1 {% if show_fuel_logs %}lg:grid-cols-2{% endif %} gap-8">
+    {% if show_fuel_logs %}
     <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
         <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ _('Fuel Logs') }}</h2>
@@ -1021,6 +1025,7 @@
         <p class="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">{{ _('No fuel logs yet.') }}</p>
         {% endif %}
     </div>
+    {% endif %}
 
     <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
         <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2">
