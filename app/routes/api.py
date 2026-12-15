@@ -1293,9 +1293,8 @@ def api_create_charging_session(vehicle_id):
     except (TypeError, ValueError):
         return jsonify({'error': 'Numeric fields must be valid numbers', 'code': 'validation_error'}), 400
 
-    # Auto-calculate total cost if not provided
-    if session.kwh_added and session.cost_per_kwh and not session.total_cost:
-        session.total_cost = round(session.kwh_added * session.cost_per_kwh, 2)
+    # Auto-calculate total cost, or price per kWh, if not provided (#420)
+    session.fill_derived_costs()
 
     db.session.add(session)
     db.session.commit()
@@ -1377,6 +1376,9 @@ def api_update_charging_session(session_id):
     for flag in ('is_partial', 'is_missed'):
         if flag in data:
             setattr(charge, flag, data[flag])
+
+    # Fill a blank total or price per kWh from the other (#420)
+    charge.fill_derived_costs()
 
     db.session.commit()
     return jsonify(charge.to_dict())

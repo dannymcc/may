@@ -117,9 +117,8 @@ def new():
             notes=request.form.get('notes')
         )
 
-        # Calculate total cost if not provided
-        if session.kwh_added and session.cost_per_kwh and not session.total_cost:
-            session.total_cost = round(session.kwh_added * session.cost_per_kwh, 2)
+        # Work out the total from the price, or the price from the total (#420)
+        session.fill_derived_costs()
 
         db.session.add(session)
         db.session.commit()
@@ -186,9 +185,8 @@ def edit(session_id):
         session.network = request.form.get('network')
         session.notes = request.form.get('notes')
 
-        # Calculate total cost if not provided
-        if session.kwh_added and session.cost_per_kwh and not session.total_cost:
-            session.total_cost = round(session.kwh_added * session.cost_per_kwh, 2)
+        # Work out the total from the price, or the price from the total (#420)
+        session.fill_derived_costs()
 
         db.session.commit()
         flash(_('Charging session updated successfully'), 'success')

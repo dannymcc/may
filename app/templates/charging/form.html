@@ -108,7 +108,7 @@
                             <label for="kwh_added" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Energy Added') }} (kWh)</label>
                             <input type="number" name="kwh_added" id="kwh_added" step="0.1"
                                    value="{{ session.kwh_added if session else '' }}"
-                                   onchange="calculateTotalCost()"
+                                   onchange="calculateChargeCosts()"
                                    class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                         </div>
                         <div>
@@ -150,8 +150,9 @@
                         <div>
                             <label for="cost_per_kwh" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Cost per kWh') }} ({{ current_user.currency }})</label>
                             <input type="number" name="cost_per_kwh" id="cost_per_kwh" step="0.001"
+                                   oninput="costPerKwhWasDerived = false"
                                    value="{{ session.cost_per_kwh if session else '' }}"
-                                   onchange="calculateTotalCost()"
+                                   onchange="calculateChargeCosts()"
                                    class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                         </div>
                         <div>
@@ -185,11 +186,30 @@
 </div>
 
 <script>
-function calculateTotalCost() {
+// Price per kWh worked out from the total, as the fuel form does for the
+// price per unit (#420). The derived flag lasts until the price is typed in.
+let costPerKwhWasDerived = false;
+
+function calculateChargeCosts() {
     const kwh = parseDecimal(document.getElementById('kwh_added').value) || 0;
-    const costPerKwh = parseDecimal(document.getElementById('cost_per_kwh').value) || 0;
+    const priceInput = document.getElementById('cost_per_kwh');
+    const totalInput = document.getElementById('total_cost');
+
+    if ((costPerKwhWasDerived || !priceInput.value) && kwh && totalInput.value) {
+        const totalCost = parseDecimal(totalInput.value);
+        if (totalCost !== null) {
+            priceInput.value = (totalCost / kwh).toFixed(3);
+            costPerKwhWasDerived = true;
+            return;
+        }
+    }
+
+    const costPerKwh = parseDecimal(priceInput.value) || 0;
+    if (costPerKwhWasDerived && !priceInput.value) {
+        costPerKwhWasDerived = false;
+    }
     if (kwh && costPerKwh) {
-        document.getElementById('total_cost').value = (kwh * costPerKwh).toFixed(2);
+        totalInput.value = (kwh * costPerKwh).toFixed(2);
     }
 }
 
@@ -232,6 +252,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize odometer for selected vehicle
     const vehicleSelect = document.getElementById('vehicle_id');
     updateVehicleOdometer(vehicleSelect.value);
+
+    // A total typed over a calculated one must not be recalculated away, so
+    // it only drives the price when that is blank or was itself derived.
+    const priceInput = document.getElementById('cost_per_kwh');
+    document.getElementById('total_cost').addEventListener('change', function() {
+        if (!priceInput.value || costPerKwhWasDerived) {
+            calculateChargeCosts();
+        }
+    });
 });
 </script>
 {% endblock %}

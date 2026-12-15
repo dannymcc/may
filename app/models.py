@@ -2530,6 +2530,20 @@ class ChargingSession(db.Model):
     # Relationships
     user = db.relationship('User', backref=db.backref('charging_sessions', lazy='dynamic'))
 
+    def fill_derived_costs(self):
+        """Complete whichever of total cost / price per kWh was left blank.
+
+        The total has always been worked out from kWh x price. The reverse -
+        price per kWh from the total, as the fuel form does for price per
+        unit (#420) - applies when the price is blank but kWh and total are
+        known. Values that were entered are never overwritten.
+        """
+        if self.kwh_added and self.cost_per_kwh and not self.total_cost:
+            self.total_cost = round(self.kwh_added * self.cost_per_kwh, 2)
+        elif (self.cost_per_kwh is None and self.total_cost is not None
+              and self.kwh_added and self.kwh_added > 0):
+            self.cost_per_kwh = round(self.total_cost / self.kwh_added, 3)
+
     def get_consumption(self, distance_unit=None):
         """kWh/100 units for this completed interval, otherwise unavailable."""
         if self.is_partial:

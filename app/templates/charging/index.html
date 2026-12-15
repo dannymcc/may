@@ -115,6 +115,9 @@
                         {% if session.total_cost %}
                         <p class="text-sm text-green-600 dark:text-green-400">{{ session.total_cost|money }} {{ current_user.currency }}</p>
                         {% endif %}
+                        {% if session.cost_per_kwh is not none %}
+                        <p class="text-xs text-gray-500 dark:text-gray-400">{{ "%.3f"|format(session.cost_per_kwh) }} {{ current_user.currency }}/kWh</p>
+                        {% endif %}
                     </div>
                     <div class="flex items-center gap-2">
                         {% if can_write('charging', session.vehicle) %}
