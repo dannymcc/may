@@ -5,12 +5,19 @@
 {% set selected_id = (session.vehicle_id if session else selected_vehicle_id) %}
 {% set preselected = vehicles | selectattr('id', 'equalto', selected_id if selected_id else -1) | list %}
 {% set form_vehicle = preselected[0] if preselected else (vehicles[0] if vehicles else None) %}
+{# A duplicated session (#382) supplies only where and how it was charged. #}
+{% set prefill = session or duplicate_of %}
 <div class="max-w-2xl mx-auto">
     <div class="mb-6">
         <a href="{{ next_url or url_for('charging.index') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">&larr; {{ _('Back to fuel logs') if next_url else _('Back to charging sessions') }}</a>
         <h1 class="text-2xl font-bold text-gray-900 dark:text-white mt-2">{% if session %}{{ _('Edit Charging Session') }}{% else %}{{ _('Log Charging Session') }}{% endif %}</h1>
     </div>
 
+    {% if duplicate_of %}
+    <div class="mb-4 rounded-md bg-blue-50 dark:bg-blue-900/30 p-3 text-sm text-blue-800 dark:text-blue-200">
+        {{ _('Copied from the charging session on %(date)s. Enter the new readings before saving.', date=duplicate_of.date|format_date) }}
+    </div>
+    {% endif %}
     <form method="POST" class="space-y-6">
         {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -47,7 +54,7 @@
                             class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                         <option value="">{{ _('Select type...') }}</option>
                         {% for value, label in charger_types %}
-                        <option value="{{ value }}" {% if session and session.charger_type == value %}selected{% endif %}>{{ label }}</option>
+                        <option value="{{ value }}" {% if prefill and prefill.charger_type == value %}selected{% endif %}>{{ label }}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -68,18 +75,34 @@
 
                 <div>
                     <label for="location" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Location') }}</label>
-                    <input type="text" name="location" id="location"
-                           value="{{ session.location if session else '' }}"
+                    <input type="text" name="location" id="location" list="location-suggestions"
+                           value="{{ prefill.location if prefill and prefill.location else '' }}"
                            placeholder="{{ _('e.g., Home, Walmart, ChargePoint Station') }}"
+                           {% if known_locations %}aria-describedby="location-help"{% endif %}
                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    {% if known_locations %}
+                    <datalist id="location-suggestions">
+                        {% for loc in known_locations %}
+                        <option value="{{ loc }}"></option>
+                        {% endfor %}
+                    </datalist>
+                    <p id="location-help" class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ _('Picking a previous location fills in its network, charger type and price per kWh if those are empty.') }}</p>
+                    {% endif %}
                 </div>
 
                 <div>
                     <label for="network" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Network') }}</label>
-                    <input type="text" name="network" id="network"
-                           value="{{ session.network if session else '' }}"
+                    <input type="text" name="network" id="network" list="network-suggestions"
+                           value="{{ prefill.network if prefill and prefill.network else '' }}"
                            placeholder="{{ _('e.g., ChargePoint, Electrify America') }}"
                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    {% if known_networks %}
+                    <datalist id="network-suggestions">
+                        {% for n in known_networks %}
+                        <option value="{{ n }}"></option>
+                        {% endfor %}
+                    </datalist>
+                    {% endif %}
                 </div>
 
                 <div>
@@ -108,7 +131,7 @@
                             <label for="kwh_added" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Energy Added') }} (kWh)</label>
                             <input type="number" name="kwh_added" id="kwh_added" step="0.1"
                                    value="{{ session.kwh_added if session else '' }}"
-                                   onchange="calculateTotalCost()"
+                                   onchange="calculateChargeCosts()"
                                    class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                         </div>
                         <div>
@@ -150,8 +173,9 @@
                         <div>
                             <label for="cost_per_kwh" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Cost per kWh') }} ({{ current_user.currency }})</label>
                             <input type="number" name="cost_per_kwh" id="cost_per_kwh" step="0.001"
-                                   value="{{ session.cost_per_kwh if session else '' }}"
-                                   onchange="calculateTotalCost()"
+                                   oninput="costPerKwhWasDerived = false"
+                                   value="{{ prefill.cost_per_kwh if prefill and prefill.cost_per_kwh is not none else '' }}"
+                                   onchange="calculateChargeCosts()"
                                    class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                         </div>
                         <div>
@@ -185,11 +209,30 @@
 </div>
 
 <script>
-function calculateTotalCost() {
+// Price per kWh worked out from the total, as the fuel form does for the
+// price per unit (#420). The derived flag lasts until the price is typed in.
+let costPerKwhWasDerived = false;
+
+function calculateChargeCosts() {
     const kwh = parseDecimal(document.getElementById('kwh_added').value) || 0;
-    const costPerKwh = parseDecimal(document.getElementById('cost_per_kwh').value) || 0;
+    const priceInput = document.getElementById('cost_per_kwh');
+    const totalInput = document.getElementById('total_cost');
+
+    if ((costPerKwhWasDerived || !priceInput.value) && kwh && totalInput.value) {
+        const totalCost = parseDecimal(totalInput.value);
+        if (totalCost !== null) {
+            priceInput.value = (totalCost / kwh).toFixed(3);
+            costPerKwhWasDerived = true;
+            return;
+        }
+    }
+
+    const costPerKwh = parseDecimal(priceInput.value) || 0;
+    if (costPerKwhWasDerived && !priceInput.value) {
+        costPerKwhWasDerived = false;
+    }
     if (kwh && costPerKwh) {
-        document.getElementById('total_cost').value = (kwh * costPerKwh).toFixed(2);
+        totalInput.value = (kwh * costPerKwh).toFixed(2);
     }
 }
 
@@ -228,10 +271,47 @@ function updateVehicleOdometer(vehicleId) {
     }
 }
 
+// Network, charger type and price per kWh last used at each location (#382),
+// keyed by the lower-cased name. Only empty fields are filled in.
+const locationDefaults = {{ location_defaults|default({})|tojson }};
+
+function applyLocationDefaults() {
+    const name = document.getElementById('location').value.trim().toLowerCase();
+    const defaults = locationDefaults[name];
+    if (!defaults) {
+        return;
+    }
+    const network = document.getElementById('network');
+    const chargerType = document.getElementById('charger_type');
+    const price = document.getElementById('cost_per_kwh');
+    if (defaults.network && !network.value) {
+        network.value = defaults.network;
+    }
+    if (defaults.charger_type && !chargerType.value) {
+        chargerType.value = defaults.charger_type;
+    }
+    if (defaults.cost_per_kwh !== undefined && !price.value) {
+        price.value = defaults.cost_per_kwh;
+        costPerKwhWasDerived = false;
+        calculateChargeCosts();
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('location').addEventListener('change', applyLocationDefaults);
+
     // Initialize odometer for selected vehicle
     const vehicleSelect = document.getElementById('vehicle_id');
     updateVehicleOdometer(vehicleSelect.value);
+
+    // A total typed over a calculated one must not be recalculated away, so
+    // it only drives the price when that is blank or was itself derived.
+    const priceInput = document.getElementById('cost_per_kwh');
+    document.getElementById('total_cost').addEventListener('change', function() {
+        if (!priceInput.value || costPerKwhWasDerived) {
+            calculateChargeCosts();
+        }
+    });
 });
 </script>
 {% endblock %}

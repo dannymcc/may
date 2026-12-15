@@ -1,12 +1,15 @@
 from uuid import uuid4
+import calendar
+import math
 import secrets
 from datetime import date, datetime, timedelta
+from dateutil.relativedelta import relativedelta
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
 from flask_babel import lazy_gettext as _l
 from sqlalchemy.ext.hybrid import hybrid_property
 from app import db
-from app.utils import utcnow
+from app.utils import utcnow, format_exchange_rate
 
 # Currency symbols for display in UI
 CURRENCY_SYMBOLS = {
@@ -29,6 +32,28 @@ CURRENCY_SYMBOLS = {
     'ARS': '$',
     'CLP': '$',
 }
+
+
+def _add_months_keeping_month_end(base_date, months, anchor=None):
+    """Advance ``base_date`` by ``months`` without letting the day slide.
+
+    ``relativedelta(months=n)`` clamps to the target month's last day, which is
+    right for the short month but wrong for the ones after it: a schedule on the
+    31st lands on the 28th in February and then stays on the 28th for every
+    later month. ``anchor`` is the date that carries the intended day of month
+    (the schedule's start, or the base date itself when that is all there is),
+    and each step lands on that day, clamped to the target month's length. So
+    the 31st goes 28/31/30/31 rather than 28/28/28/28, and a yearly schedule
+    started on 29 February returns to the 29th in a leap year.
+
+    The anchor's day is kept rather than "the last day of the month": a bill
+    started on 28 February, or on 30 April, is due on the 28th or the 30th,
+    not on the 31st of the months that have one.
+    """
+    anchor = anchor or base_date
+    target = base_date + relativedelta(months=months)
+    target_last_day = calendar.monthrange(target.year, target.month)[1]
+    return target.replace(day=min(anchor.day, target_last_day))
 
 
 def get_currency_symbol(currency_code):
@@ -661,6 +686,17 @@ class Vehicle(db.Model):
     def _valid_consumption_segments(self, fuel_type=None):
         """Collect (distance, fuel) spans usable for the consumption average.
 
+        A thin view over :meth:`get_consumption_spans`, which documents the
+        rules and also says when each span ended.
+        """
+        spans = self.get_consumption_spans(fuel_type)
+        if spans is None:
+            return None
+        return [(span['distance'], span['fuel']) for span in spans]
+
+    def get_consumption_spans(self, fuel_type=None):
+        """Fill-to-fill spans usable for consumption, each with the day it ended.
+
         Each span runs between consecutive full-tank fill-ups, counting every
         litre poured within it so partial fills are included (issue #169).
         A span containing a log flagged ``is_missed`` is discarded — there is
@@ -679,7 +715,8 @@ class Vehicle(db.Model):
         dropped rather than guessed at (issue #221).
 
         Returns ``None`` when there are fewer than two full-tank anchors,
-        otherwise a (possibly empty) list of ``(distance, fuel)`` tuples.
+        otherwise a (possibly empty) list of ``{'date', 'distance', 'fuel'}``
+        dicts in odometer order, ``date`` being the closing fill-up's day.
         The span is expressed in the vehicle's own ``tracking_unit`` — km or
         miles for a distance-tracked vehicle, engine hours for one tracked by
         hours (#323) — and is never converted here.
@@ -718,7 +755,7 @@ class Vehicle(db.Model):
             else:
                 distance = end.odometer - start.odometer
             if distance > 0 and fuel > 0:
-                segments.append((distance, fuel))
+                segments.append({'date': end.date, 'distance': distance, 'fuel': fuel})
         return segments
 
     def get_average_consumption(self, consumption_unit=None, volume_unit='L', fuel_type=None):
@@ -743,21 +780,28 @@ class Vehicle(db.Model):
 
         total_distance = sum(distance for distance, _ in segments)
         total_fuel = sum(fuel for _, fuel in segments)
+        return self.consumption_figure(total_distance, total_fuel, consumption_unit, volume_unit)
 
-        if total_distance > 0 and total_fuel > 0:
+    def consumption_figure(self, distance, fuel, consumption_unit=None, volume_unit='L'):
+        """Express ``fuel`` used over ``distance`` in the unit the user reads.
+
+        ``distance`` is in this vehicle's own reading unit and ``fuel`` in the
+        unit it was logged in. Returns None when either is not positive.
+        """
+        if distance > 0 and fuel > 0:
             if self.tracks_hours():
-                return _to_litres(total_fuel, volume_unit) / total_distance
+                return _to_litres(fuel, volume_unit) / distance
             odometer_unit = self.get_effective_odometer_unit()
             if consumption_unit == 'mpg':
-                miles = _distance_in(total_distance, odometer_unit, 'mi')
-                gallons = _to_uk_gallons(total_fuel, volume_unit)
+                miles = _distance_in(distance, odometer_unit, 'mi')
+                gallons = _to_uk_gallons(fuel, volume_unit)
                 return miles / gallons if gallons > 0 else None
             if consumption_unit == 'mpg_us':
-                miles = _distance_in(total_distance, odometer_unit, 'mi')
-                gallons = _to_us_gallons(total_fuel, volume_unit)
+                miles = _distance_in(distance, odometer_unit, 'mi')
+                gallons = _to_us_gallons(fuel, volume_unit)
                 return miles / gallons if gallons > 0 else None
-            km = _distance_in(total_distance, odometer_unit, 'km')
-            litres = _to_litres(total_fuel, volume_unit)
+            km = _distance_in(distance, odometer_unit, 'km')
+            litres = _to_litres(fuel, volume_unit)
             if consumption_unit == 'km/L':
                 return km / litres if litres > 0 else None
             return (litres / km) * 100  # L/100km
@@ -886,17 +930,16 @@ class Vehicle(db.Model):
         """Total energy delivered across all charging sessions (kWh)."""
         return sum(s.kwh_added for s in self.charging_sessions.all() if s.kwh_added) or 0
 
-    def _charging_consumption_segments(self):
-        """Completed reference-charge spans, with partial energy accumulated.
+    def _ordered_charging_sessions(self):
+        """This vehicle's charging sessions in recorded order, plus unsafe dates.
 
-        The opening purchase predates the driving span and is excluded. Missed
-        charges, unknown energy/readings and non-increasing spans cannot yield
-        a trustworthy consumption figure. Other completed spans remain usable.
-        As with fuel, a missing reading on an endpoint day is ambiguous, so
-        every span touching that date is excluded rather than guessed.
+        Sessions are ordered by date, then by start time when every session
+        that day has one, otherwise by odometer (legacy date-only records).
+        A day whose order cannot be established - duplicate start times, or a
+        mix of timed and untimed sessions - is returned in the second value so
+        callers can refuse to draw conclusions across it.
         """
         import math
-        from bisect import bisect_left
         from itertools import groupby
         rows = self.charging_sessions.order_by(
             ChargingSession.date, ChargingSession.id).all()
@@ -921,7 +964,24 @@ class Vehicle(db.Model):
                     ambiguous_dates.add(day)
                 entries.sort(key=lambda row: (row.odometer if has_reading(row) else math.inf, row.id))
             ordered.extend(entries)
-        rows = ordered
+        return ordered, ambiguous_dates
+
+    def _charging_consumption_segments(self):
+        """Completed reference-charge spans, with partial energy accumulated.
+
+        The opening purchase predates the driving span and is excluded. Missed
+        charges, unknown energy/readings and non-increasing spans cannot yield
+        a trustworthy consumption figure. Other completed spans remain usable.
+        As with fuel, a missing reading on an endpoint day is ambiguous, so
+        every span touching that date is excluded rather than guessed.
+        """
+        import math
+        from bisect import bisect_left
+
+        def has_reading(row):
+            return row.odometer is not None and math.isfinite(row.odometer) and row.odometer >= 0
+
+        rows, ambiguous_dates = self._ordered_charging_sessions()
         known = [row for row in rows if has_reading(row)]
         if sum(not row.is_partial for row in known) < 2:
             return None
@@ -983,6 +1043,60 @@ class Vehicle(db.Model):
             sum(distance for _, distance, _ in segments),
             sum(energy for _, _, energy in segments), distance_unit)
 
+    def get_charging_soc_estimates(self, distance_unit=None):
+        """Per-session consumption estimated from the battery's state of charge (#420).
+
+        For each session whose immediate predecessor (in recorded order) ended
+        at a known SoC, the drop to this session's starting SoC times the
+        vehicle's usable ``battery_capacity`` approximates the energy used over
+        the distance driven between the two odometer readings. It is only an
+        estimate: displayed SoC is not linear and excludes charging losses.
+
+        Returns ``{session_id: {'distance', 'kwh_used', 'consumption', 'unit'}}``
+        with distance and consumption in ``distance_unit`` (default: the
+        vehicle's odometer unit), or engine hours for hours-tracked machines.
+        Pairs are skipped when anything is missing, the SoC did not fall, the
+        reading did not rise, this session follows a missed charge, or the
+        order of either day's sessions is ambiguous.
+        """
+        import math
+        capacity = self.battery_capacity
+        if not capacity or not math.isfinite(capacity) or capacity <= 0:
+            return {}
+        if self.tracks_hours():
+            unit = 'h'
+        else:
+            unit = distance_unit or self.get_effective_odometer_unit()
+        rows, ambiguous_dates = self._ordered_charging_sessions()
+        estimates = {}
+        for previous, current in zip(rows, rows[1:]):
+            if current.is_missed:
+                continue
+            if previous.date in ambiguous_dates or current.date in ambiguous_dates:
+                continue
+            if None in (previous.odometer, current.odometer, previous.end_soc, current.start_soc):
+                continue
+            # The API and CSV import store SoC unchecked; outside 0-100 it is
+            # not a percentage and would scale the capacity into nonsense.
+            if not (0 <= previous.end_soc <= 100 and 0 <= current.start_soc <= 100):
+                continue
+            if not (math.isfinite(previous.odometer) and math.isfinite(current.odometer)):
+                continue
+            soc_drop = previous.end_soc - current.start_soc
+            distance = current.odometer - previous.odometer
+            if soc_drop <= 0 or distance <= 0:
+                continue
+            if not self.tracks_hours():
+                distance = _distance_in(distance, self.get_effective_odometer_unit(), unit)
+            kwh_used = soc_drop / 100 * capacity
+            estimates[current.id] = {
+                'distance': distance,
+                'kwh_used': kwh_used,
+                'consumption': kwh_used / distance * 100,
+                'unit': unit,
+            }
+        return estimates
+
     def get_cost_per_kwh(self):
         """Average cost per kWh across all charging sessions with data."""
         total_kwh = self.get_total_charging_kwh()
@@ -1025,8 +1139,77 @@ class Vehicle(db.Model):
         return self.fuel_type in ('electric', 'plugin_hybrid')
 
     def uses_fuel(self):
-        """Check if vehicle uses liquid fuel (not pure electric)"""
-        return self.fuel_type != 'electric'
+        """Check if vehicle uses liquid fuel (not pure electric, nor unpowered)"""
+        return self.fuel_type not in ('electric', NO_FUEL_TYPE)
+
+    def is_unpowered(self):
+        """True for a vehicle with no fuel at all, such as a trailer (#398).
+
+        Such a vehicle has no fuel logs, charging sessions or consumption
+        figures; tires, expenses, documents, maintenance and reminders work
+        as for any other vehicle.
+        """
+        return self.fuel_type == NO_FUEL_TYPE
+
+    @staticmethod
+    def last_odometers(vehicles):
+        """``{vehicle.id: get_last_odometer()}`` for many vehicles at once (#482).
+
+        The vehicle list shows every card's reading, and calling
+        :meth:`get_last_odometer` per card costs six queries each. This runs
+        one grouped ``max`` per source instead, so the list costs the same
+        whatever the number of vehicles. A Tessie reading comes from the
+        vehicle row itself and is resolved exactly as the single version does.
+        """
+        result = {}
+        ids = []
+        for vehicle in vehicles:
+            if vehicle.tessie_enabled and vehicle.tessie_vin and vehicle.tessie_last_odometer \
+                    and vehicle.uses_tessie_odometer():
+                result[vehicle.id] = vehicle.get_last_odometer()
+            else:
+                ids.append(vehicle.id)
+                result[vehicle.id] = 0
+        if not ids:
+            return result
+        sources = (
+            db.session.query(FuelLog.vehicle_id, db.func.max(FuelLog.odometer))
+            .filter(FuelLog.vehicle_id.in_(ids)).group_by(FuelLog.vehicle_id),
+            db.session.query(Trip.vehicle_id, db.func.max(Trip.end_odometer))
+            .filter(Trip.vehicle_id.in_(ids)).group_by(Trip.vehicle_id),
+            db.session.query(ChargingSession.vehicle_id, db.func.max(ChargingSession.odometer))
+            .filter(ChargingSession.vehicle_id.in_(ids)).group_by(ChargingSession.vehicle_id),
+            db.session.query(Expense.vehicle_id, db.func.max(Expense.odometer))
+            .filter(Expense.vehicle_id.in_(ids)).group_by(Expense.vehicle_id),
+            db.session.query(TireSet.vehicle_id, db.func.max(TireMeasurement.odometer))
+            .select_from(TireMeasurement).join(Tire).join(TireSet)
+            .filter(TireSet.vehicle_id.in_(ids)).group_by(TireSet.vehicle_id),
+            db.session.query(OdometerReading.vehicle_id, db.func.max(OdometerReading.reading))
+            .filter(OdometerReading.vehicle_id.in_(ids)).group_by(OdometerReading.vehicle_id),
+        )
+        for query in sources:
+            for vehicle_id, reading in query:
+                if reading is not None and reading > result[vehicle_id]:
+                    result[vehicle_id] = reading
+        return result
+
+    def get_dated_readings(self):
+        """Every (date, reading) pair logged for this vehicle, oldest first.
+
+        Every dated reading counts, whichever kind of entry carried it: an
+        electric vehicle logs charging sessions and trips, never fuel (#412).
+        Readings are in the vehicle's own unit (or engine hours).
+        """
+        dated = [(log.date, log.odometer) for log in
+                 self.fuel_logs.filter(FuelLog.recorded_odometer_filter()).all()]
+        dated += [(row.date, row.reading) for row in self.odometer_readings.all()]
+        dated += [(session.date, session.odometer) for session in
+                  self.charging_sessions.filter(ChargingSession.odometer.isnot(None),
+                                                ChargingSession.odometer > 0).all()]
+        for trip in self.trips.all():
+            dated += [(trip.date, value) for value in (trip.start_odometer, trip.end_odometer)
+                      if value is not None and value > 0]
+        return sorted((day, reading) for day, reading in dated if day is not None)
 
     def get_annual_mileage_stats(self):
         """Return mileage tracking stats for the current annual period, or None if not configured."""
@@ -1062,18 +1245,7 @@ class Vehicle(db.Model):
         days_elapsed = max(0, (today - period_start).days)
         days_remaining = max(0, (period_end - today).days)
 
-        # Every dated reading counts, whichever kind of entry carried it: an
-        # electric vehicle logs charging sessions and trips, never fuel (#412).
-        dated = [(log.date, log.odometer) for log in
-                 self.fuel_logs.filter(FuelLog.recorded_odometer_filter()).all()]
-        dated += [(row.date, row.reading) for row in self.odometer_readings.all()]
-        dated += [(session.date, session.odometer) for session in
-                  self.charging_sessions.filter(ChargingSession.odometer.isnot(None),
-                                                ChargingSession.odometer > 0).all()]
-        for trip in self.trips.all():
-            dated += [(trip.date, value) for value in (trip.start_odometer, trip.end_odometer)
-                      if value is not None and value > 0]
-        dated = sorted((day, reading) for day, reading in dated if day is not None and day <= today)
+        dated = [(day, reading) for day, reading in self.get_dated_readings() if day <= today]
 
         # Baseline: last odometer reading before this period, else the first in it
         before = [reading for day, reading in dated if day < period_start]
@@ -1121,6 +1293,7 @@ class Vehicle(db.Model):
             'fuel_type': self.fuel_type,
             'secondary_fuel_type': self.secondary_fuel_type,
             'tank_capacity': self.tank_capacity,
+            'battery_capacity': self.battery_capacity,
             'starting_odometer': self.starting_odometer,
             'custodian': self.custodian,
             'garage_id': self.garage_id,
@@ -1201,8 +1374,18 @@ class FuelLog(db.Model):
     volume = db.Column(db.Float)  # stored in liters
     price_per_unit = db.Column(db.Float)  # price per the user's volume unit, as entered
     discount_per_unit = db.Column(db.Float)  # optional loyalty discount per liter (issue #209)
+    # Optional flat discount off the whole fill-up, e.g. a loyalty-card reward (#416).
+    # It comes off after the per-unit discount: total = volume x (price - per-unit) - flat.
+    discount_amount = db.Column(db.Float)
     total_cost = db.Column(db.Float)
     sales_tax = db.Column(db.Float)  # sales tax paid, included in total_cost (issue #225)
+    # A fill-up paid in another currency (#417). The amounts above are always
+    # in the user's own currency; these record what was actually paid: the
+    # three-letter code, the rate (units of the user's currency that one unit
+    # of the paid currency is worth) and the total in that currency.
+    original_currency = db.Column(db.String(3))
+    exchange_rate = db.Column(db.Float)
+    original_total_cost = db.Column(db.Float)
 
     fuel_type = db.Column(db.String(20), nullable=True)  # overrides vehicle primary; set when vehicle has secondary fuel type
     # Fuel grade for this fill-up: 'e10' or 'e5' for petrol (#268),
@@ -1361,6 +1544,22 @@ class FuelLog(db.Model):
             return (litres / km) * 100  # L/100km
         return None
 
+    @property
+    def has_currency_conversion(self):
+        """Whether this fill-up was paid in another currency and converted (#417)."""
+        rate = self.exchange_rate
+        return bool(self.original_currency and rate and math.isfinite(rate) and rate > 0)
+
+    def in_original_currency(self, amount, places=2):
+        """``amount`` (in the user's currency) back in the currency paid, or None."""
+        if amount is None or not self.has_currency_conversion:
+            return None
+        return round(amount / self.exchange_rate, places)
+
+    @property
+    def exchange_rate_display(self):
+        return format_exchange_rate(self.exchange_rate) if self.has_currency_conversion else ''
+
     def to_dict(self, consumption_unit=None, volume_unit='L'):
         """Serialize fuel log to dictionary for API"""
         consumption = self.get_consumption(consumption_unit, volume_unit)
@@ -1373,8 +1572,12 @@ class FuelLog(db.Model):
             'volume': self.volume,
             'price_per_unit': self.price_per_unit,
             'discount_per_unit': self.discount_per_unit,
+            'discount_amount': self.discount_amount,
             'total_cost': self.total_cost,
             'sales_tax': self.sales_tax,
+            'original_currency': self.original_currency,
+            'exchange_rate': self.exchange_rate,
+            'original_total_cost': self.original_total_cost,
             'fuel_type': self.effective_fuel_type,
             'fuel_grade': self.fuel_grade,
             'fuel_distance': self.fuel_distance,
@@ -1603,6 +1806,8 @@ VEHICLE_SPEC_TYPES = [
 # Expense categories
 EXPENSE_CATEGORIES = [
     ('maintenance', _l('Maintenance')),
+    ('service', _l('Service')),  # #385
+    ('mot', _l('MOT')),  # #385
     ('repairs', _l('Repairs')),
     ('parts', _l('Spare Parts')),  # #441
     ('tires', _l('Tires')),  # #446
@@ -1632,8 +1837,16 @@ VEHICLE_TYPES = [
     ('tractor', _l('Tractor')),
     ('atv_utv', _l('ATV/UTV')),
     ('boat', _l('Boat')),
+    # Towed, so usually paired with the "No fuel" fuel type (#398).
+    ('trailer', _l('Trailer')),
+    ('caravan', _l('Caravan')),
     ('other', _l('Other'))
 ]
+
+#: Vehicle types that are towed rather than driven (#398). The vehicle form
+#: and the API suggest "No fuel" for them, though the owner may pick a fuel
+#: (a trailer with a generator, say).
+TOWED_VEHICLE_TYPES = ('trailer', 'caravan')
 
 # Tracking unit options
 TRACKING_UNITS = [
@@ -1646,6 +1859,9 @@ ODOMETER_UNITS = [
     ('km', _l('Kilometres (km)')),
     ('mi', _l('Miles (mi)')),
 ]
+
+#: Fuel type of a vehicle with no engine, such as a trailer or caravan (#398).
+NO_FUEL_TYPE = 'none'
 
 # Fuel types
 FUEL_TYPES = [
@@ -1661,7 +1877,11 @@ FUEL_TYPES = [
     # AdBlue propels nothing — it is an auxiliary fluid a diesel tracks
     # alongside its fuel, so it belongs here only as a secondary type (#319).
     ('adblue', _l('AdBlue/DEF')),
-    ('other', _l('Other'))
+    ('other', _l('Other')),
+    # A trailer or caravan burns nothing and plugs into nothing (#398). The
+    # value is an ordinary string in the existing column, so it needs no
+    # migration; Vehicle.uses_fuel() and uses_charging() both say no to it.
+    (NO_FUEL_TYPE, _l('No fuel')),
 ]
 
 # Some vehicle "fuel types" describe how the vehicle is propelled rather than
@@ -1682,7 +1902,11 @@ def resolve_price_fuel_type(log_fuel_type, vehicle_fuel_type):
     type is used. Either way a propulsion type is mapped to the fuel it
     burns so the station price charts only ever show real fuels.
     """
-    fuel_type = log_fuel_type or vehicle_fuel_type
+    # "No fuel" describes a vehicle, never a fuel: it names no price series
+    # (#398), so a fill-up kept from before the vehicle was switched to it
+    # falls back to the default like any untyped one.
+    fuel_type = next((value for value in (log_fuel_type, vehicle_fuel_type)
+                      if value and value != NO_FUEL_TYPE), None)
     return PROPULSION_TO_FUEL.get(fuel_type, fuel_type) or 'petrol'
 
 
@@ -1789,8 +2013,8 @@ REMINDER_TYPES = [
 # Which expense category to pre-select when an expense is logged against a
 # reminder (#296). Types with no obvious equivalent fall back to 'other'.
 REMINDER_EXPENSE_CATEGORIES = {
-    'mot': 'inspection',
-    'service': 'maintenance',
+    'mot': 'mot',  # #385
+    'service': 'service',  # #385
     'insurance': 'insurance',
     'tax': 'tax',
     'registration': 'registration',
@@ -1854,6 +2078,12 @@ MAINTENANCE_TYPES = [
     ('full_service', _l('Full Service')),
     ('custom', _l('Custom')),
 ]
+
+# Which expense category an expense created from a completed maintenance
+# schedule is filed under. Anything not listed is plain maintenance (#385).
+MAINTENANCE_EXPENSE_CATEGORIES = {
+    'full_service': 'service',
+}
 
 # Document types
 DOCUMENT_TYPES = [
@@ -1935,7 +2165,8 @@ class MaintenanceSchedule(db.Model):
         from dateutil.relativedelta import relativedelta
 
         if self.last_performed_date and self.interval_months:
-            self.next_due_date = self.last_performed_date + relativedelta(months=self.interval_months)
+            self.next_due_date = _add_months_keeping_month_end(
+                self.last_performed_date, self.interval_months)
 
         if self.last_performed_odometer:
             if self.tracks_hours():
@@ -2152,13 +2383,13 @@ class RecurringExpense(db.Model):
         elif self.frequency == 'biweekly':
             self.next_due = base_date + relativedelta(weeks=2)
         elif self.frequency == 'monthly':
-            self.next_due = base_date + relativedelta(months=1)
+            self.next_due = _add_months_keeping_month_end(base_date, 1, self.start_date)
         elif self.frequency == 'quarterly':
-            self.next_due = base_date + relativedelta(months=3)
+            self.next_due = _add_months_keeping_month_end(base_date, 3, self.start_date)
         elif self.frequency == 'biannual':
-            self.next_due = base_date + relativedelta(months=6)
+            self.next_due = _add_months_keeping_month_end(base_date, 6, self.start_date)
         elif self.frequency == 'yearly':
-            self.next_due = base_date + relativedelta(years=1)
+            self.next_due = _add_months_keeping_month_end(base_date, 12, self.start_date)
 
         # Check if past end date
         if self.end_date and self.next_due > self.end_date:
@@ -2474,6 +2705,28 @@ class ChargingSession(db.Model):
 
     # Relationships
     user = db.relationship('User', backref=db.backref('charging_sessions', lazy='dynamic'))
+
+    def fill_derived_costs(self):
+        """Complete whichever of total cost / price per kWh was left blank.
+
+        The total has always been worked out from kWh x price. The reverse -
+        price per kWh from the total, as the fuel form does for price per
+        unit (#420) - applies when the price is blank but kWh and total are
+        known. Values that were entered are never overwritten, and nothing
+        is derived from a non-finite or negative figure (the API and imports
+        accept ``inf``/``nan`` text), so a nonsense price never gets saved.
+        """
+        import math
+
+        def usable(value, allow_zero=False):
+            return (value is not None and math.isfinite(value)
+                    and (value >= 0 if allow_zero else value > 0))
+
+        if usable(self.kwh_added) and usable(self.cost_per_kwh) and not self.total_cost:
+            self.total_cost = round(self.kwh_added * self.cost_per_kwh, 2)
+        elif (self.cost_per_kwh is None and usable(self.total_cost, allow_zero=True)
+              and usable(self.kwh_added)):
+            self.cost_per_kwh = round(self.total_cost / self.kwh_added, 3)
 
     def get_consumption(self, distance_unit=None):
         """kWh/100 units for this completed interval, otherwise unavailable."""

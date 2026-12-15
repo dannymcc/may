@@ -7,7 +7,8 @@ from flask_babel import gettext as _
 from app import db
 from app.utils import parse_decimal
 from app.models import (
-    Vehicle, MaintenanceSchedule, MaintenanceEvent, Expense, MAINTENANCE_TYPES, EXPENSE_CATEGORIES
+    Vehicle, MaintenanceSchedule, MaintenanceEvent, Expense, MAINTENANCE_TYPES, EXPENSE_CATEGORIES,
+    _add_months_keeping_month_end, MAINTENANCE_EXPENSE_CATEGORIES,
 )
 
 bp = Blueprint('maintenance', __name__, url_prefix='/maintenance')
@@ -33,6 +34,22 @@ def _record_completion(schedule):
         ))
 
 
+def mark_performed(schedule, performed_date, odometer):
+    """Record ``schedule`` as performed on ``performed_date`` at ``odometer``.
+
+    Keeps a history event for the previous and the new completion, rolls the
+    next due point on and closes the schedule's open automatic reminders.
+    Shared by the "mark as done" action here and the expense form (#478) so
+    both complete a schedule the same way. The caller commits.
+    """
+    _record_completion(schedule)
+    schedule.last_performed_date = performed_date
+    schedule.last_performed_odometer = odometer
+    schedule.calculate_next_due()
+    schedule.close_auto_reminders()
+    _record_completion(schedule)
+
+
 @bp.route('/history')
 @login_required
 def history():
@@ -46,9 +63,11 @@ def history():
         ids = [vehicle_id]
     events = MaintenanceEvent.query.filter(MaintenanceEvent.vehicle_id.in_(ids)).order_by(
         MaintenanceEvent.performed_date.desc(), MaintenanceEvent.id.desc()).all()
-    # Existing maintenance expenses are also historical service records.
+    # Existing maintenance and service expenses are also historical service
+    # records (#385).
     known = {(e.vehicle_id, e.name, e.performed_date, e.odometer) for e in events}
-    for expense in Expense.query.filter(Expense.vehicle_id.in_(ids), Expense.category == 'maintenance').all():
+    for expense in Expense.query.filter(Expense.vehicle_id.in_(ids),
+                                        Expense.category.in_(('maintenance', 'service'))).all():
         key = (expense.vehicle_id, expense.description, expense.date, expense.odometer)
         if key not in known:
             events.append(SimpleNamespace(
@@ -127,8 +146,8 @@ def new():
 
         # If no next_due_date calculated but we have interval_months and no last date, set from today
         if not schedule.next_due_date and schedule.interval_months:
-            from dateutil.relativedelta import relativedelta
-            schedule.next_due_date = date.today() + relativedelta(months=schedule.interval_months)
+            schedule.next_due_date = _add_months_keeping_month_end(
+                date.today(), schedule.interval_months)
 
         db.session.add(schedule)
         _record_completion(schedule)
@@ -203,8 +222,6 @@ def complete(schedule_id):
         flash(_('Access denied'), 'error')
         return redirect(url_for('maintenance.index'))
 
-    _record_completion(schedule)
-
     # Update last performed — honouring a user-chosen completion date (#220)
     performed_date = date.today()
     if request.form.get('performed_date'):
@@ -214,17 +231,11 @@ def complete(schedule_id):
             ).date()
         except ValueError:
             pass
-    schedule.last_performed_date = performed_date
     if request.form.get('odometer'):
-        schedule.last_performed_odometer = parse_decimal(request.form.get('odometer'))
+        odometer = parse_decimal(request.form.get('odometer'))
     else:
-        schedule.last_performed_odometer = schedule.vehicle.get_last_odometer()
-
-    # Calculate next due
-    schedule.calculate_next_due()
-    schedule.close_auto_reminders()
-
-    _record_completion(schedule)
+        odometer = schedule.vehicle.get_last_odometer()
+    mark_performed(schedule, performed_date, odometer)
 
     # Create expense if requested
     if request.form.get('create_expense') == 'on':
@@ -235,7 +246,7 @@ def complete(schedule_id):
             vehicle_id=schedule.vehicle_id,
             user_id=current_user.id,
             date=performed_date,
-            category='maintenance',
+            category=MAINTENANCE_EXPENSE_CATEGORIES.get(schedule.maintenance_type, 'maintenance'),
             description=schedule.name,
             cost=cost,
             odometer=schedule.last_performed_odometer,

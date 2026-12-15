@@ -16,7 +16,7 @@
 <article class="rounded-lg bg-white dark:bg-gray-800 p-4 shadow">
     <h2 class="font-semibold text-gray-900 dark:text-white">{{ event.name }}</h2>
     <p class="text-sm text-gray-600 dark:text-gray-300">{{ event.vehicle.name }} · {{ event.performed_date|format_date if event.performed_date else _('Unknown') }}{% if event.odometer is not none %} · {{ event.odometer|groupnum }} {{ event.vehicle.get_reading_unit() }}{% endif %}</p>
-    {% if event.notes %}<p class="mt-2 text-sm text-gray-600 dark:text-gray-300 whitespace-pre-line">{{ event.notes }}</p>{% endif %}
+    {% if event.notes %}<p class="mt-2 text-sm text-gray-600 dark:text-gray-300 whitespace-pre-line">{{ event.notes|linkify }}</p>{% endif %}
 </article>
 {% else %}<p class="text-gray-500 dark:text-gray-400">{{ _('No maintenance history yet.') }}</p>{% endfor %}
 </div>

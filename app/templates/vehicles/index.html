@@ -7,7 +7,7 @@
         <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{% if show_archived %}{{ _('Archived Vehicles') }}{% else %}{{ _('Vehicles') }}{% endif %}</h1>
         <p class="text-gray-500 dark:text-gray-400">{{ _('Manage your cars, vans, motorbikes, and scooters') }}</p>
     </div>
-    <div class="mt-4 sm:mt-0 flex items-center gap-3">
+    <div class="mt-4 sm:mt-0 flex flex-wrap items-center gap-3">
         {% if archived_count > 0 %}
         <a href="{{ url_for('vehicles.index', archived='true' if not show_archived else 'false') }}"
            class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:bg-gray-700">
@@ -33,14 +33,55 @@
             {{ _('Add Vehicle') }}
         </a>
         {% endif %}
+        {# Garages are created on the garages page, under the same write
+           permission it checks (#482). #}
+        {% if current_user.can_write('vehicles') %}
+        <a href="{{ url_for('garages.index', _anchor='garage-name') }}" data-testid="add-garage"
+           class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700">
+            <svg class="-ml-1 mr-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            {{ _('Add Garage') }}
+        </a>
+        {% endif %}
     </div>
 </div>
 
+{% if available_garages %}
+{# Garage tabs (#482) in place of the global dropdown: each tab sets the same
+   session selection through the same endpoint, and only garages the user can
+   access are listed. #}
+<form method="post" action="{{ url_for('garages.select') }}" data-testid="garage-tabs"
+      class="mb-6 flex items-end gap-3 border-b border-gray-200 dark:border-gray-700">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ request.full_path }}">
+    <nav class="-mb-px flex flex-1 min-w-0 gap-1 overflow-x-auto" aria-label="{{ _('Garage') }}">
+        {% set garage_tabs = [('all', _('All accessible vehicles')), ('ungrouped', _('Ungrouped vehicles'))] %}
+        {% for garage in available_garages %}{% set _unused = garage_tabs.append((garage.id|string, garage.name)) %}{% endfor %}
+        {% for value, label in garage_tabs %}
+        {% set active = garage_selection == value %}
+        <button type="submit" name="garage" value="{{ value }}"
+                {% if active %}aria-current="page"{% endif %}
+                class="shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium {% if active %}border-primary-600 text-primary-600 dark:text-primary-400{% else %}border-transparent text-gray-500 dark:text-gray-400 hover:border-gray-300 hover:text-gray-700 dark:hover:text-gray-200{% endif %}">
+            {{ label }}
+        </button>
+        {% endfor %}
+    </nav>
+    <a href="{{ url_for('garages.index') }}" class="shrink-0 pb-2 text-sm text-primary-600 whitespace-nowrap">{{ _('Manage garages') }}</a>
+</form>
+{% endif %}
+
 {% if vehicles %}
+{# A menu area the user has hidden gets no quick action either (#482). #}
+{% set show_fuel = current_user.show_menu_fuel is not defined or current_user.show_menu_fuel %}
+{% set show_charging = current_user.show_menu_charging is not defined or current_user.show_menu_charging %}
+{% set show_expenses = current_user.show_menu_expenses is not defined or current_user.show_menu_expenses %}
+{% set show_trips = current_user.show_menu_trips is not defined or current_user.show_menu_trips %}
+{% set show_reminders = current_user.show_menu_reminders is not defined or current_user.show_menu_reminders %}
 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {% for vehicle in vehicles %}
-    <a href="{{ url_for('vehicles.view', vehicle_id=vehicle.id) }}"
-       class="bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow overflow-hidden">
+    <div class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow overflow-hidden" data-testid="vehicle-card">
+    <a href="{{ url_for('vehicles.view', vehicle_id=vehicle.id) }}" class="block flex-1">
         {% if vehicle.image_filename %}
         <div class="h-40 bg-gray-200">
             <img src="{{ url_for('api.uploaded_file', filename=vehicle.image_filename) }}"
@@ -67,6 +108,13 @@
                 <circle cx="5" cy="16" r="3"/>
                 <circle cx="19" cy="16" r="3"/>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13h4l2-4h4l1 4h3M9 9l2-3h2"/>
+            </svg>
+            {% elif vehicle.vehicle_type in ('trailer', 'caravan') %}
+            <!-- Trailer/caravan icon (#398) -->
+            <svg class="h-20 w-20 text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="10" cy="17" r="2"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15V7a1 1 0 011-1h12a1 1 0 011 1v8H3zm5 2H3m9 0h5m0-2h4"/>
+                {% if vehicle.vehicle_type == 'caravan' %}<path stroke-linecap="round" stroke-linejoin="round" d="M6 9h3v3H6zm6 0h2v6"/>{% endif %}
             </svg>
             {% else %}
             <!-- Scooter icon -->
@@ -95,8 +143,47 @@
                 <span class="text-gray-500 dark:text-gray-400">{{ vehicle.vehicle_type_label }}</span>
                 <span class="font-medium text-gray-900 dark:text-white">{{ vehicle.get_total_cost()|money }} {{ current_user.currency }}</span>
             </div>
+            {# The latest reading from any source, as on the vehicle page, in
+               engine hours for an hours-metered vehicle (#482). #}
+            {% set last_reading = last_odometers[vehicle.id] %}
+            <div class="mt-2 flex items-center justify-between text-sm" data-testid="card-odometer">
+                <span class="text-gray-500 dark:text-gray-400">{{ vehicle.get_reading_label() }}</span>
+                <span class="font-medium text-gray-900 dark:text-white">{% if last_reading %}{{ last_reading|groupnum }} {{ vehicle.get_reading_unit() }}{% else %}&mdash;{% endif %}</span>
+            </div>
         </div>
     </a>
+    {# Quick actions (#482): the vehicle page's own buttons under the same
+       rules, less any area the user has hidden from the menu. #}
+    {% set card_actions = [] %}
+    {% if vehicle.uses_fuel() and not vehicle.uses_tessie_odometer() and show_fuel and can_write('fuel', vehicle) %}
+    {% set _unused = card_actions.append(('fuel', url_for('fuel.new', vehicle_id=vehicle.id), _('Add Fuel Log'), 'text-yellow-600 dark:text-yellow-400', 'M3 21V5a2 2 0 012-2h7a2 2 0 012 2v16M3 21h11M6 8h5M14 10h2a2 2 0 012 2v4a1.5 1.5 0 003 0V8l-3-3')) %}
+    {% endif %}
+    {% if vehicle.uses_charging() and show_charging and can_write('charging', vehicle) %}
+    {% set _unused = card_actions.append(('charging', url_for('charging.new', vehicle_id=vehicle.id), _('Add Charging'), 'text-green-600 dark:text-green-400', 'M13 10V3L4 14h7v7l9-11h-7z')) %}
+    {% endif %}
+    {% if show_expenses and can_write('expenses', vehicle) %}
+    {% set _unused = card_actions.append(('expense', url_for('expenses.new', vehicle_id=vehicle.id), _('Add Expense'), 'text-red-600 dark:text-red-400', 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z')) %}
+    {% endif %}
+    {% if show_trips and can_write('trips', vehicle) %}
+    {% set _unused = card_actions.append(('trip', url_for('trips.new', vehicle_id=vehicle.id), _('Log Trip'), 'text-blue-600 dark:text-blue-400', 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7')) %}
+    {% endif %}
+    {% if show_reminders and can_write('reminders', vehicle) %}
+    {% set _unused = card_actions.append(('reminder', url_for('reminders.new', vehicle_id=vehicle.id), _('Add Reminder'), 'text-purple-600 dark:text-purple-400', 'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9')) %}
+    {% endif %}
+    {% if card_actions %}
+    <div class="flex flex-wrap gap-2 border-t border-gray-100 dark:border-gray-700 px-4 py-3" data-testid="card-actions">
+        {% for action, href, label, colour, icon in card_actions %}
+        <a href="{{ href }}" data-action="{{ action }}" title="{{ label }}" aria-label="{{ label }}"
+           class="inline-flex items-center gap-1 rounded-md border border-gray-300 dark:border-gray-600 px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+            <svg class="h-4 w-4 flex-shrink-0 {{ colour }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ icon }}"/>
+            </svg>
+            <span class="truncate">{{ label }}</span>
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+    </div>
     {% endfor %}
 </div>
 {% else %}

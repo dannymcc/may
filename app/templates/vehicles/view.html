@@ -55,6 +55,13 @@
                     <p class="text-gray-500 dark:text-gray-400">{{ vehicle.make or '' }} {{ vehicle.model or '' }} {% if vehicle.year %}({{ vehicle.year }}){% endif %}</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
+                    <a href="{{ url_for('vehicles.statistics', vehicle_id=vehicle.id) }}"
+                       class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:bg-gray-700">
+                        <svg class="-ml-0.5 mr-1.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        {{ _('Statistics') }}
+                    </a>
                     <a href="{{ url_for('vehicles.report', vehicle_id=vehicle.id) }}"
                        class="inline-flex items-center px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:bg-gray-700"
                        title="{{ _('Download PDF Report') }}">
@@ -755,7 +762,7 @@
             <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ _('Notes') }}</h2>
         </div>
         <div class="px-6 py-4">
-            <p class="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{{ vehicle.notes }}</p>
+            <p class="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{{ vehicle.notes|linkify }}</p>
         </div>
     </div>
     {% endif %}
@@ -957,7 +964,11 @@
 {% if vehicle.garage %}<a class="text-primary-600" href="{{ url_for('garages.view', garage_id=vehicle.garage_id) }}">{{ vehicle.garage.name }}</a>{% endif %}
 </div>
 <!-- Recent Activity -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+{# A vehicle with no fuel (#398) has no fuel logs panel, unless logs were
+   recorded before its fuel type was changed. #}
+{% set show_fuel_logs = not vehicle.is_unpowered() or recent_logs %}
+<div class="grid grid-cols-1 {% if show_fuel_logs %}lg:grid-cols-2{% endif %} gap-8">
+    {% if show_fuel_logs %}
     <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
         <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ _('Fuel Logs') }}</h2>
@@ -980,6 +991,9 @@
                     <div class="flex items-center gap-3">
                         <div class="text-right">
                             <p class="text-sm font-medium text-gray-900 dark:text-white">{{ (log.total_cost or 0)|money }} {{ current_user.currency }}</p>
+                            {% if log.has_currency_conversion and log.original_total_cost is not none %}
+                            <p class="text-xs text-gray-500 dark:text-gray-400">{{ _('paid %(amount)s %(currency)s at %(rate)s', amount=log.original_total_cost|money, currency=log.original_currency, rate=log.exchange_rate_display) }}</p>
+                            {% endif %}
                             {% set consumption = log.get_consumption(current_user.consumption_unit, current_user.volume_unit) %}
                             {% if consumption %}
                             <p class="text-sm text-gray-500 dark:text-gray-400">{{ "%.1f"|format(consumption) }} {{ vehicle.get_consumption_unit() or current_user.consumption_unit }}</p>
@@ -1014,6 +1028,7 @@
         <p class="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">{{ _('No fuel logs yet.') }}</p>
         {% endif %}
     </div>
+    {% endif %}
 
     <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
         <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2">

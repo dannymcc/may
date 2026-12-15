@@ -26,7 +26,7 @@
 
                 <div>
                     <label for="vehicle_type" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Type') }} *</label>
-                    <select name="vehicle_type" id="vehicle_type" required
+                    <select name="vehicle_type" id="vehicle_type" required data-towed-types="{{ towed_vehicle_types|join(',') }}"
                             class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                         {% for value, label in vehicle_types %}
                         <option value="{{ value }}" {% if vehicle and vehicle.vehicle_type == value %}selected{% endif %}>{{ label }}</option>
@@ -73,7 +73,7 @@
                     <select name="secondary_fuel_type" id="secondary_fuel_type"
                             class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
                         <option value="">{{ _('None') }}</option>
-                        {% for value, label in fuel_types %}
+                        {% for value, label in fuel_types if value != 'none' %}
                         <option value="{{ value }}" {% if vehicle and vehicle.secondary_fuel_type == value %}selected{% endif %}>{{ label }}</option>
                         {% endfor %}
                     </select>
@@ -120,6 +120,15 @@
                            value="{{ vehicle.tank_capacity if vehicle else '' }}"
                            placeholder="{{ _('e.g., 50') }}"
                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                </div>
+                <div id="battery-capacity-field" class="{% if not vehicle or not vehicle.is_electric() %}hidden{% endif %}">
+                    <label for="battery_capacity" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Usable battery capacity (kWh)') }}</label>
+                    <input type="number" name="battery_capacity" id="battery_capacity" step="0.1" min="0"
+                           value="{{ vehicle.battery_capacity if vehicle and vehicle.battery_capacity is not none else '' }}"
+                           placeholder="{{ _('e.g., 75') }}"
+                           aria-describedby="battery-capacity-help"
+                           class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    <p id="battery-capacity-help" class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _('The usable (net) capacity, not the gross figure. Used with the state of charge to estimate consumption between charges.') }}</p>
                 </div>
             </div>
         </div>
@@ -440,6 +449,10 @@ function selectTessieVehicle(vin, name) {
 function updateTessieVisibility() {
     const fuelType = document.getElementById('fuel_type').value;
     const tessieSection = document.getElementById('tessie-section');
+    const batteryField = document.getElementById('battery-capacity-field');
+    if (batteryField) {
+        batteryField.classList.toggle('hidden', !['electric', 'plugin_hybrid', 'hybrid'].includes(fuelType));
+    }
     if (tessieSection) {
         if (fuelType === 'electric') {
             tessieSection.classList.remove('hidden');
@@ -454,5 +467,40 @@ document.getElementById('fuel_type').addEventListener('change', updateTessieVisi
 
 // Run on page load in case fuel type is already set to electric
 document.addEventListener('DOMContentLoaded', updateTessieVisibility);
+
+// A trailer or caravan has no engine (#398): choosing one of those types
+// suggests "No fuel", which the owner may still change, and a vehicle with no
+// fuel has no secondary fuel. Switching back to a driven type restores the
+// fuel the form had before, unless the owner picked one in the meantime.
+(function() {
+    const typeSelect = document.getElementById('vehicle_type');
+    const fuelSelect = document.getElementById('fuel_type');
+    const secondarySelect = document.getElementById('secondary_fuel_type');
+    const towed = (typeSelect.dataset.towedTypes || '').split(',').filter(Boolean);
+    let fuelBeforeTowed = null;
+    function updateSecondaryFuel() {
+        const noFuel = fuelSelect.value === 'none';
+        secondarySelect.disabled = noFuel;
+        if (noFuel) secondarySelect.value = '';
+    }
+    typeSelect.addEventListener('change', function() {
+        if (towed.includes(typeSelect.value)) {
+            if (fuelSelect.value !== 'none') {
+                fuelBeforeTowed = fuelSelect.value;
+                fuelSelect.value = 'none';
+                fuelSelect.dispatchEvent(new Event('change'));
+            }
+        } else if (fuelSelect.value === 'none' && fuelBeforeTowed !== null) {
+            fuelSelect.value = fuelBeforeTowed;
+            fuelBeforeTowed = null;
+            fuelSelect.dispatchEvent(new Event('change'));
+        }
+    });
+    fuelSelect.addEventListener('change', function(event) {
+        if (event.isTrusted) fuelBeforeTowed = null;
+        updateSecondaryFuel();
+    });
+    updateSecondaryFuel();
+})();
 </script>
 {% endblock %}

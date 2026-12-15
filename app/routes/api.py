@@ -21,6 +21,7 @@ from app.models import (
     Reminder, MaintenanceSchedule, RecurringExpense, FuelStation,
     Document, Trip, ChargingSession, VehiclePart, FuelPriceHistory, Attachment,
     TRIP_PURPOSES, CHARGER_TYPES, VEHICLE_TYPES, FUEL_GRADES, clean_fuel_grade,
+    NO_FUEL_TYPE, TOWED_VEHICLE_TYPES,
     fuel_type_label, TireSet, TireFitment, Tire, TireMeasurement, TIRE_TYPES, TIRE_POSITIONS,
 )
 from app.routes.tires import (
@@ -42,6 +43,57 @@ def _invalid_fuel_grade(data):
     return None
 
 
+def _no_fuel_error(kind):
+    """A 400 for a fill-up or charge sent for a vehicle with no fuel (#398)."""
+    return jsonify({'error': f'{kind} cannot be logged for this vehicle: its fuel type is none',
+                    'code': 'no_fuel'}), 400
+
+
+def _no_fuel_fill_up_error(data):
+    """"none" describes a vehicle, never what went into a tank (#398)."""
+    if data.get('fuel_type') == NO_FUEL_TYPE:
+        return jsonify({'error': 'fuel_type "none" is a vehicle fuel type, not a fill-up fuel',
+                        'code': 'validation_error'}), 400
+    return None
+
+
+def _apply_fuel_currency(log, data, user):
+    """Set what a fill-up was paid in from an API body (#417), or an error response.
+
+    ``original_currency``, ``exchange_rate`` and ``original_total_cost`` are
+    read from ``data`` where present and otherwise kept from ``log``. A
+    conversion needs both a code and a rate, and is dropped when the code is
+    the user's own currency. The amounts themselves stay in the user's
+    currency; a missing ``total_cost`` is worked out from the original total,
+    and a missing original total from ``total_cost``.
+    """
+    keys = ('original_currency', 'exchange_rate', 'original_total_cost')
+    if not any(key in data for key in keys):
+        return None
+    current = {key: data[key] if key in data else getattr(log, key) for key in keys}
+    try:
+        code, rate = currency_conversion(current['original_currency'], current['exchange_rate'],
+                                         user.currency)
+    except (ValueError, TypeError):
+        return jsonify({'error': 'original_currency must be a three-letter code and exchange_rate '
+                                 f'a number above 0 and no more than {MAX_EXCHANGE_RATE}',
+                        'code': 'validation_error'}), 400
+    from app.security import validate_positive_number
+    original_total, error = validate_positive_number(current['original_total_cost'], 'original_total_cost',
+                                                     max_value=100_000_000)
+    if error:
+        return jsonify({'error': error, 'code': 'validation_error'}), 400
+    if code is None:
+        log.original_currency = log.exchange_rate = log.original_total_cost = None
+        return None
+    if log.total_cost is None and original_total is not None:
+        log.total_cost = convert_currency(original_total, rate)
+    elif original_total is None and log.total_cost is not None:
+        original_total = round(log.total_cost / rate, 2)
+    log.original_currency, log.exchange_rate, log.original_total_cost = code, rate, original_total
+    return None
+
+
 def _vehicle_type_error():
     return jsonify({'error': 'vehicle_type must be one of: ' + ', '.join(API_VEHICLE_TYPES),
                     'code': 'validation_error'}), 400
@@ -50,7 +102,10 @@ from app.services.tessie import TessieService
 from app.services.backup_restore import (
     BackupError, SECTION_LABELS, describe_backup, read_backup, restore_backup
 )
-from app.utils import parse_decimal, parse_fuel_level, utcnow
+from app.utils import (
+    parse_decimal, parse_fuel_level, utcnow, fuel_total_cost, currency_conversion, convert_currency,
+    MAX_EXCHANGE_RATE,
+)
 from flask_babel import gettext as _
 from config import APP_VERSION
 
@@ -67,7 +122,7 @@ bp = Blueprint('api', __name__, url_prefix='/api')
 @login_required
 def docs():
     """API Documentation page"""
-    return render_template('api/docs.html')
+    return render_template('api/docs.html', expense_categories=EXPENSE_CATEGORIES)
 
 
 # =============================================================================
@@ -464,7 +519,8 @@ def api_create_vehicle():
     Create a new vehicle
 
     Required fields: name, vehicle_type
-    Optional fields: make, model, year, registration, vin, fuel_type, tank_capacity
+    Optional fields: make, model, year, registration, vin, fuel_type, tank_capacity,
+    battery_capacity (usable kWh)
     """
     user = get_api_user()
     data = request.get_json()
@@ -481,6 +537,12 @@ def api_create_vehicle():
     if data['vehicle_type'] not in API_VEHICLE_TYPES:
         return _vehicle_type_error()
 
+    try:
+        battery_capacity = _api_number(data.get('battery_capacity'), 'battery_capacity',
+                                       maximum=MAX_BATTERY_CAPACITY_KWH)
+    except ValueError as exc:
+        return jsonify({'error': str(exc), 'code': 'validation_error'}), 400
+
     vehicle = Vehicle(
         owner_id=user.id,
         name=data['name'],
@@ -490,8 +552,11 @@ def api_create_vehicle():
         year=data.get('year'),
         registration=data.get('registration'),
         vin=data.get('vin'),
-        fuel_type=data.get('fuel_type', 'petrol'),
-        tank_capacity=data.get('tank_capacity')
+        # A trailer or caravan sent without a fuel type takes none (#398).
+        fuel_type=data.get('fuel_type',
+                           NO_FUEL_TYPE if data['vehicle_type'] in TOWED_VEHICLE_TYPES else 'petrol'),
+        tank_capacity=data.get('tank_capacity'),
+        battery_capacity=battery_capacity
     )
 
     db.session.add(vehicle)
@@ -538,6 +603,12 @@ def api_update_vehicle(vehicle_id):
         vehicle.fuel_type = data['fuel_type']
     if 'tank_capacity' in data:
         vehicle.tank_capacity = data['tank_capacity']
+    if 'battery_capacity' in data:
+        try:
+            vehicle.battery_capacity = _api_number(data['battery_capacity'], 'battery_capacity',
+                                                   maximum=MAX_BATTERY_CAPACITY_KWH)
+        except ValueError as exc:
+            return jsonify({'error': str(exc), 'code': 'validation_error'}), 400
     if 'is_active' in data:
         vehicle.is_active = data['is_active']
 
@@ -615,8 +686,9 @@ def api_create_fuel_log(vehicle_id):
     Create a fuel log
 
     Required fields: date, odometer
-    Optional fields: volume, price_per_unit, total_cost, sales_tax, fuel_type,
-    fuel_distance, is_full_tank, is_missed, station, notes
+    Optional fields: volume, price_per_unit, discount_per_unit, discount_amount,
+    total_cost, sales_tax, original_currency, exchange_rate, original_total_cost,
+    fuel_type, fuel_distance, is_full_tank, is_missed, station, notes
     """
     user = get_api_user()
     vehicle = db.get_or_404(Vehicle, vehicle_id)
@@ -624,9 +696,16 @@ def api_create_fuel_log(vehicle_id):
     if vehicle not in user.get_all_vehicles():
         return jsonify({'error': 'Vehicle not found or access denied', 'code': 'not_found'}), 404
 
+    if vehicle.is_unpowered():
+        return _no_fuel_error('Fuel')
+
     data = request.get_json()
     if not data:
         return jsonify({'error': 'JSON body required', 'code': 'invalid_request'}), 400
+
+    no_fuel_error = _no_fuel_fill_up_error(data)
+    if no_fuel_error:
+        return no_fuel_error
 
     if not data.get('date'):
         return jsonify({'error': 'date is required (YYYY-MM-DD)', 'code': 'validation_error'}), 400
@@ -650,6 +729,8 @@ def api_create_fuel_log(vehicle_id):
         odometer=parse_decimal(data['odometer']),
         volume=parse_decimal(data['volume']) if data.get('volume') else None,
         price_per_unit=parse_decimal(data['price_per_unit']) if data.get('price_per_unit') else None,
+        discount_per_unit=parse_decimal(data['discount_per_unit']) if data.get('discount_per_unit') else None,
+        discount_amount=parse_decimal(data['discount_amount']) if data.get('discount_amount') else None,
         total_cost=parse_decimal(data['total_cost']) if data.get('total_cost') else None,
         sales_tax=parse_decimal(data['sales_tax']) if data.get('sales_tax') else None,
         fuel_type=data.get('fuel_type') or None,
@@ -662,9 +743,15 @@ def api_create_fuel_log(vehicle_id):
         notes=data.get('notes')
     )
 
-    # Auto-calculate total cost if not provided
+    # Auto-calculate total cost if not provided, allowing for any discounts (#209, #416)
     if log.volume and log.price_per_unit and not log.total_cost:
-        log.total_cost = round(log.volume * log.price_per_unit, 2)
+        log.total_cost = fuel_total_cost(log.volume, log.price_per_unit,
+                                         log.discount_per_unit, log.discount_amount)
+
+    # Paid in another currency (#417)
+    currency_error = _apply_fuel_currency(log, data, user)
+    if currency_error:
+        return currency_error
 
     db.session.add(log)
     db.session.commit()
@@ -699,6 +786,10 @@ def api_update_fuel_log(log_id):
     if not data:
         return jsonify({'error': 'JSON body required', 'code': 'invalid_request'}), 400
 
+    no_fuel_error = _no_fuel_fill_up_error(data)
+    if no_fuel_error:
+        return no_fuel_error
+
     if 'date' in data:
         try:
             log.date = datetime.strptime(data['date'], '%Y-%m-%d').date()
@@ -717,6 +808,10 @@ def api_update_fuel_log(log_id):
         log.volume = parse_decimal(data['volume']) if data['volume'] else None
     if 'price_per_unit' in data:
         log.price_per_unit = parse_decimal(data['price_per_unit']) if data['price_per_unit'] else None
+    if 'discount_per_unit' in data:
+        log.discount_per_unit = parse_decimal(data['discount_per_unit']) if data['discount_per_unit'] else None
+    if 'discount_amount' in data:
+        log.discount_amount = parse_decimal(data['discount_amount']) if data['discount_amount'] else None
     if 'total_cost' in data:
         log.total_cost = parse_decimal(data['total_cost']) if data['total_cost'] else None
     if 'sales_tax' in data:
@@ -741,6 +836,12 @@ def api_update_fuel_log(log_id):
         log.station = data['station']
     if 'notes' in data:
         log.notes = data['notes']
+
+    # Paid in another currency (#417)
+    currency_error = _apply_fuel_currency(log, data, user)
+    if currency_error:
+        db.session.rollback()
+        return currency_error
 
     db.session.commit()
     return jsonify(log.to_dict())
@@ -1232,6 +1333,9 @@ def api_create_charging_session(vehicle_id):
     if vehicle not in user.get_all_vehicles():
         return jsonify({'error': 'Vehicle not found or access denied', 'code': 'not_found'}), 404
 
+    if vehicle.is_unpowered():
+        return _no_fuel_error('Charging')
+
     data = request.get_json()
     if not data:
         return jsonify({'error': 'JSON body required', 'code': 'invalid_request'}), 400
@@ -1285,9 +1389,8 @@ def api_create_charging_session(vehicle_id):
     except (TypeError, ValueError):
         return jsonify({'error': 'Numeric fields must be valid numbers', 'code': 'validation_error'}), 400
 
-    # Auto-calculate total cost if not provided
-    if session.kwh_added and session.cost_per_kwh and not session.total_cost:
-        session.total_cost = round(session.kwh_added * session.cost_per_kwh, 2)
+    # Auto-calculate total cost, or price per kWh, if not provided (#420)
+    session.fill_derived_costs()
 
     db.session.add(session)
     db.session.commit()
@@ -1370,6 +1473,9 @@ def api_update_charging_session(session_id):
         if flag in data:
             setattr(charge, flag, data[flag])
 
+    # Fill a blank total or price per kWh from the other (#420)
+    charge.fill_derived_costs()
+
     db.session.commit()
     return jsonify(charge.to_dict())
 
@@ -1408,6 +1514,10 @@ def _api_date(value, field):
         return datetime.strptime(value, '%Y-%m-%d').date()
     except (TypeError, ValueError):
         raise ValueError(f'{field} must be a date in YYYY-MM-DD format')
+
+
+# Usable battery capacity sanity limit (#420): far above any road vehicle.
+MAX_BATTERY_CAPACITY_KWH = 1000
 
 
 def _api_number(value, field, maximum=None):
@@ -2053,6 +2163,7 @@ def refresh_vehicle_dvla(vehicle_id):
 
     if success:
         # Update vehicle with DVLA data
+        previous_mot_expiry = vehicle.mot_expiry
         vehicle.mot_status = result.get('mot_status')
         vehicle.mot_expiry = result.get('mot_expiry_date')
         vehicle.tax_status = result.get('tax_status')
@@ -2068,10 +2179,18 @@ def refresh_vehicle_dvla(vehicle_id):
         if not vehicle.year and result.get('year_of_manufacture'):
             vehicle.year = result['year_of_manufacture']
 
+        # Keep an MOT reminder on the expiry date (#386), for an account
+        # that may change both this vehicle and reminders.
+        mot_reminder = None
+        if current_user.can_write('reminders') and current_user.can_write_vehicle(vehicle):
+            from app.services.mot_reminder import sync_mot_reminder
+            mot_reminder = sync_mot_reminder(vehicle, previous_mot_expiry, current_user.id)
+
         db.session.commit()
 
         return jsonify({
             'success': True,
+            'mot_reminder_id': mot_reminder.id if mot_reminder else None,
             'mot_status': vehicle.mot_status,
             'mot_expiry': vehicle.mot_expiry.isoformat() if vehicle.mot_expiry else None,
             'tax_status': vehicle.tax_status,
@@ -2298,7 +2417,9 @@ def export_csv():
         writer = csv.writer(fuel_csv)
         writer.writerow([
             'id', 'vehicle_id', 'vehicle_name', 'date', 'odometer', 'odometer_unit',
-            'volume', 'price_per_unit', 'total_cost', 'sales_tax', 'fuel_type',
+            'volume', 'price_per_unit', 'discount_per_unit', 'discount_amount',
+            'total_cost', 'sales_tax', 'original_currency', 'exchange_rate',
+            'original_total_cost', 'fuel_type',
             'fuel_grade', 'fuel_distance', 'is_full_tank', 'is_missed', 'station', 'notes',
             'created_at'
         ])
@@ -2311,7 +2432,9 @@ def export_csv():
                 writer.writerow([
                     log.id, vehicle.id, vehicle.name, log.date.isoformat(),
                     log.odometer if log.has_recorded_odometer else '', odometer_unit,
-                    log.volume, log.price_per_unit, log.total_cost, log.sales_tax,
+                    log.volume, log.price_per_unit, log.discount_per_unit, log.discount_amount,
+                    log.total_cost, log.sales_tax,
+                    log.original_currency, log.exchange_rate, log.original_total_cost,
                     log.fuel_type, log.fuel_grade, log.fuel_distance,
                     log.is_full_tank, log.is_missed, log.station, log.notes,
                     log.created_at.isoformat() if log.created_at else ''
@@ -2632,8 +2755,13 @@ def export_json():
                 'odometer_confirmed': log.odometer_confirmed,
                 'volume': log.volume,
                 'price_per_unit': log.price_per_unit,
+                'discount_per_unit': log.discount_per_unit,
+                'discount_amount': log.discount_amount,
                 'total_cost': log.total_cost,
                 'sales_tax': log.sales_tax,
+                'original_currency': log.original_currency,
+                'exchange_rate': log.exchange_rate,
+                'original_total_cost': log.original_total_cost,
                 'fuel_type': log.fuel_type,
                 'fuel_grade': log.fuel_grade,
                 'fuel_distance': log.fuel_distance,
@@ -2951,8 +3079,13 @@ def export_full_backup():
                 'odometer_confirmed': log.odometer_confirmed,
                 'volume': log.volume,
                 'price_per_unit': log.price_per_unit,
+                'discount_per_unit': log.discount_per_unit,
+                'discount_amount': log.discount_amount,
                 'total_cost': log.total_cost,
                 'sales_tax': log.sales_tax,
+                'original_currency': log.original_currency,
+                'exchange_rate': log.exchange_rate,
+                'original_total_cost': log.original_total_cost,
                 'fuel_type': log.fuel_type,
                 'fuel_grade': log.fuel_grade,
                 'fuel_distance': log.fuel_distance,
@@ -3885,6 +4018,8 @@ def get_import_fields(data_type):
             {'name': 'odometer', 'label': 'Odometer', 'required': False, 'type': 'float'},
             {'name': 'volume', 'label': 'Volume', 'required': False, 'type': 'float'},
             {'name': 'price_per_unit', 'label': 'Price per Unit', 'required': False, 'type': 'float'},
+            {'name': 'discount_per_unit', 'label': _('Discount per Unit'), 'required': False, 'type': 'float'},
+            {'name': 'discount_amount', 'label': _('Flat discount'), 'required': False, 'type': 'float'},
             {'name': 'total_cost', 'label': 'Total Cost', 'required': False, 'type': 'float'},
             {'name': 'sales_tax', 'label': 'Sales Tax', 'required': False, 'type': 'float'},
             {'name': 'is_full_tank', 'label': 'Full Tank', 'required': False, 'type': 'bool'},
@@ -3943,6 +4078,9 @@ _COLUMN_ALIASES = {
     'volume': ['volume', 'litres', 'liters', 'gallons', 'gal', 'fuel', 'qty', 'quantity',
                'spritmenge', 'menge', 'liter', 'tankmenge'],
     'price_per_unit': ['price per unit', 'unit price', 'price/l', 'price/gal', 'price', 'rate'],
+    'discount_per_unit': ['discount per unit', 'discount/l', 'discount per litre', 'discount per liter',
+                          'discount per gallon'],
+    'discount_amount': ['discount amount', 'flat discount', 'loyalty discount'],
     'total_cost': ['total cost', 'total', 'cost', 'price paid', 'total price',
                    'kosten', 'gesamtkosten', 'betrag'],
     'sales_tax': ['sales tax', 'sales taxes', 'tax', 'taxes', 'vat', 'gst', 'hst', 'pst', 'qst'],
@@ -4164,8 +4302,15 @@ def create_record(data_type, mapped_row, vehicle_id, user_id, date_format, user_
         volume = parse_float_value(mapped_row.get('volume'))
         price_per_unit = parse_float_value(mapped_row.get('price_per_unit'))
         total_cost = parse_float_value(mapped_row.get('total_cost'))
+        discount_per_unit = parse_float_value(mapped_row.get('discount_per_unit'))
+        discount_amount = parse_float_value(mapped_row.get('discount_amount'))
+        for discount in (discount_per_unit, discount_amount):
+            if discount is not None and (not math.isfinite(discount) or discount < 0):
+                raise ValueError('Invalid discount')
         if price_per_unit is None and volume not in (None, 0) and total_cost is not None:
-            price_per_unit = round(total_cost / volume, 4)
+            # The total was paid after any discounts, so add them back (#209, #416)
+            price_per_unit = round((total_cost + (discount_amount or 0)) / volume
+                                   + (discount_per_unit or 0), 4)
         return FuelLog(
             vehicle_id=vehicle_id,
             user_id=user_id,
@@ -4174,6 +4319,8 @@ def create_record(data_type, mapped_row, vehicle_id, user_id, date_format, user_
             odometer_confirmed=odometer is not None,
             volume=volume,
             price_per_unit=price_per_unit,
+            discount_per_unit=discount_per_unit,
+            discount_amount=discount_amount,
             total_cost=total_cost,
             sales_tax=parse_float_value(mapped_row.get('sales_tax')),
             is_full_tank=parse_bool_value(mapped_row.get('is_full_tank')) if mapped_row.get('is_full_tank') else True,
@@ -4274,6 +4421,18 @@ DATA_TYPE_LABELS = {
     'charging_sessions': 'Charging Sessions',
 }
 
+#: CSV data types a vehicle with no fuel cannot take (#398).
+NO_FUEL_DATA_TYPES = {'fuel_logs', 'charging_sessions'}
+
+
+def _no_fuel_import_refused(vehicle, data_type):
+    """Flash and return True if ``data_type`` cannot go on ``vehicle`` (#398)."""
+    if vehicle.is_unpowered() and data_type in NO_FUEL_DATA_TYPES:
+        flash(_('%(name)s has no fuel, so fuel logs and charging sessions cannot be imported for it.',
+                name=vehicle.name), 'error')
+        return True
+    return False
+
 
 @bp.route('/import/csv')
 @login_required
@@ -4300,6 +4459,9 @@ def csv_import_preview():
     vehicle = db.session.get(Vehicle, vehicle_id)
     if not vehicle or vehicle not in current_user.get_all_vehicles():
         flash(_('Vehicle not found.'), 'error')
+        return redirect(url_for('api.csv_import_upload'))
+
+    if _no_fuel_import_refused(vehicle, data_type):
         return redirect(url_for('api.csv_import_upload'))
 
     if 'file' not in request.files or not request.files['file'].filename:
@@ -4386,6 +4548,9 @@ def csv_import_execute():
     if not vehicle or vehicle not in current_user.get_all_vehicles():
         flash(_('Vehicle not found.'), 'error')
         return redirect(url_for('auth.settings') + '#integrations')
+
+    if _no_fuel_import_refused(vehicle, data_type):
+        return redirect(url_for('api.csv_import_upload'))
 
     if not temp_file or not os.path.exists(temp_file):
         flash(_('CSV file expired. Please upload again.'), 'error')

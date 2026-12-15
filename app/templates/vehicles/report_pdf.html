@@ -232,11 +232,13 @@
             <div class="stat-value">{{ stats.total_cost|money }}</div>
             <div class="stat-unit">{{ user.currency }}</div>
         </div>
+        {% if not vehicle.is_unpowered() %}{# no fuel figures for a trailer or caravan (#398) #}
         <div class="stat-card">
             <div class="stat-label">Fuel Cost</div>
             <div class="stat-value">{{ stats.total_fuel_cost|money }}</div>
             <div class="stat-unit">{{ user.currency }}</div>
         </div>
+        {% endif %}
         <div class="stat-card">
             <div class="stat-label">Other Expenses</div>
             <div class="stat-value">{{ stats.total_expense_cost|money }}</div>
@@ -247,11 +249,13 @@
             <div class="stat-value">{{ "%.0f"|format(stats.total_distance) }}</div>
             <div class="stat-unit">{{ vehicle.get_reading_unit() }}</div>
         </div>
+        {% if not vehicle.is_unpowered() %}
         <div class="stat-card">
             <div class="stat-label">Avg. Consumption</div>
             <div class="stat-value">{% if stats.avg_consumption %}{{ "%.1f"|format(stats.avg_consumption) }}{% else %}-{% endif %}</div>
             <div class="stat-unit">{{ vehicle.get_consumption_unit() or user.consumption_unit }}</div>
         </div>
+        {% endif %}
     </div>
 
     <!-- Vehicle Details -->
@@ -396,7 +400,7 @@
         {% for expense in expenses %}
         <tr>
             <td>{{ expense.date|format_date }}</td>
-            <td style="text-transform: capitalize;">{{ expense.category }}</td>
+            <td>{{ expense.category|category_label }}</td>
             <td>{{ expense.description }}</td>
             <td class="text-right">{{ expense.cost|money }} {{ user.currency }}</td>
             <td>{{ expense.vendor or '-' }}</td>
