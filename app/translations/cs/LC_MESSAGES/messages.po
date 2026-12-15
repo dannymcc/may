@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: May\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 17:25+0000\n"
+"POT-Creation-Date: 2026-12-15 18:46+0000\n"
 "PO-Revision-Date: 2026-03-08 17:23+0000\n"
 "Last-Translator: javlk <jv.vlk83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/may/may-0-15-0/cs/>\n"
@@ -18,46 +18,46 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app/models.py:76 app/templates/garages/view.html:33
+#: app/models.py:79 app/templates/garages/view.html:33
 #: app/templates/garages/view.html:34 app/templates/garages/view.html:41
 msgid "Editor"
 msgstr "Editor"
 
-#: app/models.py:77
+#: app/models.py:80
 msgid "Contributor"
 msgstr "Přispěvatel"
 
-#: app/models.py:78
+#: app/models.py:81
 msgid "Viewer"
 msgstr "Prohlížející"
 
-#: app/models.py:82
+#: app/models.py:85
 msgid "Full access to the vehicles and data this account can see."
 msgstr "Plný přístup k vozidlům a datům, která tento účet vidí."
 
-#: app/models.py:83
+#: app/models.py:86
 msgid ""
 "Can record fuel fill-ups and charging sessions. Everything else is read-"
 "only."
 msgstr "Může zaznamenávat tankování a nabíjení. Vše ostatní je jen pro čtení."
 
-#: app/models.py:84
+#: app/models.py:87
 msgid "Read-only. Can see the data but cannot change anything."
 msgstr "Jen pro čtení. Vidí data, ale nemůže nic měnit."
 
-#: app/models.py:218 app/templates/auth/create_user.html:71
+#: app/models.py:221 app/templates/auth/create_user.html:71
 #: app/templates/auth/edit_user.html:59
 msgid "Administrator"
 msgstr "Správce"
 
-#: app/models.py:451 app/templates/maintenance/form.html:126
+#: app/models.py:454 app/templates/maintenance/form.html:126
 msgid "Engine hours"
 msgstr "Motohodiny"
 
-#: app/models.py:452 app/templates/charging/form.html:87
-#: app/templates/expenses/form.html:76 app/templates/expenses/index.html:61
+#: app/models.py:455 app/templates/charging/form.html:110
+#: app/templates/expenses/form.html:80 app/templates/expenses/index.html:78
 #: app/templates/fuel/form.html:52 app/templates/fuel/index.html:92
-#: app/templates/fuel/index.html:199 app/templates/fuel/quick.html:36
+#: app/templates/fuel/index.html:202 app/templates/fuel/quick.html:36
 #: app/templates/maintenance/form.html:126
 #: app/templates/maintenance/form.html:127 app/templates/notes/form.html:41
 #: app/templates/notes/index.html:31 app/templates/tires/index.html:101
@@ -65,572 +65,592 @@ msgstr "Motohodiny"
 msgid "Odometer"
 msgstr "Tachometr"
 
-#: app/models.py:457 app/models.py:1689 app/templates/trips/form.html:195
+#: app/models.py:460 app/models.py:1854 app/templates/trips/form.html:195
 msgid "Hours"
 msgstr "Motohodiny"
 
-#: app/models.py:458 app/templates/allowance/form.html:48
+#: app/models.py:461 app/templates/allowance/form.html:48
 #: app/templates/allowance/index.html:30 app/templates/auth/settings.html:126
 #: app/templates/tires/index.html:144 app/templates/trips/form.html:98
 #: app/templates/trips/form.html:194 app/templates/trips/report.html:102
 msgid "Distance"
 msgstr "Vzdálenost"
 
-#: app/models.py:1633
+#: app/models.py:1788
 msgid "Front Tire Size"
 msgstr "Rozměr přední pneumatiky"
 
-#: app/models.py:1634
+#: app/models.py:1789
 msgid "Rear Tire Size"
 msgstr "Rozměr zadní pneumatiky"
 
-#: app/models.py:1635
+#: app/models.py:1790
 msgid "Wheel Size"
 msgstr "Rozměr kola"
 
-#: app/models.py:1636
+#: app/models.py:1791
 msgid "Engine Oil Type"
 msgstr "Typ motorového oleje"
 
-#: app/models.py:1637
+#: app/models.py:1792
 msgid "Oil Capacity"
 msgstr "Objem oleje"
 
-#: app/models.py:1638
+#: app/models.py:1793
 msgid "Coolant Type"
 msgstr "Typ chladicí kapaliny"
 
-#: app/models.py:1639
+#: app/models.py:1794
 msgid "Front Wiper Size"
 msgstr "Rozměr předního stěrače"
 
-#: app/models.py:1640
+#: app/models.py:1795
 msgid "Rear Wiper Size"
 msgstr "Rozměr zadního stěrače"
 
-#: app/models.py:1641
+#: app/models.py:1796
 msgid "Battery Type"
 msgstr "Typ baterie"
 
-#: app/models.py:1642
+#: app/models.py:1797
 msgid "Spark Plug Type"
 msgstr "Typ zapalovací svíčky"
 
-#: app/models.py:1643
+#: app/models.py:1798
 msgid "Air Filter Part #"
 msgstr "Číslo dílu vzduchového filtru"
 
-#: app/models.py:1644
+#: app/models.py:1799
 msgid "Cabin Filter Part #"
 msgstr "Číslo dílu kabinového filtru"
 
-#: app/models.py:1645
+#: app/models.py:1800
 msgid "Front Brake Pads"
 msgstr "Přední brzdové destičky"
 
-#: app/models.py:1646
+#: app/models.py:1801
 msgid "Rear Brake Pads"
 msgstr "Zadní brzdové destičky"
 
-#: app/models.py:1647 app/models.py:2568
+#: app/models.py:1802 app/models.py:2772
 msgid "Transmission Fluid"
 msgstr "Převodový olej"
 
-#: app/models.py:1648 app/models.py:1834 app/models.py:1903
+#: app/models.py:1803 app/models.py:2010 app/models.py:2079
 #: app/templates/auth/settings.html:218
 msgid "Custom"
 msgstr "Vlastní"
 
-#: app/models.py:1653 app/routes/maintenance.py:56
+#: app/models.py:1808 app/routes/maintenance.py:74
 #: app/templates/auth/settings.html:483 app/templates/auth/settings.html:549
 #: app/templates/base.html:354 app/templates/base.html:459
 msgid "Maintenance"
 msgstr "Údržba"
 
-#: app/models.py:1654
+#: app/models.py:1809
+msgid "Service"
+msgstr "Servis"
+
+#: app/models.py:1810
+msgid "MOT"
+msgstr "STK"
+
+#: app/models.py:1811
 msgid "Repairs"
 msgstr "Opravy"
 
-#: app/models.py:1655
+#: app/models.py:1812
 msgid "Spare Parts"
 msgstr "Náhradní díly"
 
-#: app/models.py:1656 app/templates/auth/settings.html:584
+#: app/models.py:1813 app/templates/auth/settings.html:584
 #: app/templates/base.html:372 app/templates/base.html:474
 #: app/templates/tires/index.html:2 app/templates/tires/index.html:7
 msgid "Tires"
 msgstr "Pneumatiky"
 
-#: app/models.py:1657
+#: app/models.py:1814
 msgid "Inspection"
 msgstr "Technická kontrola"
 
-#: app/models.py:1658
+#: app/models.py:1815
 msgid "Insurance"
 msgstr "Pojištění"
 
-#: app/models.py:1659
+#: app/models.py:1816
 msgid "Loan Payment"
 msgstr "Splátka úvěru"
 
-#: app/models.py:1660 app/models.py:1829
+#: app/models.py:1817 app/models.py:2005
 msgid "Road Tax"
 msgstr "Silniční daň"
 
-#: app/models.py:1661
+#: app/models.py:1818
 msgid "Registration"
 msgstr "Registrace"
 
-#: app/models.py:1662
+#: app/models.py:1819
 msgid "Parking"
 msgstr "Parkování"
 
-#: app/models.py:1663
+#: app/models.py:1820
 msgid "Tolls"
 msgstr "Mýtné"
 
-#: app/models.py:1664
+#: app/models.py:1821
 msgid "Cleaning"
 msgstr "Čištění"
 
-#: app/models.py:1665
+#: app/models.py:1822
 msgid "Accessories"
 msgstr "Příslušenství"
 
-#: app/models.py:1666 app/models.py:1683 app/models.py:1712 app/models.py:1867
-#: app/models.py:1877 app/models.py:1915 app/models.py:1923 app/models.py:2574
+#: app/models.py:1823 app/models.py:1843 app/models.py:1880 app/models.py:2043
+#: app/models.py:2053 app/models.py:2097 app/models.py:2105 app/models.py:2778
 msgid "Other"
 msgstr "Ostatní"
 
-#: app/models.py:1671
+#: app/models.py:1828
 msgid "Car"
 msgstr "Auto"
 
-#: app/models.py:1672
+#: app/models.py:1829
 msgid "Van"
 msgstr "Dodávka"
 
-#: app/models.py:1673
+#: app/models.py:1830
 msgid "Motorbike"
 msgstr "Motorka"
 
-#: app/models.py:1674
+#: app/models.py:1831
 msgid "Scooter"
 msgstr "Skútr"
 
-#: app/models.py:1675
+#: app/models.py:1832
 msgid "Truck"
 msgstr "Nákladní vozidlo"
 
-#: app/models.py:1676
+#: app/models.py:1833
 msgid "SUV"
 msgstr "SUV"
 
-#: app/models.py:1677
+#: app/models.py:1834
 msgid "Hatchback"
 msgstr "Hatchback"
 
-#: app/models.py:1678
+#: app/models.py:1835
 msgid "Station Wagon / Estate"
 msgstr "Kombi"
 
-#: app/models.py:1679
+#: app/models.py:1836
 msgid "Pickup / Ute"
 msgstr "Pickup"
 
-#: app/models.py:1680
+#: app/models.py:1837
 msgid "Tractor"
 msgstr "Traktor"
 
-#: app/models.py:1681
+#: app/models.py:1838
 msgid "ATV/UTV"
 msgstr "Čtyřkolka/UTV"
 
-#: app/models.py:1682
+#: app/models.py:1839
 msgid "Boat"
 msgstr "Loď"
 
-#: app/models.py:1688
+#: app/models.py:1841
+msgid "Trailer"
+msgstr "Přívěs"
+
+#: app/models.py:1842
+msgid "Caravan"
+msgstr "Obytný přívěs"
+
+#: app/models.py:1853
 msgid "Mileage (km/mi)"
 msgstr "Nájezd (km/mi)"
 
-#: app/models.py:1694 app/templates/auth/settings.html:129
+#: app/models.py:1859 app/templates/auth/settings.html:129
 msgid "Kilometres (km)"
 msgstr "Kilometry (km)"
 
-#: app/models.py:1695 app/templates/auth/settings.html:130
+#: app/models.py:1860 app/templates/auth/settings.html:130
 msgid "Miles (mi)"
 msgstr "Míle (mi)"
 
-#: app/models.py:1700
+#: app/models.py:1868
 msgid "Petrol/Gasoline"
 msgstr "Benzín"
 
-#: app/models.py:1701
+#: app/models.py:1869
 msgid "Diesel"
 msgstr "Nafta"
 
-#: app/models.py:1702
+#: app/models.py:1870
 msgid "Electric"
 msgstr "Elektrické"
 
-#: app/models.py:1703
+#: app/models.py:1871
 msgid "Hybrid"
 msgstr "Hybridní"
 
-#: app/models.py:1704
+#: app/models.py:1872
 msgid "Plug-in Hybrid"
 msgstr "Plug-in hybridní"
 
-#: app/models.py:1705
+#: app/models.py:1873
 msgid "LPG"
 msgstr "LPG"
 
-#: app/models.py:1706
+#: app/models.py:1874
 msgid "CNG"
 msgstr "CNG"
 
-#: app/models.py:1707
+#: app/models.py:1875
 msgid "Hydrogen"
 msgstr "Vodík"
 
-#: app/models.py:1708
+#: app/models.py:1876
 msgid "E85/Flex Fuel"
 msgstr "E85/Flex Fuel"
 
-#: app/models.py:1711
+#: app/models.py:1879
 msgid "AdBlue/DEF"
 msgstr "AdBlue/DEF"
 
-#: app/models.py:1759
+#: app/models.py:1884
+msgid "No fuel"
+msgstr "Bez paliva"
+
+#: app/models.py:1935
 msgid "E10 (standard unleaded)"
 msgstr "E10 (standardní bezolovnatý)"
 
-#: app/models.py:1760 app/models.py:1794
+#: app/models.py:1936 app/models.py:1970
 msgid "E5 (super unleaded)"
 msgstr "E5 (super bezolovnatý)"
 
-#: app/models.py:1767
+#: app/models.py:1943
 msgid "Standard diesel"
 msgstr "Standardní nafta"
 
-#: app/models.py:1768 app/models.py:1795
+#: app/models.py:1944 app/models.py:1971
 msgid "Premium diesel"
 msgstr "Prémiová nafta"
 
-#: app/models.py:1769 app/models.py:1796
+#: app/models.py:1945 app/models.py:1972
 msgid "HVO100 (renewable diesel)"
 msgstr "HVO100 (obnovitelná nafta)"
 
-#: app/models.py:1781
+#: app/models.py:1957
 msgid "Standard"
 msgstr "Standardní"
 
-#: app/models.py:1781
+#: app/models.py:1957
 msgid "Premium"
 msgstr "Prémiová"
 
-#: app/models.py:1826
+#: app/models.py:2002
 msgid "MOT/Inspection"
 msgstr "STK/Technická kontrola"
 
-#: app/models.py:1827
+#: app/models.py:2003
 msgid "Service Due"
 msgstr "Servis je splatný"
 
-#: app/models.py:1828
+#: app/models.py:2004
 msgid "Insurance Renewal"
 msgstr "Obnovení pojištění"
 
-#: app/models.py:1830
+#: app/models.py:2006
 msgid "Registration Renewal"
 msgstr "Obnovení registrace"
 
-#: app/models.py:1831
+#: app/models.py:2007
 msgid "Warranty Expiry"
 msgstr "Konec záruky"
 
-#: app/models.py:1832
+#: app/models.py:2008
 msgid "Tire Change"
 msgstr "Výměna pneumatik"
 
-#: app/models.py:1833 app/models.py:1882
+#: app/models.py:2009 app/models.py:2058
 msgid "Oil Change"
 msgstr "Výměna oleje"
 
-#: app/models.py:1853
+#: app/models.py:2029
 msgid "No Repeat"
 msgstr "Neopakovat"
 
-#: app/models.py:1854
+#: app/models.py:2030
 msgid "Day(s)"
 msgstr "Den(dny)"
 
-#: app/models.py:1855
+#: app/models.py:2031
 msgid "Week(s)"
 msgstr "Týden(týdny)"
 
-#: app/models.py:1856
+#: app/models.py:2032
 msgid "Month(s)"
 msgstr "Měsíc(e)"
 
-#: app/models.py:1857
+#: app/models.py:2033
 msgid "Year(s)"
 msgstr "Rok(y)"
 
-#: app/models.py:1862
+#: app/models.py:2038
 msgid "Business"
 msgstr "Pracovní"
 
-#: app/models.py:1863
+#: app/models.py:2039
 msgid "Personal"
 msgstr "Soukromá"
 
-#: app/models.py:1864
+#: app/models.py:2040
 msgid "Commute"
 msgstr "Dojíždění"
 
-#: app/models.py:1865
+#: app/models.py:2041
 msgid "Medical"
 msgstr "Zdravotní"
 
-#: app/models.py:1866
+#: app/models.py:2042
 msgid "Charity"
 msgstr "Charitativní"
 
-#: app/models.py:1872
+#: app/models.py:2048
 msgid "Home Charging"
 msgstr "Domácí nabíjení"
 
-#: app/models.py:1873
+#: app/models.py:2049
 msgid "Level 1"
 msgstr "Úroveň 1"
 
-#: app/models.py:1874
+#: app/models.py:2050
 msgid "Level 2"
 msgstr "Úroveň 2"
 
-#: app/models.py:1875
+#: app/models.py:2051
 msgid "DC Fast Charge"
 msgstr "Rychlonabíjení DC"
 
-#: app/models.py:1876
+#: app/models.py:2052
 msgid "Tesla Supercharger"
 msgstr "Tesla Supercharger"
 
-#: app/models.py:1883 app/models.py:2560
+#: app/models.py:2059 app/models.py:2764
 msgid "Oil Filter"
 msgstr "Olejový filtr"
 
-#: app/models.py:1884 app/models.py:2561
+#: app/models.py:2060 app/models.py:2765
 msgid "Air Filter"
 msgstr "Vzduchový filtr"
 
-#: app/models.py:1885
+#: app/models.py:2061
 msgid "Cabin/Pollen Filter"
 msgstr "Kabinový/pylový filtr"
 
-#: app/models.py:1886
+#: app/models.py:2062
 msgid "Air-conditioning service"
 msgstr "Servis klimatizace"
 
-#: app/models.py:1887 app/models.py:2562
+#: app/models.py:2063 app/models.py:2766
 msgid "Fuel Filter"
 msgstr "Palivový filtr"
 
-#: app/models.py:1888
+#: app/models.py:2064
 msgid "Spark Plugs"
 msgstr "Zapalovací svíčky"
 
-#: app/models.py:1889
+#: app/models.py:2065
 msgid "Brake Pads"
 msgstr "Brzdové destičky"
 
-#: app/models.py:1890 app/models.py:2566
+#: app/models.py:2066 app/models.py:2770
 msgid "Brake Fluid"
 msgstr "Brzdová kapalina"
 
-#: app/models.py:1891
+#: app/models.py:2067
 msgid "Brake Rotors/Discs"
 msgstr "Brzdové kotouče"
 
-#: app/models.py:1892
+#: app/models.py:2068
 msgid "Brake Drums"
 msgstr "Brzdové bubny"
 
-#: app/models.py:1893
+#: app/models.py:2069
 msgid "Brake Shoes"
 msgstr "Brzdové čelisti"
 
-#: app/models.py:1894
+#: app/models.py:2070
 msgid "Coolant Flush"
 msgstr "Výměna chladicí kapaliny"
 
-#: app/models.py:1895
+#: app/models.py:2071
 msgid "Transmission Service"
 msgstr "Servis převodovky"
 
-#: app/models.py:1896
+#: app/models.py:2072
 msgid "Timing Belt"
 msgstr "Rozvodový řemen"
 
-#: app/models.py:1897
+#: app/models.py:2073
 msgid "Serpentine Belt"
 msgstr "Klínový žebrový řemen"
 
-#: app/models.py:1898
+#: app/models.py:2074
 msgid "Tire Rotation"
 msgstr "Rotace pneumatik"
 
-#: app/models.py:1899
+#: app/models.py:2075
 msgid "Wheel Alignment"
 msgstr "Geometrie kol"
 
-#: app/models.py:1900
+#: app/models.py:2076
 msgid "Battery Check/Replace"
 msgstr "Kontrola/výměna baterie"
 
-#: app/models.py:1901
+#: app/models.py:2077
 msgid "Wiper Blades"
 msgstr "Stěrače"
 
-#: app/models.py:1902
+#: app/models.py:2078
 msgid "Full Service"
 msgstr "Kompletní servis"
 
-#: app/models.py:1908
+#: app/models.py:2090
 msgid "Insurance Policy"
 msgstr "Pojistná smlouva"
 
-#: app/models.py:1909
+#: app/models.py:2091
 msgid "Registration/V5C"
 msgstr "Osvědčení o registraci"
 
-#: app/models.py:1910
+#: app/models.py:2092
 msgid "MOT Certificate"
 msgstr "Osvědčení o STK"
 
-#: app/models.py:1911
+#: app/models.py:2093
 msgid "Service Record"
 msgstr "Servisní záznam"
 
-#: app/models.py:1912
+#: app/models.py:2094
 msgid "Purchase Invoice"
 msgstr "Faktura o koupi"
 
-#: app/models.py:1913
+#: app/models.py:2095
 msgid "Warranty Document"
 msgstr "Záruční list"
 
-#: app/models.py:1914
+#: app/models.py:2096
 msgid "Owner's Manual"
 msgstr "Uživatelská příručka"
 
-#: app/models.py:1920
+#: app/models.py:2102
 msgid "Summer"
 msgstr "Letní"
 
-#: app/models.py:1921
+#: app/models.py:2103
 msgid "Winter"
 msgstr "Zimní"
 
-#: app/models.py:1922
+#: app/models.py:2104
 msgid "All Season"
 msgstr "Celoroční"
 
-#: app/models.py:2559
+#: app/models.py:2763
 msgid "Engine Oil"
 msgstr "Motorový olej"
 
-#: app/models.py:2563
+#: app/models.py:2767
 msgid "Cabin Filter"
 msgstr "Kabinový filtr"
 
-#: app/models.py:2564
+#: app/models.py:2768
 msgid "Spark Plug"
 msgstr "Zapalovací svíčka"
 
-#: app/models.py:2565
+#: app/models.py:2769
 msgid "Brake Pad"
 msgstr "Brzdová destička"
 
-#: app/models.py:2567
+#: app/models.py:2771
 msgid "Coolant"
 msgstr "Chladicí kapalina"
 
-#: app/models.py:2569
+#: app/models.py:2773
 msgid "Battery"
 msgstr "Baterie"
 
-#: app/models.py:2570 app/templates/tires/_tread_form.html:72
+#: app/models.py:2774 app/templates/tires/_tread_form.html:72
 #: app/templates/tires/tread.html:15
 msgid "Tire"
 msgstr "Pneumatika"
 
-#: app/models.py:2571
+#: app/models.py:2775
 msgid "Belt"
 msgstr "Řemen"
 
-#: app/models.py:2572
+#: app/models.py:2776
 msgid "Wiper Blade"
 msgstr "Stěrač"
 
-#: app/models.py:2573
+#: app/models.py:2777
 msgid "Light Bulb"
 msgstr "Žárovka"
 
-#: app/models.py:2860 app/templates/tires/fitment_form.html:20
+#: app/models.py:3064 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:113
 msgid "All axles"
 msgstr "Všechny nápravy"
 
-#: app/models.py:2860 app/templates/tires/fitment_form.html:20
+#: app/models.py:3064 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:114
 msgid "Front axle"
 msgstr "Přední náprava"
 
-#: app/models.py:2860 app/templates/tires/fitment_form.html:20
+#: app/models.py:3064 app/templates/tires/fitment_form.html:20
 #: app/templates/tires/index.html:115
 msgid "Rear axle"
 msgstr "Zadní náprava"
 
-#: app/models.py:2889 app/templates/fuel/form.html:152
+#: app/models.py:3093 app/templates/fuel/form.html:211
 msgid "Not recorded"
 msgstr "Nezaznamenáno"
 
-#: app/models.py:2890
+#: app/models.py:3094
 msgid "Front left"
 msgstr "Přední levá"
 
-#: app/models.py:2890
+#: app/models.py:3094
 msgid "Front right"
 msgstr "Přední pravá"
 
-#: app/models.py:2891
+#: app/models.py:3095
 msgid "Rear left"
 msgstr "Zadní levá"
 
-#: app/models.py:2891
+#: app/models.py:3095
 msgid "Rear right"
 msgstr "Zadní pravá"
 
-#: app/models.py:2892
+#: app/models.py:3096
 msgid "Front"
 msgstr "Přední"
 
-#: app/models.py:2892
+#: app/models.py:3096
 msgid "Rear"
 msgstr "Zadní"
 
-#: app/models.py:2892
+#: app/models.py:3096
 msgid "Spare"
 msgstr "Rezerva"
 
-#: app/models.py:2919
+#: app/models.py:3123
 msgid "Replacement threshold reached"
 msgstr "Dosažen práh výměny"
 
-#: app/models.py:2921
+#: app/models.py:3125
 msgid "Warning threshold reached"
 msgstr "Dosažen varovný práh"
 
@@ -638,56 +658,56 @@ msgstr "Dosažen varovný práh"
 msgid "Your account does not have permission to change this data."
 msgstr "Váš účet nemá oprávnění tato data měnit."
 
-#: app/routes/main.py:135 app/routes/vehicles.py:247
+#: app/routes/main.py:135 app/routes/vehicles.py:275
 #: app/services/summary_image.py:29 app/templates/base.html:394
-#: app/templates/base.html:423 app/templates/dashboard.html:376
+#: app/templates/base.html:423 app/templates/dashboard.html:381
 #: app/templates/timeline/index.html:114 app/templates/trips/index.html:127
 #: app/templates/vehicles/view.html:102 app/vehicle_statistics.py:235
 msgid "Fuel"
 msgstr "Palivo"
 
-#: app/routes/main.py:138 app/routes/vehicles.py:250
+#: app/routes/main.py:138 app/routes/vehicles.py:278
 #: app/services/summary_image.py:31 app/templates/timeline/index.html:126
 #: app/vehicle_statistics.py:237
 msgid "Charging"
 msgstr "Nabíjení"
 
-#: app/routes/allowance.py:32 app/routes/expenses.py:172
-#: app/routes/fuel.py:142 app/routes/fuel.py:576 app/routes/notes.py:32
-#: app/routes/reminders.py:65 app/routes/tires.py:440 app/routes/trips.py:77
+#: app/routes/allowance.py:32 app/routes/expenses.py:339 app/routes/fuel.py:54
+#: app/routes/notes.py:32 app/routes/reminders.py:65 app/routes/tires.py:440
+#: app/routes/trips.py:77
 msgid "Please add a vehicle first"
 msgstr "Nejprve prosím přidejte vozidlo"
 
 #: app/routes/allowance.py:41 app/routes/allowance.py:79
-#: app/routes/allowance.py:111 app/routes/charging.py:87
-#: app/routes/charging.py:150 app/routes/charging.py:213
-#: app/routes/documents.py:161 app/routes/documents.py:180
-#: app/routes/documents.py:207 app/routes/documents.py:226
-#: app/routes/documents.py:266 app/routes/expenses.py:181
-#: app/routes/expenses.py:268 app/routes/expenses.py:326
-#: app/routes/expenses.py:355 app/routes/expenses.py:360
-#: app/routes/fuel.py:151 app/routes/fuel.py:312 app/routes/fuel.py:482
-#: app/routes/fuel.py:537 app/routes/fuel.py:542 app/routes/fuel.py:590
-#: app/routes/maintenance.py:159 app/routes/maintenance.py:204
-#: app/routes/maintenance.py:261 app/routes/notes.py:41 app/routes/notes.py:88
-#: app/routes/notes.py:129 app/routes/reminders.py:73
-#: app/routes/reminders.py:128 app/routes/reminders.py:215
-#: app/routes/reminders.py:238 app/routes/reminders.py:257
-#: app/routes/tires.py:447 app/routes/tires.py:494 app/routes/tires.py:539
-#: app/routes/tires.py:575 app/routes/tires.py:607 app/routes/tires.py:654
-#: app/routes/tires.py:669 app/routes/tires.py:686 app/routes/tires.py:732
-#: app/routes/trips.py:85 app/routes/trips.py:158 app/routes/trips.py:210
-#: app/routes/trips.py:243 app/routes/trips.py:275 app/routes/trips.py:286
-#: app/routes/trips.py:315 app/routes/vehicles.py:198
-#: app/routes/vehicles.py:301 app/routes/vehicles.py:318
-#: app/routes/vehicles.py:422 app/routes/vehicles.py:448
-#: app/routes/vehicles.py:499 app/routes/vehicles.py:504
-#: app/routes/vehicles.py:536 app/routes/vehicles.py:541
-#: app/routes/vehicles.py:571 app/routes/vehicles.py:604
-#: app/routes/vehicles.py:623 app/routes/vehicles.py:639
-#: app/routes/vehicles.py:730 app/routes/vehicles.py:810
-#: app/routes/vehicles.py:839 app/routes/vehicles.py:877
-#: app/routes/vehicles.py:915
+#: app/routes/allowance.py:111 app/routes/charging.py:158
+#: app/routes/charging.py:216 app/routes/charging.py:239
+#: app/routes/charging.py:302 app/routes/documents.py:161
+#: app/routes/documents.py:180 app/routes/documents.py:207
+#: app/routes/documents.py:226 app/routes/documents.py:266
+#: app/routes/expenses.py:348 app/routes/expenses.py:425
+#: app/routes/expenses.py:491 app/routes/expenses.py:520
+#: app/routes/expenses.py:525 app/routes/fuel.py:273 app/routes/fuel.py:451
+#: app/routes/fuel.py:637 app/routes/fuel.py:692 app/routes/fuel.py:697
+#: app/routes/fuel.py:750 app/routes/maintenance.py:177
+#: app/routes/maintenance.py:222 app/routes/maintenance.py:271
+#: app/routes/notes.py:41 app/routes/notes.py:88 app/routes/notes.py:129
+#: app/routes/reminders.py:73 app/routes/reminders.py:128
+#: app/routes/reminders.py:215 app/routes/reminders.py:238
+#: app/routes/reminders.py:257 app/routes/tires.py:447 app/routes/tires.py:494
+#: app/routes/tires.py:539 app/routes/tires.py:575 app/routes/tires.py:607
+#: app/routes/tires.py:654 app/routes/tires.py:669 app/routes/tires.py:686
+#: app/routes/tires.py:732 app/routes/trips.py:85 app/routes/trips.py:158
+#: app/routes/trips.py:210 app/routes/trips.py:243 app/routes/trips.py:275
+#: app/routes/trips.py:286 app/routes/trips.py:315 app/routes/vehicles.py:226
+#: app/routes/vehicles.py:329 app/routes/vehicles.py:346
+#: app/routes/vehicles.py:452 app/routes/vehicles.py:478
+#: app/routes/vehicles.py:529 app/routes/vehicles.py:534
+#: app/routes/vehicles.py:566 app/routes/vehicles.py:571
+#: app/routes/vehicles.py:601 app/routes/vehicles.py:634
+#: app/routes/vehicles.py:653 app/routes/vehicles.py:669
+#: app/routes/vehicles.py:760 app/routes/vehicles.py:840
+#: app/routes/vehicles.py:869 app/routes/vehicles.py:907
+#: app/routes/vehicles.py:945
 msgid "Access denied"
 msgstr "Přístup odepřen"
 
@@ -707,28 +727,28 @@ msgstr "Náhrada za nájezd byla úspěšně aktualizována"
 msgid "Mileage allowance deleted successfully"
 msgstr "Náhrada za nájezd byla úspěšně smazána"
 
-#: app/routes/api.py:270
+#: app/routes/api.py:325
 msgid "Enter a Resend API key."
 msgstr "Zadejte klíč API služby Resend."
 
-#: app/routes/api.py:272
+#: app/routes/api.py:327
 msgid "Enter a sender email address on a domain verified in Resend."
 msgstr "Zadejte adresu odesílatele v doméně ověřené v Resend."
 
-#: app/routes/api.py:3355 app/routes/api.py:3569 app/routes/api.py:3745
+#: app/routes/api.py:3488 app/routes/api.py:3702 app/routes/api.py:3878
 msgid "No file uploaded"
 msgstr "Žádný soubor nebyl nahrán"
 
-#: app/routes/api.py:3360 app/routes/api.py:3574 app/routes/api.py:3750
+#: app/routes/api.py:3493 app/routes/api.py:3707 app/routes/api.py:3883
 #: app/routes/documents.py:98 app/routes/documents.py:103
 msgid "No file selected"
 msgstr "Není vybrán žádný soubor"
 
-#: app/routes/api.py:3382
+#: app/routes/api.py:3515
 msgid "The uploaded file is not a valid SQLite database."
 msgstr "Nahraný soubor není platnou databází SQLite."
 
-#: app/routes/api.py:3387
+#: app/routes/api.py:3520
 msgid ""
 "This does not appear to be a Hammond database — no vehicles, fillups, or "
 "expenses tables found."
@@ -736,7 +756,7 @@ msgstr ""
 "Zdá se, že se nejedná o databázi Hammond – nenašly se žádné tabulky s "
 "vozidly, tankováními ani výdaji."
 
-#: app/routes/api.py:3537
+#: app/routes/api.py:3670
 #, python-format
 msgid ""
 "Hammond import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs, "
@@ -745,7 +765,7 @@ msgstr ""
 "Import Hammond dokončen: importováno %(vehicles)s vozidel, %(fuel_logs)s "
 "záznamů o palivu, %(expenses)s výdajů."
 
-#: app/routes/api.py:3539
+#: app/routes/api.py:3672
 #, python-format
 msgid ""
 "(%(total_skipped)s records skipped due to errors — check server logs for "
@@ -754,7 +774,7 @@ msgstr ""
 "(%(total_skipped)s záznamů bylo přeskočeno kvůli chybám – podrobnosti "
 "naleznete v protokolech serveru.)"
 
-#: app/routes/api.py:3546
+#: app/routes/api.py:3679
 #, python-format
 msgid ""
 "Import failed due to a database error. Check that the file is a valid "
@@ -763,13 +783,13 @@ msgstr ""
 "Import se nezdařil kvůli chybě databáze. Zkontrolujte, zda je soubor platnou"
 " databází Hammond. Chyba: %(error)s"
 
-#: app/routes/api.py:3551 app/routes/api.py:3696 app/routes/api.py:3871
-#: app/routes/api.py:4448
+#: app/routes/api.py:3684 app/routes/api.py:3829 app/routes/api.py:4004
+#: app/routes/api.py:4613
 #, python-format
 msgid "Import failed: %(error)s"
 msgstr "Import se nezdařil: %(error)s"
 
-#: app/routes/api.py:3692
+#: app/routes/api.py:3825
 #, python-format
 msgid ""
 "Clarkson import complete: %(vehicles)s vehicles, %(fuel_logs)s fuel logs"
@@ -777,7 +797,7 @@ msgstr ""
 "Import Clarksonu dokončen: %(vehicles)s vozidel, %(fuel_logs)s záznamů o "
 "spotřebě paliva"
 
-#: app/routes/api.py:3867
+#: app/routes/api.py:4000
 #, python-format
 msgid ""
 "Fuelly import complete: %(vehicles)s new vehicles, %(fuel_logs)s fuel logs"
@@ -785,63 +805,81 @@ msgstr ""
 "Import paliva dokončen: %(vehicles)s nových vozidel, %(fuel_logs)s záznamů o"
 " palivu"
 
-#: app/routes/api.py:4284
+#: app/routes/api.py:4021
+msgid "Discount per Unit"
+msgstr "Sleva za jednotku"
+
+#: app/routes/api.py:4022 app/templates/fuel/form.html:97
+#: app/templates/fuel/form.html:152
+msgid "Flat discount"
+msgstr "Pevná sleva"
+
+#: app/routes/api.py:4431
+#, python-format
+msgid ""
+"%(name)s has no fuel, so fuel logs and charging sessions cannot be imported "
+"for it."
+msgstr ""
+"%(name)s nespotřebovává palivo, proto pro něj nelze importovat záznamy o "
+"palivu ani nabíjecí relace."
+
+#: app/routes/api.py:4443
 msgid "Please add a vehicle before importing data."
 msgstr "Před importem dat prosím přidejte vozidlo."
 
-#: app/routes/api.py:4297
+#: app/routes/api.py:4456
 msgid "Invalid data type selected."
 msgstr "Vybrán neplatný datový typ."
 
-#: app/routes/api.py:4302 app/routes/api.py:4387
+#: app/routes/api.py:4461 app/routes/api.py:4549
 msgid "Vehicle not found."
 msgstr "Vozidlo nenalezeno."
 
-#: app/routes/api.py:4306
+#: app/routes/api.py:4468
 msgid "No CSV file uploaded."
 msgstr "Nebyl nahrán žádný soubor CSV."
 
-#: app/routes/api.py:4325
+#: app/routes/api.py:4487
 msgid "CSV file has no column headers."
 msgstr "Soubor CSV nemá žádné záhlaví sloupců."
 
-#: app/routes/api.py:4367
+#: app/routes/api.py:4529
 #, python-format
 msgid "Failed to parse CSV file: %(error)s"
 msgstr "Nepodařilo se analyzovat soubor CSV: %(error)s"
 
-#: app/routes/api.py:4382
+#: app/routes/api.py:4544
 msgid "Invalid data type."
 msgstr "Neplatný datový typ."
 
-#: app/routes/api.py:4391
+#: app/routes/api.py:4556
 msgid "CSV file expired. Please upload again."
 msgstr "Platnost souboru CSV vypršela. Nahrajte jej prosím znovu."
 
-#: app/routes/api.py:4433
+#: app/routes/api.py:4598
 #, python-format
 msgid "CSV import complete: %(count)s %(label)s imported."
 msgstr "Import CSV dokončen: %(count)s %(label)s importováno."
 
-#: app/routes/api.py:4436
+#: app/routes/api.py:4601
 #, python-format
 msgid "%(count)s duplicate(s) skipped."
 msgstr "Přeskočeno %(count)s duplicit."
 
-#: app/routes/api.py:4483
+#: app/routes/api.py:4648
 msgid "No backup file uploaded."
 msgstr "Nebyl nahrán žádný soubor zálohy."
 
-#: app/routes/api.py:4506
+#: app/routes/api.py:4671
 #, python-format
 msgid "Could not read that backup: %(error)s"
 msgstr "Zálohu se nepodařilo přečíst: %(error)s"
 
-#: app/routes/api.py:4525
+#: app/routes/api.py:4690
 msgid "The uploaded backup has expired. Please upload it again."
 msgstr "Nahraná záloha vypršela. Nahrajte ji prosím znovu."
 
-#: app/routes/api.py:4540
+#: app/routes/api.py:4705
 #, python-format
 msgid ""
 "Backup restored: %(added)s records added, %(skipped)s already present and "
@@ -850,7 +888,7 @@ msgstr ""
 "Záloha obnovena: přidáno %(added)s záznamů, %(skipped)s již existovalo a "
 "zůstalo beze změny."
 
-#: app/routes/api.py:4548
+#: app/routes/api.py:4713
 #, python-format
 msgid "Restore failed: %(error)s"
 msgstr "Obnovení selhalo: %(error)s"
@@ -994,25 +1032,31 @@ msgstr "E-mail se již používá"
 msgid "User %(username)s created successfully"
 msgstr "Uživatel %(username)s byl úspěšně vytvořen"
 
-#: app/routes/charging.py:79
+#: app/routes/charging.py:150
 msgid "No electric vehicles found. Add an EV or hybrid vehicle first."
 msgstr ""
 "Nenalezena žádná elektromobily. Nejprve přidejte elektromobil nebo hybridní "
 "vozidlo."
 
-#: app/routes/charging.py:127
+#: app/routes/charging.py:163
+#, python-format
+msgid "%(name)s has no fuel, so charging cannot be logged for it."
+msgstr ""
+"%(name)s nespotřebovává palivo, proto pro něj nelze zaznamenat nabíjení."
+
+#: app/routes/charging.py:202
 msgid "Charging session logged successfully"
 msgstr "Nabíjení bylo úspěšně zaznamenáno"
 
-#: app/routes/charging.py:194
+#: app/routes/charging.py:282
 msgid "Charging session updated successfully"
 msgstr "Relace nabíjení byla úspěšně aktualizována"
 
-#: app/routes/charging.py:218
+#: app/routes/charging.py:307
 msgid "Charging session deleted successfully"
 msgstr "Relace nabíjení byla úspěšně smazána"
 
-#: app/routes/documents.py:93 app/routes/maintenance.py:100
+#: app/routes/documents.py:93 app/routes/maintenance.py:118
 msgid "Invalid vehicle"
 msgstr "Neplatné vozidlo"
 
@@ -1034,46 +1078,110 @@ msgstr "Dokument aktualizován"
 msgid "Document \"%(title)s\" deleted"
 msgstr "Dokument „%(title)s“ byl smazán"
 
-#: app/routes/expenses.py:61 app/routes/vehicles.py:480
+#: app/routes/expenses.py:65 app/routes/vehicles.py:510
 #, python-format
 msgid ""
 "These files were not saved because the file type is not supported: %(names)s"
 msgstr ""
 "Tyto soubory nebyly uloženy, protože typ souboru není podporován: %(names)s"
 
-#: app/routes/expenses.py:230
+#: app/routes/expenses.py:156
+#, python-format
+msgid ""
+"Maintenance \"%(name)s\" was not changed: it was last done after this "
+"expense's date."
+msgstr ""
+"Údržba „%(name)s“ nebyla změněna: naposledy byla provedena po datu tohoto "
+"výdaje."
+
+#: app/routes/expenses.py:161 app/routes/maintenance.py:259
+#, python-format
+msgid "Maintenance \"%(name)s\" marked as completed"
+msgstr "Údržba uživatele „%(name)s“ byla označena jako dokončená"
+
+#: app/routes/expenses.py:172
+msgid ""
+"No maintenance schedule was created: give it an interval in distance, months"
+" or both."
+msgstr ""
+"Plán údržby nebyl vytvořen: zadejte interval ve vzdálenosti, v měsících nebo"
+" obojí."
+
+#: app/routes/expenses.py:197 app/routes/maintenance.py:156
+#, python-format
+msgid "Maintenance schedule \"%(name)s\" created"
+msgstr "Plán údržby „%(name)s“ byl vytvořen"
+
+#: app/routes/expenses.py:385
 msgid "Expense added successfully"
 msgstr "Výdaj byl úspěšně přidán"
 
-#: app/routes/expenses.py:291
+#: app/routes/expenses.py:448
 msgid "Invalid data submitted. Please check the date and cost fields."
 msgstr "Byla odeslána neplatná data. Zkontrolujte prosím pole data a ceny."
 
-#: app/routes/expenses.py:303
+#: app/routes/expenses.py:464
 msgid "Expense updated successfully"
 msgstr "Výdaj byl úspěšně aktualizován"
 
-#: app/routes/expenses.py:339
+#: app/routes/expenses.py:504
 msgid "Expense deleted successfully"
 msgstr "Výdaj byl úspěšně smazán"
 
-#: app/routes/expenses.py:369 app/routes/fuel.py:551
+#: app/routes/expenses.py:534 app/routes/fuel.py:706
 msgid "Attachment deleted"
 msgstr "Příloha smazána"
 
-#: app/routes/fuel.py:278
+#: app/routes/fuel.py:41
+#, python-format
+msgid "%(name)s has no fuel, so fuel cannot be logged for it."
+msgstr ""
+"%(name)s nespotřebovává palivo, proto pro něj nelze zaznamenat tankování."
+
+#: app/routes/fuel.py:56
+msgid "None of your vehicles takes fuel."
+msgstr "Žádné z vašich vozidel nespotřebovává palivo."
+
+#: app/routes/fuel.py:94
+#, python-format
+msgid "The exchange rate must be a number above 0 and no more than %(max)s."
+msgstr "Směnný kurz musí být číslo větší než 0 a nejvýše %(max)s."
+
+#: app/routes/fuel.py:102
+msgid "A currency code must be three letters, such as EUR."
+msgstr "Kód měny musí mít tři písmena, například EUR."
+
+#: app/routes/fuel.py:104
+msgid "Enter the three-letter code of the currency you paid in, such as EUR."
+msgstr "Zadejte třípísmenný kód měny, ve které jste platili, například EUR."
+
+#: app/routes/fuel.py:116
+#, python-format
+msgid "Amounts paid in %(currency)s must be numbers of zero or more."
+msgstr "Částky zaplacené v %(currency)s musí být čísla rovná nule nebo větší."
+
+#: app/routes/fuel.py:120
+#, python-format
+msgid ""
+"Converted at that rate, an amount comes to more than %(max)s %(currency)s. "
+"Check the exchange rate."
+msgstr ""
+"Po přepočtu tímto kurzem přesahuje částka %(max)s %(currency)s. Zkontrolujte"
+" směnný kurz."
+
+#: app/routes/fuel.py:416
 msgid "Fuel log added successfully"
 msgstr "Záznam paliva byl úspěšně přidán"
 
-#: app/routes/fuel.py:448
+#: app/routes/fuel.py:602
 msgid "Fuel log updated successfully"
 msgstr "Záznam paliva byl úspěšně aktualizován"
 
-#: app/routes/fuel.py:516
+#: app/routes/fuel.py:671
 msgid "Fuel log deleted successfully"
 msgstr "Záznam paliva byl úspěšně smazán"
 
-#: app/routes/fuel.py:649
+#: app/routes/fuel.py:809
 msgid "Fuel log added!"
 msgstr "Přidán záznam o palivu!"
 
@@ -1103,21 +1211,11 @@ msgstr "Nabíjení: %(kwh).1f kWh"
 msgid "Charging Session"
 msgstr "Nabíjecí relace"
 
-#: app/routes/maintenance.py:138
-#, python-format
-msgid "Maintenance schedule \"%(name)s\" created"
-msgstr "Plán údržby „%(name)s“ byl vytvořen"
-
-#: app/routes/maintenance.py:186
+#: app/routes/maintenance.py:204
 msgid "Maintenance schedule updated"
 msgstr "Harmonogram údržby aktualizován"
 
-#: app/routes/maintenance.py:249
-#, python-format
-msgid "Maintenance \"%(name)s\" marked as completed"
-msgstr "Údržba uživatele „%(name)s“ byla označena jako dokončená"
-
-#: app/routes/maintenance.py:269
+#: app/routes/maintenance.py:279
 #, python-format
 msgid "Maintenance schedule \"%(name)s\" deleted"
 msgstr "Plán údržby „%(name)s“ byl smazán"
@@ -1444,16 +1542,16 @@ msgstr "Šablona aktualizována"
 msgid "Template deleted"
 msgstr "Šablona smazána"
 
-#: app/routes/vehicles.py:112 app/routes/vehicles.py:328
+#: app/routes/vehicles.py:138 app/routes/vehicles.py:356
 msgid "Starting odometer must be a nonnegative number."
 msgstr "Počáteční stav tachometru musí být nezáporné číslo."
 
-#: app/routes/vehicles.py:176
+#: app/routes/vehicles.py:203
 #, python-format
 msgid "Vehicle \"%(name)s\" added successfully"
 msgstr "Vozidlo „%(name)s“ bylo úspěšně přidáno"
 
-#: app/routes/vehicles.py:340
+#: app/routes/vehicles.py:368
 msgid ""
 "Tracking unit cannot be changed once readings have been logged for this "
 "vehicle. Existing readings were kept as they are."
@@ -1461,111 +1559,119 @@ msgstr ""
 "Jednotku evidence už nelze změnit, jakmile jsou pro toto vozidlo zaznamenány"
 " údaje. Stávající záznamy zůstaly beze změny."
 
-#: app/routes/vehicles.py:398
+#: app/routes/vehicles.py:427
 msgid "Vehicle updated successfully"
 msgstr "Vozidlo bylo úspěšně aktualizováno"
 
-#: app/routes/vehicles.py:432
+#: app/routes/vehicles.py:462
 msgid "Vehicle deleted successfully"
 msgstr "Vozidlo bylo úspěšně smazáno"
 
-#: app/routes/vehicles.py:483
+#: app/routes/vehicles.py:513
 msgid "Photo added"
 msgstr "Fotka přidána"
 
-#: app/routes/vehicles.py:485
+#: app/routes/vehicles.py:515
 #, python-format
 msgid "%(count)s photos added"
 msgstr "Přidáno %(count)s fotek"
 
-#: app/routes/vehicles.py:487
+#: app/routes/vehicles.py:517
 msgid "No photos were selected"
 msgstr "Nebyly vybrány žádné fotky"
 
-#: app/routes/vehicles.py:525
+#: app/routes/vehicles.py:555
 msgid "Main photo updated"
 msgstr "Hlavní fotka aktualizována"
 
-#: app/routes/vehicles.py:558
+#: app/routes/vehicles.py:588
 msgid "Photo deleted"
 msgstr "Fotka smazána"
 
-#: app/routes/vehicles.py:579
+#: app/routes/vehicles.py:609
 msgid "User not found"
 msgstr "Uživatel nebyl nalezen"
 
-#: app/routes/vehicles.py:581
+#: app/routes/vehicles.py:611
 msgid "You are already the owner"
 msgstr "Již jste vlastníkem"
 
-#: app/routes/vehicles.py:583
+#: app/routes/vehicles.py:613
 msgid "Vehicle already shared with this user"
 msgstr "Vozidlo již s tímto uživatelem sdíleno"
 
-#: app/routes/vehicles.py:587
+#: app/routes/vehicles.py:617
 #, python-format
 msgid "Vehicle shared with %(username)s"
 msgstr "Vozidlo sdílené s uživatelem %(username)s"
 
-#: app/routes/vehicles.py:611
+#: app/routes/vehicles.py:641
 #, python-format
 msgid "Sharing removed for %(username)s"
 msgstr "Sdílení bylo zrušeno pro %(username)s"
 
-#: app/routes/vehicles.py:628
+#: app/routes/vehicles.py:658
 #, python-format
 msgid "Vehicle \"%(name)s\" has been archived"
 msgstr "Vozidlo „%(name)s“ bylo archivováno"
 
-#: app/routes/vehicles.py:644
+#: app/routes/vehicles.py:674
 #, python-format
 msgid "Vehicle \"%(name)s\" has been restored"
 msgstr "Vozidlo „%(name)s“ bylo obnoveno"
 
-#: app/routes/vehicles.py:736
+#: app/routes/vehicles.py:766
 msgid "PDF generation is not available. Please install weasyprint."
 msgstr "Generování PDF není k dispozici. Nainstalujte weasyprint."
 
-#: app/routes/vehicles.py:859
+#: app/routes/vehicles.py:889
 #, python-format
 msgid "Part \"%(name)s\" added successfully"
 msgstr "Část „%(name)s“ byla úspěšně přidána"
 
-#: app/routes/vehicles.py:882 app/routes/vehicles.py:920
+#: app/routes/vehicles.py:912 app/routes/vehicles.py:950
 msgid "Part not found"
 msgstr "Díl nenalezen"
 
-#: app/routes/vehicles.py:897
+#: app/routes/vehicles.py:927
 msgid "Part updated successfully"
 msgstr "Část byla úspěšně aktualizována"
 
-#: app/routes/vehicles.py:926
+#: app/routes/vehicles.py:956
 msgid "Part deleted successfully"
 msgstr "Část byla úspěšně smazána"
 
-#: app/services/backup_restore.py:37 app/templates/garages/index.html:2
+#: app/services/backup_restore.py:38 app/templates/garages/index.html:2
 #: app/templates/garages/index.html:4 app/templates/garages/view.html:4
 msgid "Garages"
 msgstr "Garáže"
 
-#: app/services/backup_restore.py:38 app/templates/vehicles/mileage.html:33
+#: app/services/backup_restore.py:39 app/templates/vehicles/mileage.html:33
 msgid "Standalone readings"
 msgstr "Samostatné odečty"
 
-#: app/services/backup_restore.py:49
+#: app/services/backup_restore.py:50
 msgid "Individual tires"
 msgstr "Jednotlivé pneumatiky"
 
-#: app/services/backup_restore.py:50 app/templates/tires/_tread_history.html:4
+#: app/services/backup_restore.py:51 app/templates/tires/_tread_history.html:4
 #: app/templates/tires/index.html:78
 msgid "Tread depth history"
 msgstr "Historie hloubky dezénu"
 
-#: app/services/backup_restore.py:515
+#: app/services/backup_restore.py:536
 msgid ""
 "Review garage members after restore. Access is not granted automatically."
 msgstr ""
 "Po obnovení zkontrolujte členy garáže. Přístup se neuděluje automaticky."
+
+#: app/services/mot_reminder.py:53
+msgid "MOT due"
+msgstr "Blíží se STK"
+
+#: app/services/mot_reminder.py:54
+msgid "Added from the MOT expiry date held by the DVLA."
+msgstr "Přidáno podle data vypršení platnosti STK (MOT) uloženého u DVLA."
 
 #: app/services/summary_image.py:26 app/templates/vehicles/statistics.html:98
 msgid "Total cost"
@@ -1579,11 +1685,11 @@ msgstr "Celková vzdálenost"
 
 #: app/services/summary_image.py:30 app/templates/auth/settings.html:481
 #: app/templates/auth/settings.html:539 app/templates/base.html:318
-#: app/templates/base.html:446 app/templates/dashboard.html:382
+#: app/templates/base.html:446 app/templates/dashboard.html:387
 #: app/templates/expenses/index.html:2 app/templates/expenses/index.html:7
-#: app/templates/expenses/index.html:25 app/templates/expenses/index.html:180
+#: app/templates/expenses/index.html:35 app/templates/expenses/index.html:198
 #: app/templates/search/index.html:43 app/templates/timeline/index.html:120
-#: app/templates/vehicles/view.html:1027
+#: app/templates/vehicles/view.html:1035
 msgid "Expenses"
 msgstr "Výdaje"
 
@@ -1608,7 +1714,7 @@ msgstr "Vozidla"
 #: app/templates/auth/settings.html:479 app/templates/auth/settings.html:534
 #: app/templates/base.html:313 app/templates/base.html:443
 #: app/templates/fuel/index.html:2 app/templates/fuel/index.html:8
-#: app/templates/search/index.html:66 app/templates/vehicles/view.html:970
+#: app/templates/search/index.html:66 app/templates/vehicles/view.html:974
 msgid "Fuel Logs"
 msgstr "Záznamy o palivu"
 
@@ -1660,12 +1766,12 @@ msgstr "Náhrada za nájezd"
 
 #: app/templates/auth/settings.html:490 app/templates/auth/settings.html:589
 #: app/templates/base.html:375 app/templates/base.html:477
-#: app/templates/charging/form.html:167 app/templates/expenses/form.html:111
-#: app/templates/fuel/form.html:191 app/templates/notes/index.html:2
+#: app/templates/charging/form.html:191 app/templates/expenses/form.html:103
+#: app/templates/fuel/form.html:250 app/templates/notes/index.html:2
 #: app/templates/notes/index.html:7 app/templates/search/index.html:110
 #: app/templates/stations/form.html:74 app/templates/tires/form.html:87
 #: app/templates/trips/form.html:143 app/templates/trips/template_form.html:76
-#: app/templates/vehicles/form.html:234 app/templates/vehicles/mileage.html:29
+#: app/templates/vehicles/form.html:243 app/templates/vehicles/mileage.html:29
 #: app/templates/vehicles/part_form.html:87
 #: app/templates/vehicles/view.html:762
 msgid "Notes"
@@ -1679,7 +1785,7 @@ msgid "Quick Fuel Entry"
 msgstr "Rychlý vstup paliva"
 
 #: app/templates/base.html:398 app/templates/base.html:451
-#: app/templates/expenses/index.html:59
+#: app/templates/expenses/index.html:76
 #: app/templates/maintenance/history.html:11 app/templates/search/index.html:2
 #: app/templates/search/index.html:6 app/templates/search/index.html:32
 msgid "Search"
@@ -1749,9 +1855,9 @@ msgstr "Čisté náklady na %(unit)s"
 msgid "Net cost per"
 msgstr "Čisté náklady na"
 
-#: app/templates/charging/form.html:158 app/templates/charging/index.html:28
-#: app/templates/dashboard.html:162 app/templates/fuel/form.html:97
-#: app/templates/fuel/quick.html:78
+#: app/templates/charging/form.html:182 app/templates/charging/index.html:28
+#: app/templates/dashboard.html:162 app/templates/fuel/form.html:107
+#: app/templates/fuel/form.html:153 app/templates/fuel/quick.html:78
 msgid "Total Cost"
 msgstr "Celková cena"
 
@@ -1768,8 +1874,8 @@ msgstr "Měsíční výdaje"
 msgid "Cheapest Fuel"
 msgstr "Nejlevnější palivo"
 
-#: app/templates/dashboard.html:222 app/templates/dashboard.html:313
-#: app/templates/dashboard.html:337 app/templates/vehicles/view.html:668
+#: app/templates/dashboard.html:222 app/templates/dashboard.html:318
+#: app/templates/dashboard.html:342 app/templates/vehicles/view.html:668
 #: app/templates/vehicles/view.html:782 app/templates/vehicles/view.html:840
 msgid "View all"
 msgstr "Zobrazit vše"
@@ -1792,23 +1898,23 @@ msgstr "Vaše vozidla"
 msgid "Add"
 msgstr "Přidat"
 
-#: app/templates/dashboard.html:303
+#: app/templates/dashboard.html:308
 msgid "Add your first vehicle"
 msgstr "Přidejte své první vozidlo"
 
-#: app/templates/dashboard.html:312
+#: app/templates/dashboard.html:317
 msgid "Recent Fuel Logs"
 msgstr "Nedávné záznamy o palivu"
 
-#: app/templates/dashboard.html:330 app/templates/vehicles/view.html:1021
+#: app/templates/dashboard.html:335 app/templates/vehicles/view.html:1028
 msgid "No fuel logs yet."
 msgstr "Zatím žádné záznamy o palivu."
 
-#: app/templates/dashboard.html:336
+#: app/templates/dashboard.html:341
 msgid "Recent Expenses"
 msgstr "Nedávné výdaje"
 
-#: app/templates/dashboard.html:354 app/templates/vehicles/view.html:1069
+#: app/templates/dashboard.html:359 app/templates/vehicles/view.html:1077
 msgid "No expenses yet."
 msgstr "Zatím žádné výdaje."
 
@@ -1827,12 +1933,12 @@ msgid "Back to mileage allowance"
 msgstr "Zpět k náhradě za nájezd"
 
 #: app/templates/allowance/form.html:19 app/templates/allowance/index.html:28
-#: app/templates/charging/form.html:20 app/templates/charging/index.html:38
-#: app/templates/documents/form.html:21 app/templates/expenses/form.html:29
-#: app/templates/expenses/index.html:40 app/templates/fuel/form.html:20
-#: app/templates/fuel/index.html:43 app/templates/fuel/index.html:91
-#: app/templates/fuel/index.html:198 app/templates/fuel/quick.html:15
-#: app/templates/maintenance/form.html:30
+#: app/templates/charging/form.html:27 app/templates/charging/index.html:38
+#: app/templates/documents/form.html:21 app/templates/expenses/form.html:33
+#: app/templates/expenses/index.html:54 app/templates/expenses/index.html:55
+#: app/templates/fuel/form.html:20 app/templates/fuel/index.html:43
+#: app/templates/fuel/index.html:91 app/templates/fuel/index.html:201
+#: app/templates/fuel/quick.html:15 app/templates/maintenance/form.html:30
 #: app/templates/maintenance/history.html:6 app/templates/notes/form.html:19
 #: app/templates/notes/index.html:29 app/templates/recurring/form.html:21
 #: app/templates/reminders/form.html:26 app/templates/reminders/index.html:27
@@ -1843,9 +1949,9 @@ msgid "Vehicle"
 msgstr "Vozidlo"
 
 #: app/templates/allowance/form.html:34 app/templates/allowance/index.html:27
-#: app/templates/charging/form.html:38 app/templates/expenses/form.html:44
-#: app/templates/expenses/index.html:38 app/templates/fuel/form.html:44
-#: app/templates/fuel/index.html:90 app/templates/fuel/index.html:197
+#: app/templates/charging/form.html:45 app/templates/expenses/form.html:48
+#: app/templates/expenses/index.html:52 app/templates/fuel/form.html:44
+#: app/templates/fuel/index.html:90 app/templates/fuel/index.html:200
 #: app/templates/maintenance/form.html:119 app/templates/notes/form.html:34
 #: app/templates/notes/index.html:28 app/templates/tires/_tread_form.html:18
 #: app/templates/tires/index.html:96 app/templates/tires/index.html:119
@@ -1874,8 +1980,8 @@ msgstr ""
 
 #: app/templates/allowance/form.html:65 app/templates/allowance/index.html:29
 #: app/templates/documents/form.html:91 app/templates/documents/view.html:108
-#: app/templates/expenses/form.html:61 app/templates/expenses/index.html:58
-#: app/templates/maintenance/form.html:68
+#: app/templates/expenses/form.html:65 app/templates/expenses/index.html:74
+#: app/templates/expenses/index.html:75 app/templates/maintenance/form.html:68
 #: app/templates/recurring/form.html:112 app/templates/trips/form.html:135
 #: app/templates/trips/report.html:101
 #: app/templates/trips/template_form.html:68
@@ -1887,9 +1993,9 @@ msgstr "Popis"
 msgid "e.g., June client visits"
 msgstr "např. návštěvy klientů v červnu"
 
-#: app/templates/allowance/form.html:77 app/templates/charging/form.html:177
-#: app/templates/documents/form.html:122 app/templates/expenses/form.html:145
-#: app/templates/fuel/form.html:224
+#: app/templates/allowance/form.html:77 app/templates/charging/form.html:201
+#: app/templates/documents/form.html:122 app/templates/expenses/form.html:184
+#: app/templates/fuel/form.html:283
 #: app/templates/import/backup_preview.html:92
 #: app/templates/maintenance/form.html:177
 #: app/templates/maintenance/index.html:163 app/templates/notes/form.html:72
@@ -1897,20 +2003,20 @@ msgstr "např. návštěvy klientů v červnu"
 #: app/templates/stations/form.html:101
 #: app/templates/tires/fitment_form.html:60 app/templates/tires/form.html:109
 #: app/templates/trips/form.html:153 app/templates/trips/template_form.html:86
-#: app/templates/vehicles/form.html:333
+#: app/templates/vehicles/form.html:342
 #: app/templates/vehicles/part_form.html:98
 msgid "Cancel"
 msgstr "Zrušit"
 
 #: app/templates/allowance/form.html:81 app/templates/auth/edit_user.html:91
-#: app/templates/auth/settings.html:235 app/templates/charging/form.html:181
-#: app/templates/documents/form.html:126 app/templates/expenses/form.html:149
-#: app/templates/fuel/form.html:228 app/templates/maintenance/form.html:181
+#: app/templates/auth/settings.html:235 app/templates/charging/form.html:205
+#: app/templates/documents/form.html:126 app/templates/expenses/form.html:188
+#: app/templates/fuel/form.html:287 app/templates/maintenance/form.html:181
 #: app/templates/notes/form.html:76 app/templates/recurring/form.html:148
 #: app/templates/stations/form.html:105
 #: app/templates/tires/fitment_form.html:62 app/templates/tires/form.html:113
 #: app/templates/trips/form.html:157 app/templates/trips/template_form.html:90
-#: app/templates/vehicles/form.html:337
+#: app/templates/vehicles/form.html:346
 #: app/templates/vehicles/part_form.html:102
 msgid "Save Changes"
 msgstr "Uložit změny"
@@ -1922,15 +2028,15 @@ msgstr ""
 "Zaznamenejte příjem z náhrady za pracovní použití; kompenzuje vaše provozní "
 "náklady"
 
-#: app/templates/allowance/index.html:32 app/templates/expenses/index.html:63
-#: app/templates/fuel/index.html:98 app/templates/fuel/index.html:203
+#: app/templates/allowance/index.html:32 app/templates/expenses/index.html:80
+#: app/templates/fuel/index.html:98 app/templates/fuel/index.html:206
 #: app/templates/notes/index.html:32 app/templates/tires/index.html:145
 msgid "Actions"
 msgstr "Akce"
 
 #: app/templates/allowance/index.html:51 app/templates/documents/view.html:41
-#: app/templates/expenses/index.html:101 app/templates/fuel/index.html:134
-#: app/templates/fuel/index.html:229 app/templates/maintenance/index.html:86
+#: app/templates/expenses/index.html:118 app/templates/fuel/index.html:137
+#: app/templates/fuel/index.html:232 app/templates/maintenance/index.html:86
 #: app/templates/notes/index.html:55 app/templates/stations/index.html:80
 #: app/templates/tires/_tread_history.html:26
 #: app/templates/tires/index.html:158 app/templates/tires/index.html:176
@@ -1943,8 +2049,8 @@ msgid "Delete this allowance entry?"
 msgstr "Smazat tento záznam o náhradě?"
 
 #: app/templates/allowance/index.html:57 app/templates/documents/form.html:114
-#: app/templates/expenses/form.html:125 app/templates/expenses/index.html:107
-#: app/templates/fuel/form.html:205 app/templates/fuel/index.html:141
+#: app/templates/expenses/form.html:164 app/templates/expenses/index.html:125
+#: app/templates/fuel/form.html:264 app/templates/fuel/index.html:144
 #: app/templates/notes/index.html:61 app/templates/recurring/form.html:136
 #: app/templates/stations/form.html:93
 #: app/templates/tires/_tread_history.html:29
@@ -2404,7 +2510,7 @@ msgstr "Aktualizujte si heslo, aby byl váš účet v bezpečí"
 msgid "Update Password"
 msgstr "Aktualizovat heslo"
 
-#: app/templates/auth/settings.html:439 app/templates/vehicles/view.html:1077
+#: app/templates/auth/settings.html:439 app/templates/vehicles/view.html:1085
 msgid "Danger Zone"
 msgstr "Nebezpečná zóna"
 
@@ -2899,7 +3005,7 @@ msgstr "Test"
 msgid "Save DVLA Settings"
 msgstr "Uložit nastavení DVLA"
 
-#: app/templates/auth/settings.html:1228 app/templates/vehicles/form.html:280
+#: app/templates/auth/settings.html:1228 app/templates/vehicles/form.html:289
 msgid "Tessie Integration"
 msgstr "Integrace Tessie"
 
@@ -3463,77 +3569,94 @@ msgstr "Nepodařilo se zkontrolovat aktualizace"
 msgid "Error checking for updates"
 msgstr "Chyba při kontrole aktualizací"
 
-#: app/templates/charging/form.html:2 app/templates/charging/form.html:11
+#: app/templates/charging/form.html:2 app/templates/charging/form.html:13
 msgid "Edit Charging Session"
 msgstr "Upravit záznam o nabíjení"
 
-#: app/templates/charging/form.html:2 app/templates/charging/form.html:11
-#: app/templates/charging/form.html:181
+#: app/templates/charging/form.html:2 app/templates/charging/form.html:13
+#: app/templates/charging/form.html:205
 msgid "Log Charging Session"
 msgstr "Protokol nabíjecí relace"
 
-#: app/templates/charging/form.html:10 app/templates/fuel/form.html:10
+#: app/templates/charging/form.html:12 app/templates/fuel/form.html:10
 msgid "Back to fuel logs"
 msgstr "Zpět na záznamy o palivu"
 
-#: app/templates/charging/form.html:10
+#: app/templates/charging/form.html:12
 msgid "Back to charging sessions"
 msgstr "Zpět na přehled nabíjení"
 
-#: app/templates/charging/form.html:45
+#: app/templates/charging/form.html:18
+#, python-format
+msgid ""
+"Copied from the charging session on %(date)s. Enter the new readings before "
+"saving."
+msgstr ""
+"Zkopírováno z nabíjecí relace ze dne %(date)s. Před uložením zadejte nové "
+"hodnoty."
+
+#: app/templates/charging/form.html:52
 msgid "Charger Type"
 msgstr "Typ nabíječky"
 
-#: app/templates/charging/form.html:48
+#: app/templates/charging/form.html:55
 msgid "Select type..."
 msgstr "Vyberte typ..."
 
-#: app/templates/charging/form.html:56
+#: app/templates/charging/form.html:63
 msgid "Start Time"
 msgstr "Čas zahájení"
 
-#: app/templates/charging/form.html:63
+#: app/templates/charging/form.html:70
 msgid "End Time"
 msgstr "Čas ukončení"
 
-#: app/templates/charging/form.html:70 app/templates/fuel/index.html:202
+#: app/templates/charging/form.html:77 app/templates/fuel/index.html:205
 msgid "Location"
 msgstr "Umístění"
 
-#: app/templates/charging/form.html:73
+#: app/templates/charging/form.html:80
 msgid "e.g., Home, Walmart, ChargePoint Station"
 msgstr "např. Domov, Walmart, Stanice ChargePoint"
 
-#: app/templates/charging/form.html:78
+#: app/templates/charging/form.html:89
+msgid ""
+"Picking a previous location fills in its network, charger type and price per"
+" kWh if those are empty."
+msgstr ""
+"Výběrem dřívějšího místa se doplní jeho síť, typ nabíječky a cena za kWh, "
+"pokud jsou prázdné."
+
+#: app/templates/charging/form.html:94
 msgid "Network"
 msgstr "Síť"
 
-#: app/templates/charging/form.html:81
+#: app/templates/charging/form.html:97
 msgid "e.g., ChargePoint, Electrify America"
 msgstr "např. ChargePoint, Electrify America"
 
-#: app/templates/charging/form.html:105
+#: app/templates/charging/form.html:128
 msgid "Energy & State of Charge"
 msgstr "Energie a stav nabití"
 
-#: app/templates/charging/form.html:108
+#: app/templates/charging/form.html:131
 msgid "Energy Added"
 msgstr "Přidaná energie"
 
-#: app/templates/charging/form.html:115
+#: app/templates/charging/form.html:138
 msgid "Start SOC"
 msgstr "Spustit SOC"
 
-#: app/templates/charging/form.html:121
+#: app/templates/charging/form.html:144
 msgid "End SOC"
 msgstr "Konec SOC"
 
-#: app/templates/charging/form.html:134 app/templates/charging/index.html:89
-#: app/templates/fuel/index.html:210
+#: app/templates/charging/form.html:157 app/templates/charging/index.html:89
+#: app/templates/fuel/index.html:213
 msgid "Partial charge"
 msgstr "Částečné nabití"
 
-#: app/templates/charging/form.html:135
+#: app/templates/charging/form.html:158
 msgid ""
 "Below your usual reference level. Energy accumulates until the next "
 "reference charge; percentages are optional."
@@ -3541,12 +3664,12 @@ msgstr ""
 "Pod obvyklou referenční úrovní. Energie se sčítá do dalšího referenčního "
 "nabití; procenta jsou volitelná."
 
-#: app/templates/charging/form.html:140 app/templates/charging/index.html:89
-#: app/templates/fuel/index.html:211
+#: app/templates/charging/form.html:163 app/templates/charging/index.html:89
+#: app/templates/fuel/index.html:214
 msgid "Missed charge"
 msgstr "Vynechané nabití"
 
-#: app/templates/charging/form.html:141
+#: app/templates/charging/form.html:164
 msgid ""
 "An unrecorded charge occurred before this one. Exclude the affected interval"
 " from consumption."
@@ -3554,7 +3677,7 @@ msgstr ""
 "Před tímto nabitím proběhlo nezaznamenané nabití. Dotčený interval se "
 "nezapočítá do spotřeby."
 
-#: app/templates/charging/form.html:143
+#: app/templates/charging/form.html:166
 msgid ""
 "Leave partial unchecked when you reach your usual reference level. It does "
 "not have to be fully charged."
@@ -3562,14 +3685,14 @@ msgstr ""
 "Při dosažení obvyklé referenční úrovně ponechte částečné nabití "
 "nezaškrtnuté. Nemusí jít o úplné nabití."
 
-#: app/templates/charging/form.html:148 app/templates/expenses/form.html:69
-#: app/templates/expenses/index.html:62 app/templates/fuel/index.html:96
-#: app/templates/fuel/index.html:201 app/templates/tires/form.html:65
+#: app/templates/charging/form.html:171 app/templates/expenses/form.html:73
+#: app/templates/expenses/index.html:79 app/templates/fuel/index.html:96
+#: app/templates/fuel/index.html:204 app/templates/tires/form.html:65
 #: app/templates/tires/index.html:62
 msgid "Cost"
 msgstr "Cena"
 
-#: app/templates/charging/form.html:151
+#: app/templates/charging/form.html:174
 msgid "Cost per kWh"
 msgstr "Cena za kWh"
 
@@ -3591,7 +3714,7 @@ msgid "Total Energy"
 msgstr "Celková energie"
 
 #: app/templates/charging/index.html:40 app/templates/documents/index.html:25
-#: app/templates/expenses/index.html:42 app/templates/fuel/index.html:45
+#: app/templates/expenses/index.html:57 app/templates/fuel/index.html:45
 #: app/templates/maintenance/history.html:8
 #: app/templates/reminders/index.html:29 app/templates/trips/index.html:55
 msgid "All Vehicles"
@@ -3614,17 +3737,38 @@ msgstr "Vyčistit"
 msgid "Consumption"
 msgstr "Spotřeba"
 
-#: app/templates/charging/index.html:151
+#: app/templates/charging/index.html:96
+msgid ""
+"Estimated from the drop in charge level since the previous session and the "
+"usable battery capacity."
+msgstr ""
+"Odhadnuto z poklesu stavu nabití od předchozí relace a z využitelné kapacity"
+" baterie."
+
+#: app/templates/charging/index.html:96
+#, python-format
+msgid ""
+"Estimate since last charge: %(distance)s %(unit)s, ~%(kwh)s kWh used, "
+"~%(consumption)s kWh/100 %(unit)s"
+msgstr ""
+"Odhad od posledního nabíjení: %(distance)s %(unit)s, ~%(kwh)s kWh "
+"spotřebováno, ~%(consumption)s kWh/100 %(unit)s"
+
+#: app/templates/charging/index.html:135 app/templates/fuel/index.html:233
+msgid "Duplicate"
+msgstr "Duplikovat"
+
+#: app/templates/charging/index.html:165
 msgid "No charging sessions"
 msgstr "Žádné záznamy o nabíjení"
 
-#: app/templates/charging/index.html:152
+#: app/templates/charging/index.html:166
 msgid "Start tracking your EV charging to monitor energy usage and costs."
 msgstr ""
 "Začněte sledovat nabíjení elektromobilu, abyste mohli sledovat spotřebu "
 "energie a náklady."
 
-#: app/templates/charging/index.html:160
+#: app/templates/charging/index.html:174
 msgid "Log Your First Charge"
 msgstr "Zaznamenejte si první platbu"
 
@@ -3764,8 +3908,9 @@ msgid "Edit Expense"
 msgstr "Upravit výdaj"
 
 #: app/templates/expenses/form.html:2 app/templates/expenses/form.html:11
-#: app/templates/expenses/form.html:149 app/templates/expenses/index.html:16
-#: app/templates/expenses/index.html:162 app/templates/vehicles/view.html:279
+#: app/templates/expenses/form.html:188 app/templates/expenses/index.html:16
+#: app/templates/expenses/index.html:180 app/templates/vehicles/index.html:165
+#: app/templates/vehicles/view.html:279
 msgid "Add Expense"
 msgstr "Přidat výdaj"
 
@@ -3773,52 +3918,103 @@ msgstr "Přidat výdaj"
 msgid "Back to expenses"
 msgstr "Zpět na výdaje"
 
-#: app/templates/expenses/form.html:20
+#: app/templates/expenses/form.html:24
 #, python-format
 msgid "Saving this expense will also complete the reminder \"%(title)s\"."
 msgstr "Uložením tohoto výdaje se dokončí i připomínka „%(title)s“."
 
-#: app/templates/expenses/form.html:22
+#: app/templates/expenses/form.html:26
 msgid "Its next occurrence will be scheduled."
 msgstr "Její další výskyt bude naplánován."
 
-#: app/templates/expenses/form.html:51 app/templates/expenses/index.html:49
-#: app/templates/recurring/form.html:42
+#: app/templates/expenses/form.html:55 app/templates/expenses/index.html:64
+#: app/templates/expenses/index.html:65 app/templates/recurring/form.html:42
 #: app/templates/vehicles/statistics.html:182
 #: app/templates/vehicles/statistics.html:227
 msgid "Category"
 msgstr "Kategorie"
 
-#: app/templates/expenses/form.html:64
+#: app/templates/expenses/form.html:68
 msgid "e.g., Oil change, Annual service"
 msgstr "např. výměna oleje, roční servis"
 
-#: app/templates/expenses/form.html:83 app/templates/recurring/form.html:80
+#: app/templates/expenses/form.html:87 app/templates/recurring/form.html:80
 msgid "Vendor / Service Provider"
 msgstr "Prodejce / poskytovatel služby"
 
-#: app/templates/expenses/form.html:86 app/templates/recurring/form.html:83
+#: app/templates/expenses/form.html:90 app/templates/recurring/form.html:83
 msgid "e.g., Local Garage"
 msgstr "např. místní servis"
 
-#: app/templates/expenses/form.html:99
+#: app/templates/expenses/form.html:113
+msgid "Recurring maintenance"
+msgstr "Opakovaná údržba"
+
+#: app/templates/expenses/form.html:114
+msgid ""
+"Optional — mark a maintenance schedule as done, or start a new one, from "
+"this expense."
+msgstr ""
+"Volitelné — na základě tohoto výdaje označte plán údržby jako provedený nebo"
+" založte nový."
+
+#: app/templates/expenses/form.html:118
 msgid "Mark Maintenance as Performed"
 msgstr "Označit údržbu jako provedenou"
 
-#: app/templates/expenses/form.html:106
+#: app/templates/expenses/form.html:125
 msgid ""
 "Optional — records each selected schedule as performed on the expense date"
 msgstr "Volitelné — zaznamená každý vybraný plán jako provedený k datu výdaje"
 
-#: app/templates/expenses/form.html:117
+#: app/templates/expenses/form.html:131
+msgid "Create a new recurring maintenance schedule"
+msgstr "Vytvořit nový plán opakované údržby"
+
+#: app/templates/expenses/form.html:134 app/templates/maintenance/form.html:45
+#: app/templates/recurring/form.html:34 app/templates/stations/form.html:20
+#: app/templates/tires/form.html:39 app/templates/vehicles/form.html:20
+#: app/templates/vehicles/part_form.html:29
+msgid "Name"
+msgstr "Jméno"
+
+#: app/templates/expenses/form.html:137
+msgid ""
+"Defaults to the description. The expense's date and reading count as the "
+"last time it was done."
+msgstr ""
+"Výchozí je popis. Datum a stav tohoto výdaje se počítají jako poslední "
+"provedení."
+
+#: app/templates/expenses/form.html:141 app/templates/expenses/form.html:142
+#: app/templates/maintenance/form.html:89
+msgid "Every (km)"
+msgstr "Každých (km)"
+
+#: app/templates/expenses/form.html:141 app/templates/expenses/form.html:142
+#: app/templates/maintenance/form.html:96
+msgid "Every (miles)"
+msgstr "Každých (mílí)"
+
+#: app/templates/expenses/form.html:141 app/templates/expenses/form.html:142
+#: app/templates/maintenance/form.html:81
+msgid "Every (hours)"
+msgstr "Každých (motohodin)"
+
+#: app/templates/expenses/form.html:147
+#: app/templates/maintenance/form.html:103
+msgid "Every (months)"
+msgstr "Každých (měsíců)"
+
+#: app/templates/expenses/form.html:156
 msgid "Receipts / Attachments"
 msgstr "Účtenky / přílohy"
 
-#: app/templates/expenses/form.html:124 app/templates/fuel/form.html:204
+#: app/templates/expenses/form.html:163 app/templates/fuel/form.html:263
 msgid "Delete this attachment?"
 msgstr "Smazat tuto přílohu?"
 
-#: app/templates/expenses/form.html:132
+#: app/templates/expenses/form.html:171
 msgid "You can select more than one file"
 msgstr "Můžete vybrat více souborů"
 
@@ -3826,63 +4022,63 @@ msgstr "Můžete vybrat více souborů"
 msgid "Track maintenance, repairs, insurance, and other costs"
 msgstr "Sledujte údržbu, opravy, pojištění a další náklady"
 
-#: app/templates/expenses/index.html:28 app/templates/reminders/index.html:53
+#: app/templates/expenses/index.html:42 app/templates/reminders/index.html:53
 msgid "Clear filters"
 msgstr "Vymazat filtry"
 
-#: app/templates/expenses/index.html:30
+#: app/templates/expenses/index.html:44
 #: app/templates/partials/garage_selector.html:10
 #: app/templates/stations/prices.html:33
 #: app/templates/vehicles/mileage.html:12
 msgid "Apply"
 msgstr "Použít"
 
-#: app/templates/expenses/index.html:51
+#: app/templates/expenses/index.html:67
 msgid "All categories"
 msgstr "Všechny kategorie"
 
-#: app/templates/expenses/index.html:70
+#: app/templates/expenses/index.html:87
 msgid "No matching expenses"
 msgstr "Žádné odpovídající výdaje"
 
-#: app/templates/expenses/index.html:71
+#: app/templates/expenses/index.html:88
 msgid "Try changing or clearing the filters."
 msgstr "Zkuste změnit nebo zrušit filtry."
 
-#: app/templates/expenses/index.html:105 app/templates/vehicles/view.html:1053
+#: app/templates/expenses/index.html:122 app/templates/vehicles/view.html:1061
 msgid "Delete this expense?"
 msgstr "Smazat tento výdaj?"
 
-#: app/templates/expenses/index.html:119
+#: app/templates/expenses/index.html:137
 msgid "Vendor / Provider:"
 msgstr "Prodejce / poskytovatel:"
 
-#: app/templates/expenses/index.html:125
+#: app/templates/expenses/index.html:143
 msgid "Notes:"
 msgstr "Poznámky:"
 
-#: app/templates/expenses/index.html:131
+#: app/templates/expenses/index.html:149
 msgid "Receipts:"
 msgstr "Účtenky:"
 
-#: app/templates/expenses/index.html:153
+#: app/templates/expenses/index.html:171
 msgid "No expenses"
 msgstr "Žádné výdaje"
 
-#: app/templates/expenses/index.html:154
+#: app/templates/expenses/index.html:172
 msgid "Start tracking your vehicle expenses."
 msgstr "Začněte sledovat výdaje na vozidlo."
 
-#: app/templates/expenses/index.html:173
+#: app/templates/expenses/index.html:191
 msgid "Spend by Vendor"
 msgstr "Výdaje podle dodavatele"
 
-#: app/templates/expenses/index.html:179
+#: app/templates/expenses/index.html:197
 #: app/templates/maintenance/index.html:152
 msgid "Vendor"
 msgstr "Prodejce"
 
-#: app/templates/expenses/index.html:181
+#: app/templates/expenses/index.html:199
 #: app/templates/import/backup_preview.html:55
 #: app/templates/trips/report.html:126
 #: app/templates/vehicles/statistics.html:195
@@ -3896,17 +4092,18 @@ msgid "Edit Fuel Log"
 msgstr "Upravit záznam o palivu"
 
 #: app/templates/fuel/form.html:2 app/templates/fuel/form.html:11
-#: app/templates/fuel/form.html:228 app/templates/fuel/index.html:17
-#: app/templates/fuel/index.html:169 app/templates/vehicles/view.html:249
+#: app/templates/fuel/form.html:287 app/templates/fuel/index.html:17
+#: app/templates/fuel/index.html:172 app/templates/vehicles/index.html:159
+#: app/templates/vehicles/view.html:249
 msgid "Add Fuel Log"
 msgstr "Přidat protokol paliva"
 
-#: app/templates/fuel/form.html:40 app/templates/fuel/form.html:236
+#: app/templates/fuel/form.html:40 app/templates/fuel/form.html:295
 #: app/templates/trips/form.html:57 app/templates/trips/form.html:189
 msgid "Last engine hours"
 msgstr "Poslední motohodiny"
 
-#: app/templates/fuel/form.html:40 app/templates/fuel/form.html:235
+#: app/templates/fuel/form.html:40 app/templates/fuel/form.html:294
 #: app/templates/trips/form.html:57 app/templates/trips/form.html:188
 msgid "Last odometer"
 msgstr "Poslední stav tachometru"
@@ -3927,13 +4124,13 @@ msgstr ""
 msgid "Odometer is automatically tracked via Tessie for this vehicle."
 msgstr "Stav tachometru je pro toto vozidlo automaticky sledován přes Tessie."
 
-#: app/templates/fuel/form.html:78 app/templates/fuel/quick.html:67
-#: app/templates/vehicles/statistics.html:137
-#: app/templates/vehicles/view.html:1276
+#: app/templates/fuel/form.html:78 app/templates/fuel/form.html:150
+#: app/templates/fuel/quick.html:67 app/templates/vehicles/statistics.html:137
+#: app/templates/vehicles/view.html:1284
 msgid "Price per"
 msgstr "Cena za"
 
-#: app/templates/fuel/form.html:87
+#: app/templates/fuel/form.html:87 app/templates/fuel/form.html:151
 msgid "Discount per"
 msgstr "Sleva za"
 
@@ -3941,11 +4138,18 @@ msgstr "Sleva za"
 msgid "Optional loyalty discount, subtracted from the price per unit."
 msgstr "Volitelná věrnostní sleva odečtená od ceny za jednotku."
 
-#: app/templates/fuel/form.html:105
+#: app/templates/fuel/form.html:103
+msgid ""
+"Optional amount taken off the whole fill-up, such as a loyalty-card reward."
+msgstr ""
+"Volitelná částka odečtená z celého tankování, například odměna z věrnostní "
+"karty."
+
+#: app/templates/fuel/form.html:115 app/templates/fuel/form.html:154
 msgid "Sales Tax"
 msgstr "DPH"
 
-#: app/templates/fuel/form.html:110
+#: app/templates/fuel/form.html:120
 msgid ""
 "Optional. Sales tax shown on the receipt, already included in the total "
 "cost. Add the amounts together where more than one tax applies."
@@ -3953,45 +4157,88 @@ msgstr ""
 "Volitelné. DPH uvedená na účtence, již zahrnutá v celkové ceně. Pokud se "
 "uplatňuje více daní, částky sečtěte."
 
-#: app/templates/fuel/form.html:114 app/templates/fuel/quick.html:96
+#: app/templates/fuel/form.html:127
+msgid "Paid in another currency"
+msgstr "Placeno v jiné měně"
+
+#: app/templates/fuel/form.html:128
+#, python-format
+msgid ""
+"Enter the amounts as paid and May converts them into %(currency)s, which is "
+"what your statistics use."
+msgstr ""
+"Zadejte částky tak, jak jste je zaplatili, a May je převede na %(currency)s,"
+" kterou používají vaše statistiky."
+
+#: app/templates/fuel/form.html:131
+msgid "Currency paid in"
+msgstr "Měna platby"
+
+#: app/templates/fuel/form.html:139
+msgid "Three-letter code, such as EUR or USD."
+msgstr "Třípísmenný kód, například EUR nebo USD."
+
+#: app/templates/fuel/form.html:142
+#, python-format
+msgid "Exchange rate (%(currency)s per 1 unit of that currency)"
+msgstr "Směnný kurz (%(currency)s za 1 jednotku této měny)"
+
+#: app/templates/fuel/form.html:147
+#, python-format
+msgid ""
+"How many %(currency)s one unit of the currency you paid in is worth. Leave "
+"it blank to enter amounts in %(currency)s."
+msgstr ""
+"Kolik %(currency)s má hodnotu jedna jednotka měny, ve které jste platili. "
+"Ponechte prázdné, chcete-li zadat částky v %(currency)s."
+
+#: app/templates/fuel/form.html:169
+msgid ""
+"The amounts above are worked out from these. Clear the exchange rate to "
+"enter them directly."
+msgstr ""
+"Částky výše se počítají z těchto údajů. Chcete-li je zadat přímo, vymažte "
+"směnný kurz."
+
+#: app/templates/fuel/form.html:173 app/templates/fuel/quick.html:96
 #: app/templates/vehicles/statistics.html:163
 msgid "Station"
 msgstr "Stanice"
 
-#: app/templates/fuel/form.html:118 app/templates/fuel/quick.html:100
+#: app/templates/fuel/form.html:177 app/templates/fuel/quick.html:100
 msgid "Select station or enter manually..."
 msgstr "Vyberte stanici nebo zadejte ručně..."
 
-#: app/templates/fuel/form.html:129
+#: app/templates/fuel/form.html:188
 msgid "e.g., Shell, BP"
 msgstr "např. Shell, BP"
 
-#: app/templates/fuel/form.html:133
+#: app/templates/fuel/form.html:192
 msgid "Add saved stations"
 msgstr "Přidat uložené stanice"
 
-#: app/templates/fuel/form.html:133
+#: app/templates/fuel/form.html:192
 msgid "for quick selection and price tracking"
 msgstr "pro rychlý výběr a sledování cen"
 
-#: app/templates/fuel/form.html:139 app/templates/fuel/index.html:93
+#: app/templates/fuel/form.html:198 app/templates/fuel/index.html:93
 #: app/templates/vehicles/form.html:61
 msgid "Fuel Type"
 msgstr "Typ paliva"
 
-#: app/templates/fuel/form.html:149
+#: app/templates/fuel/form.html:208
 msgid "Petrol grade"
 msgstr "Druh benzínu"
 
-#: app/templates/fuel/form.html:149
+#: app/templates/fuel/form.html:208
 msgid "Diesel grade"
 msgstr "Druh nafty"
 
-#: app/templates/fuel/form.html:163
+#: app/templates/fuel/form.html:222
 msgid "Distance on this fuel"
 msgstr "Vzdálenost na toto palivo"
 
-#: app/templates/fuel/form.html:168
+#: app/templates/fuel/form.html:227
 msgid ""
 "Distance run on this fuel since your last fill-up of it. The odometer can’t "
 "tell the fuels apart, so consumption for a dual-fuel vehicle needs this."
@@ -4000,11 +4247,11 @@ msgstr ""
 "paliva nerozliší, takže spotřeba u vozidla na dvě paliva tento údaj "
 "potřebuje."
 
-#: app/templates/fuel/form.html:177
+#: app/templates/fuel/form.html:236
 msgid "Full tank fill-up"
 msgstr "Plná nádrž"
 
-#: app/templates/fuel/form.html:179
+#: app/templates/fuel/form.html:238
 msgid ""
 "Consumption is measured between full tanks. Leave unticked for a partial "
 "fill-up — its fuel counts towards the next full tank."
@@ -4012,13 +4259,23 @@ msgstr ""
 "Spotřeba se měří mezi plnými nádržemi. U částečného tankování nechte "
 "nezaškrtnuté — jeho palivo se počítá do příští plné nádrže."
 
-#: app/templates/fuel/form.html:186
+#: app/templates/fuel/form.html:245
 msgid "Missed fill-up (incomplete data)"
 msgstr "Vynechané tankování (neúplná data)"
 
-#: app/templates/fuel/form.html:197
+#: app/templates/fuel/form.html:256
 msgid "Receipt / Attachment"
 msgstr "Účtenka / příloha"
+
+#: app/templates/fuel/form.html:299
+#, python-format
+msgid "1 %(foreign)s = %(rate)s %(home)s."
+msgstr "1 %(foreign)s = %(rate)s %(home)s."
+
+#: app/templates/fuel/form.html:300
+#, python-format
+msgid "%(amount)s %(foreign)s paid comes to %(converted)s %(home)s."
+msgstr "Zaplacených %(amount)s %(foreign)s odpovídá %(converted)s %(home)s."
 
 #: app/templates/fuel/index.html:9
 msgid "Track your fuel fill-ups and consumption"
@@ -4071,40 +4328,45 @@ msgstr "Plná"
 msgid "Missed"
 msgstr "Vynechané"
 
-#: app/templates/fuel/index.html:125
+#: app/templates/fuel/index.html:125 app/templates/vehicles/view.html:995
+#, python-format
+msgid "paid %(amount)s %(currency)s at %(rate)s"
+msgstr "zaplaceno %(amount)s %(currency)s v kurzu %(rate)s"
+
+#: app/templates/fuel/index.html:128
 #, python-format
 msgid "incl. tax %(amount)s"
 msgstr "vč. daně %(amount)s"
 
-#: app/templates/fuel/index.html:138 app/templates/vehicles/view.html:1004
+#: app/templates/fuel/index.html:141 app/templates/vehicles/view.html:1011
 msgid "Delete this fuel log?"
 msgstr "Smazat tento záznam o palivu?"
 
-#: app/templates/fuel/index.html:153
+#: app/templates/fuel/index.html:156
 msgid "No fill-ups match these filters."
 msgstr "Filtrům neodpovídají žádná tankování."
 
-#: app/templates/fuel/index.html:160
+#: app/templates/fuel/index.html:163
 msgid "No fuel logs"
 msgstr "Žádné záznamy o palivu"
 
-#: app/templates/fuel/index.html:161
+#: app/templates/fuel/index.html:164
 msgid "Start tracking your fuel fill-ups."
 msgstr "Začněte sledovat svá tankování."
 
-#: app/templates/fuel/index.html:179
+#: app/templates/fuel/index.html:182
 msgid "Charging History"
 msgstr "Historie nabíjení"
 
-#: app/templates/fuel/index.html:180
+#: app/templates/fuel/index.html:183
 msgid "Sessions logged for your electric and plug-in hybrid vehicles"
 msgstr "Zaznamenaná nabíjení pro vaše elektrická a plug-in hybridní vozidla"
 
-#: app/templates/fuel/index.html:188
+#: app/templates/fuel/index.html:191
 msgid "Add Charging Session"
 msgstr "Přidat nabíjení"
 
-#: app/templates/fuel/index.html:200
+#: app/templates/fuel/index.html:203
 msgid "kWh"
 msgstr "kWh"
 
@@ -4350,13 +4612,6 @@ msgstr "Nový plán údržby"
 msgid "Back to Maintenance"
 msgstr "Zpět k údržbě"
 
-#: app/templates/maintenance/form.html:45 app/templates/recurring/form.html:34
-#: app/templates/stations/form.html:20 app/templates/tires/form.html:39
-#: app/templates/vehicles/form.html:20
-#: app/templates/vehicles/part_form.html:29
-msgid "Name"
-msgstr "Jméno"
-
 #: app/templates/maintenance/form.html:48
 msgid "e.g., Oil Change"
 msgstr "např. výměna oleje"
@@ -4377,10 +4632,6 @@ msgstr ""
 "Nastavte, jak často se má tato údržba provádět. Můžete nastavit vzdálenost, "
 "čas nebo obojí."
 
-#: app/templates/maintenance/form.html:81
-msgid "Every (hours)"
-msgstr "Každých (motohodin)"
-
 #: app/templates/maintenance/form.html:84
 msgid "e.g., 250"
 msgstr "např. 250"
@@ -4393,25 +4644,13 @@ msgstr ""
 "Toto vozidlo se měří v motohodinách, takže jeho servisní interval se počítá "
 "v hodinách."
 
-#: app/templates/maintenance/form.html:89
-msgid "Every (km)"
-msgstr "Každých (km)"
-
 #: app/templates/maintenance/form.html:92
 msgid "e.g., 10000"
 msgstr "např. 10000"
 
-#: app/templates/maintenance/form.html:96
-msgid "Every (miles)"
-msgstr "Každých (mílí)"
-
 #: app/templates/maintenance/form.html:99
 msgid "e.g., 6000"
 msgstr "např. 6000"
-
-#: app/templates/maintenance/form.html:103
-msgid "Every (months)"
-msgstr "Každých (měsíců)"
 
 #: app/templates/maintenance/form.html:106
 msgid "e.g., 12"
@@ -4583,20 +4822,22 @@ msgid "Jot down anything worth remembering about your vehicles."
 msgstr "Poznamenejte si cokoli, co stojí za zapamatování o vašich vozidlech."
 
 #: app/templates/partials/garage_selector.html:6
-#: app/templates/vehicles/form.html:13
+#: app/templates/vehicles/form.html:13 app/templates/vehicles/index.html:58
 msgid "Garage"
 msgstr "Garáž"
 
 #: app/templates/partials/garage_selector.html:8
+#: app/templates/vehicles/index.html:59
 msgid "All accessible vehicles"
 msgstr "Všechna přístupná vozidla"
 
 #: app/templates/partials/garage_selector.html:8
-#: app/templates/vehicles/form.html:13
+#: app/templates/vehicles/form.html:13 app/templates/vehicles/index.html:59
 msgid "Ungrouped vehicles"
 msgstr "Vozidla bez skupiny"
 
 #: app/templates/partials/garage_selector.html:12
+#: app/templates/vehicles/index.html:70
 msgid "Manage garages"
 msgstr "Spravovat garáže"
 
@@ -4790,7 +5031,8 @@ msgid "Keep track of important dates for your vehicles"
 msgstr "Mějte přehled o důležitých termínech pro vaše vozidla"
 
 #: app/templates/reminders/index.html:17
-#: app/templates/reminders/index.html:141 app/templates/vehicles/view.html:288
+#: app/templates/reminders/index.html:141
+#: app/templates/vehicles/index.html:171 app/templates/vehicles/view.html:288
 msgid "Add Reminder"
 msgstr "Přidat připomenutí"
 
@@ -5232,7 +5474,7 @@ msgstr "Celková vzdálenost na této sadě"
 msgid "Purchased"
 msgstr "Zakoupeno"
 
-#: app/templates/tires/index.html:66 app/templates/vehicles/form.html:257
+#: app/templates/tires/index.html:66 app/templates/vehicles/form.html:266
 msgid "Status"
 msgstr "Stav"
 
@@ -5296,7 +5538,7 @@ msgstr "Upravit cestu"
 
 #: app/templates/trips/form.html:2 app/templates/trips/form.html:13
 #: app/templates/trips/form.html:157 app/templates/trips/index.html:31
-#: app/templates/vehicles/view.html:270
+#: app/templates/vehicles/index.html:168 app/templates/vehicles/view.html:270
 msgid "Log Trip"
 msgstr "Protokol cest"
 
@@ -5525,8 +5767,8 @@ msgstr "Vytvořte svou první šablonu"
 msgid "Edit Vehicle"
 msgstr "Upravit vozidlo"
 
-#: app/templates/vehicles/form.html:2 app/templates/vehicles/form.html:337
-#: app/templates/vehicles/index.html:33 app/templates/vehicles/index.html:116
+#: app/templates/vehicles/form.html:2 app/templates/vehicles/form.html:346
+#: app/templates/vehicles/index.html:33 app/templates/vehicles/index.html:203
 msgid "Add Vehicle"
 msgstr "Přidat vozidlo"
 
@@ -5635,53 +5877,69 @@ msgstr "Objem nádrže (L)"
 msgid "e.g., 50"
 msgstr "např. 50"
 
+#: app/templates/vehicles/form.html:125
+msgid "Usable battery capacity (kWh)"
+msgstr "Využitelná kapacita baterie (kWh)"
+
 #: app/templates/vehicles/form.html:128
+msgid "e.g., 75"
+msgstr "např. 75"
+
+#: app/templates/vehicles/form.html:131
+msgid ""
+"The usable (net) capacity, not the gross figure. Used with the state of "
+"charge to estimate consumption between charges."
+msgstr ""
+"Využitelná (čistá) kapacita, nikoli hrubá hodnota. Používá se se stavem "
+"nabití k odhadu spotřeby mezi nabíjeními."
+
+#: app/templates/vehicles/form.html:137
 msgid "Identification"
 msgstr "Identifikace"
 
-#: app/templates/vehicles/form.html:132
+#: app/templates/vehicles/form.html:141
 msgid "Registration / License Plate"
 msgstr "Registrační značka"
 
-#: app/templates/vehicles/form.html:135
+#: app/templates/vehicles/form.html:144
 msgid "e.g., ABC 123"
 msgstr "např. 1AB 2345"
 
-#: app/templates/vehicles/form.html:140 app/templates/vehicles/view.html:544
+#: app/templates/vehicles/form.html:149 app/templates/vehicles/view.html:544
 msgid "VIN"
 msgstr "VIN"
 
-#: app/templates/vehicles/form.html:143
+#: app/templates/vehicles/form.html:152
 msgid "Vehicle Identification Number"
 msgstr "Identifikační číslo vozidla"
 
-#: app/templates/vehicles/form.html:150
+#: app/templates/vehicles/form.html:159
 msgid "Photo"
 msgstr "Fotografie"
 
-#: app/templates/vehicles/form.html:153
+#: app/templates/vehicles/form.html:162
 msgid "Vehicle Image"
 msgstr "Obrázek vozidla"
 
-#: app/templates/vehicles/form.html:167 app/templates/vehicles/view.html:746
+#: app/templates/vehicles/form.html:176 app/templates/vehicles/view.html:746
 msgid "Specifications"
 msgstr "Specifikace"
 
-#: app/templates/vehicles/form.html:168
+#: app/templates/vehicles/form.html:177
 msgid "Add technical details like tire sizes, oil type, wiper sizes, etc."
 msgstr ""
 "Přidejte technické údaje jako rozměry pneumatik, typ oleje, rozměry stěračů "
 "apod."
 
-#: app/templates/vehicles/form.html:202
+#: app/templates/vehicles/form.html:211
 msgid "Add Specification"
 msgstr "Přidat specifikaci"
 
-#: app/templates/vehicles/form.html:207
+#: app/templates/vehicles/form.html:216
 msgid "Annual Mileage Tracking"
 msgstr "Sledování ročního nájezdu"
 
-#: app/templates/vehicles/form.html:208
+#: app/templates/vehicles/form.html:217
 msgid ""
 "Set a yearly distance limit to track progress — useful for leasing contracts"
 " or insurance policies."
@@ -5689,54 +5947,54 @@ msgstr ""
 "Nastavte roční limit vzdálenosti pro sledování postupu — užitečné pro "
 "leasingové smlouvy nebo pojistky."
 
-#: app/templates/vehicles/form.html:213
+#: app/templates/vehicles/form.html:222
 msgid "Annual Limit"
 msgstr "Roční limit"
 
-#: app/templates/vehicles/form.html:218
+#: app/templates/vehicles/form.html:227
 msgid "e.g. 25000"
 msgstr "např. 25000"
 
-#: app/templates/vehicles/form.html:222
+#: app/templates/vehicles/form.html:231
 msgid "Period Start Date"
 msgstr "Datum začátku období"
 
-#: app/templates/vehicles/form.html:226
+#: app/templates/vehicles/form.html:235
 msgid "e.g. the date your lease or insurance starts"
 msgstr "např. datum začátku vašeho leasingu nebo pojištění"
 
-#: app/templates/vehicles/form.html:228
+#: app/templates/vehicles/form.html:237
 msgid "Tracking resets on this date each year."
 msgstr "Sledování se každý rok k tomuto datu resetuje."
 
-#: app/templates/vehicles/form.html:237
+#: app/templates/vehicles/form.html:246
 msgid "General Notes"
 msgstr "Obecné poznámky"
 
-#: app/templates/vehicles/form.html:239
+#: app/templates/vehicles/form.html:248
 msgid "Any additional notes about this vehicle..."
 msgstr "Jakékoli další poznámky o tomto vozidle..."
 
-#: app/templates/vehicles/form.html:244
+#: app/templates/vehicles/form.html:253
 msgid "Default Trip Type"
 msgstr "Výchozí typ cesty"
 
-#: app/templates/vehicles/form.html:251
+#: app/templates/vehicles/form.html:260
 msgid "Pre-selected when logging a new trip for this vehicle"
 msgstr "Přednastaveno při zaznamenávání nové cesty pro toto vozidlo"
 
-#: app/templates/vehicles/form.html:262
+#: app/templates/vehicles/form.html:271
 msgid "Active (show in lists and calculations)"
 msgstr "Aktivní (zobrazit v seznamech a výpočtech)"
 
-#: app/templates/vehicles/form.html:268
+#: app/templates/vehicles/form.html:277
 msgid ""
 "Shared — all users on this instance can view and log against this vehicle"
 msgstr ""
 "Sdílené — všichni uživatelé této instance mohou toto vozidlo prohlížet a "
 "zaznamenávat záznamy"
 
-#: app/templates/vehicles/form.html:284
+#: app/templates/vehicles/form.html:293
 msgid ""
 "Link this vehicle to Tessie for automatic odometer and battery tracking. "
 "When enabled, manual odometer entry will be disabled."
@@ -5744,24 +6002,24 @@ msgstr ""
 "Propojte toto vozidlo s Tessie pro automatické sledování stavu tachometru a "
 "baterie. Po zapnutí bude ruční zadávání stavu tachometru zakázáno."
 
-#: app/templates/vehicles/form.html:288
+#: app/templates/vehicles/form.html:297
 msgid "Tessie VIN"
 msgstr "VIN pro Tessie"
 
-#: app/templates/vehicles/form.html:292
+#: app/templates/vehicles/form.html:301
 msgid "Enter Tesla VIN or select from list"
 msgstr "Zadejte VIN Tesly nebo vyberte ze seznamu"
 
-#: app/templates/vehicles/form.html:300
+#: app/templates/vehicles/form.html:309
 msgid "Lookup"
 msgstr "Vyhledat"
 
-#: app/templates/vehicles/form.html:311
+#: app/templates/vehicles/form.html:320
 msgid "Enable Tessie tracking (disables manual odometer entry)"
 msgstr ""
 "Povolit sledování přes Tessie (zakáže ruční zadávání stavu tachometru)"
 
-#: app/templates/vehicles/form.html:321
+#: app/templates/vehicles/form.html:330
 msgid "Tessie tracking is active for this vehicle"
 msgstr "Sledování přes Tessie je pro toto vozidlo aktivní"
 
@@ -5781,19 +6039,27 @@ msgstr "Aktivní vozidla"
 msgid "Archived"
 msgstr "Archivováno"
 
-#: app/templates/vehicles/index.html:86
+#: app/templates/vehicles/index.html:44
+msgid "Add Garage"
+msgstr "Přidat garáž"
+
+#: app/templates/vehicles/index.html:134
 msgid "Inactive"
 msgstr "Neaktivní"
 
-#: app/templates/vehicles/index.html:89
+#: app/templates/vehicles/index.html:137
 msgid "Shared"
 msgstr "Sdílené"
 
-#: app/templates/vehicles/index.html:107
+#: app/templates/vehicles/index.html:162 app/templates/vehicles/view.html:260
+msgid "Add Charging"
+msgstr "Přidat nabíjení"
+
+#: app/templates/vehicles/index.html:194
 msgid "No vehicles"
 msgstr "Žádná vozidla"
 
-#: app/templates/vehicles/index.html:108
+#: app/templates/vehicles/index.html:195
 msgid "Get started by adding your first vehicle."
 msgstr "Začněte přidáním svého prvního vozidla."
 
@@ -6285,10 +6551,6 @@ msgstr "tuny (odhad)"
 msgid "kg (estimated)"
 msgstr "kg (odhad)"
 
-#: app/templates/vehicles/view.html:260
-msgid "Add Charging"
-msgstr "Přidat nabíjení"
-
 #: app/templates/vehicles/view.html:296
 msgid "Parts"
 msgstr "Díly"
@@ -6474,15 +6736,15 @@ msgstr "Exportovat souhrn jako PNG"
 msgid "Export summary as JPEG"
 msgstr "Exportovat souhrn jako JPEG"
 
-#: app/templates/vehicles/view.html:984
+#: app/templates/vehicles/view.html:988
 msgid "(Full)"
 msgstr "(Plná)"
 
-#: app/templates/vehicles/view.html:1085
+#: app/templates/vehicles/view.html:1093
 msgid "Archive this vehicle"
 msgstr "Archivovat toto vozidlo"
 
-#: app/templates/vehicles/view.html:1086
+#: app/templates/vehicles/view.html:1094
 msgid ""
 "Archived vehicles won't appear in regular lists or calculations. You can "
 "restore them later."
@@ -6490,29 +6752,29 @@ msgstr ""
 "Archivovaná vozidla se nebudou zobrazovat v běžných seznamech ani výpočtech."
 " Později je můžete obnovit."
 
-#: app/templates/vehicles/view.html:1088
+#: app/templates/vehicles/view.html:1096
 msgid "Restore this vehicle"
 msgstr "Obnovit toto vozidlo"
 
-#: app/templates/vehicles/view.html:1089
+#: app/templates/vehicles/view.html:1097
 msgid ""
 "Restore this vehicle to make it active again and include it in calculations."
 msgstr ""
 "Obnovte toto vozidlo, aby bylo opět aktivní a bylo zahrnuto do výpočtů."
 
-#: app/templates/vehicles/view.html:1098
+#: app/templates/vehicles/view.html:1106
 msgid "Archive Vehicle"
 msgstr "Archivovat vozidlo"
 
-#: app/templates/vehicles/view.html:1108
+#: app/templates/vehicles/view.html:1116
 msgid "Restore Vehicle"
 msgstr "Obnovit vozidlo"
 
-#: app/templates/vehicles/view.html:1119
+#: app/templates/vehicles/view.html:1127
 msgid "Delete this vehicle"
 msgstr "Smazat toto vozidlo"
 
-#: app/templates/vehicles/view.html:1120
+#: app/templates/vehicles/view.html:1128
 msgid ""
 "Once you delete a vehicle, there is no going back. This will also delete all"
 " associated fuel logs and expenses."
@@ -6520,16 +6782,16 @@ msgstr ""
 "Jakmile vozidlo smažete, není cesty zpět. Tím se také smažou všechny "
 "související záznamy o palivu a výdaje."
 
-#: app/templates/vehicles/view.html:1124
+#: app/templates/vehicles/view.html:1132
 msgid ""
 "Are you sure you want to delete this vehicle? This action cannot be undone."
 msgstr "Opravdu chcete toto vozidlo smazat? Tuto akci nelze vzít zpět."
 
-#: app/templates/vehicles/view.html:1128
+#: app/templates/vehicles/view.html:1136
 msgid "Delete Vehicle"
 msgstr "Smazat vozidlo"
 
-#: app/templates/vehicles/view.html:1266
+#: app/templates/vehicles/view.html:1274
 msgid ""
 "Not enough data to show consumption trend. Add more fuel logs with full tank"
 " fills."
@@ -6537,6 +6799,6 @@ msgstr ""
 "Nedostatek dat pro zobrazení trendu spotřeby. Přidejte více záznamů o palivu"
 " s plným natankováním."
 
-#: app/templates/vehicles/view.html:1304
+#: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Zatím nejsou zaznamenány žádné ceny paliva."
