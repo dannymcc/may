@@ -193,8 +193,10 @@ The main dashboard shows an overview of all your vehicles with key statistics:
 ### Vehicles
 Add and manage your vehicles with detailed information:
 - Make, model, year, and registration
-- Fuel type and tank capacity
-- Custom specifications and notes
+- Fuel type and tank capacity, and the usable battery capacity of an electric or plug-in hybrid vehicle
+- Custom specifications and notes, with web addresses in notes shown as clickable links (useful for pointing at a document kept in Paperless or similar)
+- **Trailers and caravans**: choose **Trailer** or **Caravan** as the vehicle type and its fuel type becomes **No fuel**. Fuel logs and charging are hidden for it and refused by the forms, the REST API, imports and Home Assistant; tyres, expenses, documents, maintenance schedules and reminders work as for any vehicle. **No fuel** can also be chosen for any other vehicle
+- **Vehicle cards**: each card on the vehicle list shows the latest odometer reading (or engine hours) from any record, with quick buttons to log fuel, a charging session, an expense, a trip or a reminder. Only the actions you may use for that vehicle appear. Garages are switched with tabs at the top of the list, and **Add Garage** sits beside **Add Vehicle** for users who may create garages
 - **Tracking Unit**: Choose whether a vehicle's odometer counts distance or engine hours — plant and machinery are metered in hours, and their consumption and running costs are worked out per hour rather than per mile. The unit is fixed once anything has been logged against the odometer, since changing it would reinterpret every existing reading. Readings and the figures beside them are labelled in hours throughout ("h", "L / h", "Cost per h"), every form that records a reading calls the field "Engine hours" rather than "Odometer" — including the trip and charging forms — and a maintenance schedule for such a vehicle is set in engine hours instead of kilometres or miles. The CSV exports state each row's own unit, so engine hours are never filed under a distance heading alongside the cars, and the Home Assistant endpoints report the unit the reading is actually in — `unit_distance` (and `distance_unit` on the stats endpoint) is `h` for such a vehicle rather than the account's distance preference. Where a total spans both kinds of vehicle, as the dashboard and the trip summaries can, it says "mixed units" rather than adding engine hours to miles and calling the result a distance. The tracking unit is set on the vehicle page and is still neither exposed nor settable over the REST API; vehicles created there are tracked by distance
 - **Photo Gallery**: Upload as many photos per vehicle as you like from the "Photos" section on the vehicle page. Any of them can be set as the main photo — the one shown on the dashboard and vehicle list — and the vehicle page steps through the rest with left/right arrows
 - **Vehicle Sharing**: Mark a vehicle as "Shared" to make it visible and loggable by all users on the instance
@@ -228,6 +230,8 @@ the costs you track. JSON backups preserve this value.
 Track every fill-up with:
 - Date, odometer reading, and fuel amount
 - Total cost and price per unit
+- An optional discount per unit and an optional **flat discount** off the whole fill-up, such as a loyalty-card reward. Both come off before the total: total = volume × (price − discount per unit) − flat discount, and a unit price worked out from the total adds them back
+- **Paid in another currency**: when you fill up abroad, open this section on the full form, enter the currency code, the exchange rate (how much of your own currency one unit of it is worth) and the amounts as paid. May converts them into your own currency, which is what every statistic uses, and keeps the original total, currency and rate, shown under the fill-up's cost as "paid 52.30 EUR at 0.85". The same three fields are in the API, the exports and backups
 - Full tank indicator for accurate consumption calculations
 - Automatic MPG/L per 100km calculations
 - Fuel type selection for vehicles that take more than one fuel, including hybrids (petrol or diesel), so station price charts stay grouped by the fuel actually bought
@@ -265,7 +269,10 @@ AdBlue propels nothing — so it is never asked for the distance.
 Log charging sessions for electric and plug-in hybrid vehicles:
 - Date, optional start and end times, and the odometer reading
 - Energy added in kWh, state of charge at each end, and cost — the total is worked out from the price per kWh where you do not enter it yourself
-- Charger type, location and network, so home and public charging can be told apart
+- Charger type, location and network, so home and public charging can be told apart. Networks and locations you have used before are suggested as you type, and picking a previous location fills in its network, charger type and price per kWh where those are still empty
+- Enter the total cost instead of the price per kWh and the price is worked out from the kWh, then saved and shown in the history
+- **Duplicate** on any session opens a new one pre-filled from it, ready for the new readings
+- With a usable battery capacity set on the vehicle, each session shows an estimate of the consumption since the previous charge: the drop in state of charge times the capacity, over the distance driven. It is labelled as an estimate, since the displayed charge level is not exact and charging losses are not counted
 - The list is ordered by date, most recent first; sessions sharing a date are ordered by their odometer reading, so the most recent charge sits at the top. This matters most on a plug-in hybrid, which may be charged several times in a day
 
 Consumption uses completed intervals between charges at your usual reference level, which does not need to be a full battery. Mark lower charges as **Partial charge**: their energy accumulates until the next reference charge. A run of partial charges does not extend the completed average. Mark **Missed charge** on the first recorded session after an unrecorded charge; the affected interval is excluded, and subsequent complete intervals can count again. State-of-charge percentages are optional. For same-day sessions, recorded start times determine the calculation order. Date-only records retain odometer ordering; mixed timed/untimed sessions or duplicate times make intervals touching that day ambiguous and exclude them from consumption.
@@ -275,7 +282,9 @@ The first charge establishes the starting reading; its energy belongs before the
 ### Expenses
 Categorize all vehicle-related costs:
 - Maintenance & Repairs
-- Inspection (MOT, roadworthy checks)
+- Service
+- MOT
+- Inspection (roadworthy checks)
 - Insurance
 - Tax & Registration
 - Parking & Tolls
@@ -284,7 +293,9 @@ Categorize all vehicle-related costs:
 
 Record odometer readings alongside costs, and expand any expense row to see vendor, notes, and links to any attached receipts inline. An expense can have several receipts — select more than one file when adding or editing it. An odometer recorded against an expense counts towards the vehicle's latest reading, alongside fuel logs, trips and charging sessions. Saving an expense returns you to the expenses list, unless you started from a vehicle page, in which case you go back to that vehicle.
 
-Use the Vehicle and Category dropdowns and Description search in the Expenses table headers, then select **Apply** (or press Enter in the search field). Filters combine within the selected garage, stay in the URL when you reload or share the page, and update the vendor totals. **Clear filters** restores the full list for that garage.
+Use the Vehicle and Category dropdowns and Description search in the Expenses table headers, then select **Apply** (or press Enter in the search field). Filters combine within the selected garage, stay in the URL when you reload or share the page, and update the vendor totals. **Clear filters** restores the full list for that garage. Select a column heading to sort by date, vehicle, category, description, odometer or cost, and again to reverse it. Editing or deleting an expense returns you to the list with the same filters and order.
+
+An optional **Recurring maintenance** section on the expense form marks an existing maintenance schedule as done, or starts a new one with an interval in distance (or engine hours), months or both, so a service is logged once rather than twice. The expense's date and reading count as the last time the work was done. A schedule already done after the expense's date is left as it is.
 
 ### Trips
 Log journeys for mileage and tax records:
@@ -296,7 +307,7 @@ Log journeys for mileage and tax records:
 
 ### Reminders
 Never miss important dates:
-- MOT/Inspection due dates
+- MOT/Inspection due dates. For UK vehicles, refreshing the DVLA details adds an "MOT due" reminder on the MOT expiry date, 30 days' notice, and moves it when the expiry changes. A completed reminder, or an MOT reminder of your own on another date, is left alone
 - Service intervals
 - Insurance renewals
 - Tax payments
@@ -309,7 +320,7 @@ Plan regular maintenance tasks:
 - A vehicle tracked in engine hours takes its interval in hours instead (e.g., every 250 hours). The km and miles boxes are hidden for it, since no distance interval could be compared against an hour reading, and "due soon" means within 25 hours rather than 500
 - Track completion history
 - Automatic reminder generation
-- Link to expenses when completed
+- Link to expenses when completed, or create a schedule straight from an expense
 
 ### Tire Sets
 Track summer, winter and all-season sets separately:

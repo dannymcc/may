@@ -25,6 +25,43 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   in the browser instead of downloaded, with a PDF preview on the document
   page. Contributed by [@gwenvador](https://github.com/gwenvador).
   ([#471](https://github.com/dannymcc/may/pull/471))
+- A **flat discount** on a fill-up, such as a loyalty-card reward, alongside
+  the discount per unit. It comes off the total after the per-unit discount
+  and is added back when the unit price is worked out from the total. It is
+  in the API, CSV import and export, JSON export and backups.
+  ([#416](https://github.com/dannymcc/may/issues/416))
+- Fill-ups **paid in another currency**: the full fuel form takes the
+  currency code, the exchange rate and the amounts as paid, converts them into
+  your own currency and keeps the original total, currency and rate, shown
+  under the fill-up's cost. Also in the API, exports and backups.
+  ([#417](https://github.com/dannymcc/may/issues/417))
+- Web addresses in notes and descriptions (vehicles, expenses, documents,
+  maintenance, notes, trips, tyres, parts, reminders, readings and the
+  timeline) are clickable links that open in a new tab.
+  ([#395](https://github.com/dannymcc/may/issues/395))
+- **MOT** and **Service** expense categories. ([#385](https://github.com/dannymcc/may/issues/385))
+- Sort the Expenses table by any column. Editing or deleting an expense
+  returns to the list with the same filters and order. ([#421](https://github.com/dannymcc/may/issues/421))
+- An optional **Recurring maintenance** section on the expense form marks a
+  maintenance schedule as done or creates a new one from the expense, so a
+  service is no longer entered twice. ([#478](https://github.com/dannymcc/may/issues/478))
+- For UK vehicles, refreshing the DVLA details keeps an **MOT due** reminder
+  on the MOT expiry date. ([#386](https://github.com/dannymcc/may/issues/386))
+- EV charging: the price per kWh is worked out from the total cost when only
+  the total is entered; each session shows an estimated consumption since the
+  previous charge from the drop in state of charge and a new **usable battery
+  capacity** on the vehicle; and previously used networks are suggested.
+  ([#420](https://github.com/dannymcc/may/issues/420))
+- Charging locations used before are suggested and fill in their network,
+  charger type and price, and a **Duplicate** action starts a new session
+  from an existing one. ([#382](https://github.com/dannymcc/may/issues/382))
+- **Trailer** and **Caravan** vehicle types and a **No fuel** option, which
+  hides fuel logs and charging for the vehicle and refuses them in the forms,
+  API, imports and Home Assistant. ([#398](https://github.com/dannymcc/may/issues/398))
+- Vehicle cards show the latest odometer reading and quick buttons to log
+  fuel, charging, an expense, a trip or a reminder; garages are switched with
+  tabs, and an **Add Garage** button sits beside **Add Vehicle**.
+  ([#482](https://github.com/dannymcc/may/issues/482))
 
 ### Fixed
 - Monthly, quarterly, six-monthly and yearly recurring expenses and
@@ -40,8 +77,12 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   ([#483](https://github.com/dannymcc/may/pull/483))
 
 ### Upgrade compatibility
-- No database migration or data conversion is required for the changes
-  above. Consumption figures on the vehicle page are unchanged; the
+- Two automatic additive migrations add nullable columns to fuel logs: the
+  flat discount, and the original currency, exchange rate and original total.
+  Existing fill-ups are unchanged and API clients and backups that omit the
+  new fields are still accepted. Charging sessions, expenses and vehicles need
+  no data conversion: the usable battery capacity uses an existing column and
+  is blank until set. Consumption figures on the vehicle page are unchanged; the
   Statistics page reuses the same full-tank spans. Existing recurring
   expenses pick up the corrected day from their start date at their next
   due date.
