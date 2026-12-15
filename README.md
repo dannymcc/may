@@ -408,6 +408,8 @@ Store important vehicle documents:
 - Service manuals and instruction booklets (up to 300MB)
 - MOT certificates
 - Any file type (PDF, images, Word, Excel, text, ePub) with expiry date tracking
+- Search by title, description, file name, reference number, type or vehicle
+- View PDFs, images, text and CSV files in the browser without downloading them
 
 ### Fuel Stations
 Save your favorite stations:

@@ -11,10 +11,40 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 ## [Unreleased]
 
 ### Added
-- A Statistics page per vehicle, opened from the vehicle page, with detailed fuel, cost and distance figures for all time, the last 12 months, this year, any year or a custom range: average, lowest, highest and latest consumption, fuel price, fill-up interval, volume and cost; monthly and cumulative costs by category; cost per day and per distance; largest expenses; monthly distance and estimates; a year-by-year table; and fuel stations used.
+- A **Statistics** page per vehicle, opened from the vehicle page, with
+  detailed fuel, cost and distance figures for all time, the last 12 months,
+  this year, any year or a custom range: average, lowest, highest and latest
+  consumption, fuel price, fill-up interval, volume and cost; monthly and
+  cumulative costs by category; cost per day and per distance; largest
+  expenses; monthly distance and estimates; a year-by-year table; and fuel
+  stations used. Contributed by
+  [@szentedaniel](https://github.com/szentedaniel).
+  ([#481](https://github.com/dannymcc/may/pull/481))
+- **Documents** can be searched by title, description, file name, reference
+  number, type or vehicle, and PDFs, images, text and CSV files can be viewed
+  in the browser instead of downloaded, with a PDF preview on the document
+  page. Contributed by [@gwenvador](https://github.com/gwenvador).
+  ([#471](https://github.com/dannymcc/may/pull/471))
+
+### Fixed
+- Monthly, quarterly, six-monthly and yearly recurring expenses and
+  month-based maintenance schedules no longer slide off their day after a
+  short month: a schedule on the 31st now runs 28 Feb, 31 Mar, 30 Apr rather
+  than staying on the 28th, and one started on 29 February returns to the
+  29th in a leap year. Contributed by
+  [@Mohith-Kumar28](https://github.com/Mohith-Kumar28).
+  ([#469](https://github.com/dannymcc/may/pull/469))
+
+### Dependencies
+- Authlib, used for single sign-on, now requires 1.9.11 or later.
+  ([#483](https://github.com/dannymcc/may/pull/483))
 
 ### Upgrade compatibility
-- No database migration or data conversion is required. Consumption figures on the vehicle page are unchanged; the Statistics page reuses the same full-tank spans.
+- No database migration or data conversion is required for the changes
+  above. Consumption figures on the vehicle page are unchanged; the
+  Statistics page reuses the same full-tank spans. Existing recurring
+  expenses pick up the corrected day from their start date at their next
+  due date.
 
 ## [0.51.0] - 2026-12-13
 
