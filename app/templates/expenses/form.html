@@ -94,24 +94,59 @@
                     {% endif %}
                 </div>
 
-                {% if not expense and maintenance_schedules %}
-                <div>
-                    <label for="maintenance_schedule_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Mark Maintenance as Performed') }}</label>
-                    <select name="maintenance_schedule_id" id="maintenance_schedule_id" multiple size="4"
-                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
-                        {% for schedule in maintenance_schedules %}
-                        <option value="{{ schedule.id }}" data-vehicle-id="{{ schedule.vehicle_id }}">{{ schedule.name }}</option>
-                        {% endfor %}
-                    </select>
-                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _('Optional — records each selected schedule as performed on the expense date') }}</p>
-                </div>
-                {% endif %}
 
                 <div class="sm:col-span-2">
                     <label for="notes" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Notes') }}</label>
                     <textarea name="notes" id="notes" rows="2"
                               class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">{{ expense.notes if expense and expense.notes is not none else '' }}</textarea>
                 </div>
+
+                {% if can_write('maintenance') %}
+                {# Mark a schedule done or start a recurring one from this
+                   expense (#86, #387, #478). Collapsed unless wanted. #}
+                {% set form_unit = form_vehicle.get_reading_unit() if form_vehicle else current_user.distance_unit %}
+                <details id="maintenance-section" class="sm:col-span-2 rounded-md border border-gray-200 dark:border-gray-700 px-4 py-3">
+                    <summary class="cursor-pointer text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Recurring maintenance') }}</summary>
+                    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ _('Optional — mark a maintenance schedule as done, or start a new one, from this expense.') }}</p>
+                    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        {% if maintenance_schedules %}
+                        <div class="sm:col-span-2" id="maintenance-schedule-field">
+                            <label for="maintenance_schedule_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Mark Maintenance as Performed') }}</label>
+                            <select name="maintenance_schedule_id" id="maintenance_schedule_id" multiple size="4"
+                                    class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                                {% for schedule in maintenance_schedules %}
+                                <option value="{{ schedule.id }}" data-vehicle-id="{{ schedule.vehicle_id }}">{{ schedule.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _('Optional — records each selected schedule as performed on the expense date') }}</p>
+                        </div>
+                        {% endif %}
+                        <div class="sm:col-span-2 flex items-center">
+                            <input type="checkbox" name="create_schedule" id="create_schedule"
+                                   class="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                            <label for="create_schedule" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ _('Create a new recurring maintenance schedule') }}</label>
+                        </div>
+                        <div class="sm:col-span-2" data-new-schedule>
+                            <label for="schedule_name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Name') }}</label>
+                            <input type="text" name="schedule_name" id="schedule_name" maxlength="100"
+                                   class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _("Defaults to the description. The expense's date and reading count as the last time it was done.") }}</p>
+                        </div>
+                        <div data-new-schedule>
+                            <label for="schedule_interval_distance" id="schedule-interval-distance-label"
+                                   data-label-km="{{ _('Every (km)') }}" data-label-mi="{{ _('Every (miles)') }}" data-label-h="{{ _('Every (hours)') }}"
+                                   class="block text-sm font-medium text-gray-700 dark:text-gray-300">{% if form_unit == 'h' %}{{ _('Every (hours)') }}{% elif form_unit == 'mi' %}{{ _('Every (miles)') }}{% else %}{{ _('Every (km)') }}{% endif %}</label>
+                            <input type="number" name="schedule_interval_distance" id="schedule_interval_distance" min="1" step="1"
+                                   class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                        </div>
+                        <div data-new-schedule>
+                            <label for="schedule_interval_months" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Every (months)') }}</label>
+                            <input type="number" name="schedule_interval_months" id="schedule_interval_months" min="1" step="1"
+                                   class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                        </div>
+                    </div>
+                </details>
+                {% endif %}
 
                 <div class="sm:col-span-2">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Receipts / Attachments') }}</label>
@@ -193,10 +228,30 @@
                     if (match) visible++;
                     if (!match && opt.selected) opt.selected = false;
                 });
-                scheduleSelect.closest('div').style.display = visible ? '' : 'none';
+                document.getElementById('maintenance-schedule-field').style.display = visible ? '' : 'none';
             }
             vehicleSelect.addEventListener('change', filterSchedules);
             filterSchedules();
+        }
+
+        // A new schedule's distance interval is in the vehicle's own unit (#478)
+        const intervalLabel = document.getElementById('schedule-interval-distance-label');
+        if (intervalLabel) {
+            function updateIntervalUnit() {
+                const selected = vehicleSelect.options[vehicleSelect.selectedIndex];
+                const unit = selected ? selected.dataset.odometerUnit : '';
+                const text = intervalLabel.dataset['label' + (unit === 'h' ? 'H' : unit === 'mi' ? 'Mi' : 'Km')];
+                if (text) intervalLabel.textContent = text;
+            }
+            vehicleSelect.addEventListener('change', updateIntervalUnit);
+            updateIntervalUnit();
+
+            // The schedule is named after the expense unless given a name
+            const description = document.getElementById('description');
+            const scheduleName = document.getElementById('schedule_name');
+            function syncScheduleName() { scheduleName.placeholder = description.value; }
+            description.addEventListener('input', syncScheduleName);
+            syncScheduleName();
         }
 
         // Drop the reminder link if the expense is moved to another vehicle (#296)

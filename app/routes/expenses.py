@@ -11,8 +11,12 @@ from app import db
 from app.utils import parse_decimal
 from app.models import Vehicle, Expense, Attachment, MaintenanceSchedule, Reminder, EXPENSE_CATEGORIES
 from app.routes.reminders import complete_reminder
+from app.routes.maintenance import mark_performed
 
 bp = Blueprint('expenses', __name__, url_prefix='/expenses')
+
+# The maintenance type of a schedule created from an expense (#478).
+MAINTENANCE_TYPE_FOR_CATEGORY = {'service': 'full_service'}
 
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf'}
 
@@ -99,6 +103,82 @@ def _active_schedules(vehicle_ids):
         MaintenanceSchedule.vehicle_id.in_(vehicle_ids),
         MaintenanceSchedule.is_active.is_(True),
     ).order_by(MaintenanceSchedule.name).all()
+
+
+def _schedule_options(vehicle_ids):
+    """Schedules the expense form may offer, or none for an account that
+    may not change maintenance (#478)."""
+    if not current_user.can_write('maintenance'):
+        return []
+    return _active_schedules(vehicle_ids)
+
+
+def _positive_int(value):
+    """A whole interval of at least 1 from a form field, or None."""
+    try:
+        number = int(parse_decimal(value)) if value not in (None, '') else None
+    except (TypeError, ValueError):
+        return None
+    return number if number and number > 0 else None
+
+
+def _apply_maintenance(expense, vehicle):
+    """Mark linked schedules performed and create a new one (#86, #387, #478).
+
+    Linked schedules must belong to the expense's own vehicle; anything else
+    is ignored. Both actions stamp the expense's date and reading (or, with
+    no reading, the vehicle's latest) as the last time the work was done.
+    Returns the flash messages to show once the expense is saved.
+    """
+    messages = []
+    if not current_user.can_write('maintenance') or not current_user.can_write_vehicle(vehicle):
+        return messages
+
+    odometer = expense.odometer if expense.odometer is not None else vehicle.get_last_odometer()
+
+    schedule_ids = request.form.getlist('maintenance_schedule_id', type=int)
+    for schedule_id in dict.fromkeys(schedule_ids):
+        if not schedule_id:
+            continue
+        schedule = db.session.get(MaintenanceSchedule, schedule_id)
+        if schedule and schedule.vehicle_id == vehicle.id and schedule.is_active:
+            mark_performed(schedule, expense.date, odometer)
+            messages.append(('success', _('Maintenance "%(name)s" marked as completed')
+                             % {'name': schedule.name}))
+
+    if request.form.get('create_schedule') != 'on':
+        return messages
+
+    interval_distance = _positive_int(request.form.get('schedule_interval_distance'))
+    interval_months = _positive_int(request.form.get('schedule_interval_months'))
+    if not interval_distance and not interval_months:
+        messages.append(('warning', _('No maintenance schedule was created: give it an '
+                                      'interval in distance, months or both.')))
+        return messages
+
+    name = (request.form.get('schedule_name') or '').strip() or expense.description
+    schedule = MaintenanceSchedule(
+        vehicle_id=vehicle.id,
+        user_id=current_user.id,
+        name=name[:100],
+        maintenance_type=MAINTENANCE_TYPE_FOR_CATEGORY.get(expense.category, 'custom'),
+        interval_months=interval_months,
+        auto_remind=True,
+    )
+    schedule.vehicle = vehicle
+    # The distance interval is entered in the vehicle's own unit, like the
+    # reading beside it: engine hours, kilometres or miles (#282).
+    if interval_distance:
+        if vehicle.tracks_hours():
+            schedule.interval_hours = interval_distance
+        elif vehicle.get_effective_odometer_unit() == 'mi':
+            schedule.interval_miles = interval_distance
+        else:
+            schedule.interval_km = interval_distance
+    db.session.add(schedule)
+    mark_performed(schedule, expense.date, odometer)
+    messages.append(('success', _('Maintenance schedule "%(name)s" created') % {'name': schedule.name}))
+    return messages
 
 
 def _open_reminder(reminder_id, vehicle_ids, vehicle_id=None):
@@ -245,21 +325,9 @@ def new():
 
         db.session.add(expense)
 
-        # Optionally mark maintenance schedules as performed by this
-        # expense (#86, #387): stamps the expense's date/odometer onto each
-        # selected schedule and recalculates its next due point.
-        schedule_ids = request.form.getlist('maintenance_schedule_id', type=int)
-        for schedule_id in dict.fromkeys(schedule_ids):
-            if not schedule_id:
-                continue
-            schedule = db.session.get(MaintenanceSchedule, schedule_id)
-            if schedule and schedule.vehicle_id == vehicle_id:
-                schedule.last_performed_date = date
-                schedule.last_performed_odometer = (
-                    expense.odometer or vehicle.get_last_odometer()
-                )
-                schedule.calculate_next_due()
-                schedule.close_auto_reminders()
+        # Optionally mark maintenance schedules as performed by this expense,
+        # or start a new recurring one from it (#86, #387, #478).
+        maintenance_messages = _apply_maintenance(expense, vehicle)
 
         # Optionally complete the reminder this expense was logged for
         # (#296), rolling a recurring reminder on to its next occurrence.
@@ -275,6 +343,8 @@ def new():
         _flash_skipped_attachments(skipped)
 
         flash(_('Expense added successfully'), 'success')
+        for category, message in maintenance_messages:
+            flash(message, category)
         if reminder_message:
             flash(reminder_message, 'success')
 
@@ -299,7 +369,7 @@ def new():
                            vehicles=vehicles,
                            categories=EXPENSE_CATEGORIES,
                            known_vendors=_known_vendors(vehicle_ids),
-                           maintenance_schedules=_active_schedules(vehicle_ids),
+                           maintenance_schedules=_schedule_options(vehicle_ids),
                            reminder=reminder,
                            selected_vehicle_id=selected_vehicle_id)
 
@@ -340,7 +410,10 @@ def edit(expense_id):
                                    expense=expense,
                                    vehicles=vehicles,
                                    categories=EXPENSE_CATEGORIES,
+                                   maintenance_schedules=_schedule_options([v.id for v in vehicles]),
                                    selected_vehicle_id=expense.vehicle_id)
+
+        maintenance_messages = _apply_maintenance(expense, expense.vehicle)
 
         # Handle attachment uploads (one or more)
         skipped = _save_attachments(expense, request.files.getlist('attachment'))
@@ -348,6 +421,8 @@ def edit(expense_id):
         db.session.commit()
         _flash_skipped_attachments(skipped)
         flash(_('Expense updated successfully'), 'success')
+        for category, message in maintenance_messages:
+            flash(message, category)
 
         # Redirect back to vehicle page if we came from there (#283)
         if request.form.get('return_to') == 'vehicle':
@@ -359,6 +434,7 @@ def edit(expense_id):
                            expense=expense,
                            vehicles=vehicles,
                            categories=EXPENSE_CATEGORIES,
+                           maintenance_schedules=_schedule_options([v.id for v in vehicles]),
                            selected_vehicle_id=expense.vehicle_id)
 
 

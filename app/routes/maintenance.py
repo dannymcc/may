@@ -34,6 +34,22 @@ def _record_completion(schedule):
         ))
 
 
+def mark_performed(schedule, performed_date, odometer):
+    """Record ``schedule`` as performed on ``performed_date`` at ``odometer``.
+
+    Keeps a history event for the previous and the new completion, rolls the
+    next due point on and closes the schedule's open automatic reminders.
+    Shared by the "mark as done" action here and the expense form (#478) so
+    both complete a schedule the same way. The caller commits.
+    """
+    _record_completion(schedule)
+    schedule.last_performed_date = performed_date
+    schedule.last_performed_odometer = odometer
+    schedule.calculate_next_due()
+    schedule.close_auto_reminders()
+    _record_completion(schedule)
+
+
 @bp.route('/history')
 @login_required
 def history():
@@ -206,8 +222,6 @@ def complete(schedule_id):
         flash(_('Access denied'), 'error')
         return redirect(url_for('maintenance.index'))
 
-    _record_completion(schedule)
-
     # Update last performed — honouring a user-chosen completion date (#220)
     performed_date = date.today()
     if request.form.get('performed_date'):
@@ -217,17 +231,11 @@ def complete(schedule_id):
             ).date()
         except ValueError:
             pass
-    schedule.last_performed_date = performed_date
     if request.form.get('odometer'):
-        schedule.last_performed_odometer = parse_decimal(request.form.get('odometer'))
+        odometer = parse_decimal(request.form.get('odometer'))
     else:
-        schedule.last_performed_odometer = schedule.vehicle.get_last_odometer()
-
-    # Calculate next due
-    schedule.calculate_next_due()
-    schedule.close_auto_reminders()
-
-    _record_completion(schedule)
+        odometer = schedule.vehicle.get_last_odometer()
+    mark_performed(schedule, performed_date, odometer)
 
     # Create expense if requested
     if request.form.get('create_expense') == 'on':
