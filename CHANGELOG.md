@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [Unreleased]
+
+### Added
+- **Notes** and **reminders** in the REST API: list, create, read, update and
+  delete both, and mark reminders completed or not completed. Completing a
+  recurring reminder creates the next one, as on the web page.
+  `GET /api/v1/reminder-types` lists the reminder types and recurrence units.
+
 ## [0.52.0] - 2026-12-15
 
 ### Added
