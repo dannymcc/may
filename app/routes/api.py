@@ -16,6 +16,7 @@ from datetime import datetime, date as date_cls
 from flask import Blueprint, jsonify, request, send_from_directory, current_app, url_for, render_template, Response, flash, redirect, session
 from flask_login import login_required, current_user
 from app import db
+from app.permissions import request_api_key
 from app.models import (
     User, Vehicle, VehicleSpec, FuelLog, Expense, EXPENSE_CATEGORIES,
     Reminder, MaintenanceSchedule, RecurringExpense, FuelStation,
@@ -135,16 +136,9 @@ def api_auth_required(f):
     """Decorator for API key authentication"""
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        api_key = None
-
-        # Check Authorization header
-        auth_header = request.headers.get('Authorization')
-        if auth_header and auth_header.startswith('Bearer '):
-            api_key = auth_header[7:]
-
-        # Check X-API-Key header
-        if not api_key:
-            api_key = request.headers.get('X-API-Key')
+        # Parse the key exactly as the permission hook does, so the role
+        # check and the handler always act for the same account.
+        api_key = request_api_key()
 
         if not api_key:
             return jsonify({'error': 'API key required', 'code': 'missing_api_key'}), 401
@@ -2092,8 +2086,8 @@ def api_list_notes(vehicle_id):
     if vehicle not in user.get_all_vehicles():
         return _api_error('Vehicle not found or access denied', 'not_found', 404)
 
-    limit = min(request.args.get('limit', 100, type=int), 500)
-    offset = request.args.get('offset', 0, type=int)
+    limit = min(max(request.args.get('limit', 100, type=int), 0), 500)
+    offset = max(request.args.get('offset', 0, type=int), 0)
 
     query = vehicle.note_entries
     if request.args.get('sort', 'desc') == 'asc':
@@ -2233,7 +2227,11 @@ def _apply_reminder_fields(reminder, data):
     if 'reminder_type' in data:
         reminder.reminder_type = _api_choice(data['reminder_type'], 'reminder_type', REMINDER_TYPES)
     if 'due_date' in data:
-        reminder.due_date = _api_date(data['due_date'], 'due_date')
+        due_date = _api_date(data['due_date'], 'due_date')
+        if due_date != reminder.due_date:
+            # A new date needs its own notification, even if the old one was sent.
+            reminder.notification_sent = False
+        reminder.due_date = due_date
     # An unchanged legacy value (quarterly, biannual) may be sent back as read.
     if 'recurrence' in data and data['recurrence'] != reminder.recurrence:
         reminder.recurrence = _api_choice(data['recurrence'], 'recurrence', RECURRENCE_OPTIONS)
@@ -2264,8 +2262,8 @@ def api_list_reminders(vehicle_id):
     if vehicle not in user.get_all_vehicles():
         return _api_error('Vehicle not found or access denied', 'not_found', 404)
 
-    limit = min(request.args.get('limit', 100, type=int), 500)
-    offset = request.args.get('offset', 0, type=int)
+    limit = min(max(request.args.get('limit', 100, type=int), 0), 500)
+    offset = max(request.args.get('offset', 0, type=int), 0)
     reminder_type = request.args.get('type')
     completed = request.args.get('completed')
 

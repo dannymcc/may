@@ -137,13 +137,22 @@ def _acting_user():
 
     from app.models import User
 
-    api_key = None
+    api_key = request_api_key()
+    return User.get_by_api_key(api_key) if api_key else None
+
+
+def request_api_key():
+    """The API key a request carries: a Bearer token, else the X-API-Key header.
+
+    The permission hook and ``api_auth_required`` both use this, so they can
+    never resolve different accounts from the same request.
+    """
     auth_header = request.headers.get('Authorization')
     if auth_header and auth_header.lower().startswith('bearer '):
         api_key = auth_header[7:]
-    if not api_key:
-        api_key = request.headers.get('X-API-Key')
-    return User.get_by_api_key(api_key) if api_key else None
+        if api_key:
+            return api_key
+    return request.headers.get('X-API-Key')
 
 
 def _wants_json():

@@ -19,6 +19,11 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 ### Fixed
 - A reminder with an extremely long lead time or early due date no longer stops
   the remaining reminder notifications from being sent.
+- Completing a recurring reminder due in the year 9999 no longer fails; it is
+  completed without a next occurrence.
+- API requests that send both an `Authorization` header and an `X-API-Key`
+  header are checked against the same account's role as the one that makes the
+  change. A lowercase `bearer` scheme is now accepted.
 
 ## [0.52.0] - 2026-12-15
 

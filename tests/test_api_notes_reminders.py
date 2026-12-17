@@ -209,6 +209,24 @@ class TestReminders:
         assert resp.get_json()['due_date'] == '2031-02-01'
         assert resp.get_json()['title'] == 'Battery warranty'
 
+    def test_new_due_date_rearms_notification(self, client, api_headers, reminder):
+        reminder.notification_sent = True
+        db.session.commit()
+        url = f'/api/v1/reminders/{reminder.id}'
+
+        client.patch(url, headers=api_headers, json={'title': 'Renamed', 'due_date': '2030-01-31'})
+        assert db.session.get(Reminder, reminder.id).notification_sent is True
+
+        client.patch(url, headers=api_headers, json={'due_date': '2031-02-01'})
+        assert db.session.get(Reminder, reminder.id).notification_sent is False
+
+    @pytest.mark.parametrize('kind', ['notes', 'reminders'])
+    def test_negative_limit_and_offset_are_clamped(self, client, api_headers, sample_vehicle, kind):
+        data = client.get(f'/api/v1/vehicles/{sample_vehicle.id}/{kind}?limit=-1&offset=-5',
+                          headers=api_headers).get_json()
+        assert data['limit'] == 0 and data['offset'] == 0
+        assert data[kind] == []
+
     def test_rejected_patch_changes_nothing(self, client, api_headers, reminder):
         resp = client.patch(f'/api/v1/reminders/{reminder.id}', headers=api_headers,
                             json={'title': 'New', 'due_date': None})
@@ -241,6 +259,13 @@ class TestReminders:
         db.session.commit()
         assert client.post(url, headers=api_headers).get_json() == first
         assert Reminder.query.count() == 2
+
+    def test_complete_at_last_representable_date(self, client, api_headers, sample_vehicle, test_user):
+        last = _make_reminder(sample_vehicle, test_user, due=date(9999, 12, 31), recurrence='yearly')
+        resp = client.post(f'/api/v1/reminders/{last.id}/complete', headers=api_headers)
+        assert resp.status_code == 200
+        assert resp.get_json()['is_completed'] is True
+        assert Reminder.query.count() == 1
 
     def test_uncomplete(self, client, api_headers, reminder):
         client.post(f'/api/v1/reminders/{reminder.id}/complete', headers=api_headers)
@@ -307,6 +332,25 @@ class TestRoles:
             resp = getattr(client, method)(url, headers=headers, json={'title': 'x'})
             assert resp.status_code == 403, (method, url)
             assert resp.get_json()['code'] == 'permission_denied'
+
+    @pytest.mark.parametrize('bearer', ['bearer not-a-key', 'bearer '])
+    def test_mismatched_headers_cannot_bypass_role(self, client, sample_vehicle, note, bearer):
+        """The guard and the handler must resolve the same key from one request."""
+        user = User(username='viewer2', email='viewer2@example.com', role=ROLE_VIEWER)
+        user.set_password('TestPass123!')
+        db.session.add(user)
+        sample_vehicle.shared_users.append(user)
+        headers = {'Authorization': bearer, 'X-API-Key': user.generate_api_key()}
+        db.session.commit()
+
+        resp = client.delete(f'/api/v1/notes/{note.id}', headers=headers)
+        assert resp.status_code in (401, 403)
+        assert db.session.get(Note, note.id) is not None
+
+    def test_lowercase_bearer_is_accepted(self, client, test_user, sample_vehicle):
+        headers = {'Authorization': f'bearer {test_user.generate_api_key()}'}
+        db.session.commit()
+        assert client.get(f'/api/v1/vehicles/{sample_vehicle.id}/notes', headers=headers).status_code == 200
 
 
 def test_docs_page_covers_notes_and_reminders(auth_client):
