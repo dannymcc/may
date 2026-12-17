@@ -1732,7 +1732,10 @@ class Reminder(db.Model):
             'reminder_type': self.reminder_type,
             'due_date': self.due_date.isoformat() if self.due_date else None,
             'recurrence': self.recurrence,
+            'recurrence_interval': self.recurrence_interval,
+            'notify_days_before': self.notify_days_before,
             'is_completed': self.is_completed,
+            'completed_at': self.completed_at.isoformat() if self.completed_at else None,
             'is_overdue': self.is_overdue(),
             'days_until_due': self.days_until_due(),
             'created_at': self.created_at.isoformat() if self.created_at else None

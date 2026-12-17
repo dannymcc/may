@@ -466,8 +466,10 @@ curl -H "Authorization: Bearer may_your_api_key" \
   http://localhost:5050/api/v1/vehicles
 ```
 
-Vehicles, fuel logs, expenses, trips, and charging sessions can all be read and
-created through the API. Tire sets can be managed too: create and edit sets,
+Vehicles, fuel logs, expenses, trips, charging sessions, notes, and reminders can
+all be read and created through the API. Completing a recurring reminder
+(`POST /api/v1/reminders/{id}/complete`) creates the next one, as it does in the
+browser. Tire sets can be managed too: create and edit sets,
 fit them to an axle and take them off (`POST /api/v1/tire-sets/{id}/fit` and
 `/remove`), correct fitting records, and record tread depth readings, under the
 same rules as the web pages. See the API documentation at `/api/docs` when

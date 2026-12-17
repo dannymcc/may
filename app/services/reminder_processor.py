@@ -1,6 +1,6 @@
 """Background reminder processor that checks and sends due notifications."""
 import logging
-from datetime import date, timedelta
+from datetime import date
 from app import db
 from app.models import MaintenanceSchedule, Reminder, User
 from app.services.notifications import NotificationService
@@ -112,19 +112,18 @@ def process_due_reminders():
             stats['skipped'] += 1
             continue
 
-        # Calculate notification date based on user's or reminder's lead time
+        # Lead time from the reminder, or else the user's default
         notify_days = reminder.notify_days_before or user.reminder_days_before or 7
-        notification_date = reminder.due_date - timedelta(days=notify_days)
+        days_until = (reminder.due_date - today).days
 
-        # Should we send the notification?
-        if today < notification_date:
+        # Should we send the notification? Compared in days, as subtracting an
+        # extreme lead time from the date overflows and would stop the whole run.
+        if days_until > notify_days:
             stats['skipped'] += 1
             continue
 
         # Build notification message
         vehicle_name = reminder.vehicle.name if reminder.vehicle else 'Unknown Vehicle'
-        days_until = (reminder.due_date - today).days
-
         if days_until < 0:
             time_msg = f"{abs(days_until)} days overdue"
         elif days_until == 0:
