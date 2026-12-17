@@ -16,6 +16,10 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   recurring reminder creates the next one, as on the web page.
   `GET /api/v1/reminder-types` lists the reminder types and recurrence units.
 
+### Fixed
+- A reminder with an extremely long lead time or early due date no longer stops
+  the remaining reminder notifications from being sent.
+
 ## [0.52.0] - 2026-12-15
 
 ### Added
