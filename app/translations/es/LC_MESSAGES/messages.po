@@ -6864,3 +6864,7 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Aún no se han registrado precios de combustible."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Lectura del contador guardada."

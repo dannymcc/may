@@ -1,0 +1,15 @@
+{% if can_write('vehicles', vehicle) and not vehicle.uses_tessie_odometer() %}
+<details class="text-sm" data-testid="quick-reading">
+    <summary class="cursor-pointer py-2 font-medium text-primary-600 dark:text-primary-400">{{ _('Add meter reading') }}</summary>
+    <form method="post" action="{{ url_for('odometer.index', vehicle_id=vehicle.id) }}" class="mt-2 space-y-2">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="quick" value="{{ quick_reading_return }}">
+        <label for="quick-reading-{{ vehicle.id }}" class="block text-sm text-gray-700 dark:text-gray-300">{{ vehicle.get_reading_label() }} ({{ vehicle.get_reading_unit() }})</label>
+        <div class="flex gap-2">
+            <input id="quick-reading-{{ vehicle.id }}" name="reading" type="number" inputmode="decimal" min="0" max="99999999" step="any" required class="min-w-0 w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 bg-white dark:bg-gray-700 text-gray-900 dark:text-white">
+            <button class="shrink-0 rounded-md bg-primary-600 hover:bg-primary-700 text-white px-3 py-2">{{ _('Save reading') }}</button>
+        </div>
+        <a href="{{ url_for('odometer.index', vehicle_id=vehicle.id) }}" class="inline-block py-2 text-xs text-primary-600 dark:text-primary-400">{{ _('Mileage history') }} &rarr;</a>
+    </form>
+</details>
+{% endif %}

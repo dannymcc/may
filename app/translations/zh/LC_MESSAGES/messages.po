@@ -6571,3 +6571,7 @@ msgstr "数据不足，无法显示消耗趋势。请添加更多满箱加油记
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "尚未记录任何燃油价格。"
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "仪表读数已保存。"

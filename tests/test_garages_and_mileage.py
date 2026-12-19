@@ -402,3 +402,10 @@ def test_upgrade_preserves_ungrouped_upload_urls_and_assignment_protects_them(ap
         assert client.get('/api/uploads/'+name,headers={'Authorization':'Bearer '+test_user.api_key}).status_code==200
     sample_vehicle.garage=None;db.session.commit()
     assert client.get('/api/uploads/legacy.png').status_code==200
+
+
+def test_quick_reading_respects_garage_viewer(client, garage_data):
+    garage, owner, viewer, editor, outsider, vehicle = garage_data
+    login(client, viewer)
+    client.post(f'/vehicles/{vehicle.id}/mileage', data={'quick': 'list', 'reading': '500'})
+    assert OdometerReading.query.count() == 0

@@ -6807,3 +6807,7 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Polttoaineen hintoja ei ole vielä kirjattu."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Mittarilukema tallennettu."

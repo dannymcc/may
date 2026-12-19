@@ -6592,3 +6592,7 @@ msgstr "소비 추이를 표시할 데이터가 충분하지 않습니다. 완�
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "아직 기록된 연료 가격이 없습니다."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "계기판 수치가 저장되었습니다."
