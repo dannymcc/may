@@ -17,6 +17,7 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 - Square vehicle photo frames show the full image on cards and vehicle details.
 - Garage selection stays in the vehicle list tabs instead of repeating above every page.
 - Vehicle card quick links use two columns with single-line labels on narrow displays.
+- Tablet navigation uses the compact menu, and photo uploads fit narrow screens.
 
 ## [0.52.0] - 2026-12-15
 
