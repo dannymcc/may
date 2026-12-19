@@ -6551,3 +6551,7 @@ msgstr ""
 msgid "No fuel prices recorded yet."
 msgstr ""
 
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr ""

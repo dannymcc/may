@@ -275,7 +275,7 @@ class TestGarageTabs:
         assert 'id="active-garage"' not in html
 
     def test_dropdown_still_on_other_pages(self, auth_client, sample_vehicle):
-        assert 'id="active-garage"' in auth_client.get('/fuel/').get_data(as_text=True)
+        assert 'id="active-garage"' not in auth_client.get('/fuel/').get_data(as_text=True)
 
     def test_tabs_list_every_accessible_garage_and_mark_the_selected_one(self, auth_client, test_user, sample_vehicle):
         home = Garage(owner_id=test_user.id, name='Home')

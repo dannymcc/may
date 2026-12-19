@@ -86,9 +86,7 @@ def index():
                            show_archived=show_archived,
                            archived_count=archived_count,
                            # Each card shows the vehicle's latest reading (#482).
-                           last_odometers=Vehicle.last_odometers(vehicles),
-                           # The page has garage tabs of its own (#482).
-                           hide_garage_selector=True)
+                           last_odometers=Vehicle.last_odometers(vehicles))
 
 
 def _starting_odometer_input():

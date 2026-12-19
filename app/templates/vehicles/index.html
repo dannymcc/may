@@ -83,13 +83,13 @@
     <div class="flex flex-col bg-white dark:bg-gray-800 rounded-lg shadow hover:shadow-md transition-shadow overflow-hidden" data-testid="vehicle-card">
     <a href="{{ url_for('vehicles.view', vehicle_id=vehicle.id) }}" class="block flex-1">
         {% if vehicle.image_filename %}
-        <div class="h-40 bg-gray-200">
+        <div class="aspect-square bg-gray-100 dark:bg-gray-900">
             <img src="{{ url_for('api.uploaded_file', filename=vehicle.image_filename) }}"
                  alt="{{ vehicle.name }}"
-                 class="w-full h-full object-cover">
+                 class="w-full h-full object-contain">
         </div>
         {% else %}
-        <div class="h-40 bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center">
+        <div class="aspect-square bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center">
             {% if vehicle.vehicle_type in ('car', 'hatchback', 'station_wagon') %}
             <!-- Car icon -->
             <svg class="h-20 w-20 text-primary-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -171,10 +171,10 @@
     {% set _unused = card_actions.append(('reminder', url_for('reminders.new', vehicle_id=vehicle.id), _('Add Reminder'), 'text-purple-600 dark:text-purple-400', 'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9')) %}
     {% endif %}
     {% if card_actions %}
-    <div class="flex flex-wrap gap-2 border-t border-gray-100 dark:border-gray-700 px-4 py-3" data-testid="card-actions">
+    <div class="grid grid-cols-2 gap-2 border-t border-gray-100 dark:border-gray-700 px-4 py-3" data-testid="card-actions">
         {% for action, href, label, colour, icon in card_actions %}
         <a href="{{ href }}" data-action="{{ action }}" title="{{ label }}" aria-label="{{ label }}"
-           class="inline-flex items-center gap-1 rounded-md border border-gray-300 dark:border-gray-600 px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+           class="inline-flex min-w-0 items-center gap-1 whitespace-nowrap rounded-md border border-gray-300 dark:border-gray-600 px-2 py-2 text-xs font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
             <svg class="h-4 w-4 flex-shrink-0 {{ colour }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ icon }}"/>
             </svg>
@@ -183,6 +183,8 @@
         {% endfor %}
     </div>
     {% endif %}
+    {% set quick_reading_return = 'archived' if show_archived else 'list' %}
+    <div class="px-4 pb-3">{% include 'partials/quick_reading.html' %}</div>
     </div>
     {% endfor %}
 </div>

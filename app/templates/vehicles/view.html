@@ -21,12 +21,12 @@
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden mb-8">
     <div class="md:flex">
         {% if carousel %}
-        <div class="md:w-1/3 relative" id="vehicle-carousel" data-count="{{ carousel|length }}">
+        <div class="md:w-1/3 self-start aspect-square relative bg-gray-100 dark:bg-gray-900" id="vehicle-carousel" data-count="{{ carousel|length }}">
             {% for filename in carousel %}
             <img src="{{ url_for('api.uploaded_file', filename=filename) }}"
                  alt="{{ vehicle.name }}"
                  data-carousel-index="{{ loop.index0 }}"
-                 class="vehicle-carousel-image w-full h-48 md:h-full object-cover{% if not loop.first %} hidden{% endif %}">
+                 class="vehicle-carousel-image w-full h-full object-contain{% if not loop.first %} hidden{% endif %}">
             {% endfor %}
             {% if carousel|length > 1 %}
             <button type="button" onclick="stepVehicleCarousel(-1)"
@@ -111,6 +111,8 @@
                     <dd class="mt-1 text-sm text-gray-900 dark:text-white">{{ vehicle.get_last_odometer(vehicle.get_effective_odometer_unit())|groupnum }} {{ vehicle.get_reading_unit() }}</dd>
                 </div>
             </div>
+            {% set quick_reading_return = 'vehicle' %}
+            <div class="mt-4">{% include 'partials/quick_reading.html' %}</div>
         </div>
     </div>
 </div>
@@ -311,10 +313,10 @@
         {% if can_edit %}
         {% if can_write('vehicles') %}
         <form method="POST" action="{{ url_for('vehicles.add_photos', vehicle_id=vehicle.id) }}"
-              enctype="multipart/form-data" class="flex items-center gap-2">
+              enctype="multipart/form-data" class="flex flex-wrap min-w-0 max-w-full items-center gap-2">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="file" name="photo" accept="image/*" multiple
-                   class="text-sm text-gray-500 dark:text-gray-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-sm file:bg-gray-100 dark:file:bg-gray-700 file:text-gray-700 dark:file:text-gray-300">
+                   class="min-w-0 w-full sm:w-auto text-sm text-gray-500 dark:text-gray-400 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-sm file:bg-gray-100 dark:file:bg-gray-700 file:text-gray-700 dark:file:text-gray-300">
             <button type="submit"
                     class="inline-flex items-center px-3 py-1.5 border border-transparent rounded-md text-sm font-medium text-white bg-primary-600 hover:bg-primary-700">
                 {{ _('Upload') }}
