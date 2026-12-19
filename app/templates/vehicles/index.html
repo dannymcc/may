@@ -183,7 +183,7 @@
         {% endfor %}
     </div>
     {% endif %}
-    {% set quick_reading_return = 'list' %}
+    {% set quick_reading_return = 'archived' if show_archived else 'list' %}
     <div class="px-4 pb-3">{% include 'partials/quick_reading.html' %}</div>
     </div>
     {% endfor %}

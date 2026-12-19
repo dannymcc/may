@@ -24,7 +24,8 @@ def index(vehicle_id):
     vehicle = _vehicle(vehicle_id)
     if request.method == 'POST':
         quick = request.form.get('quick')
-        destination = (url_for('vehicles.index') if quick == 'list' else
+        destination = (url_for('vehicles.index', archived='true') if quick == 'archived' else
+                       url_for('vehicles.index') if quick == 'list' else
                        url_for('vehicles.view', vehicle_id=vehicle.id) if quick == 'vehicle' else
                        url_for('odometer.index', vehicle_id=vehicle.id))
         if quick and vehicle.uses_tessie_odometer():

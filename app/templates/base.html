@@ -504,6 +504,11 @@
                 {% endif %}
                 {% endwith %}
 
+                {% if garage_selection != 'all' and request.endpoint in ('main.dashboard', 'fuel.index', 'charging.index', 'expenses.index', 'trips.index', 'notes.index', 'recurring.index', 'maintenance.index', 'reminders.index', 'tires.index', 'documents.index', 'allowance.index') %}
+                <p class="mb-3 text-xs text-gray-500 dark:text-gray-400" data-testid="garage-scope">
+                    <a href="{{ url_for('vehicles.index') }}" class="hover:underline">{{ _('Garage') }}: {% if garage_selection == 'ungrouped' %}{{ _('Ungrouped vehicles') }}{% else %}{% for garage in available_garages if garage.id|string == garage_selection %}{{ garage.name }}{% endfor %}{% endif %} &rarr;</a>
+                </p>
+                {% endif %}
                 {% block content %}{% endblock %}
             </div>
         </main>

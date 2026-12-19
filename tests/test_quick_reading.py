@@ -6,7 +6,7 @@ from app import db
 from app.models import OdometerReading, ROLE_VIEWER
 
 
-@pytest.mark.parametrize('origin,path', [('list', '/vehicles/'), ('vehicle', '/vehicles/1')])
+@pytest.mark.parametrize('origin,path', [('list', '/vehicles/'), ('archived', '/vehicles/?archived=true'), ('vehicle', '/vehicles/1')])
 def test_quick_reading_saves_today_and_returns(auth_client, test_user, sample_vehicle, origin, path):
     if origin == 'vehicle':
         path = f'/vehicles/{sample_vehicle.id}'

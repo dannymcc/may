@@ -409,3 +409,14 @@ def test_quick_reading_respects_garage_viewer(client, garage_data):
     login(client, viewer)
     client.post(f'/vehicles/{vehicle.id}/mileage', data={'quick': 'list', 'reading': '500'})
     assert OdometerReading.query.count() == 0
+
+
+def test_active_scope_is_a_compact_link_only_on_filtered_lists(client, garage_data):
+    garage, owner, viewer, editor, outsider, vehicle = garage_data
+    login(client, editor)
+    assert b'data-testid="garage-scope"' not in client.get('/fuel/').data
+    client.post('/garages/select', data={'garage': garage.id})
+    html = client.get('/fuel/').get_data(as_text=True)
+    assert 'data-testid="garage-scope"' in html and garage.name in html
+    assert 'id="active-garage"' not in html
+    assert b'data-testid="garage-scope"' not in client.get(f'/vehicles/{vehicle.id}').data
