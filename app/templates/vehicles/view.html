@@ -2,6 +2,7 @@
 {% block title %}{{ vehicle.name }}{% endblock %}
 
 {% block extra_scripts %}
+{% if can_edit and can_write('vehicles', vehicle) %}{% include 'partials/photo_editor_assets.html' %}{% endif %}
 <!-- Chart.js - Needed for vehicle charts -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 {% endblock %}
@@ -113,6 +114,13 @@
             </div>
             {% set quick_reading_return = 'vehicle' %}
             <div class="mt-4">{% include 'partials/quick_reading.html' %}</div>
+            {% if can_edit and can_write('vehicles', vehicle) %}
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+                {% if vehicle.image_filename %}<button type="button" data-photo-source="{{ url_for('api.uploaded_file', filename=vehicle.image_filename) }}" class="text-sm text-primary-600 dark:text-primary-400 hover:underline">{{ _('Edit photo') }}</button>{% endif %}
+                <button type="button" data-photo-choose class="text-sm text-primary-600 dark:text-primary-400 hover:underline">{{ _('Choose photo') }}</button>
+                <input type="file" data-vehicle-photo-input accept="image/jpeg,image/png,image/gif,image/webp" class="hidden" aria-label="{{ _('Choose photo') }}">
+            </div>
+            {% endif %}
         </div>
     </div>
 </div>
@@ -341,7 +349,7 @@
                 {% if can_write('vehicles') %}
                 <form method="POST" action="{{ url_for('vehicles.set_primary_photo', vehicle_id=vehicle.id, attachment_id=photo.id) }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit" class="text-xs text-primary-600 hover:text-primary-500">{{ _('Set as main') }}</button>
+                    <button type="submit" data-photo-source="{{ url_for('api.uploaded_file', filename=photo.filename) }}" class="text-xs text-primary-600 hover:text-primary-500">{{ _('Set as main') }}</button>
                 </form>
                 {% endif %}
                 {% else %}
@@ -1466,4 +1474,8 @@ function refreshTessieStatus(vehicleId) {
         });
 }
 </script>
+{% if can_edit and can_write('vehicles', vehicle) %}
+{% set photo_editor_mode = 'view' %}
+{% include 'partials/photo_editor.html' %}
+{% endif %}
 {% endblock %}

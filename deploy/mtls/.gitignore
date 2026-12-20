@@ -1,0 +1,8 @@
+.env
+*.pem
+*.crt
+*.key
+*.csr
+*.srl
+*.p12
+*.pfx

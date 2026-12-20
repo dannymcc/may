@@ -6555,3 +6555,55 @@ msgstr ""
 #: app/routes/odometer.py
 msgid "Meter reading saved."
 msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr ""
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr ""

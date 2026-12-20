@@ -1,0 +1,52 @@
+# Standalone opt-in stack. Run from this directory, without the root Compose file.
+services:
+  may:
+    image: ${MAY_IMAGE:-ghcr.io/dannymcc/may:latest}
+    restart: unless-stopped
+    # No published ports: requests must go through the client-certificate gate.
+    expose:
+      - "5050"
+    volumes:
+      - may_data:/app/data
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      DATABASE_URL: sqlite:////app/data/may.db
+      UPLOAD_FOLDER: /app/data/uploads
+      SESSION_COOKIE_SECURE: "true"
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+    networks:
+      - backend
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      MAY_DOMAIN: ${MAY_DOMAIN:?Set MAY_DOMAIN in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - type: bind
+        source: ./client-ca.pem
+        target: /etc/caddy/client-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      may:
+        condition: service_healthy
+    networks:
+      - backend
+
+networks:
+  backend:
+
+volumes:
+  may_data:
+    name: ${MAY_DATA_VOLUME:-may_mtls_data}
+  caddy_data:
+  caddy_config:

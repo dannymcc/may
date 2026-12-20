@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.53.0] - 2026-12-20
+
+### Added
+- Vehicle photo editor with square cropping, zoom, touch repositioning, rotation, reset, and keyboard positioning.
+- Crop an existing main photo, prepare a gallery photo as the main image, or crop a new upload from the vehicle form or detail page. Previously saved originals remain in the gallery.
+- Editor controls and errors translated into all supported languages; cropper assets are served locally.
+- Optional Caddy mTLS deployment with verified client certificates, no published backend port, HTTPS-only cookies, and self-hosting instructions.
+
+### Fixed
+- German MOT expenses now appear as “Hauptuntersuchung / TÜV-Gebühren”, and inspection reminders as “Hauptuntersuchung (TÜV)” (#488). Existing category IDs and expense records are preserved.
+
 ## [0.52.1] - 2026-12-19
 
 ### Added

@@ -420,3 +420,16 @@ def test_active_scope_is_a_compact_link_only_on_filtered_lists(client, garage_da
     assert 'data-testid="garage-scope"' in html and garage.name in html
     assert 'id="active-garage"' not in html
     assert b'data-testid="garage-scope"' not in client.get(f'/vehicles/{vehicle.id}').data
+
+
+@pytest.mark.parametrize('role,expected', [('viewer', 403), ('editor', 200)])
+def test_photo_editor_respects_garage_roles(client, app, garage_data, tmp_path, role, expected):
+    garage, owner, viewer, editor, outsider, vehicle = garage_data
+    app.config['UPLOAD_FOLDER'] = str(tmp_path)
+    login(client, viewer if role == 'viewer' else editor)
+    image = BytesIO()
+    Image.new('RGB', (100, 100), 'blue').save(image, 'PNG')
+    image.seek(0)
+    response = client.post(f'/vehicles/{vehicle.id}/image', data={'image': (image, 'crop.png')}, headers={'Accept': 'application/json'})
+    assert response.status_code == expected
+    assert bool(vehicle.image_filename) == (expected == 200)

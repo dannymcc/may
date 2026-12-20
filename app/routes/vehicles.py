@@ -5,11 +5,12 @@ import uuid
 from base64 import b64encode
 from io import BytesIO
 from datetime import datetime
-from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, Response
+from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, Response, jsonify, abort
 from flask_login import login_required, current_user
 from flask_babel import gettext as _
 from sqlalchemy import func
 from werkzeug.utils import secure_filename
+from PIL import Image, ImageOps, UnidentifiedImageError
 from app import db
 from app.utils import parse_decimal, utcnow
 from app.models import Garage, Vehicle, VehicleSpec, VehiclePart, FuelLog, Expense, User, Reminder, MaintenanceSchedule, Attachment, VEHICLE_TYPES, TOWED_VEHICLE_TYPES, FUEL_TYPES, VEHICLE_SPEC_TYPES, REMINDER_TYPES, PART_TYPES, TRACKING_UNITS, ODOMETER_UNITS, TRIP_PURPOSES, EXPENSE_CATEGORIES, NO_FUEL_TYPE, AppSettings
@@ -61,6 +62,21 @@ def _delete_unused_upload(filename):
 def _vehicle_photos(vehicle):
     """Gallery photos for a vehicle, oldest first (#147)."""
     return vehicle.attachments.order_by(Attachment.id).all()
+
+
+def _preserve_main_photo(vehicle):
+    """Keep the outgoing main photo available for recropping and backups."""
+    previous = vehicle.image_filename
+    if not previous or Attachment.query.filter_by(filename=previous).first():
+        return
+    original = previous.split('_', 1)[-1]
+    path = _upload_path(previous)
+    db.session.add(Attachment(
+        filename=previous, original_filename=original,
+        file_type=previous.rsplit('.', 1)[-1].lower(),
+        file_size=os.path.getsize(path) if os.path.exists(path) else None,
+        vehicle_id=vehicle.id,
+    ))
 
 
 def _owns_vehicle(vehicle):
@@ -396,8 +412,8 @@ def edit(vehicle_id):
         if 'image' in request.files:
             file = request.files['image']
             if file and file.filename and allowed_file(file.filename):
-                # Delete the old image, unless it is also a gallery photo
-                _delete_unused_upload(vehicle.image_filename)
+                # Keep the original available when a crop or replacement is saved.
+                _preserve_main_photo(vehicle)
 
                 filename = f"{uuid.uuid4().hex}_{secure_filename(file.filename)}"
                 file.save(os.path.join(current_app.config['UPLOAD_FOLDER'], filename))
@@ -459,6 +475,53 @@ def delete(vehicle_id):
     db.session.commit()
     flash(_('Vehicle deleted successfully'), 'success')
     return redirect(url_for('vehicles.index'))
+
+
+@bp.route('/<int:vehicle_id>/image', methods=['POST'])
+@login_required
+def update_image(vehicle_id):
+    """Save an edited main image, leaving its source photo untouched."""
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+    if vehicle not in current_user.get_all_vehicles() or not _owns_vehicle(vehicle):
+        abort(403)
+    file = request.files.get('image')
+    error = _('Choose a JPG, PNG, GIF or WebP image up to 10 MB.')
+    if not file or not allowed_file(file.filename):
+        return jsonify(error=error), 400
+    raw = file.stream.read(10 * 1024 * 1024 + 1)
+    if not raw or len(raw) > 10 * 1024 * 1024:
+        return jsonify(error=error), 400
+    try:
+        with Image.open(BytesIO(raw)) as source:
+            if (source.format not in {'JPEG', 'PNG', 'GIF', 'WEBP'}
+                    or source.width * source.height > 25_000_000):
+                raise ValueError()
+            image = ImageOps.exif_transpose(source)
+            image.load()
+            image.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
+            background = Image.new('RGB', image.size, 'white')
+            if image.mode in ('RGBA', 'LA') or 'transparency' in image.info:
+                image = image.convert('RGBA')
+                background.paste(image, mask=image.getchannel('A'))
+            else:
+                background.paste(image.convert('RGB'))
+            output = BytesIO()
+            background.save(output, 'JPEG', quality=92, optimize=True)
+    except (UnidentifiedImageError, OSError, ValueError, SyntaxError, EOFError, Image.DecompressionBombError):
+        return jsonify(error=error), 400
+    filename = f'{uuid.uuid4().hex}_vehicle-photo.jpg'
+    path = _upload_path(filename)
+    with open(path, 'wb') as destination:
+        destination.write(output.getvalue())
+    try:
+        _preserve_main_photo(vehicle)
+        vehicle.image_filename = filename
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        _delete_upload(filename)
+        raise
+    return jsonify(image_url=url_for('api.uploaded_file', filename=filename))
 
 
 @bp.route('/<int:vehicle_id>/photos', methods=['POST'])
@@ -532,21 +595,8 @@ def set_primary_photo(vehicle_id, attachment_id):
         flash(_('Access denied'), 'error')
         return redirect(url_for('vehicles.view', vehicle_id=vehicle.id))
 
-    previous = vehicle.image_filename
-    if previous and previous != photo.filename and not Attachment.query.filter_by(
-            filename=previous).first():
-        # The outgoing main image was uploaded through the vehicle form and is
-        # not in the gallery. Keep it as a photo rather than losing it.
-        original = previous.split('_', 1)[1] if '_' in previous else previous
-        extension = original.rsplit('.', 1)[1].lower() if '.' in original else None
-        path = _upload_path(previous)
-        db.session.add(Attachment(
-            filename=previous,
-            original_filename=original,
-            file_type=extension,
-            file_size=os.path.getsize(path) if os.path.exists(path) else None,
-            vehicle_id=vehicle.id
-        ))
+    if vehicle.image_filename != photo.filename:
+        _preserve_main_photo(vehicle)
 
     vehicle.image_filename = photo.filename
     db.session.commit()

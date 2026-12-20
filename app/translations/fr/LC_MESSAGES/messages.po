@@ -6873,3 +6873,55 @@ msgstr "Aucun prix de carburant enregistré pour le moment."
 #: app/routes/odometer.py
 msgid "Meter reading saved."
 msgstr "Relevé du compteur enregistré."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Choisissez une image JPG, PNG, GIF ou WebP de 10 Mo maximum."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "Impossible d’enregistrer la photo. Veuillez réessayer."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Modifier la photo"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Faites glisser pour positionner. Pincez ou utilisez le zoom pour recadrer."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Déplacez la photo avec les touches fléchées."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Zoom"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Zoom arrière"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Zoom avant"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Pivoter"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Utiliser la photo"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Choisir une photo"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Enregistrez le véhicule pour appliquer votre photo."

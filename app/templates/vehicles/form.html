@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{% if vehicle %}{{ _('Edit Vehicle') }}{% else %}{{ _('Add Vehicle') }}{% endif %}{% endblock %}
 
+{% block extra_scripts %}{% include 'partials/photo_editor_assets.html' %}{% endblock %}
+
 {% block content %}
 <div class="max-w-2xl mx-auto">
     <div class="mb-6">
@@ -160,15 +162,15 @@
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Vehicle Image') }}</label>
-                {% if vehicle and vehicle.image_filename %}
-                <div class="mt-2 mb-4">
-                    <img src="{{ url_for('api.uploaded_file', filename=vehicle.image_filename) }}"
-                         alt="{{ vehicle.name }}"
-                         class="h-32 w-auto rounded-lg object-cover">
-                </div>
-                {% endif %}
-                <input type="file" name="image" accept="image/*"
+                <img data-vehicle-photo-preview {% if vehicle and vehicle.image_filename %}src="{{ url_for('api.uploaded_file', filename=vehicle.image_filename) }}"{% else %}hidden{% endif %}
+                     alt="{{ _('Vehicle Image') }}" class="mt-3 mb-3 w-40 h-40 rounded-lg object-contain bg-gray-100 dark:bg-gray-900">
+                <input type="file" name="image" id="vehicle-image-input" data-vehicle-photo-input accept="image/jpeg,image/png,image/gif,image/webp"
+                       aria-label="{{ _('Choose photo') }}"
                        class="mt-1 block w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100">
+                <button type="button" data-photo-edit-current="{{ url_for('api.uploaded_file', filename=vehicle.image_filename) if vehicle and vehicle.image_filename else '' }}"
+                        {% if not vehicle or not vehicle.image_filename %}hidden{% endif %}
+                        class="mt-3 text-sm text-primary-600 dark:text-primary-400 hover:underline">{{ _('Edit photo') }}</button>
+                <p data-photo-pending hidden class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ _('Save the vehicle to apply your photo.') }}</p>
             </div>
         </div>
 
@@ -503,4 +505,6 @@ document.addEventListener('DOMContentLoaded', updateTessieVisibility);
     updateSecondaryFuel();
 })();
 </script>
+{% set photo_editor_mode = 'form' %}
+{% include 'partials/photo_editor.html' %}
 {% endblock %}

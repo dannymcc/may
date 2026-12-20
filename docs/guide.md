@@ -77,6 +77,10 @@ pybabel compile -d app/translations
 python run.py
 ```
 
+### Optional mutual TLS
+
+Self-hosters can require device certificates before May's login with the [mTLS deployment guide](mtls.md). It includes a standalone Caddy Compose stack, certificate setup and verification checks.
+
 ## Configuration
 
 Copy `.env.example` to `.env` and configure:
@@ -199,6 +203,7 @@ Add and manage your vehicles with detailed information:
 - **Vehicle cards**: each card on the vehicle list shows the latest odometer reading (or engine hours) from any record, with quick buttons to log fuel, a charging session, an expense, a trip or a reminder. Only the actions you may use for that vehicle appear. Garages are switched with tabs at the top of the list, and **Add Garage** sits beside **Add Vehicle** for users who may create garages
 - **Tracking Unit**: Choose whether a vehicle's odometer counts distance or engine hours — plant and machinery are metered in hours, and their consumption and running costs are worked out per hour rather than per mile. The unit is fixed once anything has been logged against the odometer, since changing it would reinterpret every existing reading. Readings and the figures beside them are labelled in hours throughout ("h", "L / h", "Cost per h"), every form that records a reading calls the field "Engine hours" rather than "Odometer" — including the trip and charging forms — and a maintenance schedule for such a vehicle is set in engine hours instead of kilometres or miles. The CSV exports state each row's own unit, so engine hours are never filed under a distance heading alongside the cars, and the Home Assistant endpoints report the unit the reading is actually in — `unit_distance` (and `distance_unit` on the stats endpoint) is `h` for such a vehicle rather than the account's distance preference. Where a total spans both kinds of vehicle, as the dashboard and the trip summaries can, it says "mixed units" rather than adding engine hours to miles and calling the result a distance. The tracking unit is set on the vehicle page and is still neither exposed nor settable over the REST API; vehicles created there are tracked by distance
 - **Photo Gallery**: Upload as many photos per vehicle as you like from the "Photos" section on the vehicle page. Any of them can be set as the main photo — the one shown on the dashboard and vehicle list — and the vehicle page steps through the rest with left/right arrows
+- **Photo Editor**: Choose a photo or select **Edit photo** on the vehicle page. Drag to position, pinch or use the zoom slider, rotate, reset and save the square crop. **Set as main** opens the same editor for a gallery photo. On the vehicle form, **Use photo** prepares the crop and saving the vehicle applies it. Previously saved source photos stay in the gallery.
 - **Vehicle Sharing**: Mark a vehicle as "Shared" to make it visible and loggable by all users on the instance
 - **Upcoming Maintenance**: Vehicle detail pages show a live panel of scheduled maintenance tasks, with overdue and due-soon alerts
 - **Parts & Consumables**: Collapsible section on the vehicle page remembers your expand/collapse preference per vehicle

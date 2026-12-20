@@ -48,6 +48,8 @@ The Compose setup saves your database and uploads in a Docker volume mounted at 
 
 [Docker run and manual installation](docs/guide.md#installation) · [Configuration](docs/guide.md#configuration) · [Troubleshooting](docs/guide.md#troubleshooting)
 
+Want device-certificate access control? The optional [mTLS setup](docs/mtls.md) requires a verified client certificate before May's normal login.
+
 ## Your first vehicle
 
 Add a vehicle, log your latest fill-up or charge, then set a reminder for your next service. For quick access at the pump, add May to your phone’s home screen from a supported browser.
