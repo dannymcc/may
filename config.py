@@ -11,7 +11,7 @@ basedir = Path(__file__).parent.absolute()
 load_dotenv(basedir / '.env')
 
 
-APP_VERSION = '0.52.1'
+APP_VERSION = '0.53.0'
 RELEASE_CHANNEL = os.environ.get('RELEASE_CHANNEL', 'stable')
 GIT_SHA = os.environ.get('GIT_SHA', '')[:7]  # Short SHA
 GITHUB_REPO = 'dannymcc/may'
@@ -182,6 +182,9 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER') or str(basedir / 'data' / 'uploads')
     MAX_CONTENT_LENGTH = 300 * 1024 * 1024  # 300MB max upload
+    # Opt in for HTTPS deployments, including the mTLS reverse-proxy stack.
+    SESSION_COOKIE_SECURE = _env_flag('SESSION_COOKIE_SECURE', False)
+    REMEMBER_COOKIE_SECURE = SESSION_COOKIE_SECURE
 
     # OpenID Connect sign-in. Enabled when issuer, client id and secret are all set.
     OIDC_ISSUER = os.environ.get('OIDC_ISSUER', '').rstrip('/')

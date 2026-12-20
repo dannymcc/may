@@ -38,3 +38,7 @@ that resolve to private addresses. Enable it only on an instance whose account
 holders you trust: it permits users to send notifications into that network.
 Loopback, link-local, multicast, unspecified and reserved destinations remain
 blocked. ntfy access tokens still require HTTPS.
+
+## Optional mutual TLS
+
+The [mTLS deployment](docs/mtls.md) verifies client certificates at the reverse proxy before May receives requests. It publishes only the proxy and enables HTTPS-only session cookies. May still requires normal authentication and permissions; it does not trust client-certificate identity headers as credentials.

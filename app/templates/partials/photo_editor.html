@@ -1,0 +1,33 @@
+<dialog id="vehicle-photo-editor" class="photo-editor bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl shadow-xl p-0"
+        aria-labelledby="photo-editor-title" aria-describedby="photo-editor-help"
+        data-mode="{{ photo_editor_mode }}"
+        {% if photo_editor_mode == 'view' %}data-endpoint="{{ url_for('vehicles.update_image', vehicle_id=vehicle.id) }}"{% endif %}
+        data-invalid="{{ _('Choose a JPG, PNG, GIF or WebP image up to 10 MB.') }}"
+        data-save-error="{{ _('Could not save photo. Please try again.') }}">
+    <header class="flex items-center justify-between gap-4 px-5 pt-5">
+        <h2 id="photo-editor-title" class="text-lg font-semibold">{{ _('Edit photo') }}</h2>
+        <button type="button" data-photo-cancel class="rounded-md px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700" aria-label="{{ _('Cancel') }}">&#10005;</button>
+    </header>
+    <p id="photo-editor-help" class="px-5 mt-1 text-sm text-gray-500 dark:text-gray-400">{{ _('Drag to position. Pinch or use Zoom to crop.') }}</p>
+    <div class="photo-editor-stage mt-4" tabindex="0" role="group" aria-label="{{ _('Move photo with arrow keys.') }}">
+        <img id="photo-editor-image" alt="{{ _('Vehicle Image') }}" class="block max-w-full">
+    </div>
+    <div class="px-5 py-4 space-y-4">
+        <div class="flex items-center gap-3" dir="ltr">
+            <label for="photo-editor-zoom" class="text-sm font-medium">{{ _('Zoom') }}</label>
+            <button type="button" data-photo-zoom="-0.1" class="photo-editor-tool" aria-label="{{ _('Zoom out') }}">&minus;</button>
+            <input id="photo-editor-zoom" type="range" min="100" max="500" value="100" class="min-w-0 flex-1 accent-primary-600" aria-label="{{ _('Zoom') }}">
+            <button type="button" data-photo-zoom="0.1" class="photo-editor-tool" aria-label="{{ _('Zoom in') }}">+</button>
+            <output id="photo-editor-zoom-value" for="photo-editor-zoom" class="w-12 text-right text-xs tabular-nums">100%</output>
+        </div>
+        <div class="flex flex-wrap gap-2">
+            <button type="button" data-photo-rotate class="photo-editor-tool">&#8635; {{ _('Rotate') }}</button>
+            <button type="button" data-photo-reset class="photo-editor-tool">{{ _('Reset') }}</button>
+        </div>
+        <p data-photo-error hidden role="alert" class="text-sm text-red-600 dark:text-red-400"></p>
+    </div>
+    <footer class="flex flex-wrap justify-end gap-2 border-t border-gray-200 dark:border-gray-700 px-5 py-4">
+        <button type="button" data-photo-cancel class="px-4 py-2 rounded-md border border-gray-300 dark:border-gray-600 text-sm">{{ _('Cancel') }}</button>
+        <button type="button" data-photo-save disabled class="px-4 py-2 rounded-md bg-primary-600 hover:bg-primary-700 disabled:opacity-50 text-white text-sm font-medium">{{ _('Use photo') if photo_editor_mode == 'form' else _('Save') }}</button>
+    </footer>
+</dialog>

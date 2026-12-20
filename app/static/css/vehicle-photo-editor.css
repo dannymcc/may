@@ -1,0 +1,11 @@
+.photo-editor { width: min(36rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow-y: auto; }
+.photo-editor::backdrop { background: rgb(0 0 0 / .65); }
+.photo-editor-stage { height: min(46dvh, 23rem); min-height: 10rem; overflow: hidden; background: #111827; direction: ltr; }
+.photo-editor-stage:focus-visible { outline: 3px solid #0284c7; outline-offset: -3px; }
+.photo-editor-stage > img { max-height: 100%; margin: auto; }
+.photo-editor-tool { min-width: 2.5rem; min-height: 2.5rem; padding: .5rem .75rem; border: 1px solid #d1d5db; border-radius: .375rem; font-size: .875rem; }
+.photo-editor-tool:hover { background: #f3f4f6; }
+.dark .photo-editor-tool { border-color: #4b5563; }
+.dark .photo-editor-tool:hover { background: #374151; }
+.photo-editor [disabled] { cursor: wait; }
+.photo-editor .cropper-view-box { outline: 2px solid #fff; outline-color: #fff; }

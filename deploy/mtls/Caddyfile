@@ -1,0 +1,14 @@
+{$MAY_DOMAIN} {
+	# Empty certificate variables use Caddy's automatic public HTTPS.
+	# Set both paths when supplying your own server certificate and key.
+	tls {$MAY_TLS_CERT_FILE} {$MAY_TLS_KEY_FILE} {
+		client_auth {
+			mode require_and_verify
+			trust_pool file {
+				pem_file {$MAY_CLIENT_CA_FILE:/etc/caddy/client-ca.pem}
+			}
+		}
+	}
+
+	reverse_proxy {$MAY_UPSTREAM:may:5050}
+}

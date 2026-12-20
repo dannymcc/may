@@ -6811,3 +6811,55 @@ msgstr "Polttoaineen hintoja ei ole vielä kirjattu."
 #: app/routes/odometer.py
 msgid "Meter reading saved."
 msgstr "Mittarilukema tallennettu."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Valitse enintään 10 Mt:n JPG-, PNG-, GIF- tai WebP-kuva."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "Kuvaa ei voitu tallentaa. Yritä uudelleen."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Muokkaa kuvaa"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Aseta vetämällä. Rajaa nipistämällä tai zoomaamalla."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Siirrä kuvaa nuolinäppäimillä."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Zoomaus"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Loitonna"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Lähennä"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Kierrä"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Palauta"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Käytä kuvaa"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Valitse kuva"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Tallenna ajoneuvo ottaaksesi kuvan käyttöön."

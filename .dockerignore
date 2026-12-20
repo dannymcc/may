@@ -18,3 +18,12 @@ data/
 .idea
 .vscode
 app/translations/*/LC_MESSAGES/messages.mo
+# mTLS deployment credentials are runtime mounts, never image contents.
+deploy/mtls/.env
+deploy/mtls/*.pem
+deploy/mtls/*.crt
+deploy/mtls/*.key
+deploy/mtls/*.csr
+deploy/mtls/*.srl
+deploy/mtls/*.p12
+deploy/mtls/*.pfx

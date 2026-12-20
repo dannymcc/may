@@ -6823,3 +6823,55 @@ msgstr "Henüz kaydedilmiş yakıt fiyatı yok."
 #: app/routes/odometer.py
 msgid "Meter reading saved."
 msgstr "Sayaç değeri kaydedildi."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "En fazla 10 MB boyutunda JPG, PNG, GIF veya WebP resmi seçin."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "Fotoğraf kaydedilemedi. Lütfen tekrar deneyin."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Fotoğrafı düzenle"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Konumlandırmak için sürükleyin. Kırpmak için iki parmakla veya yakınlaştırma ile ayarlayın."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Fotoğrafı ok tuşlarıyla taşıyın."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Yakınlaştırma"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Uzaklaştır"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Yakınlaştır"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Döndür"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Fotoğrafı kullan"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Fotoğraf seç"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Fotoğrafı uygulamak için aracı kaydedin."
