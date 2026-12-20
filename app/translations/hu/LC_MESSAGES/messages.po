@@ -6857,11 +6857,11 @@ msgstr "Mérőállás mentve."
 
 #: app/templates/partials/photo_editor.html
 msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
-msgstr "Válasszon legfeljebb 10 MB méretű JPG-, PNG-, GIF- vagy WebP-képet."
+msgstr "Válassz legfeljebb 10 MB méretű JPG-, PNG-, GIF- vagy WebP-képet."
 
 #: app/templates/partials/photo_editor.html
 msgid "Could not save photo. Please try again."
-msgstr "A fénykép mentése nem sikerült. Próbálja újra."
+msgstr "A fénykép mentése nem sikerült. Próbáld újra."
 
 #: app/templates/partials/photo_editor.html
 msgid "Edit photo"
@@ -6869,11 +6869,11 @@ msgstr "Fénykép szerkesztése"
 
 #: app/templates/partials/photo_editor.html
 msgid "Drag to position. Pinch or use Zoom to crop."
-msgstr "Húzással helyezze el. A kivágáshoz nagyítson két ujjal vagy a csúszkával."
+msgstr "Húzással helyezd el. A kivágáshoz nagyíts két ujjal vagy a csúszkával."
 
 #: app/templates/partials/photo_editor.html
 msgid "Move photo with arrow keys."
-msgstr "A fényképet a nyílbillentyűkkel mozgathatja."
+msgstr "A fényképet a nyílbillentyűkkel mozgathatod."
 
 #: app/templates/partials/photo_editor.html
 msgid "Zoom"
@@ -6905,4 +6905,4 @@ msgstr "Fénykép kiválasztása"
 
 #: app/templates/partials/photo_editor.html
 msgid "Save the vehicle to apply your photo."
-msgstr "Mentse a járművet a fénykép alkalmazásához."
+msgstr "Mentsd a járművet a fénykép alkalmazásához."
