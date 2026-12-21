@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [0.53.1] - 2026-12-21
+
+### Added
+- Fuel Logs shortcuts on vehicle cards and vehicle detail pages open the log with that vehicle selected (#491).
+
 ## [0.53.0] - 2026-12-20
 
 ### Added
