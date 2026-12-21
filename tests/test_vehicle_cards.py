@@ -20,7 +20,7 @@ def _card_for(html, name):
 
 
 def _actions(card):
-    return re.findall(r'data-action="([a-z]+)"', card)
+    return re.findall(r'data-action="([a-z-]+)"', card)
 
 
 def _odometer(card):
@@ -177,9 +177,44 @@ class TestLastOdometersBatch:
 # ---------------------------------------------------------------------------
 
 class TestCardActions:
+    @pytest.mark.parametrize('page', ['list', 'detail'])
+    def test_fuel_logs_link_opens_only_that_vehicles_logs(
+            self, auth_client, test_user, sample_vehicle, sample_fuel_log, page):
+        other = _vehicle(test_user, 'Other car')
+        other_log = FuelLog(vehicle_id=other.id, user_id=test_user.id,
+                            date=date(2024, 1, 16), odometer=20000, volume=20,
+                            total_cost=30)
+        db.session.add(other_log)
+        db.session.commit()
+        url = '/vehicles/' if page == 'list' else f'/vehicles/{sample_vehicle.id}'
+        html = auth_client.get(url).get_data(as_text=True)
+        if page == 'list':
+            html = _card_for(html, 'Test Car')
+        href = re.search(r'<a href="([^"]+)" data-action="fuel-logs"', html).group(1)
+        logs = auth_client.get(href)
+        assert logs.status_code == 200
+        body = logs.get_data(as_text=True)
+        assert f'id="fuel-log-{sample_fuel_log.id}"' in body
+        assert f'id="fuel-log-{other_log.id}"' not in body
+
+    @pytest.mark.parametrize('page', ['list', 'detail'])
+    def test_fuel_logs_visibility(self, auth_client, test_user, sample_vehicle, page):
+        url = '/vehicles/' if page == 'list' else f'/vehicles/{sample_vehicle.id}'
+        test_user.role = ROLE_VIEWER
+        db.session.commit()
+        assert b'data-action="fuel-logs"' in auth_client.get(url).data
+        test_user.show_menu_fuel = False
+        db.session.commit()
+        assert b'data-action="fuel-logs"' not in auth_client.get(url).data
+        test_user.show_menu_fuel = True
+        sample_vehicle.fuel_type = 'electric'
+        db.session.commit()
+        assert b'data-action="fuel-logs"' not in auth_client.get(url).data
+
     def test_petrol_vehicle_gets_fuel_expense_trip_reminder(self, auth_client, sample_vehicle):
         card = _card_for(_list(auth_client), 'Test Car')
-        assert _actions(card) == ['fuel', 'expense', 'trip', 'reminder']
+        assert _actions(card) == ['fuel-logs', 'fuel', 'expense', 'trip', 'reminder']
+        assert f'/fuel/?vehicle={sample_vehicle.id}' in card
         assert f'/fuel/new?vehicle_id={sample_vehicle.id}' in card
         assert f'/expenses/new?vehicle_id={sample_vehicle.id}' in card
         assert f'/trips/new?vehicle_id={sample_vehicle.id}' in card
@@ -194,7 +229,7 @@ class TestCardActions:
     def test_plugin_hybrid_gets_both(self, auth_client, test_user):
         _vehicle(test_user, 'Outlander', fuel_type='plugin_hybrid')
         assert _actions(_card_for(_list(auth_client), 'Outlander')) == [
-            'fuel', 'charging', 'expense', 'trip', 'reminder']
+            'fuel-logs', 'fuel', 'charging', 'expense', 'trip', 'reminder']
 
     def test_no_fuel_trailer_gets_neither_fuel_nor_charging(self, auth_client, test_user):
         _vehicle(test_user, 'Box Trailer', vehicle_type='trailer', fuel_type=NO_FUEL_TYPE)
@@ -215,23 +250,22 @@ class TestCardActions:
         db.session.commit()
         assert _actions(_card_for(_list(auth_client), 'Test Car')) == ['expense', 'reminder']
 
-    def test_viewer_gets_no_actions(self, client, sample_vehicle):
+    def test_viewer_gets_only_fuel_logs_link(self, client, sample_vehicle):
         viewer = _user('viewer', ROLE_VIEWER)
         sample_vehicle.shared_users.append(viewer)
         db.session.commit()
         _login(client, 'viewer')
         card = _card_for(_list(client), 'Test Car')
-        assert _actions(card) == []
-        assert 'data-testid="card-actions"' not in card
+        assert _actions(card) == ['fuel-logs']
 
-    def test_contributor_gets_only_fuel(self, client, sample_vehicle):
+    def test_contributor_gets_fuel_and_fuel_logs(self, client, sample_vehicle):
         driver = _user('driver', ROLE_CONTRIBUTOR)
         sample_vehicle.shared_users.append(driver)
         db.session.commit()
         _login(client, 'driver')
-        assert _actions(_card_for(_list(client), 'Test Car')) == ['fuel']
+        assert _actions(_card_for(_list(client), 'Test Car')) == ['fuel-logs', 'fuel']
 
-    def test_garage_viewer_gets_no_actions_on_that_vehicle(self, client, test_user, sample_vehicle):
+    def test_garage_viewer_gets_only_fuel_logs_on_that_vehicle(self, client, test_user, sample_vehicle):
         owner = _user('gowner')
         garage = Garage(owner_id=owner.id, name='Shared garage')
         db.session.add(garage)
@@ -240,7 +274,7 @@ class TestCardActions:
         db.session.add(GarageMember(garage_id=garage.id, user_id=test_user.id, role='viewer'))
         db.session.commit()
         _login(client, 'testuser')
-        assert _actions(_card_for(_list(client), 'Test Car')) == []
+        assert _actions(_card_for(_list(client), 'Test Car')) == ['fuel-logs']
 
     def test_tessie_vehicle_has_no_fuel_action(self, auth_client, test_user, monkeypatch):
         from app.services.tessie import TessieService

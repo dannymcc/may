@@ -155,6 +155,9 @@
     {# Quick actions (#482): the vehicle page's own buttons under the same
        rules, less any area the user has hidden from the menu. #}
     {% set card_actions = [] %}
+    {% if vehicle.uses_fuel() and show_fuel %}
+    {% set _unused = card_actions.append(('fuel-logs', url_for('fuel.index', vehicle=vehicle.id), _('Fuel Logs'), 'text-yellow-600 dark:text-yellow-400', 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12h6m-6 4h6')) %}
+    {% endif %}
     {% if vehicle.uses_fuel() and not vehicle.uses_tessie_odometer() and show_fuel and can_write('fuel', vehicle) %}
     {% set _unused = card_actions.append(('fuel', url_for('fuel.new', vehicle_id=vehicle.id), _('Add Fuel Log'), 'text-yellow-600 dark:text-yellow-400', 'M3 21V5a2 2 0 012-2h7a2 2 0 012 2v16M3 21h11M6 8h5M14 10h2a2 2 0 012 2v4a1.5 1.5 0 003 0V8l-3-3')) %}
     {% endif %}

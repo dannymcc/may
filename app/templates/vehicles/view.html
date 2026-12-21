@@ -249,6 +249,15 @@
 
 <!-- Quick Actions -->
 <div class="flex flex-wrap gap-3 mb-8">
+    {% if vehicle.uses_fuel() and (current_user.show_menu_fuel is not defined or current_user.show_menu_fuel) %}
+    <a href="{{ url_for('fuel.index', vehicle=vehicle.id) }}" data-action="fuel-logs"
+       class="inline-flex items-center px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700">
+        <svg class="-ml-1 mr-2 h-5 w-5 text-yellow-600 dark:text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12h6m-6 4h6"/>
+        </svg>
+        {{ _('Fuel Logs') }}
+    </a>
+    {% endif %}
     {% if vehicle.uses_fuel() and not vehicle.uses_tessie_odometer() %}
     {% if can_write('fuel') %}
     <a href="{{ url_for('fuel.new', vehicle_id=vehicle.id, return_to='vehicle') }}"
