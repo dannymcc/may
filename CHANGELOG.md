@@ -21,6 +21,8 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 ### Fixed
 - A reminder with an extremely long lead time or early due date no longer stops
   the remaining reminder notifications from being sent.
+- A zero-day reminder lead time now sends the notification on the due date,
+  without falling back to the user's advance-notice setting.
 - Completing a recurring reminder due in the year 9999 no longer fails; it is
   completed without a next occurrence.
 - API requests that send both an `Authorization` header and an `X-API-Key`

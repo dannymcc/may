@@ -113,7 +113,11 @@ def process_due_reminders():
             continue
 
         # Lead time from the reminder, or else the user's default
-        notify_days = reminder.notify_days_before or user.reminder_days_before or 7
+        notify_days = reminder.notify_days_before
+        if notify_days is None:
+            notify_days = user.reminder_days_before
+        if notify_days is None:
+            notify_days = 7
         days_until = (reminder.due_date - today).days
 
         # Should we send the notification? Compared in days, as subtracting an

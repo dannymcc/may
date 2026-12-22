@@ -37,3 +37,13 @@ def test_extreme_values_do_not_stop_other_notifications(test_user, sample_vehicl
         ('ancient', date(1, 1, 1), 7),
         ('normal', date.today(), 7),
     )
+
+
+def test_zero_day_lead_time_does_not_notify_early(test_user, sample_vehicle):
+    today = date.today()
+    test_user.reminder_days_before = 7
+    assert _sent_titles(
+        test_user, sample_vehicle,
+        ('tomorrow', today + timedelta(days=1), 0),
+        ('today', today, 0),
+    ) == ['today']
