@@ -83,3 +83,30 @@ def test_delete_during_send_does_not_stop_later_notifications(test_user,sample_v
     assert second_id in sent
     assert result['failed']==0
     assert db.session.get(Reminder,second_id).notification_sent is True
+
+
+@pytest.mark.parametrize('sender_raises', [False, True])
+def test_deleted_queued_reminder_does_not_stop_run(test_user, sample_vehicle, sender_raises):
+    first = _reminder(test_user, sample_vehicle, 'First')
+    deleted = _reminder(test_user, sample_vehicle, 'Deleted before delivery')
+    last = _reminder(test_user, sample_vehicle, 'Last')
+    first_id, deleted_id, last_id = first.id, deleted.id, last.id
+    sent = []
+
+    def send(*args, **kwargs):
+        reminder_id = kwargs['reminder'].id
+        sent.append(reminder_id)
+        if reminder_id == first_id:
+            with db.engine.begin() as connection:
+                connection.execute(sa.delete(Reminder).where(Reminder.id == deleted_id))
+            if sender_raises:
+                raise RuntimeError('Delivery failed')
+        return True, None
+
+    with patch('app.services.reminder_processor.NotificationService.send_notification', side_effect=send):
+        result = process_due_reminders()
+    assert last_id in sent
+    assert deleted_id not in sent
+    assert result['skipped'] == 1
+    assert result['failed'] == int(sender_raises)
+    assert db.session.get(Reminder, last_id).notification_sent is True

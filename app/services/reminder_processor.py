@@ -83,15 +83,24 @@ def process_due_reminders():
     stats = {'checked': 0, 'sent': 0, 'failed': 0, 'skipped': 0, 'errors': []}
 
     # Get all active (not completed) reminders
-    reminders = Reminder.query.filter_by(
+    reminder_ids = Reminder.query.with_entities(Reminder.id).filter_by(
         is_completed=False,
         notification_sent=False
     ).all()
 
     today = date.today()
 
-    for reminder in reminders:
+    for (reminder_id,) in reminder_ids:
         stats['checked'] += 1
+        # A previous delivery commits or rolls back the session. Fetch each
+        # remaining row afresh so deletion/completion during that delivery
+        # cannot leave an expired object that interrupts the rest of the run.
+        reminder = Reminder.query.filter_by(
+            id=reminder_id, is_completed=False, notification_sent=False
+        ).first()
+        if reminder is None:
+            stats['skipped'] += 1
+            continue
 
         # Get the user who owns this reminder
         user = db.session.get(User, reminder.user_id)
