@@ -351,14 +351,14 @@
                      alt="{{ photo.original_filename }}"
                      class="w-full h-32 object-cover hover:opacity-90">
             </a>
-            <div class="px-2 py-2 flex items-center justify-between gap-2">
+            <div class="px-2 py-2 flex flex-wrap items-center justify-between gap-2">
                 {% if vehicle.image_filename == photo.filename %}
                 <span class="text-xs px-1.5 py-0.5 rounded bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200">{{ _('Main') }}</span>
                 {% elif can_edit %}
                 {% if can_write('vehicles') %}
                 <form method="POST" action="{{ url_for('vehicles.set_primary_photo', vehicle_id=vehicle.id, attachment_id=photo.id) }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button type="submit" data-photo-source="{{ url_for('api.uploaded_file', filename=photo.filename) }}" class="text-xs text-primary-600 hover:text-primary-500">{{ _('Set as main') }}</button>
+                    <button type="submit" class="text-xs text-primary-600 hover:text-primary-500">{{ _('Set as main') }}</button>
                 </form>
                 {% endif %}
                 {% else %}
@@ -366,9 +366,11 @@
                 {% endif %}
                 {% if can_edit %}
                 {% if can_write('vehicles') %}
-                <form method="POST" action="{{ url_for('vehicles.delete_photo', vehicle_id=vehicle.id, attachment_id=photo.id) }}"
+                <button type="button" data-photo-source="{{ url_for('api.uploaded_file', filename=photo.filename) }}" class="text-xs text-primary-600 hover:text-primary-500">{{ _('Edit photo') }}</button>
+                <form method="POST" action="{{ url_for('vehicles.delete_photo', vehicle_id=vehicle.id, attachment_id=photo.id) if photo.id else url_for('vehicles.delete_main_image', vehicle_id=vehicle.id) }}"
                       onsubmit="return confirm('{{ _('Delete this photo?') }}');">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    {% if not photo.id %}<input type="hidden" name="filename" value="{{ photo.filename }}">{% endif %}
                     <button type="submit" class="text-xs text-red-600 hover:text-red-500">{{ _('Delete') }}</button>
                 </form>
                 {% endif %}
