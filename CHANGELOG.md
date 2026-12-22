@@ -19,6 +19,8 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 - Optional charging end dates and duration display, including overnight and multiday sessions; API, Tessie imports, exports and backups retain the end date (#380).
 
 ### Fixed
+- Administrators retain access to all vehicles, including private Ungrouped
+  vehicles after being removed from their sharing list (#360).
 - A reminder with an extremely long lead time or early due date no longer stops
   the remaining reminder notifications from being sent.
 - A zero-day reminder lead time now sends the notification on the due date,
