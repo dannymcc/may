@@ -100,6 +100,12 @@ def _form_suggestions(vehicles):
 bp = Blueprint('charging', __name__, url_prefix='/charging')
 
 
+def _set_end_date(session):
+    raw = request.form.get('end_date')
+    session.end_date = datetime.strptime(raw, '%Y-%m-%d').date() if raw else None
+    session.validate_timing()
+
+
 @bp.route('/')
 @login_required
 def index():
@@ -194,6 +200,11 @@ def new():
         )
 
         # Work out the total from the price, or the price from the total (#420)
+        try:
+            _set_end_date(session)
+        except ValueError:
+            flash(_('Charging must end on or after it starts.'), 'error')
+            return redirect(url_for('charging.new', vehicle_id=vehicle_id))
         session.fill_derived_costs()
 
         db.session.add(session)
@@ -276,6 +287,12 @@ def edit(session_id):
         session.notes = request.form.get('notes')
 
         # Work out the total from the price, or the price from the total (#420)
+        try:
+            _set_end_date(session)
+        except ValueError:
+            db.session.rollback()
+            flash(_('Charging must end on or after it starts.'), 'error')
+            return redirect(url_for('charging.edit', session_id=session_id))
         session.fill_derived_costs()
 
         db.session.commit()

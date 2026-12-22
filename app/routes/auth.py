@@ -311,10 +311,13 @@ def settings():
     uk_fuel_settings = {}
     if current_user.is_admin:
         from app.services.uk_fuel_prices import SETTING_FEEDS, UKFuelPriceService
+        from app.services.fuel_finder import FuelFinderService
         uk_fuel_settings = {
             'enabled': UKFuelPriceService.is_enabled(),
             'feed_urls': AppSettings.get(SETTING_FEEDS, ''),
             'retailer_count': len(UKFuelPriceService.get_feeds()),
+            'fuel_finder_requested': FuelFinderService.requested(),
+            'fuel_finder_configured': FuelFinderService.configured(),
         }
 
     # Get registration setting
@@ -509,7 +512,8 @@ def uk_fuel_settings():
 
     enabled = request.form.get('uk_fuel_prices_enabled') == 'on'
     AppSettings.set(SETTING_ENABLED, 'true' if enabled else 'false')
-    AppSettings.set(SETTING_FEEDS, request.form.get('uk_fuel_feed_urls', '').strip())
+    if 'uk_fuel_feed_urls' in request.form:
+        AppSettings.set(SETTING_FEEDS, request.form['uk_fuel_feed_urls'].strip())
 
     flash(_('UK fuel price settings updated'), 'success')
     return redirect(url_for('auth.settings') + '#services-uk-fuel')

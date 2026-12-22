@@ -6765,3 +6765,12 @@ msgstr "اختيار صورة"
 #: app/templates/partials/photo_editor.html
 msgid "Save the vehicle to apply your photo."
 msgstr "احفظ المركبة لتطبيق الصورة."
+
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "اتركه فارغًا لاستنتاج الشحن خلال الليل من وقتَي البدء والانتهاء."
+
+msgid "Charging must end on or after it starts."
+msgstr "يجب أن ينتهي الشحن عند وقت بدئه أو بعده."

@@ -6906,3 +6906,12 @@ msgstr "Fénykép kiválasztása"
 #: app/templates/partials/photo_editor.html
 msgid "Save the vehicle to apply your photo."
 msgstr "Mentsd a járművet a fénykép alkalmazásához."
+
+msgid "End Date"
+msgstr "Befejezés dátuma"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Hagyd üresen, hogy az éjszakai töltést a kezdési és befejezési időből állapítsuk meg."
+
+msgid "Charging must end on or after it starts."
+msgstr "A töltés nem érhet véget a kezdete előtt."

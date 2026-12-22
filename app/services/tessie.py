@@ -10,7 +10,7 @@ API Documentation: https://developer.tessie.com/
 """
 
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
 from app.models import AppSettings
 from app.utils import utcfromtimestamp, utcnow
 
@@ -251,7 +251,8 @@ class TessieService:
             if isinstance(ts, int):
                 return utcfromtimestamp(ts)
             if isinstance(ts, str):
-                return datetime.fromisoformat(ts.replace('Z', '+00:00'))
+                parsed = datetime.fromisoformat(ts.replace('Z', '+00:00'))
+                return parsed.astimezone(timezone.utc).replace(tzinfo=None) if parsed.tzinfo else parsed
             return None
 
         start_dt = parse_timestamp(started_at)
@@ -266,6 +267,7 @@ class TessieService:
             'date': start_dt.date() if start_dt else None,
             'start_time': start_dt.time() if start_dt else None,
             'end_time': end_dt.time() if end_dt else None,
+            'end_date': end_dt.date() if end_dt else None,
             'location': data.get('location'),
             'is_supercharger': data.get('is_supercharger', False),
             'odometer_miles': odometer_miles,

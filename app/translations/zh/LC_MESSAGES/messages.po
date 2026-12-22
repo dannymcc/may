@@ -6627,3 +6627,12 @@ msgstr "选择照片"
 #: app/templates/partials/photo_editor.html
 msgid "Save the vehicle to apply your photo."
 msgstr "保存车辆以应用照片。"
+
+msgid "End Date"
+msgstr "结束日期"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "留空时，将根据开始和结束时间判断跨夜充电。"
+
+msgid "Charging must end on or after it starts."
+msgstr "充电结束时间不能早于开始时间。"

@@ -6863,3 +6863,12 @@ msgstr "Valitse kuva"
 #: app/templates/partials/photo_editor.html
 msgid "Save the vehicle to apply your photo."
 msgstr "Tallenna ajoneuvo ottaaksesi kuvan käyttöön."
+
+msgid "End Date"
+msgstr "Päättymispäivä"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Jätä tyhjäksi, jotta yön yli jatkuva lataus päätellään alkamis- ja päättymisajoista."
+
+msgid "Charging must end on or after it starts."
+msgstr "Lataus ei voi päättyä ennen alkamistaan."

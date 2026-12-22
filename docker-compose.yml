@@ -13,6 +13,9 @@ services:
       - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
       - DATABASE_URL=sqlite:////app/data/may.db
       - UPLOAD_FOLDER=/app/data/uploads
+      # Optional: government Fuel Finder replaces the legacy retailer feeds when configured.
+      - FUEL_FINDER_CLIENT_ID=${FUEL_FINDER_CLIENT_ID:-}
+      - FUEL_FINDER_CLIENT_SECRET=${FUEL_FINDER_CLIENT_SECRET:-}
       # Optional: run the container as a specific host user/group so bind-mounted
       # data is owned correctly (linuxserver.io convention; default 1000:1000).
       # On Unraid, set these to 99 and 100.
