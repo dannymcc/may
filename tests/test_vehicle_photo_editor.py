@@ -44,6 +44,101 @@ def test_gallery_source_is_not_overwritten_or_duplicated(auth_client, app, sampl
     assert Attachment.query.filter_by(filename=old.name).count() == 1
 
 
+def test_crop_can_be_selected_away_from_and_deleted(auth_client, app, sample_vehicle, tmp_path):
+    app.config['UPLOAD_FOLDER'] = str(tmp_path)
+    original = tmp_path / 'original.png'
+    original.write_bytes(photo((180, 120))[0].getvalue())
+    sample_vehicle.image_filename = original.name
+    db.session.commit()
+    assert auth_client.post(f'/vehicles/{sample_vehicle.id}/image', data={'image': photo()}).status_code == 200
+    crop_name = sample_vehicle.image_filename
+    original_photo = Attachment.query.filter_by(filename=original.name).one()
+
+    # A new crop is visible and deletable even though it has no attachment row.
+    body = auth_client.get(f'/vehicles/{sample_vehicle.id}').get_data(as_text=True)
+    assert f'action="/vehicles/{sample_vehicle.id}/image/delete"' in body
+    assert 'No photos yet.' not in body
+
+    response = auth_client.post(
+        f'/vehicles/{sample_vehicle.id}/photos/{original_photo.id}/primary')
+    assert response.status_code == 302
+    assert sample_vehicle.image_filename == original.name
+    assert original.read_bytes() == photo((180, 120))[0].getvalue()
+    crop_photo = Attachment.query.filter_by(filename=crop_name).one()
+    assert auth_client.post(
+        f'/vehicles/{sample_vehicle.id}/photos/{crop_photo.id}/delete').status_code == 302
+    assert not (tmp_path / crop_name).exists()
+    assert sample_vehicle.image_filename == original.name
+    assert original.exists()
+
+
+def test_deleting_original_keeps_crop_manageable(auth_client, app, sample_vehicle, tmp_path):
+    app.config['UPLOAD_FOLDER'] = str(tmp_path)
+    original = tmp_path / 'original.png'
+    original.write_bytes(photo()[0].getvalue())
+    sample_vehicle.image_filename = original.name
+    db.session.commit()
+    auth_client.post(f'/vehicles/{sample_vehicle.id}/image', data={'image': photo()})
+    crop_name = sample_vehicle.image_filename
+    original_photo = Attachment.query.filter_by(filename=original.name).one()
+    auth_client.post(f'/vehicles/{sample_vehicle.id}/photos/{original_photo.id}/delete')
+    body = auth_client.get(f'/vehicles/{sample_vehicle.id}').get_data(as_text=True)
+    assert Attachment.query.count() == 0
+    assert 'No photos yet.' not in body
+    assert f'action="/vehicles/{sample_vehicle.id}/image/delete"' in body
+    assert auth_client.post(f'/vehicles/{sample_vehicle.id}/image/delete',
+                            data={'filename': crop_name}).status_code == 302
+    assert sample_vehicle.image_filename is None
+    assert not (tmp_path / crop_name).exists()
+    assert 'No photos yet.' in auth_client.get(f'/vehicles/{sample_vehicle.id}').get_data(as_text=True)
+
+
+def test_deleting_legacy_main_photo_falls_back_to_gallery(auth_client, app, sample_vehicle, tmp_path):
+    app.config['UPLOAD_FOLDER'] = str(tmp_path)
+    (tmp_path / 'legacy.png').write_bytes(photo()[0].getvalue())
+    (tmp_path / 'gallery.png').write_bytes(photo()[0].getvalue())
+    sample_vehicle.image_filename = 'legacy.png'
+    db.session.add(Attachment(vehicle_id=sample_vehicle.id, filename='gallery.png',
+                              original_filename='gallery.png', file_type='png'))
+    db.session.commit()
+    assert auth_client.post(f'/vehicles/{sample_vehicle.id}/image/delete',
+                            data={'filename': 'legacy.png'}).status_code == 302
+    assert sample_vehicle.image_filename == 'gallery.png'
+    assert not (tmp_path / 'legacy.png').exists()
+    assert (tmp_path / 'gallery.png').exists()
+
+
+def test_main_photo_delete_obeys_permissions_and_csrf(auth_client, app, test_user, sample_vehicle, tmp_path):
+    app.config['UPLOAD_FOLDER'] = str(tmp_path)
+    (tmp_path / 'kept.png').write_bytes(photo()[0].getvalue())
+    sample_vehicle.image_filename = 'kept.png'
+    db.session.commit()
+    app.config['WTF_CSRF_ENABLED'] = True
+    assert auth_client.post(f'/vehicles/{sample_vehicle.id}/image/delete',
+                            data={'filename': 'kept.png'}).status_code == 400
+    app.config['WTF_CSRF_ENABLED'] = False
+    other = Vehicle(owner_id=1, name='Other car', vehicle_type='car', image_filename='kept.png')
+    db.session.add(other)
+    db.session.commit()
+    auth_client.post(f'/vehicles/{other.id}/image/delete', data={'filename': 'kept.png'})
+    assert other.image_filename == 'kept.png'
+    test_user.role = ROLE_VIEWER
+    db.session.commit()
+    auth_client.post(f'/vehicles/{sample_vehicle.id}/image/delete', data={'filename': 'kept.png'})
+    assert sample_vehicle.image_filename == 'kept.png'
+    assert (tmp_path / 'kept.png').exists()
+
+
+def test_stale_main_photo_delete_keeps_new_selection(auth_client, app, sample_vehicle, tmp_path):
+    app.config['UPLOAD_FOLDER'] = str(tmp_path)
+    (tmp_path / 'new.png').write_bytes(photo()[0].getvalue())
+    sample_vehicle.image_filename = 'new.png'
+    db.session.commit()
+    auth_client.post(f'/vehicles/{sample_vehicle.id}/image/delete', data={'filename': 'old.png'})
+    assert sample_vehicle.image_filename == 'new.png'
+    assert (tmp_path / 'new.png').exists()
+
+
 @pytest.mark.parametrize('content,name', [(b'not an image', 'fake.png'), (b'<svg/>', 'fake.svg'), (b'', 'empty.jpg'), (b'x' * (10 * 1024 * 1024 + 1), 'large.png')])
 def test_invalid_crops_leave_photo_unchanged(auth_client, app, sample_vehicle, tmp_path, content, name):
     app.config['UPLOAD_FOLDER'] = str(tmp_path)

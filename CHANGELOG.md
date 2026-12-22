@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [Unreleased]
+
+### Fixed
+- Selecting a vehicle's main photo uses the chosen image directly; cropping is a separate Edit photo action (#493).
+- Main photos saved outside the gallery now appear there with edit and delete controls, including existing cropped images (#493).
+
 ## [0.53.1] - 2026-12-21
 
 ### Added

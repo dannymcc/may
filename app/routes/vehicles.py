@@ -64,6 +64,18 @@ def _vehicle_photos(vehicle):
     return vehicle.attachments.order_by(Attachment.id).all()
 
 
+def _vehicle_display_photos(vehicle):
+    """Include a separately stored main image in the manageable gallery (#493)."""
+    photos = _vehicle_photos(vehicle)
+    filename = vehicle.image_filename
+    if filename and not any(photo.filename == filename for photo in photos):
+        photos.insert(0, {
+            'id': None, 'filename': filename,
+            'original_filename': filename.split('_', 1)[-1],
+        })
+    return photos
+
+
 def _preserve_main_photo(vehicle):
     """Keep the outgoing main photo available for recropping and backups."""
     previous = vehicle.image_filename
@@ -329,7 +341,7 @@ def view(vehicle_id):
                            today=today,
                            dvla_configured=dvla_configured,
                            tessie_configured=tessie_configured,
-                           photos=_vehicle_photos(vehicle),
+                           photos=_vehicle_display_photos(vehicle),
                            can_edit=_owns_vehicle(vehicle),
                            annual_mileage_stats=vehicle.get_annual_mileage_stats())
 
@@ -619,11 +631,34 @@ def delete_photo(vehicle_id, attachment_id):
         flash(_('Access denied'), 'error')
         return redirect(url_for('vehicles.view', vehicle_id=vehicle.id))
 
-    was_main = vehicle.image_filename == photo.filename
-    filename = photo.filename
+    return _remove_vehicle_photo(vehicle, photo)
 
-    db.session.delete(photo)
-    db.session.flush()
+
+@bp.route('/<int:vehicle_id>/image/delete', methods=['POST'])
+@login_required
+def delete_main_image(vehicle_id):
+    """Remove a main image even when it has no gallery attachment (#493)."""
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+    if not _owns_vehicle(vehicle):
+        flash(_('Access denied'), 'error')
+        return redirect(url_for('vehicles.index'))
+    # A gallery kept open in another tab must not delete a newly chosen main.
+    if request.form.get('filename') != vehicle.image_filename:
+        return redirect(url_for('vehicles.view', vehicle_id=vehicle.id) + '#photos')
+    photo = Attachment.query.filter_by(
+        vehicle_id=vehicle.id, filename=vehicle.image_filename,
+    ).first() if vehicle.image_filename else None
+    return _remove_vehicle_photo(vehicle, photo)
+
+
+def _remove_vehicle_photo(vehicle, photo):
+    filename = photo.filename if photo else vehicle.image_filename
+    if not filename:
+        return redirect(url_for('vehicles.view', vehicle_id=vehicle.id) + '#photos')
+    was_main = vehicle.image_filename == filename
+    if photo:
+        db.session.delete(photo)
+        db.session.flush()
 
     if was_main:
         # Fall back to another photo so the vehicle keeps a picture
