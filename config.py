@@ -154,6 +154,8 @@ def _load_or_create_secret_key(path=SECRET_KEY_FILE):
 
 
 class Config:
+    FUEL_FINDER_CLIENT_ID = os.environ.get('FUEL_FINDER_CLIENT_ID', '')
+    FUEL_FINDER_CLIENT_SECRET = os.environ.get('FUEL_FINDER_CLIENT_SECRET', '')
     APP_VERSION = APP_VERSION
     DISPLAY_VERSION = DISPLAY_VERSION
     RELEASE_CHANNEL = RELEASE_CHANNEL

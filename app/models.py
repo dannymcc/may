@@ -2415,6 +2415,7 @@ class RecurringExpense(db.Model):
 #: ``FuelStation.price_source``; the value is a human-readable label.
 PRICE_SOURCES = {
     'uk_fuel_prices': 'UK Fuel Price Scheme',
+    'uk_fuel_finder': 'UK Government Fuel Finder',
     'tankerkoenig': 'Tankerkönig',
 }
 
@@ -2682,6 +2683,7 @@ class ChargingSession(db.Model):
     date = db.Column(db.Date, nullable=False, default=utcnow)
     start_time = db.Column(db.Time)
     end_time = db.Column(db.Time)
+    end_date = db.Column(db.Date)
     odometer = db.Column(db.Float)
 
     kwh_added = db.Column(db.Float)  # Energy added in kWh
@@ -2705,6 +2707,34 @@ class ChargingSession(db.Model):
 
     # Relationships
     user = db.relationship('User', backref=db.backref('charging_sessions', lazy='dynamic'))
+
+    def get_end_date(self):
+        """Legacy time-only sessions finish next day when end < start (#380)."""
+        if self.end_date:
+            return self.end_date
+        if not self.date or self.end_time is None:
+            return None
+        overnight = self.start_time is not None and self.end_time < self.start_time
+        try:
+            return self.date + timedelta(days=int(overnight))
+        except OverflowError:
+            return None
+
+    def validate_timing(self):
+        if self.date is None:
+            raise ValueError('Charging must have a start date.')
+        if self.end_date and (self.end_date < self.date or (
+                self.end_date == self.date and self.start_time and self.end_time
+                and self.end_time < self.start_time)):
+            raise ValueError('Charging must end on or after it starts.')
+
+    def get_duration_minutes(self):
+        end_date = self.get_end_date()
+        if not end_date or self.start_time is None or self.end_time is None:
+            return None
+        seconds = (datetime.combine(end_date, self.end_time)
+                   - datetime.combine(self.date, self.start_time)).total_seconds()
+        return int(seconds // 60) if seconds >= 0 else None
 
     def fill_derived_costs(self):
         """Complete whichever of total cost / price per kWh was left blank.
@@ -2742,6 +2772,8 @@ class ChargingSession(db.Model):
             'date': self.date.isoformat() if self.date else None,
             'start_time': self.start_time.isoformat() if self.start_time else None,
             'end_time': self.end_time.isoformat() if self.end_time else None,
+            'end_date': self.get_end_date().isoformat() if self.get_end_date() else None,
+            'duration_minutes': self.get_duration_minutes(),
             'odometer': self.odometer,
             'kwh_added': self.kwh_added,
             'is_partial': self.is_partial,

@@ -6638,3 +6638,12 @@ msgstr "写真を選択"
 #: app/templates/partials/photo_editor.html
 msgid "Save the vehicle to apply your photo."
 msgstr "写真を適用するには車両を保存してください。"
+
+msgid "End Date"
+msgstr "終了日"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "空欄の場合、開始時刻と終了時刻から日をまたぐ充電を判定します。"
+
+msgid "Charging must end on or after it starts."
+msgstr "充電の終了日時は開始日時以降にしてください。"

@@ -482,6 +482,25 @@ logged in.
 
 ### UK Fuel Prices
 
+#### Government Fuel Finder
+
+Register for API access through the [government Fuel Finder service](https://www.gov.uk/guidance/access-the-latest-fuel-prices-and-forecourt-data-via-api-or-email).
+Set `FUEL_FINDER_CLIENT_ID` and `FUEL_FINDER_CLIENT_SECRET` in the container environment,
+then enable **Settings → Integrations → UK Fuel Prices**. The example Compose file
+passes these variables from your environment or `.env` file. Keep the secret out of
+version control. The settings page shows configuration status without displaying credentials.
+
+When either variable is set, May uses Fuel Finder and requires both values; it does
+not silently fall back to retailer feeds if credentials or the service fail. Leave
+both unset to use the existing retailer feeds described below. An initial refresh
+can take a few minutes while the paginated station and price endpoints are read
+sequentially. Successful results are cached for 15 minutes; errors and incomplete
+downloads are not applied. Each fuel price retains its own update date. Provider
+identities are separate from retailer site IDs, with existing stations matched by
+postcode when switching provider.
+
+#### Legacy retailer feeds
+
 UK retailers publish their forecourt prices as open JSON feeds under the
 government [fuel price transparency scheme](https://www.gov.uk/guidance/access-the-latest-fuel-prices-and-forecourt-data-via-api-or-email).
 May can read those feeds and record the prices against your saved stations, so
@@ -512,7 +531,18 @@ leave the scheme, so the settings panel takes an optional override — one feed
 per line, either `Retailer name|https://...` or a bare URL. A feed that is
 unreachable is reported and the rest still apply.
 
+### Overnight charging
+
+Charging sessions accept an optional `end_date` in the form, API, CSV import and
+backups. If it is blank and the end time precedes the start time, May interprets
+the session as ending the next day. Enter an explicit end date for sessions that
+span multiple days. Charging lists show the end date/time and duration, and API
+responses include `duration_minutes` when both times are known. Cost and energy
+remain attributed to the session's start date. Tessie imports retain their actual
+end date, including when a previously imported session is synced again.
+
 ### Home Assistant
+
 Create vehicle sensors in Home Assistant:
 
 ```yaml

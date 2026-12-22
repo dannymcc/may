@@ -1320,7 +1320,11 @@
                                 <div class="p-4 bg-blue-50 dark:bg-blue-900/30 rounded-lg">
                                     <h4 class="text-sm font-medium text-blue-800 dark:text-blue-300 mb-2">{{ _('Before you start') }}</h4>
                                     <ul class="text-sm text-blue-700 dark:text-blue-400 list-disc list-inside space-y-1">
+                                        {% if uk_fuel_settings.fuel_finder_requested %}
+                                        <li>Fuel Finder — {{ _('Configured') if uk_fuel_settings.fuel_finder_configured else _('Not configured') }}</li>
+                                        {% else %}
                                         <li>{{ _('No API key is needed; the feeds are open data') }}</li>
+                                        {% endif %}
                                         <li>{{ _('Give each station a postcode so it can be matched to a forecourt') }}</li>
                                         <li>{{ _('Prices refresh automatically every few hours, or on demand from the Fuel Stations page') }}</li>
                                         <li>{{ _('See the') }} <a href="https://www.gov.uk/guidance/access-the-latest-fuel-prices-and-forecourt-data-via-api-or-email" target="_blank" class="underline">{{ _('gov.uk guidance') }}</a> {{ _('for the current retailer list') }}</li>
@@ -1336,7 +1340,7 @@
                                         <label for="uk_fuel_prices_enabled" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ _('Enable UK fuel price updates') }}</label>
                                     </div>
 
-                                    <div>
+                                    {% if not uk_fuel_settings.fuel_finder_requested %}<div>
                                         <label for="uk_fuel_feed_urls" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ _('Retailer feeds (optional)') }}</label>
                                         <textarea name="uk_fuel_feed_urls" id="uk_fuel_feed_urls" rows="4"
                                                   placeholder="Retailer name|https://example.co.uk/fuel_prices_data.json"
@@ -1344,7 +1348,7 @@
                                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                                             {{ _('One feed per line. Leave blank to use the built-in list (%(count)s retailers).', count=uk_fuel_settings.retailer_count) }}
                                         </p>
-                                    </div>
+                                    </div>{% endif %}
 
                                     <div class="flex justify-end">
                                         <button type="submit"

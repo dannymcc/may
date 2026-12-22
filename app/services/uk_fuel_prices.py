@@ -232,6 +232,9 @@ class UKFuelPriceService:
         Returns:
             tuple: (forecourts: list[dict], errors: list[str])
         """
+        from app.services.fuel_finder import FuelFinderService
+        if FuelFinderService.requested():
+            return FuelFinderService.fetch_forecourts(timeout=timeout)
         forecourts = []
         errors = []
 
@@ -293,8 +296,9 @@ class UKFuelPriceService:
         one forecourt, the nearest one within MATCH_RADIUS_KM wins, falling
         back to a unique address or brand match. Ambiguous matches are rejected.
         """
-        if station.price_source == PRICE_SOURCE and station.external_id:
-            for forecourt in forecourts:
+        same_source = [f for f in forecourts if f.get('source', PRICE_SOURCE) == station.price_source]
+        if station.price_source in {PRICE_SOURCE, 'uk_fuel_finder'} and station.external_id and same_source:
+            for forecourt in same_source:
                 site_id = forecourt.get('site_id')
                 if site_id is not None and str(site_id) == station.external_id:
                     return forecourt
@@ -350,13 +354,14 @@ class UKFuelPriceService:
         Returns:
             int: number of rows created or updated
         """
-        on_date = on_date or forecourt.get('as_of') or date.today()
         changed = 0
 
         for fuel_type, price in forecourt['prices'].items():
+            price_date = (on_date or forecourt.get('price_dates', {}).get(fuel_type)
+                          or forecourt.get('as_of') or date.today())
             existing = FuelPriceHistory.query.filter_by(
                 station_id=station.id,
-                date=on_date,
+                date=price_date,
                 fuel_type=fuel_type,
             ).first()
 
@@ -369,7 +374,7 @@ class UKFuelPriceService:
             db.session.add(FuelPriceHistory(
                 station_id=station.id,
                 user_id=station.user_id,
-                date=on_date,
+                date=price_date,
                 fuel_type=fuel_type,
                 price_per_unit=price,
             ))
@@ -405,7 +410,7 @@ class UKFuelPriceService:
         matchable = [
             s for s in stations
             if cls.normalise_postcode(s.postcode)
-            or (s.price_source == PRICE_SOURCE and s.external_id)
+            or (s.price_source in {PRICE_SOURCE, 'uk_fuel_finder'} and s.external_id)
         ]
         stats['skipped'] = len(stations) - len(matchable)
         if not matchable:
@@ -426,7 +431,14 @@ class UKFuelPriceService:
             stats['matched'] += 1
             # Remember which forecourt this was, so later runs go straight
             # to it instead of re-running the postcode heuristics.
-            station.link_price_source(PRICE_SOURCE, forecourt.get('site_id'))
+            source = forecourt.get('source', PRICE_SOURCE)
+            site_id = forecourt.get('site_id')
+            if (site_id and station.price_source in {PRICE_SOURCE, 'uk_fuel_finder'}
+                    and station.price_source != source
+                    and FuelStation.find_by_external_id(station.user_id, source, site_id) is None):
+                station.price_source, station.external_id = source, str(site_id)
+            else:
+                station.link_price_source(source, site_id)
             stats['prices'] += cls.record_prices(station, forecourt)
 
         db.session.commit()

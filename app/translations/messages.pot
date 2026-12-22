@@ -6607,3 +6607,12 @@ msgstr ""
 #: app/templates/partials/photo_editor.html
 msgid "Save the vehicle to apply your photo."
 msgstr ""
+
+msgid "End Date"
+msgstr ""
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr ""
+
+msgid "Charging must end on or after it starts."
+msgstr ""

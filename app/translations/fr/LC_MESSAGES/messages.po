@@ -6925,3 +6925,12 @@ msgstr "Choisir une photo"
 #: app/templates/partials/photo_editor.html
 msgid "Save the vehicle to apply your photo."
 msgstr "Enregistrez le véhicule pour appliquer votre photo."
+
+msgid "End Date"
+msgstr "Date de fin"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Laisser vide pour déduire une recharge pendant la nuit à partir des heures de début et de fin."
+
+msgid "Charging must end on or after it starts."
+msgstr "La recharge ne peut pas se terminer avant son début."

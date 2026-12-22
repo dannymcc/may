@@ -61,13 +61,18 @@
     <ul class="divide-y divide-gray-200 dark:divide-gray-700">
         {% for session in sessions %}
         <li class="p-4 hover:bg-gray-50 dark:hover:bg-gray-700">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex-1 min-w-0">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         <p class="text-sm font-medium text-gray-900 dark:text-white">
+                            <span class="whitespace-nowrap">
                             {{ session.date|format_date }}
                             {% if session.start_time %}
                             <span class="text-gray-500 dark:text-gray-400">{{ session.start_time.strftime('%H:%M') }}</span>
+                            {% endif %}
+                            </span>
+                            {% if session.end_time %}
+                            <span class="whitespace-nowrap text-gray-500 dark:text-gray-400">– {% if session.get_end_date() and session.get_end_date() != session.date %}{{ session.get_end_date()|format_date }} {% endif %}{{ session.end_time.strftime('%H:%M') }}</span>
                             {% endif %}
                         </p>
                         {% if session.charger_type %}
@@ -85,6 +90,7 @@
                         {% if session.location %}&middot; {{ session.location }}{% endif %}
                         {% if session.network %}<span class="text-gray-400 dark:text-gray-500">({{ session.network }})</span>{% endif %}
                     </p>
+                    {% if session.get_duration_minutes() is not none %}<p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ session.get_duration_minutes() // 60 }} h {{ session.get_duration_minutes() % 60 }} min</p>{% endif %}
                     {% if session.is_partial or session.is_missed %}
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{% if session.is_partial %}{{ _('Partial charge') }}{% endif %}{% if session.is_partial and session.is_missed %} &middot; {% endif %}{% if session.is_missed %}{{ _('Missed charge') }}{% endif %}</p>
                     {% endif %}
@@ -111,8 +117,8 @@
                     </div>
                     {% endif %}
                 </div>
-                <div class="ml-4 flex items-center gap-4">
-                    <div class="text-right">
+                <div class="flex items-center justify-between gap-4 sm:ml-4 sm:justify-start">
+                    <div class="text-left sm:text-right">
                         {% if session.kwh_added %}
                         <p class="text-sm font-medium text-gray-900 dark:text-white">{{ "%.1f"|format(session.kwh_added) }} kWh</p>
                         {% endif %}

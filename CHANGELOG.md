@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This file starts at 0.28.0. Notes for earlier releases are on the
 [GitHub releases page](https://github.com/dannymcc/may/releases).
 
+## [Unreleased]
+
+### Added
+- Government Fuel Finder provider for UK fuel prices using OAuth client credentials, paginated forecourt/price data, caching and bounded retries (#371).
+- Optional charging end dates and duration display, including overnight and multiday sessions; API, Tessie imports, exports and backups retain the end date (#380).
+
 ## [0.53.2] - 2026-12-22
 
 ### Fixed

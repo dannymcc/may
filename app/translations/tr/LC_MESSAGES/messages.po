@@ -6875,3 +6875,12 @@ msgstr "Fotoğraf seç"
 #: app/templates/partials/photo_editor.html
 msgid "Save the vehicle to apply your photo."
 msgstr "Fotoğrafı uygulamak için aracı kaydedin."
+
+msgid "End Date"
+msgstr "Bitiş tarihi"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Gece yarısını aşan şarjı başlangıç ve bitiş saatlerinden belirlemek için boş bırakın."
+
+msgid "Charging must end on or after it starts."
+msgstr "Şarj, başladığı anda veya daha sonra bitmelidir."
