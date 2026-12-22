@@ -147,23 +147,31 @@ def process_due_reminders():
             message += f"Details: {reminder.description}\n"
 
         # Send notification
+        reminder_id = reminder.id
+        sent_due_date = reminder.due_date
+        username = user.username
         try:
             success, error = NotificationService.send_notification(
                 user, title, message, reminder=reminder
             )
 
             if success:
-                reminder.notification_sent = True
+                # Delivery may overlap an API reschedule, completion or deletion.
+                # Only acknowledge the schedule that was actually delivered.
+                Reminder.query.filter_by(
+                    id=reminder_id, due_date=sent_due_date, is_completed=False
+                ).update({'notification_sent': True}, synchronize_session=False)
                 db.session.commit()
                 stats['sent'] += 1
-                logger.info(f"Sent notification for reminder #{reminder.id} to {user.username}")
+                logger.info(f"Sent notification for reminder #{reminder_id} to {username}")
             else:
                 stats['failed'] += 1
-                stats['errors'].append(f"Reminder #{reminder.id}: {error}")
-                logger.warning(f"Failed to send notification for reminder #{reminder.id}: {error}")
+                stats['errors'].append(f"Reminder #{reminder_id}: {error}")
+                logger.warning(f"Failed to send notification for reminder #{reminder_id}: {error}")
         except Exception as e:
+            db.session.rollback()
             stats['failed'] += 1
-            stats['errors'].append(f"Reminder #{reminder.id}: {str(e)}")
-            logger.error(f"Error processing reminder #{reminder.id}: {e}")
+            stats['errors'].append(f"Reminder #{reminder_id}: {str(e)}")
+            logger.error(f"Error processing reminder #{reminder_id}: {e}")
 
     return stats

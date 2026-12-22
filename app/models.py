@@ -2,7 +2,7 @@ from uuid import uuid4
 import calendar
 import math
 import secrets
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from dateutil.relativedelta import relativedelta
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
@@ -1661,6 +1661,7 @@ class VehicleSpec(db.Model):
 class Reminder(db.Model):
     """Reminders for vehicle-related dates and events"""
     __tablename__ = 'reminders'
+    __table_args__ = {'sqlite_autoincrement': True}
 
     id = db.Column(db.Integer, primary_key=True)
     vehicle_id = db.Column(db.Integer, db.ForeignKey('vehicles.id'), nullable=False)
@@ -1735,7 +1736,7 @@ class Reminder(db.Model):
             'recurrence_interval': self.recurrence_interval,
             'notify_days_before': self.notify_days_before,
             'is_completed': self.is_completed,
-            'completed_at': self.completed_at.isoformat() if self.completed_at else None,
+            'completed_at': self.completed_at.replace(tzinfo=timezone.utc).isoformat() if self.completed_at else None,
             'is_overdue': self.is_overdue(),
             'days_until_due': self.days_until_due(),
             'created_at': self.created_at.isoformat() if self.created_at else None
@@ -2895,6 +2896,7 @@ class Note(db.Model):
     (e.g. a DPF regeneration) without inventing a cost.
     """
     __tablename__ = 'notes'
+    __table_args__ = {'sqlite_autoincrement': True}
 
     id = db.Column(db.Integer, primary_key=True)
     vehicle_id = db.Column(db.Integer, db.ForeignKey('vehicles.id'), nullable=False)

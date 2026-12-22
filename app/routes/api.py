@@ -1532,7 +1532,7 @@ def _api_number(value, field, maximum=None):
     """A finite, non-negative number (or None for null); ValueError names the field."""
     try:
         number = parse_decimal(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         number = math.nan
     if number is None:
         return None
