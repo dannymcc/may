@@ -585,8 +585,9 @@ def create_app(config_class=Config):
             db.session.add(admin)
             db.session.commit()
 
-    # Start background reminder scheduler (only in the main process, not reloader)
-    if not app.debug or os.environ.get('WERKZEUG_RUN_MAIN') == 'true':
+    # Test apps process jobs explicitly; a scheduler per fixture leaks threads
+    # and races with database teardown. Keep the reloader guard for normal use.
+    if not app.testing and (not app.debug or os.environ.get('WERKZEUG_RUN_MAIN') == 'true'):
         _start_reminder_scheduler(app)
 
     return app

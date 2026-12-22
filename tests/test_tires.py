@@ -2,7 +2,7 @@ import pytest
 from datetime import date
 
 from app import db
-from app.models import TireSet, TireFitment
+from app.models import TireSet, TireFitment, Vehicle
 
 
 @pytest.fixture(scope='function')
@@ -519,7 +519,7 @@ class TestTreadHistory:
         assert restored['tire_measurements']['added'] == 1
         assert Tire.query.count() == 2
         assert len({t.identity for t in Tire.query.all()}) == 1
-        restored_set = admin_user.get_all_vehicles()[0].tire_sets.first()
+        restored_set = Vehicle.query.filter_by(owner_id=admin_user.id).one().tire_sets.first()
         assert restored_set.tread_warning_mm == 4
         assert restored_set.tread_replace_mm == 2
 
@@ -548,7 +548,7 @@ class TestTreadHistory:
                 for measurement in tire_data['measurements']:
                     measurement.pop('order')
         restore_backup(exported, admin_user)
-        restored = admin_user.get_all_vehicles()[0].tire_sets.first()
+        restored = Vehicle.query.filter_by(owner_id=admin_user.id).one().tire_sets.first()
         first = next(tire for tire in restored.tires if tire.label == 'First')
         assert [reading.depth_mm for reading in first.measurements] == [2, 6, 6]
         assert str(first.tread_status) == 'Replacement threshold reached'
@@ -571,7 +571,7 @@ class TestTreadHistory:
 
         backup = auth_client.get('/api/export/json').get_json()
         restored_summary = restore_backup(backup, admin_user)
-        restored = admin_user.get_all_vehicles()[0].tire_sets.first().tires[0]
+        restored = Vehicle.query.filter_by(owner_id=admin_user.id).one().tire_sets.first().tires[0]
         assert restored_summary['tire_measurements'] == {'added': 2, 'skipped': 1}
         assert [row.depth_mm for row in restored.measurements] == [2, 6]
         assert str(restored.tread_status) == 'Replacement threshold reached'
@@ -597,7 +597,7 @@ class TestTreadHistory:
         readings = partial['vehicles'][0]['tire_sets'][0]['tires'][0]['measurements']
         readings[:] = readings[:1]
         restore_backup(partial, admin_user)
-        restored_set = admin_user.get_all_vehicles()[0].tire_sets.first()
+        restored_set = Vehicle.query.filter_by(owner_id=admin_user.id).one().tire_sets.first()
         restored = restored_set.tires[0]
         retained_id = restored.latest_measurement.id
 
@@ -654,7 +654,7 @@ class TestTreadHistory:
         tire_data = partial['vehicles'][0]['tire_sets'][0]['tires'][0]
         tire_data['measurements'] = [row for row in tire_data['measurements'] if row['depth_mm'] != 4]
         restore_backup(partial, admin_user)
-        restored_set = admin_user.get_all_vehicles()[0].tire_sets.first()
+        restored_set = Vehicle.query.filter_by(owner_id=admin_user.id).one().tire_sets.first()
         tire = restored_set.tires[0]
         auth_client.get('/auth/logout')
         auth_client.post('/auth/login', data=dict(username='admin', password='AdminPass123!'))

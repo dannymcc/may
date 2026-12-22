@@ -2,7 +2,7 @@ from uuid import uuid4
 import calendar
 import math
 import secrets
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from dateutil.relativedelta import relativedelta
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
@@ -238,16 +238,17 @@ class User(UserMixin, db.Model):
         return not self.is_admin and not ROLE_WRITE_SCOPES.get(self.effective_role)
 
     def get_all_vehicles(self):
-        """Get all vehicles user has access to (owned + explicitly shared + instance-shared), sorted by make/model"""
+        """Admins see every vehicle; other users see owned/shared or garage vehicles."""
+        vehicles = Vehicle.query.order_by(Vehicle.make, Vehicle.model, Vehicle.name, Vehicle.id)
+        if self.is_admin:
+            return vehicles.all()
         from sqlalchemy import and_, or_
         legacy = and_(Vehicle.garage_id.is_(None), or_(
             Vehicle.owner_id == self.id, Vehicle.is_shared.is_(True),
             Vehicle.shared_users.any(User.id == self.id)))
-        grouped = (Vehicle.garage_id.isnot(None) if self.is_admin else
-                   Vehicle.garage.has(or_(Garage.owner_id == self.id,
-                       Garage.members.any(GarageMember.user_id == self.id))))
-        return Vehicle.query.filter(or_(legacy, grouped)).order_by(
-            Vehicle.make, Vehicle.model, Vehicle.name, Vehicle.id).all()
+        grouped = Vehicle.garage.has(or_(Garage.owner_id == self.id,
+            Garage.members.any(GarageMember.user_id == self.id)))
+        return vehicles.filter(or_(legacy, grouped)).all()
 
     def can_write_vehicle(self, vehicle):
         if self.is_admin:
@@ -1661,6 +1662,7 @@ class VehicleSpec(db.Model):
 class Reminder(db.Model):
     """Reminders for vehicle-related dates and events"""
     __tablename__ = 'reminders'
+    __table_args__ = {'sqlite_autoincrement': True}
 
     id = db.Column(db.Integer, primary_key=True)
     vehicle_id = db.Column(db.Integer, db.ForeignKey('vehicles.id'), nullable=False)
@@ -1732,7 +1734,10 @@ class Reminder(db.Model):
             'reminder_type': self.reminder_type,
             'due_date': self.due_date.isoformat() if self.due_date else None,
             'recurrence': self.recurrence,
+            'recurrence_interval': self.recurrence_interval,
+            'notify_days_before': self.notify_days_before,
             'is_completed': self.is_completed,
+            'completed_at': self.completed_at.replace(tzinfo=timezone.utc).isoformat() if self.completed_at else None,
             'is_overdue': self.is_overdue(),
             'days_until_due': self.days_until_due(),
             'created_at': self.created_at.isoformat() if self.created_at else None
@@ -2892,6 +2897,7 @@ class Note(db.Model):
     (e.g. a DPF regeneration) without inventing a cost.
     """
     __tablename__ = 'notes'
+    __table_args__ = {'sqlite_autoincrement': True}
 
     id = db.Column(db.Integer, primary_key=True)
     vehicle_id = db.Column(db.Integer, db.ForeignKey('vehicles.id'), nullable=False)

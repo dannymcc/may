@@ -168,6 +168,8 @@ def complete_reminder(reminder):
     # If recurring, create the next occurrence
     if reminder.recurrence != 'none':
         new_due_date = calculate_next_due_date(reminder.due_date, reminder.recurrence, reminder.recurrence_interval)
+        if new_due_date is None:
+            return _('Reminder marked as completed')
 
         # Guard against duplicates (#232): if the reminder was completed,
         # un-completed and completed again, a matching open next occurrence
@@ -276,11 +278,19 @@ def calculate_next_due_date(current_date, recurrence, interval=1):
 
     Accepts the current unit-based vocabulary (daily, weekly, monthly, yearly)
     and the legacy values (quarterly = 3 months, biannual = 6 months) so old
-    reminders keep working until they're edited.
+    reminders keep working until they're edited. Returns None when the next
+    date would fall after 9999-12-31.
     """
-    from dateutil.relativedelta import relativedelta
-
     step = max(int(interval or 1), 1)
+    try:
+        return _step_due_date(current_date, recurrence, step)
+    except (OverflowError, ValueError):
+        # Past the last date Python can represent (9999-12-31): no next date.
+        return None
+
+
+def _step_due_date(current_date, recurrence, step):
+    from dateutil.relativedelta import relativedelta
 
     if recurrence == 'daily':
         return current_date + relativedelta(days=step)

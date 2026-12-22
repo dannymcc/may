@@ -19,6 +19,8 @@
             <a href="#trips" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Trips</a>
             <a href="#charging" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Charging</a>
             <a href="#tire-sets" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Tire Sets</a>
+            <a href="#notes" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Notes</a>
+            <a href="#reminders" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Reminders</a>
             <a href="#errors" class="px-3 py-1 bg-gray-100 dark:bg-gray-600 rounded-md text-sm hover:bg-gray-200">Error Handling</a>
         </div>
     </div>
@@ -845,6 +847,215 @@
                         <code class="text-gray-900 dark:text-white">/tire-measurements/{id}</code>
                     </div>
                     <p class="text-gray-600 dark:text-gray-400">Get, correct, or delete a specific tread reading. A correction accepts the same fields as recording one and changes only the fields sent.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notes -->
+    <section id="notes" class="mb-12">
+        <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+            <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Notes</h2>
+                <p class="mt-1 text-gray-500 dark:text-gray-400">Record things that are not a cost, a fill-up or maintenance</p>
+            </div>
+
+            <!-- List Notes -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded">GET</span>
+                        <code class="text-gray-900 dark:text-white">/vehicles/{id}/notes</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">List notes for a vehicle</p>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mb-2">Query Parameters</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Parameter</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Default</th>
+                                    <th class="text-left py-2 font-medium text-gray-900 dark:text-white">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 dark:text-gray-400">
+                                <tr class="border-b"><td class="py-2 pr-4"><code>limit</code></td><td class="py-2 pr-4">100</td><td class="py-2">Maximum results (max: 500)</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>offset</code></td><td class="py-2 pr-4">0</td><td class="py-2">Results to skip for pagination</td></tr>
+                                <tr><td class="py-2 pr-4"><code>sort</code></td><td class="py-2 pr-4">desc</td><td class="py-2">Sort by date: asc or desc</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Note -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">POST</span>
+                        <code class="text-gray-900 dark:text-white">/vehicles/{id}/notes</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Create a note</p>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mb-2">Request Body</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Field</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Type</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Required</th>
+                                    <th class="text-left py-2 font-medium text-gray-900 dark:text-white">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 dark:text-gray-400">
+                                <tr class="border-b"><td class="py-2 pr-4"><code>date</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">Yes</td><td class="py-2">Date in YYYY-MM-DD format</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>content</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">Yes</td><td class="py-2">The note text</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>title</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">Up to 200 characters</td></tr>
+                                <tr><td class="py-2 pr-4"><code>odometer</code></td><td class="py-2 pr-4">number</td><td class="py-2 pr-4">No</td><td class="py-2">Odometer at the time of the note</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Get/Update/Delete Note -->
+            <div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded">GET</span>
+                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded">PATCH</span>
+                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs font-medium rounded">DELETE</span>
+                        <code class="text-gray-900 dark:text-white">/notes/{id}</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">Get, update, or delete a specific note</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reminders -->
+    <section id="reminders" class="mb-12">
+        <div class="bg-white dark:bg-gray-800 shadow rounded-lg overflow-hidden">
+            <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Reminders</h2>
+                <p class="mt-1 text-gray-500 dark:text-gray-400">Due dates for a vehicle, with optional recurrence and notifications</p>
+            </div>
+
+            <!-- List Reminders -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded">GET</span>
+                        <code class="text-gray-900 dark:text-white">/vehicles/{id}/reminders</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">List reminders for a vehicle</p>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mb-2">Query Parameters</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Parameter</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Default</th>
+                                    <th class="text-left py-2 font-medium text-gray-900 dark:text-white">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 dark:text-gray-400">
+                                <tr class="border-b"><td class="py-2 pr-4"><code>limit</code></td><td class="py-2 pr-4">100</td><td class="py-2">Maximum results (max: 500)</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>offset</code></td><td class="py-2 pr-4">0</td><td class="py-2">Results to skip for pagination</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>type</code></td><td class="py-2 pr-4">-</td><td class="py-2">Filter by reminder type</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>completed</code></td><td class="py-2 pr-4">-</td><td class="py-2">true or false; both are returned when omitted</td></tr>
+                                <tr><td class="py-2 pr-4"><code>sort</code></td><td class="py-2 pr-4">asc</td><td class="py-2">Sort by due date: asc or desc</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Reminder -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">POST</span>
+                        <code class="text-gray-900 dark:text-white">/vehicles/{id}/reminders</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">Create a reminder</p>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mb-2">Request Body</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Field</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Type</th>
+                                    <th class="text-left py-2 pr-4 font-medium text-gray-900 dark:text-white">Required</th>
+                                    <th class="text-left py-2 font-medium text-gray-900 dark:text-white">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 dark:text-gray-400">
+                                <tr class="border-b"><td class="py-2 pr-4"><code>title</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">Yes</td><td class="py-2">Up to 100 characters</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>reminder_type</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">Yes</td><td class="py-2">See reminder types below</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>due_date</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">Yes</td><td class="py-2">Date in YYYY-MM-DD format</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>description</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">Additional details</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>recurrence</code></td><td class="py-2 pr-4">string</td><td class="py-2 pr-4">No</td><td class="py-2">See recurrence units below (default: none)</td></tr>
+                                <tr class="border-b"><td class="py-2 pr-4"><code>recurrence_interval</code></td><td class="py-2 pr-4">integer</td><td class="py-2 pr-4">No</td><td class="py-2">Number of units between occurrences, 1 to 3650 (default: 1)</td></tr>
+                                <tr><td class="py-2 pr-4"><code>notify_days_before</code></td><td class="py-2 pr-4">integer</td><td class="py-2 pr-4">No</td><td class="py-2">Days before the due date to notify, up to 3650 (default: 7). 0 notifies on the due date</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mt-6 mb-2">Reminder Types</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Also available from <code>GET /v1/reminder-types</code></p>
+                    <div class="flex flex-wrap gap-2">
+                        {% for value, label in reminder_types %}
+                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">{{ value }}</code>
+                        {% endfor %}
+                    </div>
+
+                    <h4 class="font-medium text-gray-900 dark:text-white mt-6 mb-2">Recurrence Units</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-2">Also available from <code>GET /v1/reminder-types</code></p>
+                    <div class="flex flex-wrap gap-2">
+                        {% for value, label in recurrence_options %}
+                        <code class="px-2 py-1 bg-gray-100 dark:bg-gray-600 rounded text-sm">{{ value }}</code>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Get/Update/Delete Reminder -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded">GET</span>
+                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-medium rounded">PATCH</span>
+                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs font-medium rounded">DELETE</span>
+                        <code class="text-gray-900 dark:text-white">/reminders/{id}</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">Get, update, or delete a specific reminder</p>
+                </div>
+            </div>
+
+            <!-- Complete Reminder -->
+            <div class="border-b border-gray-200 dark:border-gray-700">
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">POST</span>
+                        <code class="text-gray-900 dark:text-white">/reminders/{id}/complete</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">Mark a reminder completed. A recurring reminder also gets its next occurrence. Completing one that is already completed changes nothing.</p>
+                </div>
+            </div>
+
+            <!-- Uncomplete Reminder -->
+            <div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded">POST</span>
+                        <code class="text-gray-900 dark:text-white">/reminders/{id}/uncomplete</code>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400">Mark a completed reminder as not completed. An occurrence already created is kept.</p>
                 </div>
             </div>
         </div>

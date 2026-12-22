@@ -223,18 +223,25 @@ def test_localised_baseline(auth_client, sample_vehicle, value, expected):
     assert sample_vehicle.starting_odometer == expected
 
 
-def test_admin_edit_requires_vehicle_access(admin_client, sample_vehicle):
-    """Deny an unshared vehicle but allow an administrator once it is shared."""
+def test_admin_can_edit_unshared_vehicle(admin_client, sample_vehicle):
+    """Administrators retain access to private standalone vehicles (#360)."""
     url = f'/vehicles/{sample_vehicle.id}/edit'
     data = {'name': sample_vehicle.name, 'vehicle_type': 'car', 'starting_odometer': '100'}
     response = admin_client.post(url, data=data)
     assert response.status_code == 302
-    assert sample_vehicle.starting_odometer is None
-    sample_vehicle.is_shared = True
-    db.session.commit()
-    admin_client.post(url, data=data)
     db.session.refresh(sample_vehicle)
     assert sample_vehicle.starting_odometer == 100
+
+
+def test_non_admin_cannot_edit_unshared_vehicle(auth_client, sample_vehicle, admin_user):
+    """Instance-wide admin access must not extend to an ordinary editor."""
+    sample_vehicle.owner_id = admin_user.id
+    db.session.commit()
+    response = auth_client.post(f'/vehicles/{sample_vehicle.id}/edit', data={
+        'name': sample_vehicle.name, 'vehicle_type': 'car', 'starting_odometer': '100'})
+    assert response.status_code == 302
+    db.session.refresh(sample_vehicle)
+    assert sample_vehicle.starting_odometer is None
 
 
 @pytest.mark.parametrize('endpoint', ['/api/export/json', '/api/export/backup'])

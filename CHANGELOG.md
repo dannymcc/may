@@ -10,9 +10,42 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-12-22
+
 ### Added
+- **Notes** and **reminders** in the REST API: list, create, read, update and
+  delete both, and mark reminders completed or not completed. Completing a
+  recurring reminder creates the next one, as on the web page.
+  `GET /api/v1/reminder-types` lists the reminder types and recurrence units.
 - Government Fuel Finder provider for UK fuel prices using OAuth client credentials, paginated forecourt/price data, caching and bounded retries (#371).
 - Optional charging end dates and duration display, including overnight and multiday sessions; API, Tessie imports, exports and backups retain the end date (#380).
+
+### Fixed
+- Administrators retain access to all vehicles, including private Ungrouped
+  vehicles after being removed from their sharing list (#360).
+- A reminder with an extremely long lead time or early due date no longer stops
+  the remaining reminder notifications from being sent.
+- A zero-day reminder lead time now sends the notification on the due date,
+  without falling back to the user's advance-notice setting.
+- Completing a recurring reminder whose next date would exceed 31 December
+  9999 no longer fails; it is completed without a next occurrence.
+- Deleted note and reminder IDs are no longer reused on SQLite. Notification
+  delivery preserves concurrent reminder reschedules and tolerates deletion.
+- Oversized note odometer values return validation errors, and reminder
+  completion timestamps explicitly identify UTC.
+- API requests that send both an `Authorization` header and an `X-API-Key`
+  header are checked against the same account's role as the one that makes the
+  change. A lowercase `bearer` scheme is now accepted.
+
+### Changed
+- Raised the minimum Authlib version to 1.9.12.
+
+### Upgrade
+- Startup migrations add the optional charging end date and prevent reuse of
+  deleted note/reminder IDs on SQLite while preserving existing records.
+- Fuel Finder requires `FUEL_FINDER_CLIENT_ID` and `FUEL_FINDER_CLIENT_SECRET`.
+  Without both, the existing retailer feeds remain in use. Authenticated live
+  validation is pending; the integration has mocked HTTP and database tests.
 
 ## [0.53.2] - 2026-12-22
 
