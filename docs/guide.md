@@ -451,10 +451,13 @@ or from Settings → Users → Edit:
 | **Contributor** | Record fuel fill-ups and charging sessions. Everything else — expenses, maintenance, trips, reminders, vehicles — is read-only. Suited to drivers. |
 | **Viewer** | See everything the account has access to, but change nothing. Suited to a vehicle owner who only wants the figures. |
 
-Administrators always have full access whatever role is stored against them.
-Roles decide what an account may *change*; what it can *see* is still governed
-by vehicle ownership and sharing, so a driver only sees the vehicles shared
-with them.
+Administrators always have full access to every vehicle, including private
+Ungrouped vehicles, whatever role is stored against them. Removing an admin
+from a vehicle's sharing list does not revoke that access. Garage selections
+still filter the admin's lists.
+
+For other accounts, roles decide what they may *change*; ownership, sharing
+and garage membership decide what they can *see*.
 
 Roles apply everywhere, not just in the browser: the REST API and the Home
 Assistant endpoints refuse writes the account's role does not cover, returning

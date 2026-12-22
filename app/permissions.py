@@ -8,7 +8,8 @@ Rather than sprinkle a decorator through every route module, the rules are
 applied in one place: a ``before_request`` hook that works out which area of
 the application the request is about to write to and refuses the request when
 the account's role does not cover it. Read requests are never blocked here —
-what an account can *see* is still governed by vehicle ownership and sharing.
+administrators see all vehicles; other accounts' visibility is governed by
+vehicle ownership, sharing and garage membership.
 
 The mapping is by blueprint by default, so a new route in, say, ``fuel.py``
 is covered the moment it is added. Endpoints that do not fit their

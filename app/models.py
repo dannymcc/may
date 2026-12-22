@@ -238,16 +238,17 @@ class User(UserMixin, db.Model):
         return not self.is_admin and not ROLE_WRITE_SCOPES.get(self.effective_role)
 
     def get_all_vehicles(self):
-        """Get all vehicles user has access to (owned + explicitly shared + instance-shared), sorted by make/model"""
+        """Admins see every vehicle; other users see owned/shared or garage vehicles."""
+        vehicles = Vehicle.query.order_by(Vehicle.make, Vehicle.model, Vehicle.name, Vehicle.id)
+        if self.is_admin:
+            return vehicles.all()
         from sqlalchemy import and_, or_
         legacy = and_(Vehicle.garage_id.is_(None), or_(
             Vehicle.owner_id == self.id, Vehicle.is_shared.is_(True),
             Vehicle.shared_users.any(User.id == self.id)))
-        grouped = (Vehicle.garage_id.isnot(None) if self.is_admin else
-                   Vehicle.garage.has(or_(Garage.owner_id == self.id,
-                       Garage.members.any(GarageMember.user_id == self.id))))
-        return Vehicle.query.filter(or_(legacy, grouped)).order_by(
-            Vehicle.make, Vehicle.model, Vehicle.name, Vehicle.id).all()
+        grouped = Vehicle.garage.has(or_(Garage.owner_id == self.id,
+            Garage.members.any(GarageMember.user_id == self.id)))
+        return vehicles.filter(or_(legacy, grouped)).all()
 
     def can_write_vehicle(self, vehicle):
         if self.is_admin:
