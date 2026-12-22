@@ -10,6 +10,8 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+## [0.54.0] - 2026-12-22
+
 ### Added
 - **Notes** and **reminders** in the REST API: list, create, read, update and
   delete both, and mark reminders completed or not completed. Completing a
@@ -34,6 +36,16 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 - API requests that send both an `Authorization` header and an `X-API-Key`
   header are checked against the same account's role as the one that makes the
   change. A lowercase `bearer` scheme is now accepted.
+
+### Changed
+- Raised the minimum Authlib version to 1.9.12.
+
+### Upgrade
+- Startup migrations add the optional charging end date and prevent reuse of
+  deleted note/reminder IDs on SQLite while preserving existing records.
+- Fuel Finder requires `FUEL_FINDER_CLIENT_ID` and `FUEL_FINDER_CLIENT_SECRET`.
+  Without both, the existing retailer feeds remain in use. Authenticated live
+  validation is pending; the integration has mocked HTTP and database tests.
 
 ## [0.53.2] - 2026-12-22
 
