@@ -174,6 +174,11 @@ class TestReminderFlexibleRecurrence:
         from app.routes.reminders import calculate_next_due_date
         assert calculate_next_due_date(date(2025, 6, 1), 'weekly', 3) == date(2025, 6, 22)
 
+    def test_calculate_next_due_date_past_year_9999(self):
+        from app.routes.reminders import calculate_next_due_date
+        assert calculate_next_due_date(date(9999, 12, 31), 'yearly', 1) is None
+        assert calculate_next_due_date(date(9999, 12, 1), 'daily', 3650) is None
+
 
 class TestReminderRecurrenceDuplicates:
     """#232 — re-completing a recurring reminder must not duplicate the next occurrence."""

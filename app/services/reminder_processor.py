@@ -1,6 +1,6 @@
 """Background reminder processor that checks and sends due notifications."""
 import logging
-from datetime import date, timedelta
+from datetime import date
 from app import db
 from app.models import MaintenanceSchedule, Reminder, User
 from app.services.notifications import NotificationService
@@ -83,15 +83,24 @@ def process_due_reminders():
     stats = {'checked': 0, 'sent': 0, 'failed': 0, 'skipped': 0, 'errors': []}
 
     # Get all active (not completed) reminders
-    reminders = Reminder.query.filter_by(
+    reminder_ids = Reminder.query.with_entities(Reminder.id).filter_by(
         is_completed=False,
         notification_sent=False
     ).all()
 
     today = date.today()
 
-    for reminder in reminders:
+    for (reminder_id,) in reminder_ids:
         stats['checked'] += 1
+        # A previous delivery commits or rolls back the session. Fetch each
+        # remaining row afresh so deletion/completion during that delivery
+        # cannot leave an expired object that interrupts the rest of the run.
+        reminder = Reminder.query.filter_by(
+            id=reminder_id, is_completed=False, notification_sent=False
+        ).first()
+        if reminder is None:
+            stats['skipped'] += 1
+            continue
 
         # Get the user who owns this reminder
         user = db.session.get(User, reminder.user_id)
@@ -112,19 +121,22 @@ def process_due_reminders():
             stats['skipped'] += 1
             continue
 
-        # Calculate notification date based on user's or reminder's lead time
-        notify_days = reminder.notify_days_before or user.reminder_days_before or 7
-        notification_date = reminder.due_date - timedelta(days=notify_days)
+        # Lead time from the reminder, or else the user's default
+        notify_days = reminder.notify_days_before
+        if notify_days is None:
+            notify_days = user.reminder_days_before
+        if notify_days is None:
+            notify_days = 7
+        days_until = (reminder.due_date - today).days
 
-        # Should we send the notification?
-        if today < notification_date:
+        # Should we send the notification? Compared in days, as subtracting an
+        # extreme lead time from the date overflows and would stop the whole run.
+        if days_until > notify_days:
             stats['skipped'] += 1
             continue
 
         # Build notification message
         vehicle_name = reminder.vehicle.name if reminder.vehicle else 'Unknown Vehicle'
-        days_until = (reminder.due_date - today).days
-
         if days_until < 0:
             time_msg = f"{abs(days_until)} days overdue"
         elif days_until == 0:
@@ -144,23 +156,31 @@ def process_due_reminders():
             message += f"Details: {reminder.description}\n"
 
         # Send notification
+        reminder_id = reminder.id
+        sent_due_date = reminder.due_date
+        username = user.username
         try:
             success, error = NotificationService.send_notification(
                 user, title, message, reminder=reminder
             )
 
             if success:
-                reminder.notification_sent = True
+                # Delivery may overlap an API reschedule, completion or deletion.
+                # Only acknowledge the schedule that was actually delivered.
+                Reminder.query.filter_by(
+                    id=reminder_id, due_date=sent_due_date, is_completed=False
+                ).update({'notification_sent': True}, synchronize_session=False)
                 db.session.commit()
                 stats['sent'] += 1
-                logger.info(f"Sent notification for reminder #{reminder.id} to {user.username}")
+                logger.info(f"Sent notification for reminder #{reminder_id} to {username}")
             else:
                 stats['failed'] += 1
-                stats['errors'].append(f"Reminder #{reminder.id}: {error}")
-                logger.warning(f"Failed to send notification for reminder #{reminder.id}: {error}")
+                stats['errors'].append(f"Reminder #{reminder_id}: {error}")
+                logger.warning(f"Failed to send notification for reminder #{reminder_id}: {error}")
         except Exception as e:
+            db.session.rollback()
             stats['failed'] += 1
-            stats['errors'].append(f"Reminder #{reminder.id}: {str(e)}")
-            logger.error(f"Error processing reminder #{reminder.id}: {e}")
+            stats['errors'].append(f"Reminder #{reminder_id}: {str(e)}")
+            logger.error(f"Error processing reminder #{reminder_id}: {e}")
 
     return stats

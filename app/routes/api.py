@@ -16,14 +16,16 @@ from datetime import datetime, date as date_cls
 from flask import Blueprint, jsonify, request, send_from_directory, current_app, url_for, render_template, Response, flash, redirect, session
 from flask_login import login_required, current_user
 from app import db
+from app.permissions import request_api_key
 from app.models import (
     User, Vehicle, VehicleSpec, FuelLog, Expense, EXPENSE_CATEGORIES,
     Reminder, MaintenanceSchedule, RecurringExpense, FuelStation,
-    Document, Trip, ChargingSession, VehiclePart, FuelPriceHistory, Attachment,
-    TRIP_PURPOSES, CHARGER_TYPES, VEHICLE_TYPES, FUEL_GRADES, clean_fuel_grade,
+    Document, Trip, ChargingSession, VehiclePart, FuelPriceHistory, Attachment, Note,
+    REMINDER_TYPES, RECURRENCE_OPTIONS, TRIP_PURPOSES, CHARGER_TYPES, VEHICLE_TYPES, FUEL_GRADES, clean_fuel_grade,
     NO_FUEL_TYPE, TOWED_VEHICLE_TYPES,
     fuel_type_label, TireSet, TireFitment, Tire, TireMeasurement, TIRE_TYPES, TIRE_POSITIONS,
 )
+from app.routes.reminders import complete_reminder
 from app.routes.tires import (
     AXLES as TIRE_AXLES, check_reading, fit_tire_set, fitment_update_error, new_tire,
     remove_tire_set, store_measurement,
@@ -122,7 +124,8 @@ bp = Blueprint('api', __name__, url_prefix='/api')
 @login_required
 def docs():
     """API Documentation page"""
-    return render_template('api/docs.html', expense_categories=EXPENSE_CATEGORIES)
+    return render_template('api/docs.html', expense_categories=EXPENSE_CATEGORIES,
+                           reminder_types=REMINDER_TYPES, recurrence_options=RECURRENCE_OPTIONS)
 
 
 # =============================================================================
@@ -133,16 +136,9 @@ def api_auth_required(f):
     """Decorator for API key authentication"""
     @wraps(f)
     def decorated_function(*args, **kwargs):
-        api_key = None
-
-        # Check Authorization header
-        auth_header = request.headers.get('Authorization')
-        if auth_header and auth_header.startswith('Bearer '):
-            api_key = auth_header[7:]
-
-        # Check X-API-Key header
-        if not api_key:
-            api_key = request.headers.get('X-API-Key')
+        # Parse the key exactly as the permission hook does, so the role
+        # check and the handler always act for the same account.
+        api_key = request_api_key()
 
         if not api_key:
             return jsonify({'error': 'API key required', 'code': 'missing_api_key'}), 401
@@ -1536,7 +1532,7 @@ def _api_number(value, field, maximum=None):
     """A finite, non-negative number (or None for null); ValueError names the field."""
     try:
         number = parse_decimal(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         number = math.nan
     if number is None:
         return None
@@ -2048,6 +2044,371 @@ def api_delete_tire_measurement(measurement_id):
 
 
 # =============================================================================
+# Public API v1 - Notes
+# =============================================================================
+
+def _api_text(value, field, length=None, required=False):
+    """A stripped string (or None when blank); ValueError names the field."""
+    if value is not None and not isinstance(value, str):
+        raise ValueError(f'{field} must be a string')
+    value = (value or '').strip()
+    if required and not value:
+        raise ValueError(f'{field} is required')
+    if length and len(value) > length:
+        raise ValueError(f'{field} must be at most {length} characters')
+    return value or None
+
+
+def _api_accessible_note(note_id, user):
+    """The note if the API user can see its vehicle, else None (404s if missing)."""
+    note = db.get_or_404(Note, note_id)
+    return note if note.vehicle in user.get_all_vehicles() else None
+
+
+def _note_not_found():
+    return _api_error('Note not found or access denied', 'not_found', 404)
+
+
+def _apply_note_fields(note, data):
+    """Copy the writable note fields present in ``data``; ValueError on bad input."""
+    if 'date' in data:
+        note.date = _api_date(data['date'], 'date')
+    if 'title' in data:
+        note.title = _api_text(data['title'], 'title', 200)
+    if 'content' in data:
+        note.content = _api_text(data['content'], 'content', required=True)
+    if 'odometer' in data:
+        note.odometer = _api_number(data['odometer'], 'odometer')
+
+
+@bp.route('/v1/vehicles/<int:vehicle_id>/notes', methods=['GET'])
+@api_auth_required
+def api_list_notes(vehicle_id):
+    """
+    List notes for a vehicle
+
+    Query parameters:
+    - limit: Maximum number of results (default: 100)
+    - offset: Number of results to skip (default: 0)
+    - sort: Sort order, 'asc' or 'desc' by date (default: desc)
+    """
+    user = get_api_user()
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+
+    if vehicle not in user.get_all_vehicles():
+        return _api_error('Vehicle not found or access denied', 'not_found', 404)
+
+    limit = min(max(request.args.get('limit', 100, type=int), 0), 500)
+    offset = max(request.args.get('offset', 0, type=int), 0)
+
+    query = vehicle.note_entries
+    if request.args.get('sort', 'desc') == 'asc':
+        query = query.order_by(Note.date.asc(), Note.id.asc())
+    else:
+        query = query.order_by(Note.date.desc(), Note.id.desc())
+
+    total = query.count()
+    notes = query.offset(offset).limit(limit).all()
+
+    return jsonify({
+        'notes': [note.to_dict() for note in notes],
+        'count': len(notes),
+        'total': total,
+        'limit': limit,
+        'offset': offset
+    })
+
+
+@bp.route('/v1/vehicles/<int:vehicle_id>/notes', methods=['POST'])
+@api_auth_required
+def api_create_note(vehicle_id):
+    """
+    Create a note
+
+    Required fields: date, content
+    Optional fields: title, odometer
+    """
+    user = get_api_user()
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+
+    if vehicle not in user.get_all_vehicles():
+        return _api_error('Vehicle not found or access denied', 'not_found', 404)
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return _api_error('JSON body required', 'invalid_request')
+    for field in ('date', 'content'):
+        if not data.get(field):
+            return _api_error(f'{field} is required')
+
+    note = Note(vehicle_id=vehicle_id, user_id=user.id)
+    try:
+        _apply_note_fields(note, data)
+    except ValueError as error:
+        return _api_error(str(error))
+
+    db.session.add(note)
+    db.session.commit()
+    return jsonify(note.to_dict()), 201
+
+
+@bp.route('/v1/notes/<int:note_id>', methods=['GET'])
+@api_auth_required
+def api_get_note(note_id):
+    """Get a specific note"""
+    note = _api_accessible_note(note_id, get_api_user())
+    if note is None:
+        return _note_not_found()
+    return jsonify(note.to_dict())
+
+
+@bp.route('/v1/notes/<int:note_id>', methods=['PUT', 'PATCH'])
+@api_auth_required
+def api_update_note(note_id):
+    """Update a note; only the fields sent are changed"""
+    note = _api_accessible_note(note_id, get_api_user())
+    if note is None:
+        return _note_not_found()
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return _api_error('JSON body required', 'invalid_request')
+    try:
+        _apply_note_fields(note, data)
+    except ValueError as error:
+        db.session.rollback()
+        return _api_error(str(error))
+
+    db.session.commit()
+    return jsonify(note.to_dict())
+
+
+@bp.route('/v1/notes/<int:note_id>', methods=['DELETE'])
+@api_auth_required
+def api_delete_note(note_id):
+    """Delete a note"""
+    note = _api_accessible_note(note_id, get_api_user())
+    if note is None:
+        return _note_not_found()
+
+    db.session.delete(note)
+    db.session.commit()
+    return jsonify({'success': True, 'message': 'Note deleted'})
+
+
+# =============================================================================
+# Public API v1 - Reminders
+# =============================================================================
+
+# Sanity limit for reminder intervals and lead times: ten years in days. Far
+# larger values overflow the date arithmetic when a reminder is completed.
+MAX_REMINDER_NUMBER = 3650
+
+
+def _api_integer(value, field, minimum, maximum):
+    """A whole number from ``minimum`` to ``maximum``; ValueError names the field."""
+    if isinstance(value, bool) or not isinstance(value, int) or not minimum <= value <= maximum:
+        raise ValueError(f'{field} must be a whole number from {minimum} to {maximum}')
+    return value
+
+
+def _api_choice(value, field, options):
+    """A value from a (value, label) list; ValueError lists the valid ones."""
+    valid = [option for option, _label in options]
+    if value not in valid:
+        raise ValueError(f'{field} must be one of: {", ".join(valid)}')
+    return value
+
+
+def _api_accessible_reminder(reminder_id, user):
+    """The reminder if the API user can see its vehicle, else None (404s if missing)."""
+    reminder = db.get_or_404(Reminder, reminder_id)
+    return reminder if reminder.vehicle in user.get_all_vehicles() else None
+
+
+def _reminder_not_found():
+    return _api_error('Reminder not found or access denied', 'not_found', 404)
+
+
+def _apply_reminder_fields(reminder, data):
+    """Copy the writable reminder fields present in ``data``; ValueError on bad input."""
+    if 'title' in data:
+        reminder.title = _api_text(data['title'], 'title', 100, required=True)
+    if 'description' in data:
+        reminder.description = _api_text(data['description'], 'description')
+    if 'reminder_type' in data:
+        reminder.reminder_type = _api_choice(data['reminder_type'], 'reminder_type', REMINDER_TYPES)
+    if 'due_date' in data:
+        due_date = _api_date(data['due_date'], 'due_date')
+        if due_date != reminder.due_date:
+            # A new date needs its own notification, even if the old one was sent.
+            reminder.notification_sent = False
+        reminder.due_date = due_date
+    # An unchanged legacy value (quarterly, biannual) may be sent back as read.
+    if 'recurrence' in data and data['recurrence'] != reminder.recurrence:
+        reminder.recurrence = _api_choice(data['recurrence'], 'recurrence', RECURRENCE_OPTIONS)
+    if 'recurrence_interval' in data:
+        reminder.recurrence_interval = _api_integer(
+            data['recurrence_interval'], 'recurrence_interval', 1, MAX_REMINDER_NUMBER)
+    if 'notify_days_before' in data:
+        reminder.notify_days_before = _api_integer(
+            data['notify_days_before'], 'notify_days_before', 0, MAX_REMINDER_NUMBER)
+
+
+@bp.route('/v1/vehicles/<int:vehicle_id>/reminders', methods=['GET'])
+@api_auth_required
+def api_list_reminders(vehicle_id):
+    """
+    List reminders for a vehicle
+
+    Query parameters:
+    - limit: Maximum number of results (default: 100)
+    - offset: Number of results to skip (default: 0)
+    - type: Filter by reminder type
+    - completed: 'true' or 'false' to filter by status (default: both)
+    - sort: Sort order, 'asc' or 'desc' by due date (default: asc)
+    """
+    user = get_api_user()
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+
+    if vehicle not in user.get_all_vehicles():
+        return _api_error('Vehicle not found or access denied', 'not_found', 404)
+
+    limit = min(max(request.args.get('limit', 100, type=int), 0), 500)
+    offset = max(request.args.get('offset', 0, type=int), 0)
+    reminder_type = request.args.get('type')
+    completed = request.args.get('completed')
+
+    query = vehicle.reminders
+    if reminder_type:
+        query = query.filter_by(reminder_type=reminder_type)
+    if completed in ('true', 'false'):
+        query = query.filter_by(is_completed=completed == 'true')
+
+    if request.args.get('sort', 'asc') == 'desc':
+        query = query.order_by(Reminder.due_date.desc(), Reminder.id.desc())
+    else:
+        query = query.order_by(Reminder.due_date.asc(), Reminder.id.asc())
+
+    total = query.count()
+    reminders = query.offset(offset).limit(limit).all()
+
+    return jsonify({
+        'reminders': [reminder.to_dict() for reminder in reminders],
+        'count': len(reminders),
+        'total': total,
+        'limit': limit,
+        'offset': offset
+    })
+
+
+@bp.route('/v1/vehicles/<int:vehicle_id>/reminders', methods=['POST'])
+@api_auth_required
+def api_create_reminder(vehicle_id):
+    """
+    Create a reminder
+
+    Required fields: title, reminder_type, due_date
+    Optional fields: description, recurrence, recurrence_interval, notify_days_before
+    """
+    user = get_api_user()
+    vehicle = db.get_or_404(Vehicle, vehicle_id)
+
+    if vehicle not in user.get_all_vehicles():
+        return _api_error('Vehicle not found or access denied', 'not_found', 404)
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return _api_error('JSON body required', 'invalid_request')
+    for field in ('title', 'reminder_type', 'due_date'):
+        if not data.get(field):
+            return _api_error(f'{field} is required')
+
+    reminder = Reminder(vehicle_id=vehicle_id, user_id=user.id)
+    try:
+        _apply_reminder_fields(reminder, data)
+    except ValueError as error:
+        return _api_error(str(error))
+
+    db.session.add(reminder)
+    db.session.commit()
+    return jsonify(reminder.to_dict()), 201
+
+
+@bp.route('/v1/reminders/<int:reminder_id>', methods=['GET'])
+@api_auth_required
+def api_get_reminder(reminder_id):
+    """Get a specific reminder"""
+    reminder = _api_accessible_reminder(reminder_id, get_api_user())
+    if reminder is None:
+        return _reminder_not_found()
+    return jsonify(reminder.to_dict())
+
+
+@bp.route('/v1/reminders/<int:reminder_id>', methods=['PUT', 'PATCH'])
+@api_auth_required
+def api_update_reminder(reminder_id):
+    """Update a reminder; only the fields sent are changed"""
+    reminder = _api_accessible_reminder(reminder_id, get_api_user())
+    if reminder is None:
+        return _reminder_not_found()
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not data:
+        return _api_error('JSON body required', 'invalid_request')
+    try:
+        _apply_reminder_fields(reminder, data)
+    except ValueError as error:
+        db.session.rollback()
+        return _api_error(str(error))
+
+    db.session.commit()
+    return jsonify(reminder.to_dict())
+
+
+@bp.route('/v1/reminders/<int:reminder_id>/complete', methods=['POST'])
+@api_auth_required
+def api_complete_reminder(reminder_id):
+    """Mark a reminder completed, creating the next occurrence if it recurs"""
+    reminder = _api_accessible_reminder(reminder_id, get_api_user())
+    if reminder is None:
+        return _reminder_not_found()
+
+    # A retried request must not move the completion time or add an occurrence.
+    if not reminder.is_completed:
+        complete_reminder(reminder)
+        db.session.commit()
+    return jsonify(reminder.to_dict())
+
+
+@bp.route('/v1/reminders/<int:reminder_id>/uncomplete', methods=['POST'])
+@api_auth_required
+def api_uncomplete_reminder(reminder_id):
+    """Mark a completed reminder as not completed"""
+    reminder = _api_accessible_reminder(reminder_id, get_api_user())
+    if reminder is None:
+        return _reminder_not_found()
+
+    reminder.is_completed = False
+    reminder.completed_at = None
+    db.session.commit()
+    return jsonify(reminder.to_dict())
+
+
+@bp.route('/v1/reminders/<int:reminder_id>', methods=['DELETE'])
+@api_auth_required
+def api_delete_reminder(reminder_id):
+    """Delete a reminder"""
+    reminder = _api_accessible_reminder(reminder_id, get_api_user())
+    if reminder is None:
+        return _reminder_not_found()
+
+    db.session.delete(reminder)
+    db.session.commit()
+    return jsonify({'success': True, 'message': 'Reminder deleted'})
+
+
+# =============================================================================
 # Public API v1 - Metadata
 # =============================================================================
 
@@ -2086,6 +2447,16 @@ def api_list_tire_types():
         'tire_types': [{'id': value, 'name': str(label)} for value, label in TIRE_TYPES],
         'axles': list(TIRE_AXLES),
         'positions': [{'id': value, 'name': str(label)} for value, label in TIRE_POSITIONS],
+    })
+
+
+@bp.route('/v1/reminder-types', methods=['GET'])
+@api_auth_required
+def api_list_reminder_types():
+    """List reminder types and recurrence units"""
+    return jsonify({
+        'reminder_types': [{'id': value, 'name': str(label)} for value, label in REMINDER_TYPES],
+        'recurrences': [{'id': value, 'name': str(label)} for value, label in RECURRENCE_OPTIONS],
     })
 
 
