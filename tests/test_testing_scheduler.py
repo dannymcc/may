@@ -2,7 +2,7 @@
 from unittest.mock import patch
 
 from app import create_app, db
-from conftest import TestConfig
+from tests.conftest import TestConfig
 
 
 def test_testing_app_does_not_start_scheduler():
