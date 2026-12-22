@@ -6823,3 +6823,68 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Цены на топливо пока не записаны."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Показание счётчика сохранено."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Выберите изображение JPG, PNG, GIF или WebP размером до 10 МБ."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "Не удалось сохранить фото. Попробуйте ещё раз."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Редактировать фото"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Перетащите для размещения. Сведите пальцы или используйте масштаб для обрезки."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Перемещайте фото клавишами со стрелками."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Уменьшить"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Увеличить"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Повернуть"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Сбросить"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Использовать фото"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Выбрать фото"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Сохраните транспортное средство, чтобы применить фото."
+
+msgid "End Date"
+msgstr "Дата окончания"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Оставьте пустым, чтобы определить ночную зарядку по времени начала и окончания."
+
+msgid "Charging must end on or after it starts."
+msgstr "Зарядка не может закончиться раньше своего начала."

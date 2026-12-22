@@ -268,7 +268,7 @@ VEHICLE_SECTIONS = [
              'end_location': 'str', 'notes': 'str', 'created_at': 'datetime'},
             key_fields=('date', 'start_odometer', 'end_odometer', 'purpose')),
     Section('charging_sessions', ChargingSession,
-            {'date': 'date', 'start_time': 'time', 'end_time': 'time',
+            {'date': 'date', 'start_time': 'time', 'end_time': 'time', 'end_date': 'date',
              'odometer': 'float', 'kwh_added': 'float', 'start_soc': 'int',
              'is_partial': 'bool', 'is_missed': 'bool',
              'end_soc': 'int', 'cost_per_kwh': 'float', 'total_cost': 'float',
@@ -710,6 +710,13 @@ def _restore_child_records(section, records, vehicle, user, available_files, fit
             continue
 
         row = section.model(vehicle_id=vehicle.id, **values)
+        if section.name == 'charging_sessions':
+            try:
+                if record.get('end_date') and values.get('end_date') is None:
+                    raise ValueError('Invalid charging end date')
+                row.validate_timing()
+            except ValueError as error:
+                raise BackupError(str(error)) from None
         if hasattr(section.model, 'user_id'):
             row.user_id = user.id
         db.session.add(row)

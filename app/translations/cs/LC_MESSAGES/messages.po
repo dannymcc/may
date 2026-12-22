@@ -6802,3 +6802,68 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Zatím nejsou zaznamenány žádné ceny paliva."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Stav počítadla byl uložen."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Vyberte obrázek JPG, PNG, GIF nebo WebP do 10 MB."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "Fotografii se nepodařilo uložit. Zkuste to znovu."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Upravit fotografii"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Přetažením upravte polohu. Pro oříznutí přibližte prsty nebo zoomem."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Fotografii posouvejte šipkami."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Přiblížení"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Oddálit"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Přiblížit"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Otočit"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Obnovit"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Použít fotografii"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Vybrat fotografii"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Uložte vozidlo pro použití fotografie."
+
+msgid "End Date"
+msgstr "Datum ukončení"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Ponechte prázdné pro odvození nočního nabíjení z času zahájení a ukončení."
+
+msgid "Charging must end on or after it starts."
+msgstr "Nabíjení musí skončit při zahájení nebo později."

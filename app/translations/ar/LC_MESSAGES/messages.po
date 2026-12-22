@@ -6709,3 +6709,68 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "لم يتم تسجيل أي أسعار وقود بعد."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "تم حفظ قراءة العداد."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "اختر صورة JPG أو PNG أو GIF أو WebP بحجم لا يتجاوز 10 ميغابايت."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "تعذر حفظ الصورة. يرجى المحاولة مرة أخرى."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "تعديل الصورة"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "اسحب لتحديد الموضع. استخدم إصبعين أو التكبير لاقتصاص الصورة."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "حرّك الصورة باستخدام مفاتيح الأسهم."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "التكبير"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "تصغير"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "تكبير"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "تدوير"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "إعادة ضبط"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "استخدام الصورة"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "اختيار صورة"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "احفظ المركبة لتطبيق الصورة."
+
+msgid "End Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "اتركه فارغًا لاستنتاج الشحن خلال الليل من وقتَي البدء والانتهاء."
+
+msgid "Charging must end on or after it starts."
+msgstr "يجب أن ينتهي الشحن عند وقت بدئه أو بعده."

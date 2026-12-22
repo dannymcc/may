@@ -10,7 +10,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)](#quick-start)
 [![PWA](https://img.shields.io/badge/PWA-ready-5A0FC8)](#your-first-vehicle)
 
-**[Get started](#quick-start) · [Bring your records](#bring-your-records) · [Screenshots](#screenshots) · [User guide](docs/guide.md)**
+**[Get started](#quick-start) · [mTLS security](#optional-mtls-security) · [Bring your records](#bring-your-records) · [Screenshots](#screenshots) · [User guide](docs/guide.md)**
 
 </div>
 
@@ -26,6 +26,7 @@
 | 🔧 **Plan maintenance** | Schedule services by date, mileage or engine hours. Get reminders for MOTs, insurance and tax renewals. |
 | 📊 **Understand costs** | Compare monthly spending and see what each vehicle costs per mile or kilometre. |
 | 🏠 **Connect your tools** | Add reminders to your calendar, display vehicle data in Home Assistant or send alerts through ntfy. |
+| 🔐 **Require trusted devices** | Optionally require a verified client certificate before anyone can reach May's login or API. |
 
 ## Quick start
 
@@ -47,6 +48,20 @@ docker compose logs may
 The Compose setup saves your database and uploads in a Docker volume mounted at `/app/data`. Keep the `.env` file for future starts.
 
 [Docker run and manual installation](docs/guide.md#installation) · [Configuration](docs/guide.md#configuration) · [Troubleshooting](docs/guide.md#troubleshooting)
+
+## Optional mTLS security
+
+Mutual TLS (mTLS) adds a device-certificate check before May's login page. Your browser or API client must present a certificate issued by your trusted client certificate authority (CA). May's normal login, API-key authentication and garage permissions still apply.
+
+The optional [Caddy Compose stack](deploy/mtls/compose.yml) protects every HTTPS route, including the API, calendar feeds and health endpoint. It keeps May's backend port private and enables HTTPS-only session and remember-me cookies.
+
+To enable it, follow the [mTLS setup guide](docs/mtls.md):
+
+1. Issue a certificate for each device and import it into the browser or client.
+2. Configure your domain and secret key in the standalone stack, and provide the client CA's **public certificate**.
+3. Start the stack and verify that connections without a trusted client certificate are rejected.
+
+Use the mTLS stack as your installation's standalone Compose setup, with the backend port kept private so clients cannot bypass the certificate check. All clients, including Home Assistant and calendar subscribers, need client-certificate support. The guide covers certificate issuance, existing installations, verification and CA rotation.
 
 ## Your first vehicle
 
@@ -88,6 +103,7 @@ Select an image to see it at full size.
 
 - [User guide](docs/guide.md) · [User roles](docs/guide.md#user-roles) · [Supported languages](docs/guide.md#supported-languages)
 - [Home Assistant](docs/guide.md#home-assistant) · [Calendar subscriptions](docs/guide.md#calendar-subscription) · [REST API](docs/guide.md#api)
+- [mTLS setup and device certificates](docs/mtls.md)
 - [Release notes](CHANGELOG.md) · [Report a bug or request a feature](https://github.com/dannymcc/may/issues) · [Security policy](SECURITY.md)
 
 Contributions are welcome. Follow the [development setup](docs/guide.md#development-setup), including `pybabel compile -d app/translations` to build the translations.

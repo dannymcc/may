@@ -23,18 +23,26 @@ def _vehicle(vehicle_id):
 def index(vehicle_id):
     vehicle = _vehicle(vehicle_id)
     if request.method == 'POST':
+        quick = request.form.get('quick')
+        destination = (url_for('vehicles.index', archived='true') if quick == 'archived' else
+                       url_for('vehicles.index') if quick == 'list' else
+                       url_for('vehicles.view', vehicle_id=vehicle.id) if quick == 'vehicle' else
+                       url_for('odometer.index', vehicle_id=vehicle.id))
+        if quick and vehicle.uses_tessie_odometer():
+            abort(400)
         try:
-            day = date.fromisoformat(request.form.get('date', ''))
+            day = date.today() if quick else date.fromisoformat(request.form.get('date', ''))
             reading = parse_decimal(request.form.get('reading', ''))
             if reading is None or not math.isfinite(reading) or not 0 <= reading <= 99999999 or day > date.today():
                 raise ValueError()
         except (ValueError, TypeError):
             flash(_('Enter a valid date and a nonnegative meter reading.'), 'error')
-            return redirect(url_for('odometer.index', vehicle_id=vehicle.id))
+            return redirect(destination)
         db.session.add(OdometerReading(vehicle_id=vehicle.id, user_id=current_user.id,
                         date=day, reading=reading, notes=request.form.get('notes', '').strip()[:2000] or None))
         db.session.commit()
-        return redirect(url_for('odometer.index', vehicle_id=vehicle.id))
+        flash(_('Meter reading saved.'), 'success')
+        return redirect(destination)
     bounds = []
     for key in ('from', 'to'):
         try:

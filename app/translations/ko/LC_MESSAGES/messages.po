@@ -6592,3 +6592,68 @@ msgstr "소비 추이를 표시할 데이터가 충분하지 않습니다. 완�
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "아직 기록된 연료 가격이 없습니다."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "계기판 수치가 저장되었습니다."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "10MB 이하의 JPG, PNG, GIF 또는 WebP 이미지를 선택하세요."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "사진을 저장하지 못했습니다. 다시 시도하세요."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "사진 편집"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "드래그하여 위치를 조정하세요. 두 손가락이나 확대/축소로 자르기를 조정하세요."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "화살표 키로 사진을 이동하세요."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "확대/축소"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "축소"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "확대"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "회전"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "초기화"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "사진 사용"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "사진 선택"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "사진을 적용하려면 차량을 저장하세요."
+
+msgid "End Date"
+msgstr "종료 날짜"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "비워 두면 시작 및 종료 시간으로 자정을 넘기는 충전을 판단합니다."
+
+msgid "Charging must end on or after it starts."
+msgstr "충전 종료는 시작 시점과 같거나 그 이후여야 합니다."

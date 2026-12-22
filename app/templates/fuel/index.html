@@ -210,6 +210,10 @@
                 {% for session in charging_sessions %}
                 <tr id="charging-session-{{ session.id }}" class="hover:bg-gray-50 dark:bg-gray-700">
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{{ session.date|format_date }}
+                        {% if session.start_time or session.end_time %}
+                        <span class="block text-xs text-gray-500 dark:text-gray-400">{% if session.start_time %}{{ session.start_time.strftime('%H:%M') }}{% endif %}{% if session.end_time %} – {% if session.get_end_date() and session.get_end_date() != session.date %}{{ session.get_end_date()|format_date }} {% endif %}{{ session.end_time.strftime('%H:%M') }}{% endif %}</span>
+                        {% endif %}
+                        {% if session.get_duration_minutes() is not none %}<span class="block text-xs text-gray-500 dark:text-gray-400">{{ session.get_duration_minutes() // 60 }} h {{ session.get_duration_minutes() % 60 }} min</span>{% endif %}
                         {% if session.is_partial %}<span class="block text-xs text-gray-500 dark:text-gray-400">{{ _('Partial charge') }}</span>{% endif %}
                         {% if session.is_missed %}<span class="block text-xs text-gray-500 dark:text-gray-400">{{ _('Missed charge') }}</span>{% endif %}</td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">

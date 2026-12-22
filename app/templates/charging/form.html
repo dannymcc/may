@@ -49,14 +49,12 @@
                 </div>
 
                 <div>
-                    <label for="charger_type" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Charger Type') }}</label>
-                    <select name="charger_type" id="charger_type"
-                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
-                        <option value="">{{ _('Select type...') }}</option>
-                        {% for value, label in charger_types %}
-                        <option value="{{ value }}" {% if prefill and prefill.charger_type == value %}selected{% endif %}>{{ label }}</option>
-                        {% endfor %}
-                    </select>
+                    <label for="end_date" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('End Date') }}</label>
+                    <input type="text" name="end_date" id="end_date" data-datepicker
+                           value="{{ session.end_date.isoformat() if session and session.end_date else '' }}"
+                           aria-describedby="end-date-help"
+                           class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                    <p id="end-date-help" class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ _('Leave blank to infer an overnight charge from its start and end times.') }}</p>
                 </div>
 
                 <div>
@@ -71,6 +69,17 @@
                     <input type="time" name="end_time" id="end_time"
                            value="{{ session.end_time.strftime('%H:%M') if session and session.end_time else '' }}"
                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                </div>
+
+                <div>
+                    <label for="charger_type" class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ _('Charger Type') }}</label>
+                    <select name="charger_type" id="charger_type"
+                            class="mt-1 block w-full rounded-md border border-gray-300 dark:border-gray-600 px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                        <option value="">{{ _('Select type...') }}</option>
+                        {% for value, label in charger_types %}
+                        <option value="{{ value }}" {% if prefill and prefill.charger_type == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
                 </div>
 
                 <div>

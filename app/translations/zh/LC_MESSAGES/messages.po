@@ -6571,3 +6571,68 @@ msgstr "数据不足，无法显示消耗趋势。请添加更多满箱加油记
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "尚未记录任何燃油价格。"
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "仪表读数已保存。"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "请选择不超过 10 MB 的 JPG、PNG、GIF 或 WebP 图片。"
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "无法保存照片。请重试。"
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "编辑照片"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "拖动调整位置，双指缩放或使用缩放控件裁剪。"
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "使用方向键移动照片。"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "缩放"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "缩小"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "放大"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "旋转"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "重置"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "使用照片"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "选择照片"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "保存车辆以应用照片。"
+
+msgid "End Date"
+msgstr "结束日期"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "留空时，将根据开始和结束时间判断跨夜充电。"
+
+msgid "Charging must end on or after it starts."
+msgstr "充电结束时间不能早于开始时间。"

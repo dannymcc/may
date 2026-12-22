@@ -156,7 +156,7 @@ msgstr "Service"
 
 #: app/models.py:1810
 msgid "MOT"
-msgstr "MOT"
+msgstr "Hauptuntersuchung / TÜV-Gebühren"
 
 #: app/models.py:1811
 msgid "Repairs"
@@ -355,7 +355,7 @@ msgstr "Premium"
 
 #: app/models.py:2002
 msgid "MOT/Inspection"
-msgstr "Inspektion"
+msgstr "Hauptuntersuchung (TÜV)"
 
 #: app/models.py:2003
 msgid "Service Due"
@@ -6897,3 +6897,68 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Noch keine Kraftstoffpreise erfasst."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Zählerstand gespeichert."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Wählen Sie ein JPG-, PNG-, GIF- oder WebP-Bild mit maximal 10 MB."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "Das Foto konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Foto bearbeiten"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Zum Positionieren ziehen. Zum Zuschneiden mit zwei Fingern oder dem Zoom vergrößern."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Foto mit den Pfeiltasten verschieben."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Zoom"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Verkleinern"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Drehen"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Foto verwenden"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Foto auswählen"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Speichern Sie das Fahrzeug, um das Foto zu übernehmen."
+
+msgid "End Date"
+msgstr "Enddatum"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Leer lassen, um eine Ladung über Mitternacht aus Start- und Endzeit abzuleiten."
+
+msgid "Charging must end on or after it starts."
+msgstr "Der Ladevorgang darf nicht vor seinem Beginn enden."

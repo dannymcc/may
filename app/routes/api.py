@@ -1386,6 +1386,11 @@ def api_create_charging_session(vehicle_id):
         return jsonify({'error': 'Numeric fields must be valid numbers', 'code': 'validation_error'}), 400
 
     # Auto-calculate total cost, or price per kWh, if not provided (#420)
+    try:
+        session.end_date = datetime.strptime(data['end_date'], '%Y-%m-%d').date() if data.get('end_date') else None
+        session.validate_timing()
+    except (TypeError, ValueError):
+        return jsonify(error='Invalid charging end date or end before start', code='validation_error'), 400
     session.fill_derived_costs()
 
     db.session.add(session)
@@ -1470,6 +1475,13 @@ def api_update_charging_session(session_id):
             setattr(charge, flag, data[flag])
 
     # Fill a blank total or price per kWh from the other (#420)
+    try:
+        if 'end_date' in data:
+            charge.end_date = datetime.strptime(data['end_date'], '%Y-%m-%d').date() if data['end_date'] else None
+        charge.validate_timing()
+    except (TypeError, ValueError):
+        db.session.rollback()
+        return jsonify(error='Invalid charging end date or end before start', code='validation_error'), 400
     charge.fill_derived_costs()
 
     db.session.commit()
@@ -2700,6 +2712,12 @@ def import_tessie_charges(vehicle_id):
         # Check if already imported
         existing = ChargingSession.query.filter_by(tessie_charge_id=tessie_id).first()
         if existing:
+            if (existing.vehicle_id == vehicle.id and existing.end_date is None
+                    and charge.get('end_date')
+                    and (existing.date, existing.start_time, existing.end_time)
+                    == (charge.get('date'), charge.get('start_time'), charge.get('end_time'))
+                    and charge['end_date'] >= (existing.get_end_date() or existing.date)):
+                existing.end_date = charge['end_date']
             skipped_count += 1
             continue
 
@@ -2713,6 +2731,7 @@ def import_tessie_charges(vehicle_id):
             date=charge.get('date'),
             start_time=charge.get('start_time'),
             end_time=charge.get('end_time'),
+            end_date=charge.get('end_date'),
             odometer=charge.get('odometer_km'),  # Stored in km
             kwh_added=charge.get('kwh_added'),
             start_soc=charge.get('start_soc'),
@@ -2949,7 +2968,7 @@ def export_csv():
         charging_csv = io.StringIO()
         writer = csv.writer(charging_csv)
         writer.writerow([
-            'id', 'vehicle_id', 'vehicle_name', 'date', 'start_time', 'end_time',
+            'id', 'vehicle_id', 'vehicle_name', 'date', 'start_time', 'end_time', 'end_date',
             'odometer', 'kwh_added', 'start_soc', 'end_soc',
             'cost_per_kwh', 'total_cost', 'charger_type', 'location', 'network',
             'notes', 'created_at', 'is_partial', 'is_missed'
@@ -2961,6 +2980,7 @@ def export_csv():
                     session.date.isoformat() if session.date else '',
                     session.start_time.isoformat() if session.start_time else '',
                     session.end_time.isoformat() if session.end_time else '',
+                    session.get_end_date().isoformat() if session.get_end_date() else '',
                     session.odometer, session.kwh_added, session.start_soc, session.end_soc,
                     session.cost_per_kwh, session.total_cost,
                     session.charger_type, session.location, session.network,
@@ -3259,6 +3279,7 @@ def export_json():
                 'date': session.date.isoformat() if session.date else None,
                 'start_time': session.start_time.isoformat() if session.start_time else None,
                 'end_time': session.end_time.isoformat() if session.end_time else None,
+                'end_date': session.get_end_date().isoformat() if session.get_end_date() else None,
                 'odometer': session.odometer,
                 'kwh_added': session.kwh_added,
                 'is_partial': session.is_partial,
@@ -3611,6 +3632,7 @@ def export_full_backup():
                 'date': session.date.isoformat() if session.date else None,
                 'start_time': session.start_time.isoformat() if session.start_time else None,
                 'end_time': session.end_time.isoformat() if session.end_time else None,
+                'end_date': session.get_end_date().isoformat() if session.get_end_date() else None,
                 'odometer': session.odometer,
                 'kwh_added': session.kwh_added,
                 'is_partial': session.is_partial,
@@ -4423,6 +4445,7 @@ def get_import_fields(data_type):
             {'name': 'date', 'label': 'Date', 'required': True, 'type': 'date'},
             {'name': 'start_time', 'label': 'Start Time', 'required': False, 'type': 'time'},
             {'name': 'end_time', 'label': 'End Time', 'required': False, 'type': 'time'},
+            {'name': 'end_date', 'label': 'End Date', 'required': False, 'type': 'date'},
             {'name': 'odometer', 'label': 'Odometer', 'required': False, 'type': 'float'},
             {'name': 'kwh_added', 'label': 'kWh Added', 'required': False, 'type': 'float'},
             {'name': 'start_soc', 'label': 'Start SOC %', 'required': False, 'type': 'int'},
@@ -4476,6 +4499,7 @@ _COLUMN_ALIASES = {
     'end_location': ['end location', 'to', 'destination', 'arrival'],
     'start_time': ['start time', 'time start', 'begin time'],
     'end_time': ['end time', 'time end', 'finish time'],
+    'end_date': ['end date', 'finish date'],
     'kwh_added': ['kwh added', 'kwh', 'energy', 'energy added', 'kilowatt hours'],
     'start_soc': ['start soc', 'soc start', 'start battery', 'battery start', 'start %'],
     'end_soc': ['end soc', 'soc end', 'end battery', 'battery end', 'end %'],
@@ -4762,12 +4786,13 @@ def create_record(data_type, mapped_row, vehicle_id, user_id, date_format, user_
         valid_charger_types = [c[0] for c in CHARGER_TYPES]
         if charger_type and charger_type not in valid_charger_types:
             charger_type = 'other'
-        return ChargingSession(
+        record = ChargingSession(
             vehicle_id=vehicle_id,
             user_id=user_id,
             date=date_val,
             start_time=parse_time_value(mapped_row.get('start_time')),
             end_time=parse_time_value(mapped_row.get('end_time')),
+            end_date=parse_date_value(mapped_row.get('end_date'), date_format, user_date_format),
             odometer=parse_float_value(mapped_row.get('odometer')),
             kwh_added=parse_float_value(mapped_row.get('kwh_added')),
             is_partial=parse_bool_value(mapped_row.get('is_partial')),
@@ -4781,6 +4806,10 @@ def create_record(data_type, mapped_row, vehicle_id, user_id, date_format, user_
             network=mapped_row.get('network', '').strip() or None,
             notes=mapped_row.get('notes', '').strip() or None,
         )
+        if mapped_row.get('end_date') and record.end_date is None:
+            raise ValueError('Invalid charging end date')
+        record.validate_timing()
+        return record
 
     raise ValueError(f'Unknown data type: {data_type}')
 

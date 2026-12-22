@@ -6840,3 +6840,68 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Ainda não há preços de combustível registrados."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Leitura do contador guardada."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Escolha uma imagem JPG, PNG, GIF ou WebP até 10 MB."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "Não foi possível guardar a foto. Tente novamente."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Editar foto"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Arraste para posicionar. Use dois dedos ou o zoom para recortar."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Mova a foto com as teclas de seta."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Zoom"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Diminuir zoom"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Aumentar zoom"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Rodar"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Repor"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Usar foto"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Escolher foto"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Guarde o veículo para aplicar a foto."
+
+msgid "End Date"
+msgstr "Data de término"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Deixa em branco para deduzir um carregamento noturno a partir das horas de início e fim."
+
+msgid "Charging must end on or after it starts."
+msgstr "O carregamento não pode terminar antes de começar."

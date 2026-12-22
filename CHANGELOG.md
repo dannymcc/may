@@ -15,6 +15,8 @@ This file starts at 0.28.0. Notes for earlier releases are on the
   delete both, and mark reminders completed or not completed. Completing a
   recurring reminder creates the next one, as on the web page.
   `GET /api/v1/reminder-types` lists the reminder types and recurrence units.
+- Government Fuel Finder provider for UK fuel prices using OAuth client credentials, paginated forecourt/price data, caching and bounded retries (#371).
+- Optional charging end dates and duration display, including overnight and multiday sessions; API, Tessie imports, exports and backups retain the end date (#380).
 
 ### Fixed
 - A reminder with an extremely long lead time or early due date no longer stops
@@ -24,6 +26,39 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 - API requests that send both an `Authorization` header and an `X-API-Key`
   header are checked against the same account's role as the one that makes the
   change. A lowercase `bearer` scheme is now accepted.
+
+## [0.53.2] - 2026-12-22
+
+### Fixed
+- Selecting a vehicle's main photo uses the chosen image directly; cropping is a separate Edit photo action (#493).
+- Main photos saved outside the gallery now appear there with edit and delete controls, including existing cropped images (#493).
+
+## [0.53.1] - 2026-12-21
+
+### Added
+- Fuel Logs shortcuts on vehicle cards and vehicle detail pages open the log with that vehicle selected (#491).
+
+## [0.53.0] - 2026-12-20
+
+### Added
+- Vehicle photo editor with square cropping, zoom, touch repositioning, rotation, reset, and keyboard positioning.
+- Crop an existing main photo, prepare a gallery photo as the main image, or crop a new upload from the vehicle form or detail page. Previously saved originals remain in the gallery.
+- Editor controls and errors translated into all supported languages; cropper assets are served locally.
+- Optional Caddy mTLS deployment with verified client certificates, no published backend port, HTTPS-only cookies, and self-hosting instructions.
+
+### Fixed
+- German MOT expenses now appear as “Hauptuntersuchung / TÜV-Gebühren”, and inspection reminders as “Hauptuntersuchung (TÜV)” (#488). Existing category IDs and expense records are preserved.
+
+## [0.52.1] - 2026-12-19
+
+### Added
+- Quick meter readings on vehicle cards and vehicle details, saved for today with one field.
+
+### Changed
+- Square vehicle photo frames show the full image on cards and vehicle details.
+- Garage selection stays in the vehicle list tabs instead of repeating above every page.
+- Vehicle card quick links use two columns with single-line labels on narrow displays.
+- Tablet navigation uses the compact menu, and photo uploads fit narrow screens.
 
 ## [0.52.0] - 2026-12-15
 

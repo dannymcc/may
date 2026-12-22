@@ -6818,3 +6818,68 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Nie zarejestrowano jeszcze żadnych cen paliwa."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Zapisano stan licznika."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Wybierz obraz JPG, PNG, GIF lub WebP o rozmiarze do 10 MB."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "Nie udało się zapisać zdjęcia. Spróbuj ponownie."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Edytuj zdjęcie"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Przeciągnij, aby ustawić. Zbliż palce lub użyj powiększenia, aby przyciąć."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Przesuwaj zdjęcie klawiszami strzałek."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Powiększenie"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Pomniejsz"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Powiększ"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Obróć"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Resetuj"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Użyj zdjęcia"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Wybierz zdjęcie"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Zapisz pojazd, aby zastosować zdjęcie."
+
+msgid "End Date"
+msgstr "Data zakończenia"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Pozostaw puste, aby ustalić ładowanie przez noc na podstawie godzin rozpoczęcia i zakończenia."
+
+msgid "Charging must end on or after it starts."
+msgstr "Ładowanie nie może zakończyć się przed rozpoczęciem."

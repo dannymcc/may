@@ -6816,3 +6816,68 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Ingen brændstofpriser registreret endnu."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Måleraflæsning gemt."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Vælg et JPG-, PNG-, GIF- eller WebP-billede på højst 10 MB."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "Billedet kunne ikke gemmes. Prøv igen."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Rediger billede"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Træk for at placere. Knib eller brug zoom for at beskære."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Flyt billedet med piletasterne."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Zoom"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Zoom ud"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Zoom ind"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Drej"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Nulstil"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Brug billede"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Vælg billede"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Gem køretøjet for at anvende billedet."
+
+msgid "End Date"
+msgstr "Slutdato"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Lad feltet stå tomt for at udlede opladning over midnat fra start- og sluttidspunktet."
+
+msgid "Charging must end on or after it starts."
+msgstr "Opladningen skal slutte samtidig med eller efter, den starter."

@@ -371,7 +371,7 @@ def test_quick_fuel_shortcut_is_reachable_on_phones(auth_client, test_user):
     html = auth_client.get('/dashboard').text
     assert 'data-mobile-quick-fuel' in html
     bar = html[html.index('data-mobile-quick-fuel') - 400:html.index('data-mobile-quick-fuel')]
-    assert 'sm:hidden' in bar
+    assert 'lg:hidden' in bar
 
     test_user.show_quick_entry = False
     db.session.commit()

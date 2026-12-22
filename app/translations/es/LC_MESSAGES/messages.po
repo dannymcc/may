@@ -6864,3 +6864,68 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Aún no se han registrado precios de combustible."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Lectura del contador guardada."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Elige una imagen JPG, PNG, GIF o WebP de hasta 10 MB."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "No se pudo guardar la foto. Inténtalo de nuevo."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Editar foto"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Arrastra para colocar. Pellizca o usa el zoom para recortar."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Mueve la foto con las teclas de flecha."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Zoom"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Alejar"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Acercar"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Girar"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Restablecer"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Usar foto"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Elegir foto"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Guarda el vehículo para aplicar la foto."
+
+msgid "End Date"
+msgstr "Fecha de finalización"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Déjalo vacío para deducir una carga nocturna a partir de las horas de inicio y fin."
+
+msgid "Charging must end on or after it starts."
+msgstr "La carga debe finalizar al mismo tiempo o después de su inicio."

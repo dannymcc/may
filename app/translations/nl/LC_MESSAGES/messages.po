@@ -6848,3 +6848,68 @@ msgstr ""
 #: app/templates/vehicles/view.html:1312
 msgid "No fuel prices recorded yet."
 msgstr "Nog geen brandstofprijzen geregistreerd."
+
+#: app/routes/odometer.py
+msgid "Meter reading saved."
+msgstr "Meterstand opgeslagen."
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose a JPG, PNG, GIF or WebP image up to 10 MB."
+msgstr "Kies een JPG-, PNG-, GIF- of WebP-afbeelding van maximaal 10 MB."
+
+#: app/templates/partials/photo_editor.html
+msgid "Could not save photo. Please try again."
+msgstr "De foto kon niet worden opgeslagen. Probeer het opnieuw."
+
+#: app/templates/partials/photo_editor.html
+msgid "Edit photo"
+msgstr "Foto bewerken"
+
+#: app/templates/partials/photo_editor.html
+msgid "Drag to position. Pinch or use Zoom to crop."
+msgstr "Sleep om te plaatsen. Knijp of gebruik de zoom om bij te snijden."
+
+#: app/templates/partials/photo_editor.html
+msgid "Move photo with arrow keys."
+msgstr "Verplaats de foto met de pijltjestoetsen."
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom"
+msgstr "Zoom"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom out"
+msgstr "Uitzoomen"
+
+#: app/templates/partials/photo_editor.html
+msgid "Zoom in"
+msgstr "Inzoomen"
+
+#: app/templates/partials/photo_editor.html
+msgid "Rotate"
+msgstr "Draaien"
+
+#: app/templates/partials/photo_editor.html
+msgid "Reset"
+msgstr "Herstellen"
+
+#: app/templates/partials/photo_editor.html
+msgid "Use photo"
+msgstr "Foto gebruiken"
+
+#: app/templates/partials/photo_editor.html
+msgid "Choose photo"
+msgstr "Foto kiezen"
+
+#: app/templates/partials/photo_editor.html
+msgid "Save the vehicle to apply your photo."
+msgstr "Sla het voertuig op om de foto toe te passen."
+
+msgid "End Date"
+msgstr "Einddatum"
+
+msgid "Leave blank to infer an overnight charge from its start and end times."
+msgstr "Laat leeg om een laadsessie over middernacht af te leiden uit de begin- en eindtijd."
+
+msgid "Charging must end on or after it starts."
+msgstr "Het laden mag niet eindigen voordat het begint."

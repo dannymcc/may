@@ -77,6 +77,10 @@ pybabel compile -d app/translations
 python run.py
 ```
 
+### Optional mutual TLS
+
+Self-hosters can require device certificates before May's login with the [mTLS deployment guide](mtls.md). It includes a standalone Caddy Compose stack, certificate setup and verification checks.
+
 ## Configuration
 
 Copy `.env.example` to `.env` and configure:
@@ -199,6 +203,7 @@ Add and manage your vehicles with detailed information:
 - **Vehicle cards**: each card on the vehicle list shows the latest odometer reading (or engine hours) from any record, with quick buttons to log fuel, a charging session, an expense, a trip or a reminder. Only the actions you may use for that vehicle appear. Garages are switched with tabs at the top of the list, and **Add Garage** sits beside **Add Vehicle** for users who may create garages
 - **Tracking Unit**: Choose whether a vehicle's odometer counts distance or engine hours — plant and machinery are metered in hours, and their consumption and running costs are worked out per hour rather than per mile. The unit is fixed once anything has been logged against the odometer, since changing it would reinterpret every existing reading. Readings and the figures beside them are labelled in hours throughout ("h", "L / h", "Cost per h"), every form that records a reading calls the field "Engine hours" rather than "Odometer" — including the trip and charging forms — and a maintenance schedule for such a vehicle is set in engine hours instead of kilometres or miles. The CSV exports state each row's own unit, so engine hours are never filed under a distance heading alongside the cars, and the Home Assistant endpoints report the unit the reading is actually in — `unit_distance` (and `distance_unit` on the stats endpoint) is `h` for such a vehicle rather than the account's distance preference. Where a total spans both kinds of vehicle, as the dashboard and the trip summaries can, it says "mixed units" rather than adding engine hours to miles and calling the result a distance. The tracking unit is set on the vehicle page and is still neither exposed nor settable over the REST API; vehicles created there are tracked by distance
 - **Photo Gallery**: Upload as many photos per vehicle as you like from the "Photos" section on the vehicle page. Any of them can be set as the main photo — the one shown on the dashboard and vehicle list — and the vehicle page steps through the rest with left/right arrows
+- **Photo Editor**: Choose a photo or select **Edit photo** on the vehicle page. Drag to position, pinch or use the zoom slider, rotate, reset and save the square crop. **Set as main** opens the same editor for a gallery photo. On the vehicle form, **Use photo** prepares the crop and saving the vehicle applies it. Previously saved source photos stay in the gallery.
 - **Vehicle Sharing**: Mark a vehicle as "Shared" to make it visible and loggable by all users on the instance
 - **Upcoming Maintenance**: Vehicle detail pages show a live panel of scheduled maintenance tasks, with overdue and due-soon alerts
 - **Parts & Consumables**: Collapsible section on the vehicle page remembers your expand/collapse preference per vehicle
@@ -479,6 +484,25 @@ logged in.
 
 ### UK Fuel Prices
 
+#### Government Fuel Finder
+
+Register for API access through the [government Fuel Finder service](https://www.gov.uk/guidance/access-the-latest-fuel-prices-and-forecourt-data-via-api-or-email).
+Set `FUEL_FINDER_CLIENT_ID` and `FUEL_FINDER_CLIENT_SECRET` in the container environment,
+then enable **Settings → Integrations → UK Fuel Prices**. The example Compose file
+passes these variables from your environment or `.env` file. Keep the secret out of
+version control. The settings page shows configuration status without displaying credentials.
+
+When either variable is set, May uses Fuel Finder and requires both values; it does
+not silently fall back to retailer feeds if credentials or the service fail. Leave
+both unset to use the existing retailer feeds described below. An initial refresh
+can take a few minutes while the paginated station and price endpoints are read
+sequentially. Successful results are cached for 15 minutes; errors and incomplete
+downloads are not applied. Each fuel price retains its own update date. Provider
+identities are separate from retailer site IDs, with existing stations matched by
+postcode when switching provider.
+
+#### Legacy retailer feeds
+
 UK retailers publish their forecourt prices as open JSON feeds under the
 government [fuel price transparency scheme](https://www.gov.uk/guidance/access-the-latest-fuel-prices-and-forecourt-data-via-api-or-email).
 May can read those feeds and record the prices against your saved stations, so
@@ -509,7 +533,18 @@ leave the scheme, so the settings panel takes an optional override — one feed
 per line, either `Retailer name|https://...` or a bare URL. A feed that is
 unreachable is reported and the rest still apply.
 
+### Overnight charging
+
+Charging sessions accept an optional `end_date` in the form, API, CSV import and
+backups. If it is blank and the end time precedes the start time, May interprets
+the session as ending the next day. Enter an explicit end date for sessions that
+span multiple days. Charging lists show the end date/time and duration, and API
+responses include `duration_minutes` when both times are known. Cost and energy
+remain attributed to the session's start date. Tessie imports retain their actual
+end date, including when a previously imported session is synced again.
+
 ### Home Assistant
+
 Create vehicle sensors in Home Assistant:
 
 ```yaml
