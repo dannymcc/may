@@ -13,19 +13,56 @@ document.addEventListener('DOMContentLoaded', () => {
     const editButton = document.querySelector('[data-photo-edit-current]');
     const formMode = dialog.dataset.mode === 'form';
     let cropper, objectURL, previewURL, originalFile, acceptedFile, pendingFile;
-    let baseZoom = 0, saving = false, applied = false, trigger;
+    let frame, baseZoom = 0, fitZoom = 0;
+    let saving = false, applied = false, trigger;
 
     const showError = message => { error.textContent = message; error.hidden = false; };
-    function updateZoom(ratio) {
-        if (!baseZoom) return;
-        const percent = Math.round(ratio / baseZoom * 100);
-        slider.value = Math.max(100, Math.min(500, percent));
-        output.value = `${percent}%`;
+    function fitPhoto(action) {
+        if (!cropper) return;
+        // Ignore intermediate crop events until the new frame is in place.
+        baseZoom = 0;
+        if (action === 'reset') cropper.reset();
+        if (action === 'rotate') cropper.rotate(90);
+
+        // Keep 100% as the point where the image fills the square. The
+        // lower limit fits the long side, including after a quarter turn.
+        frame = cropper.getContainerData();
+        const {width, height} = frame;
+        const {naturalWidth, naturalHeight} = cropper.getCanvasData();
+        const size = Math.min(width, height);
+        cropper.setCropBoxData({width: size, left: (width - size) / 2, top: (height - size) / 2});
+        baseZoom = size / Math.min(naturalWidth, naturalHeight);
+        fitZoom = size / Math.max(naturalWidth, naturalHeight);
+        slider.min = Math.max(1, Math.round(fitZoom / baseZoom * 100));
+        cropper.setCanvasData({
+            width: naturalWidth * fitZoom,
+            left: (width - naturalWidth * fitZoom) / 2,
+            top: (height - naturalHeight * fitZoom) / 2,
+        });
     }
-    function setBaseline() {
-        const data = cropper.getImageData();
-        baseZoom = data.width / data.naturalWidth;
-        slider.value = '100'; output.value = '100%';
+    function syncCrop() {
+        if (!baseZoom) return;
+        // Cropper rebuilds the canvas when the stage changes size.
+        const {width, height} = cropper.getContainerData();
+        if (width !== frame.width || height !== frame.height) {
+            fitPhoto();
+            return;
+        }
+        const box = cropper.getCropBoxData();
+        const canvas = cropper.getCanvasData();
+        // Keep each side inside the square if it fits, or covering it if larger.
+        function constrain(position, start, spare) {
+            return Math.max(start + Math.min(0, spare), Math.min(position, start + Math.max(0, spare)));
+        }
+        const left = constrain(canvas.left, box.left, box.width - canvas.width);
+        const top = constrain(canvas.top, box.top, box.height - canvas.height);
+        if (left !== canvas.left || top !== canvas.top) {
+            cropper.moveTo(left, top);
+            return;
+        }
+        const percent = Math.round(canvas.width / canvas.naturalWidth / baseZoom * 100);
+        slider.value = percent;
+        output.value = `${slider.value}%`;
     }
     function close() {
         if (saving) return;
@@ -44,13 +81,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!source && !file) { image.removeAttribute('src'); return; }
         image.onload = () => {
             cropper = new Cropper(image, {
-                aspectRatio: 1, viewMode: 1, dragMode: 'move', autoCropArea: 1,
+                aspectRatio: 1, viewMode: 0, restore: false, dragMode: 'move', autoCropArea: 1,
                 cropBoxMovable: false, cropBoxResizable: false,
                 toggleDragModeOnDblclick: false, checkOrientation: true,
-                ready() { if (dialog.open && cropper) { setBaseline(); save.disabled = false; } },
+                ready() { if (dialog.open && cropper) { fitPhoto(); save.disabled = false; } },
+                crop: syncCrop,
                 zoom(event) {
-                    if (baseZoom && event.detail.ratio > baseZoom * 5) { event.preventDefault(); return; }
-                    updateZoom(event.detail.ratio);
+                    if (!baseZoom) return;
+                    const ratio = event.detail.ratio;
+                    const bounded = Math.max(fitZoom, Math.min(baseZoom * 5, ratio));
+                    if (bounded !== ratio) {
+                        event.preventDefault();
+                        cropper.zoomTo(bounded);
+                    }
                 },
             });
         };
@@ -79,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
     dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
     function cleanupEditor() {
+        baseZoom = 0;
         cropper?.destroy(); cropper = null; image.onload = null; image.onerror = null; image.removeAttribute('src');
         if (objectURL) URL.revokeObjectURL(objectURL);
         objectURL = null;
@@ -90,13 +134,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     dialog.addEventListener('close', () => { if (!dialog.open) cleanupEditor(); });
-    slider.addEventListener('input', () => { if (cropper) cropper.zoomTo(baseZoom * Number(slider.value) / 100); });
-    dialog.querySelectorAll('[data-photo-zoom]').forEach(button => button.addEventListener('click', () => cropper?.zoom(Number(button.dataset.photoZoom))));
-    dialog.querySelector('[data-photo-reset]').addEventListener('click', () => { if (cropper) { baseZoom = 0; cropper.reset(); setBaseline(); } });
-    dialog.querySelector('[data-photo-rotate]').addEventListener('click', () => {
-        if (!cropper) return;
-        baseZoom = 0; cropper.rotate(90); cropper.zoomTo(0.0001); setBaseline();
+    slider.addEventListener('input', () => {
+        if (baseZoom) cropper.zoomTo(slider.value === slider.min ? fitZoom : baseZoom * Number(slider.value) / 100);
     });
+    dialog.querySelectorAll('[data-photo-zoom]').forEach(button => button.addEventListener('click', () => cropper?.zoom(Number(button.dataset.photoZoom))));
+    dialog.querySelector('[data-photo-reset]').addEventListener('click', () => { if (baseZoom) fitPhoto('reset'); });
+    dialog.querySelector('[data-photo-rotate]').addEventListener('click', () => { if (baseZoom) fitPhoto('rotate'); });
     stage.addEventListener('keydown', event => {
         if (!cropper) return;
         const moves = {ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10]};

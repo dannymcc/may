@@ -8,4 +8,4 @@
 .dark .photo-editor-tool { border-color: #4b5563; }
 .dark .photo-editor-tool:hover { background: #374151; }
 .photo-editor [disabled] { cursor: wait; }
-.photo-editor .cropper-view-box { outline: 2px solid #fff; outline-color: #fff; }
+.photo-editor .cropper-view-box { background: #fff; outline: 2px solid #fff; outline-color: #fff; }
