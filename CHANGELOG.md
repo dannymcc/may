@@ -28,7 +28,8 @@ configuration change is required.
   `PUBLIC_URL` to always get a link.
 - **Pages can stay open for longer.** Forms and buttons no longer fail on a page
   left open for more than an hour.
-- **Marking a fuel station as a favourite works again.**
+- **Marking a fuel station as a favourite works again**, and so does adding a
+  fill-up from Home Assistant.
 
 API keys, Home Assistant, calendar feeds and single sign-on need no changes. If
 you have a script that calls May with a browser session cookie instead of an API
@@ -46,6 +47,18 @@ key, switch it to an API key.
 3. If you never set your own `SECRET_KEY` and people you do not trust could
    reach your site, treat it as exposed. After updating, change passwords,
    regenerate API keys, and replace saved email, DVLA and Tessie credentials.
+
+### Strongly recommended: mutual TLS (mTLS)
+We strongly recommend setting up mTLS on your reverse proxy for added security,
+especially if your May site can be reached from the internet. The proxy then
+turns away any device without a certificate you issued, before it reaches May's
+login page or API. You still sign in to May as normal.
+
+The [mTLS guide](https://github.com/dannymcc/may/blob/main/docs/mtls.md) has a
+ready-made Caddy setup and explains how to adapt an existing proxy. Everything
+that connects needs a certificate, including phones, Home Assistant and calendar
+apps, so check that yours support client certificates first. mTLS is an extra
+layer and does not replace this update.
 
 ### Security
 - **Session signing.** Earlier `docker-compose.yml` files supplied a publicly
