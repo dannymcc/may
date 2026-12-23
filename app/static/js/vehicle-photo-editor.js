@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const editButton = document.querySelector('[data-photo-edit-current]');
     const formMode = dialog.dataset.mode === 'form';
     let cropper, objectURL, previewURL, originalFile, acceptedFile, pendingFile;
-    let frame, baseZoom = 0, fitZoom = 0;
+    let frame, selection, baseZoom = 0, fitZoom = 0;
     let saving = false, applied = false, trigger;
 
     const showError = message => { error.textContent = message; error.hidden = false; };
@@ -34,6 +34,17 @@ document.addEventListener('DOMContentLoaded', () => {
         baseZoom = size / Math.min(naturalWidth, naturalHeight);
         fitZoom = size / Math.max(naturalWidth, naturalHeight);
         slider.min = Math.max(1, Math.round(fitZoom / baseZoom * 100));
+        // A resize rebuilds Cropper's canvas. Restore the selected source
+        // rectangle instead of centring the image again.
+        if (action === 'resize' && selection) {
+            const scale = size / selection.width;
+            cropper.setCanvasData({
+                width: naturalWidth * scale,
+                left: (width - size) / 2 - selection.x * scale,
+                top: (height - size) / 2 - selection.y * scale,
+            });
+            return;
+        }
         cropper.setCanvasData({
             width: naturalWidth * fitZoom,
             left: (width - naturalWidth * fitZoom) / 2,
@@ -45,7 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Cropper rebuilds the canvas when the stage changes size.
         const {width, height} = cropper.getContainerData();
         if (width !== frame.width || height !== frame.height) {
-            fitPhoto();
+            fitPhoto('resize');
             return;
         }
         const box = cropper.getCropBoxData();
@@ -60,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cropper.moveTo(left, top);
             return;
         }
+        selection = cropper.getData();
         const percent = Math.round(canvas.width / canvas.naturalWidth / baseZoom * 100);
         slider.value = percent;
         output.value = `${slider.value}%`;
