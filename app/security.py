@@ -64,7 +64,9 @@ def send_upload(filename):
     """
     response = send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
     if response.mimetype not in INLINE_UPLOAD_MIMETYPES:
-        response.headers.set('Content-Disposition', 'attachment', filename=filename)
+        # Keep the encoded filename parameters; restored names may not be ASCII.
+        _inline, _, parameters = response.headers['Content-Disposition'].partition(';')
+        response.headers['Content-Disposition'] = f'attachment;{parameters}'
         response.headers['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
     response.headers['X-Content-Type-Options'] = 'nosniff'
     return response

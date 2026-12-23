@@ -109,8 +109,9 @@ class TestUploads:
         names = ['a.html', 'b.SVG', 'c.xhtml', 'd.pdf', 'e_pdf', 'f.JPG']
         response = auth_client.post('/api/import/backup/preview',
                                     data={'file': (backup_zip(names), 'backup.zip')})
-        assert response.status_code == 200
+        assert 'not supported: a.html, b.SVG, c.xhtml' in response.get_data(as_text=True)
         auth_client.post('/api/import/backup/execute')
+        assert 'not supported: a.html, b.SVG, c.xhtml' in auth_client.get('/dashboard').get_data(as_text=True)
         assert {path.name for path in uploads.iterdir()} == {'d.pdf', 'e_pdf', 'f.JPG'}
 
     @pytest.mark.parametrize('name', ['x.html', 'x.svg', 'x.xhtml', 'x.xml', 'x_html'])
@@ -128,6 +129,13 @@ class TestUploads:
         response = client.get(f'/api/uploads/{name}')
         assert response.headers['Content-Disposition'].startswith('inline')
         assert 'Content-Security-Policy' not in response.headers
+
+    def test_non_latin_restored_name_can_be_downloaded(self, client, uploads):
+        (uploads / '手册.docx').write_bytes(b'data')
+        response = client.get('/api/uploads/手册.docx')
+        disposition = response.headers['Content-Disposition']
+        assert disposition.startswith('attachment;') and "filename*=UTF-8''" in disposition
+        disposition.encode('latin-1')  # what the WSGI server has to do
 
     def test_svg_logo_keeps_its_type_so_img_tags_show_it(self, client, uploads):
         (uploads / 'logo.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
@@ -300,6 +308,14 @@ class TestResetLink:
         self.sign_in(admin_user, 'AdminPass123!', 'http://garage.lan:5050')
         assert 'http://garage.lan:5050/auth/reset-password/' in self.reset_mail(test_user, 'http://garage.lan:5050')
         assert 'evil.example' not in self.reset_mail(test_user, 'http://evil.example')
+
+    def test_address_lost_to_a_concurrent_save_is_added_again(self, admin_user):
+        self.sign_in(admin_user, 'AdminPass123!', 'http://garage.lan')
+        assert json.loads(AppSettings.get('admin_hosts')) == ['garage.lan']
+        self.app.extensions['may_admin_hosts'].clear()
+        AppSettings.set('admin_hosts', '["other.lan"]')
+        self.sign_in(admin_user, 'AdminPass123!', 'http://garage.lan')
+        assert json.loads(AppSettings.get('admin_hosts')) == ['other.lan', 'garage.lan']
 
     def test_ordinary_user_cannot_vouch_for_an_address(self, test_user):
         self.sign_in(test_user, 'TestPass123!', 'http://evil.example')

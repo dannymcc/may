@@ -42,9 +42,12 @@ def remember_admin_host():
         hosts = _admin_hosts()
         if host not in hosts:
             AppSettings.set(SETTING, json.dumps((hosts + [host])[-MAX_HOSTS:]))
-        seen.add(host)
+        # Another worker may have replaced the list meanwhile; if so, the next
+        # request adds this host again.
+        if host in _admin_hosts():
+            seen.add(host)
     except SQLAlchemyError:
-        # Another worker may be saving the same setting; the next request retries.
+        # Another worker may be creating the same setting; the next request retries.
         db.session.rollback()
     return None
 
