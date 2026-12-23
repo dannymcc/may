@@ -5,6 +5,7 @@ import requests
 from flask import Blueprint, abort, render_template, redirect, url_for, flash, request, current_app, jsonify
 from flask_login import login_user, logout_user, login_required, current_user
 from flask_babel import gettext as _
+from markupsafe import escape
 from werkzeug.utils import secure_filename
 from app import db
 from app.models import User, AppSettings, USER_ROLES, USER_ROLE_DESCRIPTIONS, ROLE_EDITOR, ROLE_WRITE_SCOPES, TREAD_UNITS
@@ -14,6 +15,7 @@ from app.security import (
 )
 from app.routes.oidc import password_login_disabled
 from app.services.notifications import EMAIL_PROVIDERS, NotificationService
+from app.services.public_url import trusted_external_url
 from config import APP_VERSION, DISPLAY_VERSION, RELEASE_CHANNEL, GITHUB_REPO
 
 bp = Blueprint('auth', __name__, url_prefix='/auth')
@@ -67,17 +69,29 @@ def forgot_password():
             token = user.generate_reset_token()
             db.session.commit()
 
-            reset_url = url_for('auth.reset_password', token=token, _external=True)
+            reset_url = trusted_external_url('auth.reset_password', token=token)
             branding = AppSettings.get_all_branding()
             app_name = branding.get('app_name', 'May')
 
-            body = f"You requested a password reset for your {app_name} account.\n\nClick the link below to reset your password:\n{reset_url}\n\nThis link expires in 1 hour.\n\nIf you did not request this, you can safely ignore this email."
+            if reset_url:
+                instructions = f"Click the link below to reset your password:\n{reset_url}"
+                html_instructions = f"""<p><a href="{escape(reset_url)}" style="display: inline-block; padding: 10px 20px; background-color: #0284c7; color: white; text-decoration: none; border-radius: 5px;">Reset Password</a></p>"""
+            else:
+                # The request came in on an address no administrator has used,
+                # so it may be forged. Send the path, never the address.
+                reset_path = url_for('auth.reset_password', token=token)
+                instructions = ("To reset your password, open the site in your browser as usual and "
+                                f"replace everything after its address with:\n{reset_path}")
+                html_instructions = f"""<p>To reset your password, open the site in your browser as usual and replace everything after its address with:</p>
+                <p><code>{escape(reset_path)}</code></p>"""
+
+            body = f"You requested a password reset for your {app_name} account.\n\n{instructions}\n\nThis link expires in 1 hour.\n\nIf you did not request this, you can safely ignore this email."
             html_body = f"""
             <html>
             <body style="font-family: Arial, sans-serif; padding: 20px;">
                 <h2 style="color: #0284c7;">Password Reset</h2>
-                <p>You requested a password reset for your {app_name} account.</p>
-                <p><a href="{reset_url}" style="display: inline-block; padding: 10px 20px; background-color: #0284c7; color: white; text-decoration: none; border-radius: 5px;">Reset Password</a></p>
+                <p>You requested a password reset for your {escape(app_name)} account.</p>
+                {html_instructions}
                 <p style="color: #6b7280; font-size: 12px;">This link expires in 1 hour. If you did not request this, you can safely ignore this email.</p>
             </body>
             </html>

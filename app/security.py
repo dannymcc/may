@@ -6,7 +6,7 @@ import ipaddress
 from urllib.parse import urlparse, urljoin
 import math
 from functools import wraps
-from flask import request, redirect, url_for, flash
+from flask import current_app, flash, redirect, request, send_from_directory, url_for
 from flask_login import current_user
 from app.utils import parse_decimal
 from config import ALLOW_SELFHOSTED_WEBHOOK
@@ -30,6 +30,44 @@ ALLOWED_MIME_TYPES = {
     'pdf': 'application/pdf',
     'svg': 'image/svg+xml',
 }
+
+# Every file type an upload form accepts for a user's own records. A restored
+# backup may not bring in anything else.
+STORABLE_UPLOAD_EXTENSIONS = frozenset({
+    'png', 'jpg', 'jpeg', 'gif', 'webp',
+    'pdf', 'doc', 'docx', 'xls', 'xlsx', 'txt', 'csv', 'epub',
+})
+
+# Types a browser can show without running anything from the file.
+INLINE_UPLOAD_MIMETYPES = frozenset({
+    'image/png', 'image/jpeg', 'image/gif', 'image/webp',
+    'application/pdf', 'text/plain', 'text/csv',
+})
+
+
+def is_storable_upload(filename):
+    """Whether a stored upload name has a type the upload forms accept.
+
+    Names without an extension are fine: a name with no ASCII letters before
+    the dot is stored that way, and it is only ever served as a download.
+    """
+    _stem, dot, extension = filename.rpartition('.')
+    return not dot or extension.lower() in STORABLE_UPLOAD_EXTENSIONS
+
+
+def send_upload(filename):
+    """Serve a stored upload without letting it run as part of May.
+
+    Uploads share May's origin, so an HTML or SVG file opened as a page could
+    act as whoever opened it. Those download instead; an ``<img>`` still shows
+    an SVG logo, since browsers ignore the disposition there.
+    """
+    response = send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+    if response.mimetype not in INLINE_UPLOAD_MIMETYPES:
+        response.headers.set('Content-Disposition', 'attachment', filename=filename)
+        response.headers['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    return response
 
 
 def is_safe_url(target):

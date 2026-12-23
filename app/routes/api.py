@@ -13,9 +13,9 @@ import traceback
 import zipfile
 from functools import wraps
 from datetime import datetime, date as date_cls
-from flask import Blueprint, jsonify, request, send_from_directory, current_app, url_for, render_template, Response, flash, redirect, session
+from flask import Blueprint, jsonify, request, current_app, url_for, render_template, Response, flash, redirect, session
 from flask_login import login_required, current_user
-from app import db
+from app import csrf, db
 from app.permissions import request_api_key
 from app.models import (
     User, Vehicle, VehicleSpec, FuelLog, Expense, EXPENSE_CATEGORIES,
@@ -116,6 +116,29 @@ logger = logging.getLogger(__name__)
 bp = Blueprint('api', __name__, url_prefix='/api')
 
 
+@bp.before_request
+def require_csrf_for_session_requests():
+    """Check the CSRF token on routes that accept the session cookie.
+
+    The blueprint is exempt from the app-wide check because API clients have
+    no token. Routes behind ``api_auth_required`` ignore the cookie, so another
+    site cannot forge a request to them; every other route here can act for the
+    signed-in user and needs the check, including routes added later.
+    """
+    if not current_app.config.get('WTF_CSRF_ENABLED', True) or not current_user.is_authenticated:
+        return None
+    view = current_app.view_functions.get(request.endpoint)
+    if getattr(view, 'uses_api_key', False):
+        return None
+    if request.endpoint == 'api.process_reminders' and (
+            request.headers.get('X-Internal-Token')
+            or request.headers.get('Authorization', '').lower().startswith('bearer ')):
+        # Another site cannot add these headers without a CORS preflight.
+        return None
+    csrf.protect()
+    return None
+
+
 # =============================================================================
 # API Documentation
 # =============================================================================
@@ -151,6 +174,7 @@ def api_auth_required(f):
         request.api_user = user
         return f(*args, **kwargs)
 
+    decorated_function.uses_api_key = True
     return decorated_function
 
 
@@ -249,7 +273,7 @@ def test_notification():
 @bp.route('/smtp/test', methods=['POST'])
 @login_required
 def test_smtp():
-    """Test SMTP settings (admin only)"""
+    """Test the SMTP settings on the form without saving them (admin only)"""
     if not current_user.is_admin:
         return jsonify({'success': False, 'error': 'Access denied'})
 
@@ -267,27 +291,18 @@ def test_smtp():
     success, message = NotificationService.test_smtp(config)
 
     if success:
-        # If connection test passed, try sending an actual test email
-        from app.models import AppSettings
-        sender = request.form.get('smtp_sender') or config['username']
-        sender_name = request.form.get('smtp_sender_name') or 'May'
-
-        # Temporarily set the config for sending
-        old_config = NotificationService.get_smtp_config()
-        AppSettings.set('smtp_host', config['host'])
-        AppSettings.set('smtp_port', config['port'])
-        AppSettings.set('smtp_username', config['username'])
-        AppSettings.set('smtp_password', config['password'])
-        AppSettings.set('smtp_sender', sender)
-        AppSettings.set('smtp_sender_name', sender_name)
-        AppSettings.set('smtp_tls', 'true' if config['use_tls'] else 'false')
-        AppSettings.set('smtp_ssl', 'true' if config['use_ssl'] else 'false')
+        # If the connection test passed, send an actual test email with the same
+        # settings. Nothing is saved: the form's own Save button does that.
+        config['port'] = int(config['port'])
+        config['sender'] = request.form.get('smtp_sender') or config['username']
+        config['sender_name'] = request.form.get('smtp_sender_name') or 'May'
 
         send_success, send_error = NotificationService.send_email(
             current_user.email,
             "Test Email from May",
             "This is a test email to verify your SMTP settings are configured correctly.",
-            "<html><body><h2>Test Email</h2><p>This is a test email to verify your SMTP settings are configured correctly.</p></body></html>"
+            "<html><body><h2>Test Email</h2><p>This is a test email to verify your SMTP settings are configured correctly.</p></body></html>",
+            smtp_config=config,
         )
 
         if send_success:
@@ -376,9 +391,10 @@ def uploaded_file(filename):
     """Keep legacy URLs working; garage files follow current membership."""
     from flask import abort
     from app.models import Document, AppSettings, Attachment
+    from app.security import send_upload
     branding = AppSettings.get_all_branding()
     if filename in {branding.get('logo_filename'), branding.get('favicon_filename')}:
-        return send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+        return send_upload(filename)
     linked_ids = {row.id for row in Vehicle.query.filter_by(image_filename=filename).all()}
     linked_ids.update(row.vehicle_id for row in Document.query.filter_by(filename=filename).all())
     for attachment in Attachment.query.filter_by(filename=filename).all():
@@ -395,7 +411,7 @@ def uploaded_file(filename):
         user = _acting_user()
         if user is None or not grouped_ids.issubset({v.id for v in user.get_all_vehicles()}):
             abort(404)
-    response = send_from_directory(current_app.config['UPLOAD_FOLDER'], filename)
+    response = send_upload(filename)
     response.headers['Cache-Control'] = 'private, no-store'
     response.headers['X-Content-Type-Options'] = 'nosniff'
     return response

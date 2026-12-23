@@ -1,8 +1,8 @@
-from flask import Flask, request, g
+from flask import Flask, request, g, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import LoginManager, current_user
-from flask_wtf.csrf import CSRFProtect
+from flask_wtf.csrf import CSRFProtect, CSRFError
 from flask_babel import Babel, gettext as _
 from config import Config
 from app.i18n import ensure_catalogues_compiled
@@ -365,7 +365,8 @@ def create_app(config_class=Config):
     csrf.init_app(app)
     babel.init_app(app, locale_selector=get_locale)
 
-    # Exempt API endpoints from CSRF (they use API key auth)
+    # The API blueprint checks CSRF itself: routes authenticated by API key
+    # need no token, routes using the session cookie do (see app/routes/api.py).
     from app.routes import api
     csrf.exempt(api.bp)
 
@@ -516,6 +517,20 @@ def create_app(config_class=Config):
     # cover, and expose can_write() to templates.
     from app.permissions import register_permission_hooks
     register_permission_hooks(app)
+
+    # Hosts an administrator signs in on may appear in password reset links.
+    from app.services.public_url import remember_admin_host
+    app.before_request(remember_admin_host)
+
+    @app.errorhandler(CSRFError)
+    def csrf_failed(error):
+        if request.path.startswith('/api/'):
+            return jsonify({
+                'success': False,
+                'error': 'Your session has expired. Reload the page and try again.',
+                'code': 'csrf_failed',
+            }), 400
+        return error
 
     # Health check endpoint for container orchestration
     @app.route('/health')

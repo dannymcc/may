@@ -28,6 +28,7 @@ from app.models import (
     VehiclePart, FuelStation, FuelPriceHistory, Attachment, TireSet, TireFitment,
     Tire, TireMeasurement, TIRE_POSITIONS, Garage, OdometerReading,
 )
+from app.security import is_storable_upload
 from app.utils import clean_currency_code, parse_exchange_rate
 
 logger = logging.getLogger(__name__)
@@ -437,6 +438,10 @@ def _zip_upload_names(zip_path):
             # The export writes every upload as a plain name directly under
             # uploads/, so anything with a path in it is not ours to restore.
             if not base or '/' in base or '\\' in base or base in ('.', '..'):
+                continue
+            # Restoring must not store a file type that uploading would refuse.
+            if not is_storable_upload(base):
+                logger.warning('Backup restore: ignored %s, file type not supported', base)
                 continue
             available[base] = name
     return available
