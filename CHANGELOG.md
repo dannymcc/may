@@ -12,9 +12,13 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [0.54.2] - 2026-12-23
 
-This is a security release. Please update, especially if other people can reach
-your May site or register on it. There are no database migrations, and no
-configuration change is required.
+This release fixes issues found in a routine security review of May, which
+included testing attacks against a private test copy. **It is not a response to
+an incident: we are not aware of any breach, or of anyone using these issues.**
+
+We still recommend updating soon, especially if other people can reach your May
+site or register on it. There are no database migrations, and no configuration
+change is required.
 
 ### What you will notice
 - **You may have to sign in again, once.** This happens if you installed with
