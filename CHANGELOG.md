@@ -10,6 +10,42 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+## [0.54.2] - 2026-12-23
+
+A security release. Updating is recommended for every installation, especially
+one that other people can reach or register on.
+
+### Security
+- May no longer signs sessions with the placeholder `SECRET_KEY` that earlier
+  `docker-compose.yml` files supplied when none was set. Placeholders are
+  ignored in favour of a generated key saved in the data folder.
+- Restoring a backup only accepts the file types May lets you upload, and other
+  file types already in the uploads folder are served as downloads. Document
+  previews no longer take their type from the file name in a record.
+- Maintenance schedule names can no longer run scripts on the maintenance page.
+- API routes that use your signed-in session now require a CSRF token, and
+  session and remember-me cookies are marked `SameSite=Lax`. Requests that use
+  an API key are unaffected.
+- Password reset emails only link to `PUBLIC_URL`, or to an address an
+  administrator has signed in on.
+
+### Changed
+- **Test** in the SMTP settings no longer saves the settings. Use **Save** to
+  keep them.
+- Forms and buttons keep working on a page left open for more than an hour.
+
+### Fixed
+- Marking a fuel station as a favourite works again.
+
+### Upgrade notes
+- If you never set `SECRET_KEY`, everyone is signed out once by this update.
+- Set `PUBLIC_URL` (for example `https://may.example.com`) if you use password
+  reset by email. It is optional: links also work on any address an
+  administrator has used since the update.
+- If your installation used a placeholder key and was reachable by people you
+  don't trust, regenerate API keys and change passwords and saved service
+  credentials after updating.
+
 ## [0.54.1] - 2026-12-23
 
 ### Fixed
