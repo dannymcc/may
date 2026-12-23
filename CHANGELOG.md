@@ -22,8 +22,9 @@ change is required.
 
 ### What you will notice
 - **You may have to sign in again, once.** This happens if you installed with
-  Docker Compose and never set your own `SECRET_KEY`. Your data, passwords and
-  API keys do not change.
+  Docker Compose and never set your own `SECRET_KEY`, or if you used an example
+  key from May's files or documentation. Your data, passwords and API keys do
+  not change.
 - **Test no longer saves your SMTP settings.** It sends the test email and
   leaves your saved settings alone. Use **Save Notification Settings** to keep
   what you typed.
@@ -36,8 +37,9 @@ change is required.
   fill-up from Home Assistant.
 
 API keys, Home Assistant, calendar feeds and single sign-on need no changes. If
-you have a script that calls May with a browser session cookie instead of an API
-key, switch it to an API key.
+you have a script that calls May with a browser session cookie, use an API key
+with the `/api/v1` routes instead. Routes that only work with a session now need
+a CSRF token as well.
 
 ### What to do
 1. Update May. If you see a warning about `SECRET_KEY` in the logs, May has
@@ -48,9 +50,12 @@ key, switch it to an API key.
    `docker-compose.yml` or add `PUBLIC_URL` to its `environment` section.
    Without it, May links to any address an administrator has used since the
    update.
-3. If you never set your own `SECRET_KEY` and people you do not trust could
-   reach your site, treat it as exposed. After updating, change passwords,
-   regenerate API keys, and replace saved email, DVLA and Tessie credentials.
+3. Check whether you were using a publicly known `SECRET_KEY`. You were if you
+   installed with Docker Compose and never set one, or if you set an example
+   such as `change-me-in-production` or `your-secret-key-here`. The log warning
+   in step 1 also tells you. If people you do not trust could reach your site,
+   change passwords, regenerate API keys, and replace saved email, DVLA and
+   Tessie credentials after updating.
 
 ### Strongly recommended: mutual TLS (mTLS)
 We strongly recommend setting up mTLS on your reverse proxy for added security,
@@ -71,7 +76,7 @@ layer and does not replace this update.
   a generated key saved in its data folder.
 - **Uploaded files.** A crafted backup could store a web page that ran as part
   of May for anyone who opened it. Restoring now accepts only the file types you
-  can upload and lists any it leaves out. Other file types already stored are
+  can upload and warns you about any it leaves out. Other file types already stored are
   downloaded instead of opened, and document previews no longer trust the file
   name in a record.
 - **Maintenance page.** A maintenance schedule's name could run a script when

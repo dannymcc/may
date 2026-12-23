@@ -243,6 +243,8 @@ class TestApiCsrf:
             if rule.endpoint.startswith('homeassistant.'):
                 method = 'post' if 'POST' in rule.methods else 'get'
                 path = re.sub(r'<[^>]+>', '1', rule.rule)
+                g.pop('_login_user', None)
+                assert auth_client.get('/auth/settings').status_code == 200
                 assert getattr(auth_client, method)(path).status_code == 401, path
 
     def test_anonymous_callers_are_still_sent_to_sign_in(self, client, csrf_on):
