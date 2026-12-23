@@ -10,7 +10,10 @@ services:
     volumes:
       - may_data:/app/data
     environment:
-      - SECRET_KEY=${SECRET_KEY:-change-me-in-production}
+      # Leave empty to let May generate a key and keep it in the data volume.
+      - SECRET_KEY=${SECRET_KEY:-}
+      # Address used in password reset emails, e.g. https://may.example.com
+      - PUBLIC_URL=${PUBLIC_URL:-}
       - DATABASE_URL=sqlite:////app/data/may.db
       - UPLOAD_FOLDER=/app/data/uploads
       # Optional: government Fuel Finder replaces the legacy retailer feeds when configured.

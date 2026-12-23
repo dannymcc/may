@@ -10,6 +10,85 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+## [0.54.2] - 2026-12-23
+
+This release fixes issues found in a routine security review of May, which
+included testing attacks against a private test copy. **It is not a response to
+an incident: we are not aware of any breach, or of anyone using these issues.**
+
+We still recommend updating soon, especially if other people can reach your May
+site or register on it. There are no database migrations, and no configuration
+change is required.
+
+### What you will notice
+- **You may have to sign in again, once.** This happens if you installed with
+  Docker Compose and never set your own `SECRET_KEY`, or if you used an example
+  key from May's files or documentation. Your data, passwords and API keys do
+  not change.
+- **Test no longer saves your SMTP settings.** It sends the test email and
+  leaves your saved settings alone. Use **Save Notification Settings** to keep
+  what you typed.
+- **Some password reset emails show a path instead of a link.** This happens
+  when the reset was requested on an address May does not know yet. Set
+  `PUBLIC_URL` to always get a link.
+- **Pages can stay open for longer.** Forms and buttons no longer fail on a page
+  left open for more than an hour.
+- **Marking a fuel station as a favourite works again**, and so does adding a
+  fill-up from Home Assistant.
+
+API keys, Home Assistant, calendar feeds and single sign-on need no changes. If
+you have a script that calls May with a browser session cookie, use an API key
+with the `/api/v1` routes instead. Routes that only work with a session now need
+a CSRF token as well.
+
+### What to do
+1. Update May. If you see a warning about `SECRET_KEY` in the logs, May has
+   ignored the placeholder and is using its own key. You can remove the
+   placeholder from your configuration.
+2. If you use password reset emails, set `PUBLIC_URL` to your site's address,
+   for example `https://may.example.com`. With Docker Compose, download the new
+   `docker-compose.yml` or add `PUBLIC_URL` to its `environment` section.
+   Without it, May links to any address an administrator has used since the
+   update.
+3. Check whether you were using a publicly known `SECRET_KEY`. You were if you
+   installed with Docker Compose and never set one, or if you set an example
+   such as `change-me-in-production` or `your-secret-key-here`. The log warning
+   in step 1 also tells you. If people you do not trust could reach your site,
+   change passwords, regenerate API keys, and replace saved email, DVLA and
+   Tessie credentials after updating.
+
+### Strongly recommended: mutual TLS (mTLS)
+We strongly recommend setting up mTLS on your reverse proxy for added security,
+especially if your May site can be reached from the internet. The proxy then
+turns away any device without a certificate you issued, before it reaches May's
+login page or API. You still sign in to May as normal.
+
+The [mTLS guide](https://github.com/dannymcc/may/blob/main/docs/mtls.md) has a
+ready-made Caddy setup and explains how to adapt an existing proxy. Everything
+that connects needs a certificate, including phones, Home Assistant and calendar
+apps, so check that yours support client certificates first. mTLS is an extra
+layer and does not replace this update.
+
+### Security
+- **Session signing.** Earlier `docker-compose.yml` files supplied a publicly
+  known `SECRET_KEY` when none was set, which let anyone forge a sign-in,
+  including an administrator's. May now ignores known placeholder keys and uses
+  a generated key saved in its data folder.
+- **Uploaded files.** A crafted backup could store a web page that ran as part
+  of May for anyone who opened it. Restoring now accepts only the file types you
+  can upload and warns you about any it leaves out. Other file types already stored are
+  downloaded instead of opened, and document previews no longer trust the file
+  name in a record.
+- **Maintenance page.** A maintenance schedule's name could run a script when
+  someone marked it complete. Names are now treated as plain text.
+- **Requests from other sites.** Another website could make a signed-in browser
+  change some settings, including the API key and SMTP settings. These requests
+  now need a token that only May's own pages have, and session and remember-me
+  cookies are marked `SameSite=Lax`.
+- **Password reset links.** A forged request could make the emailed link point
+  to another site. Links now use only `PUBLIC_URL` or an address an
+  administrator has signed in on.
+
 ## [0.54.1] - 2026-12-23
 
 ### Fixed

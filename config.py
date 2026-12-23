@@ -11,7 +11,7 @@ basedir = Path(__file__).parent.absolute()
 load_dotenv(basedir / '.env')
 
 
-APP_VERSION = '0.54.1'
+APP_VERSION = '0.54.2'
 RELEASE_CHANNEL = os.environ.get('RELEASE_CHANNEL', 'stable')
 GIT_SHA = os.environ.get('GIT_SHA', '')[:7]  # Short SHA
 GITHUB_REPO = 'dannymcc/may'
@@ -41,6 +41,18 @@ def _env_flag(name, default):
 
 
 SECRET_KEY_FILE = basedir / 'data' / '.secret_key'
+
+# Keys that have been published in this repository, as Compose defaults or
+# documentation examples. Anyone can sign a session with one of these, so they
+# count as no key at all.
+PLACEHOLDER_SECRET_KEYS = frozenset({
+    'change-me-in-production',
+    'change-me-in-staging',
+    'dev-secret-key-change-in-production',
+    'your-secret-key',
+    'your-secret-key-here',
+    'your-secure-random-string',
+})
 
 # Opt-in for self-hosters whose ntfy/webhook receiver (n8n, Home Assistant, ...)
 # lives on a private address. Loopback, link-local and reserved ranges stay
@@ -153,6 +165,26 @@ def _load_or_create_secret_key(path=SECRET_KEY_FILE):
     return key
 
 
+def _configured_secret_key():
+    """SECRET_KEY from the environment, or None if unset or a placeholder.
+
+    Installations made from an older docker-compose.yml still pass the
+    published placeholder. Falling back to the generated key secures them on
+    upgrade without any configuration change; everyone signs in once more.
+    """
+    key = (os.environ.get('SECRET_KEY') or '').strip()
+    if key in PLACEHOLDER_SECRET_KEYS:
+        import warnings
+        warnings.warn(
+            "SECRET_KEY is set to a published placeholder and has been ignored. "
+            "May is using its own generated key instead. Remove SECRET_KEY or "
+            "set it to a unique value (openssl rand -hex 32).",
+            RuntimeWarning
+        )
+        return None
+    return key or None
+
+
 class Config:
     FUEL_FINDER_CLIENT_ID = os.environ.get('FUEL_FINDER_CLIENT_ID', '')
     FUEL_FINDER_CLIENT_SECRET = os.environ.get('FUEL_FINDER_CLIENT_SECRET', '')
@@ -169,7 +201,7 @@ class Config:
     FLATPICKR_JS_CDN_URL = FLATPICKR_JS_CDN_URL
     FLATPICKR_CSS_ASSET_URL = FLATPICKR_CSS_ASSET_URL
     FLATPICKR_CSS_CDN_URL = FLATPICKR_CSS_CDN_URL
-    SECRET_KEY = os.environ.get('SECRET_KEY') or _load_or_create_secret_key()
+    SECRET_KEY = _configured_secret_key() or _load_or_create_secret_key()
     _database_url = os.environ.get('DATABASE_URL') or f'sqlite:///{basedir}/data/may.db'
     # SQLAlchemy 2.x dropped the legacy 'postgres://' scheme still emitted by
     # some hosting providers; normalise it so those URLs keep working (#239).
@@ -187,6 +219,14 @@ class Config:
     # Opt in for HTTPS deployments, including the mTLS reverse-proxy stack.
     SESSION_COOKIE_SECURE = _env_flag('SESSION_COOKIE_SECURE', False)
     REMEMBER_COOKIE_SECURE = SESSION_COOKIE_SECURE
+    # Not sent with cross-site POSTs, whatever the browser's own default.
+    SESSION_COOKIE_SAMESITE = 'Lax'
+    REMEMBER_COOKIE_SAMESITE = 'Lax'
+    # CSRF tokens are bound to the session and last as long as it does, so
+    # buttons still work on a page that has been open for more than an hour.
+    WTF_CSRF_TIME_LIMIT = None
+    # Address used in password reset emails, e.g. https://may.example.com
+    PUBLIC_URL = os.environ.get('PUBLIC_URL', '').strip().rstrip('/')
 
     # OpenID Connect sign-in. Enabled when issuer, client id and secret are all set.
     OIDC_ISSUER = os.environ.get('OIDC_ISSUER', '').rstrip('/')

@@ -73,7 +73,8 @@
                     {% endif %}
                 </div>
                 <div class="ml-4 flex items-center gap-2">
-                    <button onclick="showCompleteModal({{ schedule.id }}, '{{ schedule.name }}', {{ schedule.estimated_cost or 0 }})"
+                    <button data-schedule-id="{{ schedule.id }}" data-name="{{ schedule.name }}" data-cost="{{ schedule.estimated_cost or '' }}"
+                            onclick="showCompleteModal(this.dataset.scheduleId, this.dataset.name, this.dataset.cost)"
                             class="p-2 text-green-600 hover:text-green-800 dark:text-green-400 dark:hover:text-green-300"
                             title="{{ _('Mark Complete') }}">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

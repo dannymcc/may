@@ -28,6 +28,7 @@ from app.models import (
     VehiclePart, FuelStation, FuelPriceHistory, Attachment, TireSet, TireFitment,
     Tire, TireMeasurement, TIRE_POSITIONS, Garage, OdometerReading,
 )
+from app.security import is_storable_upload
 from app.utils import clean_currency_code, parse_exchange_rate
 
 logger = logging.getLogger(__name__)
@@ -424,8 +425,11 @@ def _new_summary():
     return {name: {'added': 0, 'skipped': 0} for name in SECTION_LABELS}
 
 
-def _zip_upload_names(zip_path):
-    """Names of the files stored under uploads/ in a full backup ZIP."""
+def _zip_upload_names(zip_path, refused=None):
+    """Names of the files stored under uploads/ in a full backup ZIP.
+
+    Names left out because of their file type are added to ``refused``.
+    """
     if not zip_path:
         return {}
     available = {}
@@ -437,6 +441,11 @@ def _zip_upload_names(zip_path):
             # The export writes every upload as a plain name directly under
             # uploads/, so anything with a path in it is not ours to restore.
             if not base or '/' in base or '\\' in base or base in ('.', '..'):
+                continue
+            # Restoring must not store a file type that uploading would refuse.
+            if not is_storable_upload(base):
+                if refused is not None:
+                    refused.append(base)
                 continue
             available[base] = name
     return available
@@ -453,7 +462,12 @@ def restore_backup(data, user, zip_path=None, upload_folder=None, dry_run=False)
     summary = _new_summary()
     summary['vehicle_details'] = []
     summary['warnings'] = []
-    available_files = _zip_upload_names(zip_path)
+    refused = []
+    available_files = _zip_upload_names(zip_path, refused)
+    if refused:
+        names = ', '.join(refused[:10]) + (', …' if len(refused) > 10 else '')
+        summary['warnings'].append(_('These files were not saved because the file type is not '
+                                     'supported: %(names)s') % {'names': names})
 
     try:
         _restore_vehicles(data, user, summary, available_files)

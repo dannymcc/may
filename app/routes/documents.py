@@ -1,4 +1,3 @@
-import mimetypes
 from app.services.garage_access import selected_vehicles
 import os
 import uuid
@@ -181,16 +180,18 @@ def preview(document_id):
         return redirect(url_for('documents.index'))
 
     ext = (document.file_type or '').lower().lstrip('.')
-    mimetype = PREVIEW_MIMETYPES.get(ext) or mimetypes.guess_type(
-        document.original_filename or document.filename
-    )[0]
+    if ext not in PREVIEW_MIMETYPES:
+        ext = document.filename.rsplit('.', 1)[-1].lower()
+    # Never guess from the record: a restored backup sets its names, and a
+    # document shown as HTML would run as part of May.
+    mimetype = PREVIEW_MIMETYPES.get(ext)
 
     response = send_from_directory(
         current_app.config['UPLOAD_FOLDER'],
         document.filename,
-        mimetype=mimetype,
+        mimetype=mimetype or 'application/octet-stream',
         download_name=document.original_filename,
-        as_attachment=False,
+        as_attachment=mimetype is None,
     )
     response.headers['X-Content-Type-Options'] = 'nosniff'
     return response

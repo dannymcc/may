@@ -13,6 +13,7 @@ services:
       DATABASE_URL: sqlite:////app/data/may.db
       UPLOAD_FOLDER: /app/data/uploads
       SESSION_COOKIE_SECURE: "true"
+      PUBLIC_URL: https://${MAY_DOMAIN:?Set MAY_DOMAIN in .env}
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}
     networks:

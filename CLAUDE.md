@@ -212,7 +212,7 @@ services:
     volumes:
       - ./data:/app/data
     environment:
-      - SECRET_KEY=your-secret-key
+      - SECRET_KEY=${SECRET_KEY:-}
 ```
 
 ### Reverse Proxy (Caddy)

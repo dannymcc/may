@@ -116,12 +116,16 @@ class NotificationService:
         }
 
     @staticmethod
-    def send_email(to_email, subject, body, html_body=None):
-        """Send an email with the configured provider (SMTP or Resend)."""
-        if NotificationService.email_provider() == 'resend':
+    def send_email(to_email, subject, body, html_body=None, smtp_config=None):
+        """Send an email with the configured provider (SMTP or Resend).
+
+        ``smtp_config`` lets the admin test unsaved SMTP settings; it is used
+        whichever provider is saved.
+        """
+        if smtp_config is None and NotificationService.email_provider() == 'resend':
             return NotificationService.send_resend(to_email, subject, body, html_body)
 
-        config = NotificationService.get_smtp_config()
+        config = smtp_config or NotificationService.get_smtp_config()
 
         if not config['host'] or not config['username']:
             return False, "SMTP not configured"

@@ -36,6 +36,27 @@
     <meta name="theme-color" content="{{ PRIMARY_COLOR }}">
     <!-- CSRF Token for AJAX requests -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>
+    // Send the CSRF token with every same-origin fetch that changes something.
+    (function() {
+        const nativeFetch = window.fetch;
+        window.fetch = function(input, init) {
+            const request = input instanceof Request ? input : null;
+            const method = ((init && init.method) || (request && request.method) || 'GET').toUpperCase();
+            const url = new URL(request ? request.url : input, window.location.href);
+            if (['GET', 'HEAD', 'OPTIONS'].includes(method) || url.origin !== window.location.origin) {
+                return nativeFetch.call(window, input, init);
+            }
+            // Only the caller's own headers: the browser adds the multipart
+            // boundary itself.
+            const headers = new Headers((init && init.headers) || (request && request.headers) || {});
+            if (!headers.has('X-CSRFToken')) {
+                headers.set('X-CSRFToken', document.querySelector('meta[name="csrf-token"]').content);
+            }
+            return nativeFetch.call(window, input, Object.assign({}, init, { headers: headers }));
+        };
+    })();
+    </script>
     <!-- User date format preference for flatpickr -->
     <meta name="date-format" content="{{ current_user.date_format if current_user.is_authenticated and current_user.date_format else 'DD/MM/YYYY' }}">
     <!-- Active locale and derived calendar week start (0 = Sunday, 1 = Monday) -->
