@@ -10,6 +10,13 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+## [0.54.1] - 2026-12-23
+
+### Fixed
+- The vehicle photo editor now opens with the whole photo in view. You can
+  zoom out below 100% to fit wide or tall photos without cutting off the
+  edges. The preview shows the same white padding as the saved photo.
+
 ## [0.54.0] - 2026-12-22
 
 ### Added
