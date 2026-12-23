@@ -230,6 +230,21 @@ class TestApiCsrf:
             assert caller.post('/api/reminders/process', headers=headers).status_code == 200
         assert caller.post('/api/reminders/process').status_code == 401
 
+    def test_home_assistant_writes_need_only_the_api_key(self, app, auth_client, test_user,
+                                                        sample_vehicle, csrf_on):
+        key = test_user.generate_api_key()
+        db.session.commit()
+        response = fresh_client(app).post('/api/ha/fuel/add', headers={'Authorization': f'Bearer {key}'},
+                                          json={'vehicle_id': sample_vehicle.id, 'date': '2026-12-01', 'odometer': 12000,
+                                                'volume': 40, 'price_per_unit': 1.5, 'total_cost': 60})
+        assert response.status_code in (200, 201), response.get_json()
+        # The session alone is never enough, so there is nothing to forge.
+        for rule in app.url_map.iter_rules():
+            if rule.endpoint.startswith('homeassistant.'):
+                method = 'post' if 'POST' in rule.methods else 'get'
+                path = re.sub(r'<[^>]+>', '1', rule.rule)
+                assert getattr(auth_client, method)(path).status_code == 401, path
+
     def test_anonymous_callers_are_still_sent_to_sign_in(self, client, csrf_on):
         assert client.post('/api/key/generate').status_code == 302
 
