@@ -5,6 +5,12 @@
   <p>Track fuel, EV charging, expenses and maintenance on your own server.<br>
   See what each vehicle costs to run and when it’s due for a service.</p>
 
+  <p>
+    <a href="screenshots/vehicles.webp">
+      <img src="screenshots/vehicles.webp" width="100%" alt="May’s Vehicles page showing photos, costs and mileage for a Mazda MX-5, a Triumph Bonneville and a Volkswagen ID. Buzz">
+    </a>
+  </p>
+
 [![Latest release](https://img.shields.io/github/v/release/dannymcc/may)](https://github.com/dannymcc/may/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)](#quick-start)
@@ -13,8 +19,6 @@
 **[Get started](#quick-start) · [mTLS security](#optional-mtls-security) · [Bring your records](#bring-your-records) · [Screenshots](#screenshots) · [User guide](docs/guide.md)**
 
 </div>
-
-![May dashboard showing monthly spending, cost per mile and nearby fuel prices](screenshots/dashboard.png)
 
 ## What can I do with May?
 
@@ -86,9 +90,9 @@ When restoring a May backup, you can review what will be added before confirming
 
 Select an image to see it at full size.
 
-| Your garage | Vehicle costs and quick actions |
+| Dashboard | Vehicle costs and quick actions |
 | --- | --- |
-| [![Vehicles in a shared garage](screenshots/vehicles.png)](screenshots/vehicles.png) | [![Vehicle details with fuel, trip and expense buttons](screenshots/vehicle_details.png)](screenshots/vehicle_details.png) |
+| [![May dashboard showing monthly spending, cost per mile and nearby fuel prices](screenshots/dashboard.png)](screenshots/dashboard.png) | [![Vehicle details with fuel, trip and expense buttons](screenshots/vehicle_details.png)](screenshots/vehicle_details.png) |
 
 <details>
 <summary>See integrations and import options</summary>
