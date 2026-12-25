@@ -10,6 +10,29 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+## [0.54.3] - 2026-12-25
+
+This release fixes a missing permission check on fuel stations. We recommend
+updating if other people have accounts on your May site. There are no database
+migrations, and no configuration change is required.
+
+### Security
+- **Fuel stations.** Anyone signed in with the editor role could edit, favourite,
+  delete or refresh prices for a station added by someone else. Only the person
+  who added a station, or an administrator, can now change it. Everyone can still
+  see all stations and use them when logging fuel (#503, #504).
+
+### Changed
+- **Update UK Prices** on the Fuel Stations page now refreshes only the stations
+  you added. Administrators still refresh every station, and scheduled refreshes
+  still cover them all (#504).
+- The favourite, edit and price refresh buttons are hidden on stations you cannot
+  change. A star still marks a station its owner has made a favourite.
+
+### Fixed
+- Refreshing one station, or only your own, no longer delays the next scheduled
+  price refresh for everyone else (#504).
+
 ## [0.54.2] - 2026-12-23
 
 This release fixes issues found in a routine security review of May, which
