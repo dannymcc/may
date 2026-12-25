@@ -581,3 +581,37 @@ class TestFeedFreshness:
     def test_dead_feeds_are_no_longer_defaults(self):
         for name in ('Applegreen', 'Ascona Group', 'Esso Tesco Alliance'):
             assert name not in UKFuelPriceService.DEFAULT_FEEDS
+
+
+class TestLastRunTimestamp:
+    """The scheduler reads this timestamp to decide when its next run is due."""
+
+    def _station(self, app, user_id, postcode='SW1A 1AA'):
+        from app.models import FuelStation
+        from app import db
+        station = FuelStation(user_id=user_id, name='S', postcode=postcode)
+        db.session.add(station)
+        db.session.commit()
+        return station
+
+    def test_scoped_refresh_does_not_advance_the_instance_wide_timestamp(self, app, test_user, monkeypatch):
+        from app.models import AppSettings
+        station = self._station(app, test_user.id)
+        monkeypatch.setattr(UKFuelPriceService, 'fetch_forecourts',
+                            classmethod(lambda cls, timeout=None: ([{'postcode_key': 'zz99zz', 'site_id': 'x', 'brand': 'None'}], [])))
+        AppSettings.set(SETTING_LAST_RUN, '2000-01-01T00:00:00')
+
+        UKFuelPriceService.refresh_prices([station])
+
+        assert AppSettings.get(SETTING_LAST_RUN) == '2000-01-01T00:00:00'
+
+    def test_instance_wide_refresh_still_advances_the_timestamp(self, app, test_user, monkeypatch):
+        from app.models import AppSettings
+        self._station(app, test_user.id)
+        monkeypatch.setattr(UKFuelPriceService, 'fetch_forecourts',
+                            classmethod(lambda cls, timeout=None: ([{'postcode_key': 'zz99zz', 'site_id': 'x', 'brand': 'None'}], [])))
+        AppSettings.set(SETTING_LAST_RUN, '2000-01-01T00:00:00')
+
+        UKFuelPriceService.refresh_prices()
+
+        assert AppSettings.get(SETTING_LAST_RUN) != '2000-01-01T00:00:00'
