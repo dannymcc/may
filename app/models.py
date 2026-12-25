@@ -2474,6 +2474,10 @@ class FuelStation(db.Model):
     # Relationships
     user = db.relationship('User', backref=db.backref('fuel_stations', lazy='dynamic'))
 
+    def can_be_managed_by(self, user):
+        """Whether ``user`` may change this station: its owner, or an admin."""
+        return user.is_admin or self.user_id == user.id
+
     def increment_usage(self):
         """Increment usage counter when station is used"""
         self.times_used = (self.times_used or 0) + 1

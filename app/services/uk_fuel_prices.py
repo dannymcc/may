@@ -393,7 +393,8 @@ class UKFuelPriceService:
         Returns:
             dict: {matched, unmatched, skipped, prices, errors}
         """
-        if stations is None:
+        instance_wide = stations is None
+        if instance_wide:
             stations = FuelStation.query.all()
 
         stats = {
@@ -442,7 +443,10 @@ class UKFuelPriceService:
             stats['prices'] += cls.record_prices(station, forecourt)
 
         db.session.commit()
-        AppSettings.set(SETTING_LAST_RUN, utcnow().isoformat())
+        if instance_wide:
+            # The scheduler reads this to decide when the next run is due, so a
+            # refresh of one account's stations must not postpone that run.
+            AppSettings.set(SETTING_LAST_RUN, utcnow().isoformat())
 
         return stats
 
