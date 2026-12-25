@@ -271,12 +271,16 @@ def _flash_uk_refresh(stats):
 @bp.route('/uk-prices/refresh', methods=['POST'])
 @login_required
 def refresh_uk_prices():
-    """Pull live UK forecourt prices for every saved station"""
+    """Pull live UK forecourt prices for this account's stations, or all for an admin"""
     if not UKFuelPriceService.is_enabled():
         flash(_('UK fuel prices are not enabled. An admin can turn them on in Settings.'), 'error')
         return redirect(url_for('stations.index'))
 
-    stats = UKFuelPriceService.refresh_prices()
+    # Without a scope the service refreshes every station on the instance, so an
+    # editor would re-price other accounts' stations from this button.
+    stations = None if current_user.is_admin else FuelStation.query.filter_by(
+        user_id=current_user.id).all()
+    stats = UKFuelPriceService.refresh_prices(stations)
     _flash_uk_refresh(stats)
 
     return redirect(url_for('stations.index'))

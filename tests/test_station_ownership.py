@@ -8,6 +8,7 @@ import pytest
 
 from app import db
 from app.models import FuelStation, User
+from app.services.uk_fuel_prices import UKFuelPriceService
 
 
 @pytest.fixture
@@ -74,3 +75,37 @@ def test_admin_can_edit_another_users_station(admin_client, station):
     resp = admin_client.post(f'/stations/{station.id}/edit', data={'name': 'Set by admin'})
     assert resp.status_code == 302
     assert db.session.get(FuelStation, station.id).name == 'Set by admin'
+
+
+def _fake_refresh(monkeypatch, seen):
+    monkeypatch.setattr(UKFuelPriceService, 'is_enabled', classmethod(lambda cls: True))
+
+    def refresh(stations=None, timeout=None):
+        seen['stations'] = None if stations is None else sorted(s.id for s in stations)
+        return {'matched': 0, 'unmatched': 0, 'skipped': 0, 'prices': 0,
+                'errors': [], 'source_available': True}
+
+    monkeypatch.setattr(UKFuelPriceService, 'refresh_prices',
+                        classmethod(lambda cls, stations=None, timeout=None: refresh(stations, timeout)))
+
+
+def test_bulk_uk_price_refresh_only_touches_the_callers_stations(other_client, other_user, station, monkeypatch):
+    mine = FuelStation(user_id=other_user.id, name='Mine')
+    db.session.add(mine)
+    db.session.commit()
+
+    seen = {}
+    _fake_refresh(monkeypatch, seen)
+    resp = other_client.post('/stations/uk-prices/refresh')
+
+    assert resp.status_code == 302
+    assert seen['stations'] == [mine.id]
+
+
+def test_bulk_uk_price_refresh_still_covers_every_station_for_an_admin(admin_client, station, monkeypatch):
+    seen = {}
+    _fake_refresh(monkeypatch, seen)
+    resp = admin_client.post('/stations/uk-prices/refresh')
+
+    assert resp.status_code == 302
+    assert seen['stations'] is None
