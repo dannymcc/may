@@ -187,3 +187,13 @@ class TestDocumentDelete:
         resp = auth_client.post(f'/documents/{doc_id}/delete', follow_redirects=True)
         assert resp.status_code == 200
         assert db.session.get(Document, doc_id) is None
+
+
+def test_webp_is_recognised_without_a_system_list_of_file_types():
+    """The Docker image has no mime.types file, unlike most development machines."""
+    import subprocess
+    import sys
+    code = ("import mimetypes; mimetypes.knownfiles.clear(); mimetypes.init(); import app.security; "
+            "print(mimetypes.guess_type('photo.webp')[0])")
+    result = subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, check=True)
+    assert result.stdout.split()[-1] == 'image/webp'
