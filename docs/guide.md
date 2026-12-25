@@ -670,10 +670,10 @@ A new catalogue is not offered until the language is registered:
 
 ## Security and vulnerability reports
 
-Report suspected vulnerabilities through a [GitHub issue](https://github.com/dannymcc/may/issues/new),
-using a title beginning with **Security:**. Issues are public: include the May
-version, affected feature and a high-level impact description, and omit secrets,
-private contact details, production data and live exploit payloads.
+Report suspected vulnerabilities privately with
+[GitHub's private vulnerability reporting](https://github.com/dannymcc/may/security/advisories/new),
+and include the May version. Please keep exploit details out of public issues.
+
 See [SECURITY.md](../SECURITY.md) for reporting guidance and the support policy.
 
 ntfy and webhook URLs must point directly to their receiver; redirects are not
