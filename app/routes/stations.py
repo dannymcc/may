@@ -1,5 +1,5 @@
 from datetime import datetime
-from flask import Blueprint, render_template, redirect, url_for, flash, request, jsonify
+from flask import Blueprint, abort, render_template, redirect, url_for, flash, request, jsonify
 from flask_login import login_required, current_user
 from sqlalchemy import func
 from flask_babel import gettext as _
@@ -9,6 +9,19 @@ from app.models import FuelLog, FuelStation, FuelPriceHistory
 from app.services.uk_fuel_prices import UKFuelPriceService
 
 bp = Blueprint('stations', __name__, url_prefix='/stations')
+
+
+def _manage_station(station_id):
+    """Load a station the current account may change: its owner, or an admin.
+
+    Stations are listed for every account, so a route that acts on one by id has
+    to check ownership itself. Without this check any signed-in editor could
+    rename, favourite, delete or re-price another user's stations.
+    """
+    station = db.get_or_404(FuelStation, station_id)
+    if station.user_id != current_user.id and not current_user.is_admin:
+        abort(403)
+    return station
 
 
 @bp.route('/')
@@ -62,7 +75,7 @@ def new():
 @login_required
 def edit(station_id):
     """Edit a fuel station"""
-    station = db.get_or_404(FuelStation, station_id)
+    station = _manage_station(station_id)
 
     if request.method == 'POST':
         station.name = request.form.get('name')
@@ -93,7 +106,7 @@ def edit(station_id):
 @login_required
 def toggle_favorite(station_id):
     """Toggle favorite status"""
-    station = db.get_or_404(FuelStation, station_id)
+    station = _manage_station(station_id)
 
     station.is_favorite = not station.is_favorite
     db.session.commit()
@@ -105,7 +118,7 @@ def toggle_favorite(station_id):
 @login_required
 def delete(station_id):
     """Delete a fuel station"""
-    station = db.get_or_404(FuelStation, station_id)
+    station = _manage_station(station_id)
 
     name = station.name
     db.session.delete(station)
@@ -273,7 +286,7 @@ def refresh_uk_prices():
 @login_required
 def refresh_station_uk_prices(station_id):
     """Pull live UK forecourt prices for a single station"""
-    station = db.get_or_404(FuelStation, station_id)
+    station = _manage_station(station_id)
 
     if not UKFuelPriceService.is_enabled():
         flash(_('UK fuel prices are not enabled. An admin can turn them on in Settings.'), 'error')
