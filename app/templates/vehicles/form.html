@@ -419,13 +419,7 @@ function fetchTessieVehicles() {
         .then(response => response.json())
         .then(data => {
             if (data.success && data.vehicles && data.vehicles.length > 0) {
-                listDiv.innerHTML = data.vehicles.map(v => `
-                    <button type="button" onclick="selectTessieVehicle('${v.vin}', '${v.display_name || ''}')"
-                            class="w-full px-3 py-2 text-left hover:bg-gray-50 dark:hover:bg-gray-700 border-b border-gray-200 dark:border-gray-700 last:border-0">
-                        <div class="text-sm font-medium text-gray-900 dark:text-white">${v.display_name || 'Unnamed Vehicle'}</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-mono">${v.vin}</div>
-                    </button>
-                `).join('');
+                listDiv.replaceChildren(...data.vehicles.map(tessieVehicleButton));
             } else if (data.success && (!data.vehicles || data.vehicles.length === 0)) {
                 listDiv.innerHTML = '<div class="p-3 text-center text-sm text-gray-500 dark:text-gray-400">No vehicles found in your Tessie account</div>';
             } else {
@@ -442,7 +436,27 @@ function fetchTessieVehicles() {
         });
 }
 
-function selectTessieVehicle(vin, name) {
+// Vehicle names come from Tessie, so they are only ever set as text: built
+// into an HTML string, a car's name could run as script on this page.
+function tessieVehicleButton(vehicle) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'w-full px-3 py-2 text-left hover:bg-gray-50 dark:hover:bg-gray-700 border-b border-gray-200 dark:border-gray-700 last:border-0';
+    button.addEventListener('click', () => selectTessieVehicle(vehicle.vin));
+
+    const name = document.createElement('div');
+    name.className = 'text-sm font-medium text-gray-900 dark:text-white';
+    name.textContent = vehicle.display_name || 'Unnamed Vehicle';
+
+    const vin = document.createElement('div');
+    vin.className = 'text-xs text-gray-500 dark:text-gray-400 font-mono';
+    vin.textContent = vehicle.vin;
+
+    button.append(name, vin);
+    return button;
+}
+
+function selectTessieVehicle(vin) {
     document.getElementById('tessie_vin').value = vin;
     document.getElementById('tessie-vehicles-list').classList.add('hidden');
 }
