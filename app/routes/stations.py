@@ -19,7 +19,7 @@ def _manage_station(station_id):
     rename, favourite, delete or re-price another user's stations.
     """
     station = db.get_or_404(FuelStation, station_id)
-    if station.user_id != current_user.id and not current_user.is_admin:
+    if not station.can_be_managed_by(current_user):
         abort(403)
     return station
 

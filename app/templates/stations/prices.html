@@ -72,7 +72,7 @@
 <div class="bg-white dark:bg-gray-800 shadow rounded-lg">
     <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-4">
         <h2 class="text-lg font-medium text-gray-900 dark:text-white">{{ _('Price History') }}</h2>
-        {% if uk_fuel_enabled %}
+        {% if uk_fuel_enabled and can_write('stations') and station.can_be_managed_by(current_user) %}
         <form method="post" action="{{ url_for('stations.refresh_station_uk_prices', station_id=station.id) }}">
             <button type="submit"
                     class="inline-flex items-center px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-md text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700"

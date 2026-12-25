@@ -109,3 +109,45 @@ def test_bulk_uk_price_refresh_still_covers_every_station_for_an_admin(admin_cli
 
     assert resp.status_code == 302
     assert seen['stations'] is None
+
+
+def _controls(client, station, monkeypatch):
+    """Which of a station's change controls the shared pages offer."""
+    monkeypatch.setattr(UKFuelPriceService, 'is_enabled', classmethod(lambda cls: True))
+    index = client.get('/stations/')
+    prices = client.get(f'/stations/{station.id}/prices')
+    assert index.status_code == prices.status_code == 200
+    index, prices = index.get_data(as_text=True), prices.get_data(as_text=True)
+    assert station.name in index
+    return {
+        'favourite': f'toggleFavorite({station.id})' in index,
+        'edit': f'/stations/{station.id}/edit' in index,
+        'refresh': f'/stations/{station.id}/uk-prices/refresh' in prices,
+    }
+
+
+def test_controls_are_hidden_from_other_accounts(other_client, station, monkeypatch):
+    assert not any(_controls(other_client, station, monkeypatch).values())
+
+
+def test_favourite_star_is_still_shown_to_other_accounts(other_client, station):
+    assert 'text-yellow-400' not in other_client.get('/stations/').get_data(as_text=True)
+    station.is_favorite = True
+    db.session.commit()
+    page = other_client.get('/stations/').get_data(as_text=True)
+    assert 'text-yellow-400' in page
+    assert f'toggleFavorite({station.id})' not in page
+
+
+def test_controls_are_shown_to_the_owner(auth_client, station, monkeypatch):
+    assert all(_controls(auth_client, station, monkeypatch).values())
+
+
+def test_controls_are_shown_to_an_admin(admin_client, station, monkeypatch):
+    assert all(_controls(admin_client, station, monkeypatch).values())
+
+
+def test_controls_are_hidden_from_an_owner_who_may_no_longer_write(auth_client, test_user, station, monkeypatch):
+    test_user.role = 'viewer'
+    db.session.commit()
+    assert not any(_controls(auth_client, station, monkeypatch).values())
