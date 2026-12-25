@@ -10,6 +10,26 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+## [0.54.4] - 2026-12-25
+
+This release fixes a security issue in the Tessie vehicle picker. We recommend
+updating if you use May's Tessie integration. If you do not, it does not affect
+you. We are not aware of anyone using this issue. There are no database
+migrations, and no configuration change is required.
+
+### Security
+- **Tessie vehicle picker.** When adding or editing a vehicle, choosing a car from
+  your Tessie account showed its name without escaping it. Someone able to rename
+  a car on that account could have made its name run as a script for whoever
+  opened the list. Names are now shown as plain text.
+
+### Fixed
+- Cars with an apostrophe in their Tessie name can now be picked from the list.
+
+### Changed
+- Security issues can now be reported privately. See the
+  [security policy](https://github.com/dannymcc/may/blob/main/SECURITY.md).
+
 ## [0.54.3] - 2026-12-25
 
 This release fixes a missing permission check on fuel stations. We recommend
