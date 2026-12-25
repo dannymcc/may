@@ -2,19 +2,21 @@
 
 ## Reporting a vulnerability
 
-Please [open a GitHub issue](https://github.com/dannymcc/may/issues/new) to report
-a suspected vulnerability. Use a title beginning with **Security:** and include:
+Please [report it privately](https://github.com/dannymcc/may/security/advisories/new)
+using GitHub's private vulnerability reporting. You can also find the form under
+**Report a vulnerability** on the repository's Security tab. Include:
 
 - The May version or image tag and the affected feature.
 - A short description of the suspected impact and any required permissions.
-- A minimal reproduction using a disposable local instance and synthetic data,
-  if it is safe to share publicly.
+- A minimal reproduction using a disposable local instance and synthetic data.
 
-**GitHub issues are public.** Do not include passwords, API keys, access tokens,
-private instance URLs, personal information, production data or live exploit
-payloads. Start with a high-level report if the details could put users at risk;
-follow-up and remediation will be coordinated in the GitHub issue. Do not send
-reports to personal contact addresses.
+Do not include passwords, API keys, access tokens, private instance URLs,
+personal information or production data, even in a private report.
+
+If you cannot use the private form, [open a GitHub issue](https://github.com/dannymcc/may/issues/new)
+with a title beginning with **Security:**. **GitHub issues are public**, so keep
+it high-level and leave out exploit steps. Do not send reports to personal
+contact addresses.
 
 ## Supported versions
 
