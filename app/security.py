@@ -3,6 +3,7 @@ Security utilities for the May application.
 """
 import re
 import ipaddress
+import mimetypes
 from urllib.parse import urlparse, urljoin
 import math
 from functools import wraps
@@ -10,6 +11,10 @@ from flask import current_app, flash, redirect, request, send_from_directory, ur
 from flask_login import current_user
 from app.utils import parse_decimal
 from config import ALLOW_SELFHOSTED_WEBHOOK
+
+# Python 3.12 does not know WebP itself and relies on the system's list of file
+# types, which the slim Docker image does not have.
+mimetypes.add_type('image/webp', '.webp')
 
 # File signature (magic bytes) mappings
 FILE_SIGNATURES = {

@@ -10,6 +10,10 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+### Fixed
+- WebP attachments open in the browser again when May runs in Docker, instead of
+  downloading.
+
 ## [0.54.4] - 2026-12-25
 
 This release fixes a security issue in the Tessie vehicle picker. We recommend
