@@ -62,6 +62,8 @@ def escape_ical(text):
     text = str(text).replace('\\', '\\\\')
     text = text.replace(';', '\\;')
     text = text.replace(',', '\\,')
+    # Browsers submit textarea line breaks as CRLF; normalise before escaping.
+    text = text.replace('\r\n', '\n').replace('\r', '\n')
     text = text.replace('\n', '\\n')
     return text
 
@@ -158,9 +160,9 @@ def calendar_feed(user):
             description = f"Maintenance due for {vehicle_name}"
             if schedule.next_due_odometer:
                 unit = vehicle.get_reading_unit() if vehicle else 'km'
-                description += f"\\nDue at: {schedule.next_due_odometer:.0f} {unit}"
-            if schedule.notes:
-                description += f"\\nNotes: {schedule.notes}"
+                description += f"\nDue at: {schedule.next_due_odometer:.0f} {unit}"
+            if schedule.description:
+                description += f"\nNotes: {schedule.description}"
 
             events.append(create_vevent(
                 uid=generate_uid('maint', schedule.id, user.id),
@@ -186,9 +188,9 @@ def calendar_feed(user):
             description = f"Recurring expense due for {vehicle_name}"
             if item.amount:
                 currency = vehicle.currency_symbol if vehicle else '£'
-                description += f"\\nAmount: {currency}{item.amount:.2f}"
+                description += f"\nAmount: {currency}{item.amount:.2f}"
             if item.description:
-                description += f"\\nNotes: {item.description}"
+                description += f"\nNotes: {item.description}"
 
             events.append(create_vevent(
                 uid=generate_uid('recur', item.id, user.id),
@@ -212,9 +214,9 @@ def calendar_feed(user):
 
             summary = f"📄 {doc.title} expires - {vehicle_name}"
             description = f"Document expiry for {vehicle_name}"
-            description += f"\\nDocument type: {doc.document_type}"
+            description += f"\nDocument type: {doc.document_type}"
             if doc.reference_number:
-                description += f"\\nReference: {doc.reference_number}"
+                description += f"\nReference: {doc.reference_number}"
 
             events.append(create_vevent(
                 uid=generate_uid('doc', doc.id, user.id),
