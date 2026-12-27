@@ -447,7 +447,7 @@ def create_app(config_class=Config):
         if sep == 'none':
             return s.replace(',', '')
         if sep == 'space':
-            return s.replace(',', '\u202f')
+            return s.replace(',', '\u00a0')  # full-width space that never wraps
         if sep == 'period':
             return s.replace('.', '\x00').replace(',', '.').replace('\x00', ',')
         return s
@@ -464,7 +464,7 @@ def create_app(config_class=Config):
         if sep == 'none':
             return s.replace(',', '')
         if sep == 'space':
-            return s.replace(',', '\u202f')
+            return s.replace(',', '\u00a0')  # full-width space that never wraps
         if sep == 'period':
             return s.replace('.', '\x00').replace(',', '.').replace('\x00', ',')
         return s
