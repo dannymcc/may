@@ -15,12 +15,13 @@ from authlib.integrations.flask_client import OAuth
 from authlib.integrations.base_client.errors import OAuthError
 from flask import Blueprint, abort, current_app, flash, redirect, request, session, url_for
 from flask_babel import gettext as _
-from flask_login import current_user, login_required, login_user
+from flask_login import current_user, login_required
 from sqlalchemy import func
 
 from app import db
 from app.models import User
 from app.security import get_safe_redirect_url
+from app.services.user_sessions import start_session
 
 bp = Blueprint('oidc', __name__, url_prefix='/auth/oidc')
 
@@ -137,7 +138,7 @@ def callback():
 
     _sync_admin(user, claims)
     db.session.commit()
-    login_user(user)
+    start_session(user)
 
     from app.routes.auth import get_start_page_url
     return redirect(intent.get('next') or get_start_page_url(user))

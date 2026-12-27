@@ -372,9 +372,8 @@ def create_app(config_class=Config):
 
     from app.models import User, AppSettings
 
-    @login_manager.user_loader
-    def load_user(user_id):
-        return db.session.get(User, int(user_id))
+    from app.services.user_sessions import load_session_user
+    login_manager.user_loader(load_session_user)
 
     # Make languages and branding available in templates
     @app.context_processor
