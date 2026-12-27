@@ -10,6 +10,15 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+## [0.54.5] - 2026-12-27
+
+This release fixes the calendar feed. The feed no longer fails when a vehicle has an active maintenance schedule with a due date, and event details now appear on separate lines in calendar apps. No configuration changes are needed.
+
+### Fixes
+- The calendar feed no longer fails with an error when one of your vehicles has an active maintenance schedule with a next due date. The description you enter for a schedule is now included as notes in its calendar event.
+- Details in maintenance, recurring expense and document expiry events, such as the amount, due reading or reference number, now appear on separate lines instead of running together with a visible backslash and letter n between them.
+- Descriptions with several lines, such as those on custom reminders, no longer put stray carriage return characters in the calendar feed. Their line breaks are now written in the standard calendar format.
+
 ### Fixed
 - WebP attachments open in the browser again when May runs in Docker, instead of
   downloading.

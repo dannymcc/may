@@ -1,7 +1,11 @@
 """Tests for the calendar feed API endpoints."""
+import re
+from datetime import date, timedelta
+
 import pytest
 from app import db as _db_ext
-from app.models import User, Vehicle
+from app.models import (Document, MaintenanceSchedule, RecurringExpense,
+                        Reminder, User, Vehicle)
 
 
 @pytest.fixture
@@ -91,3 +95,76 @@ class TestCalendarFeedIcs:
         assert resp_ics.status_code == 200
         # Both should have VCALENDAR
         assert 'BEGIN:VCALENDAR' in resp_ics.data.decode('utf-8')
+
+
+def _event_description(client, user):
+    """The description a calendar app shows for the feed's only event.
+
+    Undoes the RFC 5545 TEXT escaping (section 3.3.11), where ``\\n`` is a line
+    break and ``\\\\`` a backslash.
+    """
+    resp = client.get(f'/api/calendar/feed?token={user.api_key}')
+    assert resp.status_code == 200
+    lines = resp.data.decode('utf-8').split('\r\n')
+    # The first DESCRIPTION belongs to the event, the next one to its alarm.
+    raw = next(line for line in lines if line.startswith('DESCRIPTION:'))
+    return re.sub(r'\\(.)', lambda m: '\n' if m[1] in 'nN' else m[1],
+                  raw.removeprefix('DESCRIPTION:'))
+
+
+class TestCalendarFeedDescriptions:
+    """Each detail of an event sits on its own line in the calendar app."""
+
+    due = date.today() + timedelta(days=30)
+
+    def _add(self, record):
+        _db_ext.session.add(record)
+        _db_ext.session.commit()
+
+    def test_maintenance_details(self, client, cal_user, cal_vehicle):
+        self._add(MaintenanceSchedule(
+            vehicle_id=cal_vehicle.id, user_id=cal_user.id, name='Oil change',
+            maintenance_type='oil_change', next_due_date=self.due,
+            next_due_odometer=60000, description='Use 5W-30'))
+        unit = cal_vehicle.get_reading_unit()
+        assert _event_description(client, cal_user) == (
+            'Maintenance due for Calendar Car\n'
+            f'Due at: 60000 {unit}\n'
+            'Notes: Use 5W-30')
+
+    def test_recurring_expense_details(self, client, cal_user, cal_vehicle):
+        self._add(RecurringExpense(
+            vehicle_id=cal_vehicle.id, user_id=cal_user.id, name='Insurance',
+            category='insurance', amount=42.5, frequency='monthly',
+            start_date=self.due, next_due=self.due, description='Policy 7'))
+        assert _event_description(client, cal_user) == (
+            'Recurring expense due for Calendar Car\n'
+            f'Amount: {cal_vehicle.currency_symbol}42.50\n'
+            'Notes: Policy 7')
+
+    def test_document_details(self, client, cal_user, cal_vehicle):
+        self._add(Document(
+            vehicle_id=cal_vehicle.id, user_id=cal_user.id, title='Policy',
+            document_type='insurance', filename='p.pdf',
+            original_filename='p.pdf', reference_number='AB-1',
+            expiry_date=self.due, remind_before_expiry=True))
+        assert _event_description(client, cal_user) == (
+            'Document expiry for Calendar Car\n'
+            'Document type: insurance\n'
+            'Reference: AB-1')
+
+    def test_multi_line_text_from_a_form(self, client, cal_user, cal_vehicle):
+        """Browsers submit textarea line breaks as CRLF."""
+        self._add(Reminder(
+            vehicle_id=cal_vehicle.id, user_id=cal_user.id, title='Garage',
+            reminder_type='custom', due_date=self.due,
+            description='Bring keys\r\nAsk about brakes'))
+        assert _event_description(client, cal_user) == 'Bring keys\nAsk about brakes'
+
+    def test_typed_backslash_is_kept(self, client, cal_user, cal_vehicle):
+        """A backslash the user typed is text, not a line break."""
+        self._add(Reminder(
+            vehicle_id=cal_vehicle.id, user_id=cal_user.id, title='Garage',
+            reminder_type='custom', due_date=self.due,
+            description='See D:\\new; ask, then book'))
+        assert _event_description(client, cal_user) == 'See D:\\new; ask, then book'
