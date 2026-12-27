@@ -138,8 +138,11 @@ def edit(reminder_id):
         reminder.title = request.form.get('title')
         reminder.description = request.form.get('description')
         reminder.reminder_type = request.form.get('reminder_type')
+        if due_date != reminder.due_date:
+            # A new date needs its own notification, even if the old one was sent.
+            reminder.notification_sent = False
         reminder.due_date = due_date
-        reminder.recurrence = request.form.get('recurrence', 'none')
+        reminder.recurrence =request.form.get('recurrence', 'none')
         reminder.recurrence_interval = max(int(request.form.get('recurrence_interval') or 1), 1)
         reminder.notify_days_before = int(request.form.get('notify_days_before', 7))
 
