@@ -10,6 +10,19 @@ This file starts at 0.28.0. Notes for earlier releases are on the
 
 ## [Unreleased]
 
+## [0.54.6] - 2026-12-27
+
+This release makes signing out and changing a password end browser sessions on the server, lets rescheduled reminders notify you again, and makes large numbers easier to read with the Space separator. Everyone will need to sign in again once after upgrading.
+
+### Fixes
+- Changing a reminder's due date on the web edit page now allows a new notification for the new date, even if one was already sent for the old date. Edits that leave the due date unchanged do not trigger another notification.
+- The Space thousand separator now uses a normal-width space, so large numbers look less cramped. Numbers still stay on one line, and the other separator options are unchanged.
+
+### Security
+- Signing out now ends that browser's session on the server as well as clearing its cookies. Other devices stay signed in. This applies to both password and single sign-on logins.
+- Changing or resetting a password now signs the account out of its existing browser sessions. If you change your own password while signed in, the browser you are using stays signed in. API keys are not affected.
+- Existing browser sign-ins, including remembered ones, are not carried over by this update, so everyone will need to sign in again once after upgrading. Browser sessions now also expire on the server one year after sign-in.
+
 ## [0.54.5] - 2026-12-27
 
 This release fixes the calendar feed. The feed no longer fails when a vehicle has an active maintenance schedule with a due date, and event details now appear on separate lines in calendar apps. No configuration changes are needed.
