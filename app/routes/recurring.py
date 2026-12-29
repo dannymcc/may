@@ -67,7 +67,7 @@ def new():
             next_due=next_due,
             description=request.form.get('description'),
             auto_create=request.form.get('auto_create') == 'on',
-            notify_before_days=int(request.form.get('remind_days_before', 7))
+            notify_before_days=int(request.form.get('remind_days_before') or 7)
         )
 
         db.session.add(recurring)
@@ -113,7 +113,7 @@ def edit(recurring_id):
         recurring.next_due = next_due
         recurring.description = request.form.get('description')
         recurring.auto_create = request.form.get('auto_create') == 'on'
-        recurring.notify_before_days = int(request.form.get('remind_days_before', 7))
+        recurring.notify_before_days = int(request.form.get('remind_days_before') or 7)
 
         db.session.commit()
 
