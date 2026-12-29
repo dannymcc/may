@@ -3,7 +3,7 @@ import re
 import uuid
 import requests
 from flask import Blueprint, abort, render_template, redirect, url_for, flash, request, current_app, jsonify
-from flask_login import login_user, logout_user, login_required, current_user
+from flask_login import login_required, current_user
 from flask_babel import gettext as _
 from markupsafe import escape
 from werkzeug.utils import secure_filename
@@ -16,6 +16,7 @@ from app.security import (
 from app.routes.oidc import password_login_disabled
 from app.services.notifications import EMAIL_PROVIDERS, NotificationService
 from app.services.public_url import trusted_external_url
+from app.services.user_sessions import end_session, renew_session, start_session
 from config import APP_VERSION, DISPLAY_VERSION, RELEASE_CHANNEL, GITHUB_REPO
 
 bp = Blueprint('auth', __name__, url_prefix='/auth')
@@ -37,7 +38,7 @@ def login():
         user = User.query.filter_by(username=username).first()
 
         if user and user.check_password(password):
-            login_user(user, remember=remember)
+            start_session(user, remember=remember)
             next_page = request.args.get('next')
             # Validate redirect URL to prevent open redirect attacks
             safe_redirect = get_safe_redirect_url(next_page, default=None)
@@ -209,7 +210,7 @@ def register():
 @bp.route('/logout')
 @login_required
 def logout():
-    logout_user()
+    end_session()
     flash(_('You have been logged out.'), 'info')
     return redirect(url_for('auth.login'))
 
@@ -274,6 +275,8 @@ def settings():
             current_user.set_password(new_password)
 
         db.session.commit()
+        if new_password:
+            renew_session(current_user._get_current_object())
         flash(_('Settings updated successfully'), 'success')
         return redirect(url_for('auth.settings'))
 
@@ -646,6 +649,8 @@ def edit_user(user_id):
             user.role = role
 
         db.session.commit()
+        if new_password and user.id == current_user.id:
+            renew_session(user)
         flash(_('User %(username)s updated successfully') % {'username': user.username}, 'success')
         return redirect(url_for('auth.users'))
 

@@ -63,6 +63,19 @@ class TestRecurringNew:
         assert recurring.user_id == test_user.id
         assert recurring.frequency == 'yearly'
 
+    def test_create_with_empty_remind_days_uses_the_default(self, auth_client, sample_vehicle):
+        resp = auth_client.post('/recurring/new', data={
+            'vehicle_id': str(sample_vehicle.id),
+            'name': 'Parking Permit',
+            'category': 'parking',
+            'frequency': 'yearly',
+            'start_date': '2024-01-01',
+            'remind_days_before': '',
+        })
+        assert resp.status_code == 302
+        recurring = RecurringExpense.query.filter_by(name='Parking Permit').first()
+        assert recurring.notify_before_days == 7
+
     def test_create_recurring_saves_vendor(self, auth_client, sample_vehicle, test_user):
         """#349: the recurring expense form should capture a vendor so that
         auto-generated expenses are allocated to it, the same way the
@@ -149,6 +162,21 @@ class TestRecurringEdit:
         assert resp.status_code == 200
         db.session.refresh(sample_recurring)
         assert sample_recurring.vendor == 'Acme Insurance Co'
+
+    def test_edit_with_empty_remind_days_uses_the_default(self, auth_client, sample_recurring):
+        sample_recurring.notify_before_days = 14
+        db.session.commit()
+        resp = auth_client.post(f'/recurring/{sample_recurring.id}/edit', data={
+            'name': sample_recurring.name,
+            'category': sample_recurring.category,
+            'frequency': sample_recurring.frequency,
+            'start_date': '2024-01-01',
+            'next_due': '2024-02-01',
+            'remind_days_before': '',
+        })
+        assert resp.status_code == 302
+        db.session.refresh(sample_recurring)
+        assert sample_recurring.notify_before_days == 7
 
     def test_edit_form_prefills_vendor(self, auth_client, sample_recurring):
         sample_recurring.vendor = 'Acme Insurance Co'

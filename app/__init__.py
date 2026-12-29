@@ -372,9 +372,8 @@ def create_app(config_class=Config):
 
     from app.models import User, AppSettings
 
-    @login_manager.user_loader
-    def load_user(user_id):
-        return db.session.get(User, int(user_id))
+    from app.services.user_sessions import load_session_user
+    login_manager.user_loader(load_session_user)
 
     # Make languages and branding available in templates
     @app.context_processor
@@ -447,7 +446,7 @@ def create_app(config_class=Config):
         if sep == 'none':
             return s.replace(',', '')
         if sep == 'space':
-            return s.replace(',', '\u202f')
+            return s.replace(',', '\u00a0')  # full-width space that never wraps
         if sep == 'period':
             return s.replace('.', '\x00').replace(',', '.').replace('\x00', ',')
         return s
@@ -464,7 +463,7 @@ def create_app(config_class=Config):
         if sep == 'none':
             return s.replace(',', '')
         if sep == 'space':
-            return s.replace(',', '\u202f')
+            return s.replace(',', '\u00a0')  # full-width space that never wraps
         if sep == 'period':
             return s.replace('.', '\x00').replace(',', '.').replace('\x00', ',')
         return s

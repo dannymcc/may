@@ -195,9 +195,17 @@ class User(UserMixin, db.Model):
                                       backref=db.backref('shared_users', lazy='dynamic'))
     fuel_logs = db.relationship('FuelLog', backref='user', lazy='dynamic')
     expenses = db.relationship('Expense', backref='user', lazy='dynamic')
+    sessions = db.relationship('UserSession', backref='user', cascade='all, delete-orphan')
 
     def set_password(self, password):
+        """Set the password and sign the account out everywhere.
+
+        Whoever already holds one of its cookies must not keep access once the
+        password changes. Both take effect when the caller commits.
+        """
         self.password_hash = generate_password_hash(password)
+        if self.id is not None:
+            UserSession.query.filter_by(user_id=self.id).delete()
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
@@ -302,6 +310,20 @@ class User(UserMixin, db.Model):
         if not api_key:
             return None
         return User.query.filter_by(api_key=api_key).first()
+
+
+class UserSession(db.Model):
+    """One signed-in browser. Its cookies carry the token, never the user id,
+    so deleting the row signs that browser out for good.
+
+    See app/services/user_sessions.py. db.create_all() adds this table at
+    startup, on existing databases as well as new ones.
+    """
+    __tablename__ = 'user_sessions'
+
+    token = db.Column(db.String(64), primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    created_at = db.Column(db.DateTime, default=utcnow, nullable=False)
 
 
 class Vehicle(db.Model):
