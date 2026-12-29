@@ -66,6 +66,33 @@ class TestTrendChartDateFormat:
         assert '<meta name="date-format" content="DD.MM.YYYY">' in body
 
 
+class TestMileageChartDateFormat:
+    """#516: the mileage history chart printed ISO days, ignoring the setting."""
+
+    def test_mileage_chart_reformats_dates_to_setting(self, auth_client, sample_vehicle):
+        """Every date the chart draws goes through the #358 formatter."""
+        resp = auth_client.get(f'/vehicles/{sample_vehicle.id}/mileage')
+        assert resp.status_code == 200
+        body = resp.get_data(as_text=True)
+        # One formatter, reading the meta tag base.html already exposes.
+        assert 'function formatChartDate(iso)' in body
+        assert 'meta[name="date-format"]' in body
+        # Readings: the axis ticks and the tooltip title both pass their
+        # numeric day through it instead of printing the ISO day.
+        assert 'const formatDay=value=>formatChartDate(' in body
+        assert 'callbacks:{title:items=>items.length?formatDay(items[0].parsed.x)' in body
+        # Weekly and monthly bars are category axes, so their ISO bucket
+        # labels are formatted before Chart.js sees them.
+        assert 'series.labels.map(formatChartDate)' in body
+
+    def test_mileage_formatter_covers_every_configured_format(self, auth_client, sample_vehicle):
+        """Each of the four Settings date formats has a branch here too."""
+        resp = auth_client.get(f'/vehicles/{sample_vehicle.id}/mileage')
+        body = resp.get_data(as_text=True)
+        for fmt in ('MM/DD/YYYY', 'YYYY-MM-DD', 'DD.MM.YYYY', 'DD/MM/YYYY'):
+            assert "case '%s'" % fmt in body
+
+
 class TestCategoryRunningCosts:
     def test_both_charts_include_fuel_and_charging(self, auth_client, sample_vehicle,
                                                  sample_fuel_log, sample_charging_session):

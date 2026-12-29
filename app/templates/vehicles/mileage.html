@@ -41,7 +41,25 @@ const canvas=document.getElementById('mileage-chart');if(!canvas || typeof Chart
 const data={{ chart|tojson }},unit={{ vehicle.get_reading_unit()|tojson }},select=document.getElementById('mileage-mode');let chart;
 // UTC days give irregular observations proportional spacing without a date adapter.
 const dayMillis=86400000;
-const formatDay=value=>new Date(Number(value)*dayMillis).toISOString().slice(0,10);
+// #516: the chart printed the ISO day it was handed, ignoring Settings > Date
+// Format - the same fault #358 fixed in the fuel trend charts. Read the setting
+// from the meta tag base.html already exposes, and reformat both the numeric
+// reading axis and the weekly and monthly bucket labels.
+const userDateFormat=(document.querySelector('meta[name="date-format"]')||{}).content||'DD/MM/YYYY';
+function formatChartDate(iso){
+    if(!iso)return iso;
+    const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(!m)return iso;
+    const[,y,mo,d]=m;
+    switch(userDateFormat){
+        case 'MM/DD/YYYY':return `${mo}/${d}/${y}`;
+        case 'YYYY-MM-DD':return `${y}-${mo}-${d}`;
+        case 'DD.MM.YYYY':return `${d}.${mo}.${y}`;
+        case 'DD/MM/YYYY':
+        default:return `${d}/${mo}/${y}`;
+    }
+}
+const formatDay=value=>formatChartDate(new Date(Number(value)*dayMillis).toISOString().slice(0,10));
 function render(){
     const mode=select.value,isReading=mode==='readings';
     const series=isReading?{labels:data.labels,values:data.readings}:data[mode];
@@ -61,7 +79,7 @@ function render(){
     }:{type:'category'};
     chart=new Chart(canvas,{
         type:isReading?'line':'bar',
-        data:{labels:series.labels,datasets:[{
+        data:{labels:isReading?series.labels:series.labels.map(formatChartDate),datasets:[{
             label:unit,data:values,borderColor:'#0284c7',
             backgroundColor:'rgba(2,132,199,0.2)',tension:0,fill:false
         }]},
